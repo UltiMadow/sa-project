@@ -1,0 +1,194 @@
+[
+  {
+    "case": "scaled_counter",
+    "coefficient": -3,
+    "input": "../examples/scaled_counter.json",
+    "variant": "variants/scaled_counter_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "scaled_counter",
+    "coefficient": -1,
+    "input": "../examples/scaled_counter.json",
+    "variant": "variants/scaled_counter_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "scaled_counter",
+    "coefficient": 1,
+    "input": "../examples/scaled_counter.json",
+    "variant": "variants/scaled_counter_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "scaled_counter",
+    "coefficient": 3,
+    "input": "../examples/scaled_counter.json",
+    "variant": "variants/scaled_counter_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "branching_counter",
+    "coefficient": -3,
+    "input": "../examples/branching_counter.json",
+    "variant": "variants/branching_counter_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "branching_counter",
+    "coefficient": -1,
+    "input": "../examples/branching_counter.json",
+    "variant": "variants/branching_counter_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "branching_counter",
+    "coefficient": 1,
+    "input": "../examples/branching_counter.json",
+    "variant": "variants/branching_counter_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "branching_counter",
+    "coefficient": 3,
+    "input": "../examples/branching_counter.json",
+    "variant": "variants/branching_counter_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "countdown_counter",
+    "coefficient": -3,
+    "input": "../examples/countdown_counter.json",
+    "variant": "variants/countdown_counter_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "countdown_counter",
+    "coefficient": -1,
+    "input": "../examples/countdown_counter.json",
+    "variant": "variants/countdown_counter_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "countdown_counter",
+    "coefficient": 1,
+    "input": "../examples/countdown_counter.json",
+    "variant": "variants/countdown_counter_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "countdown_counter",
+    "coefficient": 3,
+    "input": "../examples/countdown_counter.json",
+    "variant": "variants/countdown_counter_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "wrong_assertion",
+    "coefficient": -3,
+    "input": "../examples/wrong_assertion.json",
+    "variant": "variants/wrong_assertion_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "wrong_assertion",
+    "coefficient": -1,
+    "input": "../examples/wrong_assertion.json",
+    "variant": "variants/wrong_assertion_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "wrong_assertion",
+    "coefficient": 1,
+    "input": "../examples/wrong_assertion.json",
+    "variant": "variants/wrong_assertion_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "wrong_assertion",
+    "coefficient": 3,
+    "input": "../examples/wrong_assertion.json",
+    "variant": "variants/wrong_assertion_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  }
+]

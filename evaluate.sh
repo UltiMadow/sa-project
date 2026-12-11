@@ -18,7 +18,7 @@ fi
 "$venv_python" -m unittest discover -s tests -v
 
 for example in scaled_counter sheared_counter; do
-    for mode in fixed updates guard; do
+    for mode in fixed updates guard guard-branch; do
         printf '\n%s / %s\n' "$example" "$mode"
         "$venv_python" -m loopinv "examples/$example.json" --mode "$mode"
     done

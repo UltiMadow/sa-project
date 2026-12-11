@@ -24,6 +24,21 @@ class Linear:
         terms = tuple(left + right for left, right in zip(self.coefficients, other.coefficients))
         return Linear(terms, self.constant + other.constant)
 
+    def display(self, names: tuple[str, ...]) -> str:
+        terms = [(coefficient, name) for coefficient, name in zip(self.coefficients, names)
+                 if coefficient]
+        if self.constant:
+            terms.append((self.constant, ""))
+        result = []
+        for coefficient, name in terms:
+            magnitude = abs(coefficient)
+            text = (name if magnitude == 1 else f"{magnitude}*{name}") if name else str(magnitude)
+            if not result:
+                result.append(text if coefficient > 0 else "-" + text)
+            else:
+                result.append((" + " if coefficient > 0 else " - ") + text)
+        return "".join(result) or "0"
+
     def encode(self, values: Sequence[z3.ArithRef]) -> z3.ArithRef:
         terms = [coefficient * value for coefficient, value in zip(self.coefficients, values)
                  if coefficient]
@@ -129,10 +144,18 @@ class ExpressionParser:
         return tuple(bounds)
 
 
-def load_loop(path: Path) -> Loop:
+def read_spec(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(data, dict):
         raise ValueError("The input must be a JSON object")
+    return data
+
+
+def load_loop(path: Path) -> Loop:
+    return parse_loop(read_spec(path))
+
+
+def parse_loop(data: dict) -> Loop:
     raw_names = data.get("variables")
     if (not isinstance(raw_names, list) or not raw_names
             or any(not isinstance(name, str) or not name.isascii() or not name.isidentifier() or keyword.iskeyword(name)

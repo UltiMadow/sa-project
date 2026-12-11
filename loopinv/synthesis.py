@@ -14,7 +14,7 @@ import z3
 from .model import Linear, Loop
 
 
-MODES = ("fixed", "updates", "guard")
+MODES = ("fixed", "updates", "guard", "guard-branch")
 SEARCHES = ("ice", "enumerate")
 
 
@@ -37,16 +37,8 @@ class Predicate:
         return value == self.bound if self.equality else value <= self.bound
 
     def display(self, names: tuple[str, ...]) -> str:
-        terms = []
-        for coefficient, name in zip(self.coefficients, names):
-            if coefficient:
-                magnitude = name if abs(coefficient) == 1 else f"{abs(coefficient)}*{name}"
-                if not terms:
-                    terms.append(magnitude if coefficient > 0 else f"-{magnitude}")
-                else:
-                    terms.append((" + " if coefficient > 0 else " - ") + magnitude)
         operator = "==" if self.equality else "<="
-        return f"{''.join(terms) or '0'} {operator} {self.bound}"
+        return f"{Linear(self.coefficients).display(names)} {operator} {self.bound}"
 
 
 class SearchStopped(Exception):
@@ -59,14 +51,16 @@ class Budget:
         self.deadline = self.started + timeout_ms / 1000
         self.queries = {"generation": 0, "selection": 0, "verification": 0}
 
-    def remaining_ms(self) -> int:
-        remaining = self.deadline - monotonic()
+    def remaining_ms(self, deadline: float | None = None) -> int:
+        limit = self.deadline if deadline is None else min(self.deadline, deadline)
+        remaining = limit - monotonic()
         if remaining <= 0:
             raise SearchStopped("time budget exhausted")
         return math.ceil(remaining * 1000)
 
-    def check(self, solver: z3.Solver | z3.Optimize, phase: str) -> z3.CheckSatResult:
-        solver.set(timeout=self.remaining_ms())
+    def check(self, solver: z3.Solver | z3.Optimize, phase: str, *,
+              deadline: float | None = None) -> z3.CheckSatResult:
+        solver.set(timeout=self.remaining_ms(deadline))
         self.queries[phase] += 1
         answer = solver.check()
         if answer == z3.unknown:
@@ -177,6 +171,37 @@ def guard_predicates(loop: Loop, budget: Budget) -> list[Predicate]:
     return candidates
 
 
+def branch_guard_predicates(loop: Loop, budget: Budget) -> list[Predicate]:
+    """Bound each guard expression over the entry and all guarded successor states."""
+    directions = dict.fromkeys(bound.coefficients for bound in loop.guard_bounds
+                               if any(bound.coefficients))
+    if not directions:
+        return []
+    # Refinement is optional. Reserve the remainder of the budget for ICE and verification.
+    allocation_ms = min(1000, budget.remaining_ms() // 5)
+    if allocation_ms == 0:
+        return []
+    deadline = monotonic() + allocation_ms / 1000
+
+    entry_on_next = z3.substitute(loop.precondition, *zip(loop.state, loop.next_state))
+    covered = z3.Or(entry_on_next, z3.And(loop.guard, loop.transition))
+    candidates = []
+    for direction in directions:
+        optimizer = z3.Optimize()
+        optimizer.add(covered)
+        objective = optimizer.maximize(Linear(direction).encode(loop.next_state))
+        try:
+            status = budget.check(optimizer, "generation", deadline=deadline)
+        except SearchStopped:
+            break
+        if status == z3.unsat:
+            break
+        upper = objective.upper()
+        if z3.is_int_value(upper):
+            candidates.append(Predicate(direction, upper.as_long()))
+    return candidates
+
+
 @dataclass(frozen=True)
 class Counterexample:
     phase: str
@@ -267,13 +292,17 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         fixed = fixed_predicates(loop, budget)
         count_before = counts["fixed"] = len(fixed)
         pool = dict.fromkeys(fixed)
-        if mode in ("updates", "guard"):
+        if mode in ("updates", "guard", "guard-branch"):
             pool.update(dict.fromkeys(update_equalities(loop, budget)))
             counts["updates"] = len(pool) - count_before
-        if mode == "guard":
+        if mode in ("guard", "guard-branch"):
             count_before = len(pool)
             pool.update(dict.fromkeys(guard_predicates(loop, budget)))
             counts["guard"] = len(pool) - count_before
+        if mode == "guard-branch":
+            count_before = len(pool)
+            pool.update(dict.fromkeys(branch_guard_predicates(loop, budget)))
+            counts["guard-branch"] = len(pool) - count_before
 
         items = list(pool)
         ice = IceSearch(items) if search == "ice" else None

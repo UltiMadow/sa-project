@@ -4,11 +4,14 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import z3
 
 from loopinv.model import load_loop
-from loopinv.synthesis import Budget, Predicate, guard_predicates, obligations, synthesize
+from loopinv.synthesis import (
+    Budget, Predicate, SearchStopped, branch_guard_predicates, guard_predicates, obligations, synthesize,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +80,30 @@ class SynthesisTests(unittest.TestCase):
         solver = z3.Solver()
         solver.add(checks["initialization"])
         self.assertEqual(solver.check(), z3.unsat)
+
+    def test_branch_bound_covers_the_entry_for_affine_assignments(self):
+        loop = load_spec(pre="x == 10 and n == 0", branches=[{"updates": {"x": "n"}}])
+        self.assertIsNone(loop.deltas)
+        self.assertEqual(branch_guard_predicates(loop, Budget(2000)),
+                         [Predicate((1, -1), 10)])
+
+    def test_branch_bound_skips_unbounded_successors(self):
+        loop = load_spec(branches=[{"updates": {"x": "2*x"}}])
+        self.assertEqual(branch_guard_predicates(loop, Budget(2000)), [])
+
+    def test_branch_refinement_timeout_leaves_coarse_candidates_available(self):
+        loop = load_loop(EXAMPLES / "sheared_counter.json")
+        check = Budget.check
+
+        def stop_refinement(budget, solver, phase, *, deadline=None):
+            if deadline is not None:
+                raise SearchStopped("mock refinement timeout")
+            return check(budget, solver, phase)
+
+        with patch.object(Budget, "check", stop_refinement):
+            result = synthesize(loop, mode="guard-branch")
+        self.assertEqual(result.status, "PROVED")
+        self.assertEqual(result.candidate_counts["guard-branch"], 0)
 
     def test_general_affine_transition_can_use_fixed_candidates(self):
         loop = load_spec(branches=[{"updates": {"x": "2*x + 1"}}], post="x >= n")

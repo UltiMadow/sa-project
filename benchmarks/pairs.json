@@ -1,0 +1,42 @@
+{
+  "coefficients": [
+    -3,
+    -1,
+    1,
+    3
+  ],
+  "cases": [
+    {
+      "name": "scaled_counter",
+      "input": "../examples/scaled_counter.json",
+      "target": "x",
+      "source": "y",
+      "new_name": "z",
+      "expected": "valid"
+    },
+    {
+      "name": "branching_counter",
+      "input": "../examples/branching_counter.json",
+      "target": "i",
+      "source": "total",
+      "new_name": "z",
+      "expected": "valid"
+    },
+    {
+      "name": "countdown_counter",
+      "input": "../examples/countdown_counter.json",
+      "target": "remaining",
+      "source": "total",
+      "new_name": "z",
+      "expected": "valid"
+    },
+    {
+      "name": "wrong_assertion",
+      "input": "../examples/wrong_assertion.json",
+      "target": "x",
+      "source": "y",
+      "new_name": "z",
+      "expected": "invalid"
+    }
+  ]
+}

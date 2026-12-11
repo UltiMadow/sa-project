@@ -1,0 +1,18 @@
+{
+  "variables": [
+    "remaining",
+    "total",
+    "n"
+  ],
+  "pre": "n >= 0 and remaining == n and total == 0",
+  "guard": "remaining > 0",
+  "branches": [
+    {
+      "updates": {
+        "remaining": "remaining - 1",
+        "total": "total + 2"
+      }
+    }
+  ],
+  "post": "total == 2*n"
+}
