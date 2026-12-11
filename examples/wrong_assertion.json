@@ -1,0 +1,18 @@
+{
+  "variables": [
+    "x",
+    "y",
+    "n"
+  ],
+  "pre": "n >= 0 and x == 0 and y == 0",
+  "guard": "x < n",
+  "branches": [
+    {
+      "updates": {
+        "x": "x + 1",
+        "y": "y + 2"
+      }
+    }
+  ],
+  "post": "y == 3*n"
+}

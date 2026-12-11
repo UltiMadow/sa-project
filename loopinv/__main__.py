@@ -1,0 +1,55 @@
+"""Command-line entry point for invariant synthesis and proof export."""
+
+import argparse
+import json
+from pathlib import Path
+
+import z3
+
+from .model import load_loop
+from .synthesis import MODES, SEARCHES, synthesize
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("loop", type=Path, help="loop specification in JSON")
+    parser.add_argument("--mode", choices=MODES, default="guard")
+    parser.add_argument("--search", choices=SEARCHES, default="ice")
+    parser.add_argument("--max-rounds", type=int, default=128)
+    parser.add_argument("--timeout-ms", type=int, default=10000)
+    parser.add_argument("--proof-dir", type=Path, help="export three SMT-LIB queries for a proof")
+    args = parser.parse_args()
+
+    try:
+        loop = load_loop(args.loop)
+        result = synthesize(loop, mode=args.mode, search=args.search,
+                            max_rounds=args.max_rounds, timeout_ms=args.timeout_ms)
+        proof_files = {}
+        if args.proof_dir is not None and result.checks:
+            args.proof_dir.mkdir(parents=True, exist_ok=True)
+            for name, formula in result.checks.items():
+                solver = z3.Solver()
+                solver.add(formula)
+                path = args.proof_dir / f"{name}.smt2"
+                path.write_text(solver.to_smt2(), encoding="utf-8")
+                proof_files[name] = str(path)
+    except (OSError, ValueError) as error:
+        parser.exit(2, f"error: {error}\n")
+
+    print(json.dumps({
+        "status": result.status,
+        "reason": result.reason,
+        "mode": args.mode,
+        "search": args.search,
+        "invariant": (None if result.invariant is None else
+                      [predicate.display(loop.names) for predicate in result.invariant]),
+        "candidate_counts": result.candidate_counts,
+        "rounds": result.rounds,
+        "solver_queries": result.queries,
+        "elapsed_ms": round(result.elapsed_ms, 2),
+        "proof_files": proof_files,
+    }, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

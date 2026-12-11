@@ -1,0 +1,26 @@
+{
+  "variables": [
+    "i",
+    "total",
+    "n"
+  ],
+  "pre": "n >= 0 and i == 0 and total == 0",
+  "guard": "i < n",
+  "branches": [
+    {
+      "when": "i + 1 < n",
+      "updates": {
+        "i": "i + 2",
+        "total": "total + 6"
+      }
+    },
+    {
+      "when": "i + 1 >= n",
+      "updates": {
+        "i": "i + 1",
+        "total": "total + 3"
+      }
+    }
+  ],
+  "post": "i == n and total == 3*n"
+}
