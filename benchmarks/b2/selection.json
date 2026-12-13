@@ -1,0 +1,2311 @@
+{
+  "upstream": "https://github.com/SoftWiser-group/LaM4Inv",
+  "revision": "a8898c609aed06da139d1a0797cc52c2d2f00d6d",
+  "excluded_prefix": [
+    1,
+    133
+  ],
+  "scan": [
+    {
+      "id": 134,
+      "family": "SyGuG2018_brett",
+      "source_sha256": "66750176dfad7a55a7d76ae78ffd6abc4fe4714490c2d7de3106b7e561fc77d3",
+      "vc_sha256": "0956594fbbefa1c18add6e8318b1e6e0b0e04456ff3d5dda876ba0c372ad97d2",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 135,
+      "family": "SyGuG2018_brett",
+      "source_sha256": "164b45e7a2de64d7d8db05e4d39312ce3b61e81cfc4fa3d250ef8a1af8d5624a",
+      "vc_sha256": "f5bab542183b04919763466100ab17e4140187c651238aba3f19f7d69cdfcb5f",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_134",
+      "renaming": {
+        "cl": "cl",
+        "c": "c",
+        "p": "p"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 136,
+      "family": "SyGuG2018_cars",
+      "source_sha256": "599eba2abef00d36a5bc94a6e3ac5fa19db680ba384502ad56615438b7fc1d62",
+      "vc_sha256": "be6063c8d64d1c17c280ff2eaf4baee10e29d654e8d1be568a24062742db766c",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 137,
+      "family": "SyGuG2018_cars",
+      "source_sha256": "2c313600c354215bb1a4c20aae183324a7e7fe744a425a2f561176096c5bcafd",
+      "vc_sha256": "fd3503320f4b66a8f4a12aa78faf39af75ffee38309e7448cbd98b0c224963ee",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 138,
+      "family": "SyGuG2018_cars",
+      "source_sha256": "9cd6c907c074e174554875693d7c51ddd7fe3a13a744bc1cfd9f960999d173b3",
+      "vc_sha256": "de2dc8d2e7280464d831d1169d49b3ab17dd3fd67719be7178bc28f67fdf6e51",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 139,
+      "family": "SyGuG2018_cars",
+      "source_sha256": "be40da907decd452227e44e0b473d42c715b303bc0bf8ee8e4429ef922fc48ba",
+      "vc_sha256": "2dad60096bdef8ea4e009a90a7da4d1219a7a4a5726ed94e4aa2fb6e1fd7e997",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 140,
+      "family": "SyGuG2018_cars",
+      "source_sha256": "ac6116face56026129d561ff275a2d409190a80af153e8cbe17c5a96e2b92142",
+      "vc_sha256": "e9b39081cc6ed0bf5c406b5081f9293db39ddfbeb9f1087e5bf3291a220f3c21",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 141,
+      "family": "SyGuG2018_cars",
+      "source_sha256": "fc13d48b5c77924adbaafada5bdf8f40040f40dd806e57ce8d619c3c6fa41a62",
+      "vc_sha256": "54e4819fe9c152617ca8f97db5f62f5ab057ceafbf2003e3a3e278b4cd1c4f2a",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 142,
+      "family": "SyGuG2018_cars",
+      "source_sha256": "4be2e1f420434d556a0002feb2ff713e2ebd6b12f255b63508c0a4f946fae7df",
+      "vc_sha256": "abf35c4c87d657accd81c4dc1bbb12834746dbfbbda53343053a774935d8dc03",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 143,
+      "family": "SyGuG2018_cars",
+      "source_sha256": "37a63cf054f875f10f8033b8fe8adeff98f51025d7775575b2d0e66260a93c75",
+      "vc_sha256": "cc2fdc1fd04ff84d31af9925100663c7691e6773daebbc73004f48797ea1644a",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 144,
+      "family": "SyGuG2018_cars",
+      "source_sha256": "a766959d7d6aac78a3eb03cc545973f83f0f887273c88d4c856153c0311a18ba",
+      "vc_sha256": "0edf29089992b2d923f48de9d7f768151be7e3478efc71107bb50a4496da396f",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 145,
+      "family": "SyGuG2018_cggmp2005_variant_true-unreach-call_true-termination",
+      "source_sha256": "a92c1695462a73f20f1472892a13bcb4f02cec9fec9b545f62b20f62b30e83e3",
+      "vc_sha256": "9a98665c1417f7b8cf8fb8da9e5955ce0695fed8177234bf671b4fbe0b3aa129",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 146,
+      "family": "SyGuG2018_const_true-unreach-call1",
+      "source_sha256": "256e56f671083cb704d8a4fc0343297dbc88b1c631e0e6aa57ce5ef96a41117b",
+      "vc_sha256": "89862a3bc68e05616842ad7ed93ee58b7cd6911ee8337223cc7faec76b370587",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 147,
+      "family": "SyGuG2018_ex1",
+      "source_sha256": "cf4abadad8bed899857da5b0c38fd173da32f3a393d4a9cde1f2da02ce9c526d",
+      "vc_sha256": "eadda47ba1db7bb10f0a0b4d6dff80873a524ace7dc0df06d76c35267abd269c",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 148,
+      "family": "SyGuG2018_fib_01",
+      "source_sha256": "1c5afa4c539f9ad56bd143ec13e4d899665a46b059e79c5faf79c04d5835beb5",
+      "vc_sha256": "b91ef8e1a2f183e5c85166bd306baeeb969c10694724a9a9d0e7d640be4bf99c",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 149,
+      "family": "SyGuG2018_fib_05_x",
+      "source_sha256": "ae0287bb2bbccc480c0a60f53d50355a6cd30e21f54562a4d954836a07147922",
+      "vc_sha256": "00e4525138cc14806f46d0ccf0ce1b6517cbfc69fbc630dd5526610ef2e8e292",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 150,
+      "family": "SyGuG2018_fib_08",
+      "source_sha256": "366053e04a9091ce831c7e9db41eb458cafa5ba02a844f2c6379838baaaec3b8",
+      "vc_sha256": "2360aba1a9ff31760a8553da42f6686f08a02f662dad2a6b3b31787521574f1f",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 151,
+      "family": "SyGuG2018_fib_08",
+      "source_sha256": "f4a29a52fdb4df31deec46df998b481dd50c441608739e64af2cc990e74d5296",
+      "vc_sha256": "2156e83527fab01df7a2bf9173aef525eb1b49d8a3dff5db656a363b7a11d544",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_150",
+      "renaming": {
+        "tmp": "tmp",
+        "y": "y",
+        "x": "x"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 152,
+      "family": "SyGuG2018_fib_09s",
+      "source_sha256": "2d0bb559c3952dab9b46fbfaf9261c8eab4c633892422d7af0e0563d9808a50c",
+      "vc_sha256": "f573648bcd00e2bff45bf9f779beb7bc0575ae7d4cd457b53df27d58c5be6d81",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 10,
+      "shear": true
+    },
+    {
+      "id": 153,
+      "family": "SyGuG2018_fib_10",
+      "source_sha256": "c82959d6f83f2393bcbf479c95a69f7fc5947748bd258e5a333543be5e1476df",
+      "vc_sha256": "c02ee9d7ba5bc0a5b254a90bb803e1435ef03a67494def169603fb9e271850cf",
+      "split": "unsupported",
+      "reason": "unsupported loop statement: Continue"
+    },
+    {
+      "id": 154,
+      "family": "SyGuG2018_fib_11",
+      "source_sha256": "158fbbfe2f79a64f23c71bc25f3b4e398dfe38dfe44714c33858b200de9f5998",
+      "vc_sha256": "25a0936baa09d030d65282f30e49bd5f95323166f5c0999f4e173d62bc99753d",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 155,
+      "family": "SyGuG2018_fib_13",
+      "source_sha256": "da0ea85662770a91da0059eb37cc266df39bcf423907c04828a3404f80315a52",
+      "vc_sha256": "41a6790d0546b9b20fd7e89fcac4236b9236145e9afa33d15eac3faa588e15aa",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 156,
+      "family": "SyGuG2018_fib_13",
+      "source_sha256": "64d93cfd2650a6094b1780469dc10072506f3de15060f37dd28188c2d88fb3b1",
+      "vc_sha256": "d3784092bfb61d0e049e07cca0bf8ad6422df71b7787278ec95c71b8af72441d",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 157,
+      "family": "SyGuG2018_fib_14",
+      "source_sha256": "da4edc4183ba17ff863c773e30350cf332dee354c23fa22e9a58a20e5399fd2f",
+      "vc_sha256": "6d2e642f8814f16b6c495d9cb9478be6080c990724b8513cc9907a11d375c038",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 158,
+      "family": "SyGuG2018_fib_14",
+      "source_sha256": "91a8ed25172a79c4b9f01475d56f636f2cbba576023bc07e12306fa3b3cf7493",
+      "vc_sha256": "1eaf424b004f031d30fbcef98d98cda678045585433d1550cb1c0a795af90cdb",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 159,
+      "family": "SyGuG2018_fib_15",
+      "source_sha256": "397ffcbf741b41fe286305e52d6fba24951b1f2bbc2539a1bf3743110393d884",
+      "vc_sha256": "2276cb6bce83f1fdc350f5cba52a1589a4b9f9a6540cb619c1abeaa103616bc7",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 160,
+      "family": "SyGuG2018_fib_16",
+      "source_sha256": "55bfc33c31e179882afbacaca632bf325e51033031d558c65f62369291cf3e7d",
+      "vc_sha256": "8b7d96cd27d15f8a51814d81e590451577ad905b256c8dcbf79c66cfe1972b28",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "code2inv_124",
+      "renaming": {
+        "y": "y",
+        "x": "x",
+        "i": "i",
+        "j": "j"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 161,
+      "family": "SyGuG2018_fib_16",
+      "source_sha256": "fc6ae66bdb565fb1402325ca06a8e51ad84a79a9f9b9d2e26f5857af65e96f5e",
+      "vc_sha256": "3839e44d03ff997e79a715693555fb7dd497481aa979b0e45fae21b007a751af",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "code2inv_124",
+      "renaming": {
+        "y": "y",
+        "x": "x",
+        "i": "i",
+        "j": "j"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 162,
+      "family": "SyGuG2018_fib_17n",
+      "source_sha256": "f3075a32c885a2bfa2a1323f7601f23a1963a8a7c318ffcce8f767fd8d77054d",
+      "vc_sha256": "7f1b75159b2b257a3bc538612a7549f25606442ea01196685402240dad6a9b4b",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 163,
+      "family": "SyGuG2018_fib_18",
+      "source_sha256": "74a91723737bdd8b2334e8741bbe29bdf32f44dced7edb4d517946ff7d397f23",
+      "vc_sha256": "c48fa075fe9f8337d321abe8f898ea088a45c7687a8bc79a6517a1f4797f9bc2",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 164,
+      "family": "SyGuG2018_fib_18",
+      "source_sha256": "a20293c0bbabb25d9b3cf34f30c11d9fbaa3de7fe61de35b881b648b2ffb1d2a",
+      "vc_sha256": "cc0da85d781af5de0ac999168d95eeb6b8a017b58a219f70a632d76e4bacfd61",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_163",
+      "renaming": {
+        "flag": "flag",
+        "j": "j",
+        "b": "b",
+        "n": "n"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 165,
+      "family": "SyGuG2018_fib_19",
+      "source_sha256": "455be0b318930d01e36a91abe85df3a87597c007310b28345d70736b3223e8b3",
+      "vc_sha256": "d49f8f8d8fbacb9b5f0dc4bbe99fc637f4d2f3b8ac653db76f84a55af1492c06",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 166,
+      "family": "SyGuG2018_fib_20",
+      "source_sha256": "40993c334dea9ea0646152c0a2221a36e0bc53db3edc8b7e1952241b21e0e21a",
+      "vc_sha256": "2ef10b3d22ef413176edd244718dd366f2c62dfa2cb26f7cca909151807fd80c",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 167,
+      "family": "SyGuG2018_fib_20",
+      "source_sha256": "1ed0c15fc8d12e3a4960e53e2c7097e55f3d51faa7881f586ff9dc65f68fce6b",
+      "vc_sha256": "70e12457683235d9984e576d7b5c07f631a5e0c18cedffc99273feee4bc562b1",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 168,
+      "family": "SyGuG2018_fib_20",
+      "source_sha256": "33907692e4e5bf70e75e79bb3ae98e49e9c5ed65d4b4942957d735376c3decc6",
+      "vc_sha256": "37747528fe0ce88d0844b24b74e70186c7334f392599bc962db0fb31557a3f85",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 169,
+      "family": "SyGuG2018_fib_20",
+      "source_sha256": "6548062e9fbf4bdadd5dbff6b55f93b9fa6e6a6ab0149c830fe16dc38788d6f9",
+      "vc_sha256": "40ac8a677c0985769a8919ca23a5b11c07824b59267ab5a6a47d74331355e9f1",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 170,
+      "family": "SyGuG2018_fib_20",
+      "source_sha256": "49e236ca1155a3b0d7202cf13b5baaed73139167389e4151a5faf57a105280b3",
+      "vc_sha256": "eec67be69fea120cec781d63092ea5058d1b966156339c9af980000e70c2f31f",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 171,
+      "family": "SyGuG2018_fib_21",
+      "source_sha256": "43cf500b71d80a44cfa66cf997675da7f2ca22d0a13e0f5fd72abc07fb833446",
+      "vc_sha256": "c7623db02dc764ee3abb15d9777d197c6d6d0b72e6a4a6d427b5fec78890b9ca",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 172,
+      "family": "SyGuG2018_fib_23_x",
+      "source_sha256": "b928623ac725572aa6bc1d4b0700d04d77d062106c28138d4344d3225b260f7a",
+      "vc_sha256": "02fff65222c84f16eec77fab184a2edbf5ae700974958a6c062d9e265c68155c",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 173,
+      "family": "SyGuG2018_fib_25n",
+      "source_sha256": "7e4828565cd6b1aba1b4e52a29af5e5bda8eec4ddc188c31e618058603fd0774",
+      "vc_sha256": "668758bc84b3b0cc5f78dd591ec55602c6895a5cfa16b69257404a4ef1071ea0",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 9,
+      "shear": true
+    },
+    {
+      "id": 174,
+      "family": "SyGuG2018_fib_28",
+      "source_sha256": "86d42da40c5feca3d8f5a93a3c57fa2f8383c656c4416fb6151f800aa4e46980",
+      "vc_sha256": "8dece67fcdf4e888565bf643972272f7578c1ddc74e1b1472b05823a200b9662",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 175,
+      "family": "SyGuG2018_fib_30_x",
+      "source_sha256": "1fb72db5723fe33512383e4dfa5bb05c7be3c343eba8964405ff8d0eb9c01cd6",
+      "vc_sha256": "d0e6b9fd3d964a3888b4f4b201c6a714779c60bb19c8241a403b166df9d2cbde",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_172",
+      "renaming": {
+        "c": "sum",
+        "i": "i",
+        "n": "n"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 176,
+      "family": "SyGuG2018_fib_32",
+      "source_sha256": "047234081bdf3294d693f91eaec8ac394a04097d1b7db5f672d886303e12d0a7",
+      "vc_sha256": "69fdda729c09a63aa7ad231ef740690c791a0b43776a07e1b3feb3f55e417127",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 177,
+      "family": "SyGuG2018_fib_33ns",
+      "source_sha256": "8c849945d73f5612eaeb3ddaf46f9b3db2e3daede6ffd8e69e06d5f24a1334df",
+      "vc_sha256": "f710596de2ed944f27a2f67827ee83e38c4a2bbceb602859e87ccb24c704eecc",
+      "split": "unsupported",
+      "reason": "verification conditions differ: nonstuttering_step=sat"
+    },
+    {
+      "id": 178,
+      "family": "SyGuG2018_fib_35",
+      "source_sha256": "3ff099eb67e41974ddb1c0fa91ccd38fcfa9f1a71ee6b73c206db5eaff5e237f",
+      "vc_sha256": "47f936df81087a6225ee9347a940a7524566083814f23f23ca1fb5c404f856bb",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 179,
+      "family": "SyGuG2018_fib_37",
+      "source_sha256": "4c325348a346a7ac229ef38b5a88815210b1a08760ff74efd3420529f7b4148e",
+      "vc_sha256": "c32d537d056cfb5942c0bfe699b1e09f2b108f303f10ecc0b2e1ecbb20a31ab8",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 180,
+      "family": "SyGuG2018_fib_37",
+      "source_sha256": "cb8bbcb082b39bd9a264621a11a4090a5342306d0e9aca9acb7ad3778dc9acb1",
+      "vc_sha256": "c52a99fcb7ee388793e5d9ffa2f5f02b62df94b4f023277a4d4d1da541b1d891",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 181,
+      "family": "SyGuG2018_fib_32",
+      "source_sha256": "db57ff2dbe40c44efdc98ade1b332c6751240d47026edb3fe9d8bda5cd57d406",
+      "vc_sha256": "d311221165958eadc25103a26e66fd25dff19979737c022e9bab71464f1cada5",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 182,
+      "family": "SyGuG2018_fib_41",
+      "source_sha256": "e61911287e67d3ab9dcab72669df464060b7e23a792ae868ee5fa550ca376a4e",
+      "vc_sha256": "9bef5c7f881c49744d6f7bcc833474391f0a78fd7a659e932444a8e70c08520e",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 183,
+      "family": "SyGuG2018_fib_43",
+      "source_sha256": "4a71776c2d894cabaccc23648dd06ac2430b2c8191ea7a328d3ecc487ef32669",
+      "vc_sha256": "5422b4f31cdc4a5decfc31e9a8235fcc0020642eac1bbda606e608d3fcabca01",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 184,
+      "family": "SyGuG2018_fib_44",
+      "source_sha256": "0bc5a024783f7adc0f89cf2209d00f0d5b3dd234a7479642eefe149877126e31",
+      "vc_sha256": "5d9ca2892862c6ce7aa8d907f27e2d4c1612f1b4ceecd6ed5ac08edd42aa597c",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 185,
+      "family": "SyGuG2018_fib_44",
+      "source_sha256": "76d6dd7dbeff81605ee4878ed2efc0d2a8763afbe90a7ba20c2fa934c3bb12d5",
+      "vc_sha256": "6c46a4956d3842fd636ccd8e78488a37e57bbf8e0808e74472f5b3b507a252a9",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_184",
+      "renaming": {
+        "k": "k",
+        "j": "j",
+        "i": "i",
+        "n": "n"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 186,
+      "family": "SyGuG2018_fig2",
+      "source_sha256": "da55cf1913c9ddb118c3479df6aa4d6cd2987087eba42c21eeb9b5c7b209540e",
+      "vc_sha256": "3740e97bd5ca7ba8691ed7e0669b98dac41c947128aa7898561c6853e99b8ba8",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 187,
+      "family": "SyGuG2018_gcnr_tacas08",
+      "source_sha256": "e76c37d9b29bb2541ca7142770a9a8b726fef7f1f57acba0636b41821c67a7aa",
+      "vc_sha256": "c619ade7f82d339734aad2962a4dd447befee1fb4008bf1e8c37307782109e9a",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 188,
+      "family": "SyGuG2018_gcnr_tacas08",
+      "source_sha256": "b9bbc6cc17f7129434d775b9623fb4a8e5e22104dba1ec40df556e53dc8b58b7",
+      "vc_sha256": "5ae6746fbf3ad261ce01b33ec62a6433f887a10ad0c9db4a81e15fad103fc9e9",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_187",
+      "renaming": {
+        "tmp": "tmp",
+        "y": "y",
+        "x": "x",
+        "w": "w",
+        "z": "z"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 189,
+      "family": "SyGuG2018_gj2007_true-unreach-call_true-termination",
+      "source_sha256": "da6e2c2b3de01b3e8db051d7f05a02b87cb9d1732b320c9ac67500ac9b80af42",
+      "vc_sha256": "bbb3c9faaf3b8fe49aac53594a21e717b79b73543276d78bb8b8d4144b63fbb5",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 190,
+      "family": "SyGuG2018_gsv2008_true-unreach-call_true-termination",
+      "source_sha256": "2881a6c39062f75ddda7a27693a60b245144139c268b76f0bcf095150a2b1a10",
+      "vc_sha256": "56db4e00b6f2b16213bde20ecdb08d1021738ae187c3f03ac360aa58102b9fac",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 191,
+      "family": "SyGuG2018_hhk2008_true-unreach-call_true-termination",
+      "source_sha256": "635abd6d4bfc63648c66022f3d8ebc9525ca8a46b0e0cf2aed2eeff68ac4c517",
+      "vc_sha256": "27bf0dad75320ab15e59c5c9cd2618c664cebe36225b336826f5fda178aebc33",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 192,
+      "family": "SyGuG2018_inria-00615623",
+      "source_sha256": "b6535a8a67d3dd5c71137fe86c17954f00386698f7c6ea04fb2c8629c7c894fb",
+      "vc_sha256": "22d1851947c7235026773756518bd026d9cd5ccb7841763eaf414d75140551f3",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 193,
+      "family": "SyGuG2018_inria-00615623",
+      "source_sha256": "429d0c803312d26c7bea3f78a845d95ceb0b80a7e2e611be70580a6b5572d599",
+      "vc_sha256": "6c76a3c14aa18ca09889b73253e5bb7b75eb0756cea1a50ad89d7445c27f187e",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 194,
+      "family": "SyGuG2018_jm2006_invariant_true-unreach-call_true-termination.sl",
+      "source_sha256": "0f8924cb32fe2831f215b459ed57729a21f404607a5ce4254e5687d244b37c62",
+      "vc_sha256": "abd2185066f1ad4f7a225bcf7ff3ccc150e877fce5a1cb98f0ccd04b42d7fbc6",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 195,
+      "family": "SyGuG2018_jmbl_hola_05",
+      "source_sha256": "4e6c28942b9a257bee386dc2a7ee03c6d9656ad29edaf7b0f1cd2518db1f6ad0",
+      "vc_sha256": "9f1c24adf1e9cf1ab1f035585619e04d7868f98e9d9cb1c69f03f9a6f10e9e16",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_149",
+      "renaming": {
+        "tmp": "tmp",
+        "i": "i",
+        "j": "j",
+        "x": "x",
+        "y": "y"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 196,
+      "family": "SyGuG2018_jmbl_hola_20",
+      "source_sha256": "f1e47fdd08e2cc24c605ce10f3032264056f19b59485edbaca5375c0903c17f1",
+      "vc_sha256": "1d79b009c03a18100058bea30b757e44f433b58ca5aca9541ef27635c7218572",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 4,
+      "shear": true
+    },
+    {
+      "id": 197,
+      "family": "SyGuG2018_jmbl_hola_20",
+      "source_sha256": "f303236c22dcf8d84e39fcc24bd527eaa035a409d1b52c8bab782b2373dfac3e",
+      "vc_sha256": "0ce368c9b0b74289541e97aaf79f75126f83e4d42f3b6d284a88c05751f8abd8",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 4,
+      "shear": true
+    },
+    {
+      "id": 198,
+      "family": "SyGuG2018_jmbl_hola_20",
+      "source_sha256": "2788288b045b2e4b9f552302166b92739b36fe02861f47b871a28a4952a4e578",
+      "vc_sha256": "9bbc7cf230929f6953a5842372569d2572cc57818864fef54eb9727edd6dd9d5",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 4,
+      "shear": true
+    },
+    {
+      "id": 199,
+      "family": "SyGuG2018_jmbl_hola_20",
+      "source_sha256": "a02f61c94b24fa8e68d77959ddd1448af6963cbe9a266be0d5ce5ae1fac44513",
+      "vc_sha256": "0cad8d2a21440585017f80b209fe5ca36a91ef971251ea06774f046905dc75cb",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_198",
+      "renaming": {
+        "x": "x",
+        "y": "y",
+        "i": "i",
+        "k": "k",
+        "tmp": "tmp",
+        "n": "n",
+        "m": "m",
+        "j": "j"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 200,
+      "family": "SyGuG2018_jmbl_trex3_vars",
+      "source_sha256": "b70b015e5256f2809ada9599cacbbe498920efbefbaee957897ed458bb5a6abf",
+      "vc_sha256": "8cfa0a274f6d5017dde593603109ba540e243e1b37b759bec936efcf927cf2a7",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 201,
+      "family": "SyGuG2018_mirror1",
+      "source_sha256": "e865bfbc33c202e2606e306fa9bc73a2ca54df42a37a3cc6d2faba44e4e27d69",
+      "vc_sha256": "b97908299a43eb586d155bb0f1a70c71bcf453c2f9fbc54826b2247ebb43145b",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 202,
+      "family": "SyGuG2018_mirror2",
+      "source_sha256": "b1ed1045d9d17979ce6fbd587a542f78c80b0a03dca44f8695bc3c6b656068f7",
+      "vc_sha256": "b0d48353c9e7ce3bb8c9dbb418d506045fa6a5523b24cf3628d87e19319fe723",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 203,
+      "family": "SyGuG2018_mirror2",
+      "source_sha256": "52e91c0433960b49c8a0c178fa542e9ed954c08b5a8ecdee51286f16d43e7d9e",
+      "vc_sha256": "084faebcc98e1f2ae795c8a8accfe6a68ae44b0bc1d4c8c795e57b33a8692bdc",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 204,
+      "family": "SyGuG2018_mirror3",
+      "source_sha256": "fc3dd5f59eae12753e701668c1ab6e86073f98886546f77f4e33adae10b70baf",
+      "vc_sha256": "9529f5e0a775d5428569c5867387da04e716291874bc0bb5791b33e72ade36cd",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 4,
+      "shear": true
+    },
+    {
+      "id": 205,
+      "family": "SyGuG2018_multivar_true-unreach-call1_true-termination",
+      "source_sha256": "1a5bde71b77aa41fd5efb65342fa7e28cbc3fed6d41cf305974626cc3a7476be",
+      "vc_sha256": "1659979807d21deab0ae35de31cdb9262802bbeb73a863f9904de924bd57200c",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 206,
+      "family": "SyGuG2018_terminator_02_true-unreach-call_true-termination",
+      "source_sha256": "5b963d4eb645588f5493dea522e645834e41d55c3a9e58ec052e1371c946ddf9",
+      "vc_sha256": "b68a8e1f64264de3524a3a6eb0243ac4195141ea587f925ae1569e84f0d84f21",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 207,
+      "family": "SyGuG2018_terminator_03_true-unreach-call_true-termination",
+      "source_sha256": "79cbb1cdd37f4525424ae95fb0c88df2603cf7db1d02ffe46132e7d4c38d5b36",
+      "vc_sha256": "5eae93a16a36e48e51ed761cf0cfadf936f9204cd87533f8c301b67f8b5ea9c4",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 208,
+      "family": "SyGuG2018_underapprox_true-unreach-call2_true-termination",
+      "source_sha256": "dd62f8d8c3583d2f6581245da95e1dd9a4fffb952d8bc599d310a37fdb93e8c4",
+      "vc_sha256": "8c4195b6602452b574043bfb9152ee1b1c022c567314b1dac2a05d444bfcaab6",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": false
+    },
+    {
+      "id": 209,
+      "family": "SyGuG2018_vardep",
+      "source_sha256": "4bf7cc274f708ca6b3be409abd22d60be339ecf4f120105987986d8c786967d2",
+      "vc_sha256": "b8afbc0e1b9b8952452a834c5831f99fbaa43c6d1b03e7bde51971d877dade73",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 210,
+      "family": "SyGuG2018_vardep",
+      "source_sha256": "92bd27930d730dd5848fec5880065c66c577e50029279112ef44726cf253ed83",
+      "vc_sha256": "0dfb3879b245f4293f0c3baf8e7c690b0517d622c6edaf22fd870d8e3855f001",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 211,
+      "family": "SyGuG2018_vardep",
+      "source_sha256": "44db60f7c279ee939a487d7af9e7a5cb039b69eb7e55f05586645fd89ca48a90",
+      "vc_sha256": "257c644e24ca617088c64a4d6152e16e622ef5ca1ee73d0a12c9367bf7b6412a",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 212,
+      "family": "SyGuG2018_bk-nat",
+      "source_sha256": "45cf07dbc2f98820726d9ec1b4dc24c8dd84c64531bfea25ebded1e61297e7c4",
+      "vc_sha256": "3f218922a9d6d8dd24da51da8f9cb1e4613ae52e1e88e25d0e577eb9e99bb386",
+      "split": "unsupported",
+      "reason": "verification conditions differ: nonstuttering_step=sat"
+    },
+    {
+      "id": 213,
+      "family": "SyGuG2018_bk-nat",
+      "source_sha256": "602c5ff31a0809c12f95e4519daa0417c9b219ca9a4db0b44fb3bda86b6260a0",
+      "vc_sha256": "85236f7207bc0bb5387a6362ecfae9ec18af3aa8c9fe5eec428b8d030a3a58f4",
+      "split": "unsupported",
+      "reason": "verification conditions differ: nonstuttering_step=sat"
+    },
+    {
+      "id": 214,
+      "family": "SyGuG2018_bk-nat",
+      "source_sha256": "3a11ad8d3daaabec67675af5e7c6cd7c5679c49d0cc7345feab2377c1256c045",
+      "vc_sha256": "78f398b4a80c23def88750ada5217d269f3810bb4848e71a82fa74c62f792566",
+      "split": "unsupported",
+      "reason": "verification conditions differ: nonstuttering_step=sat"
+    },
+    {
+      "id": 215,
+      "family": "SyGuG2018_bk-nat",
+      "source_sha256": "fa0f555c3c084f62180261f45178f46fbc120b7f6fa596012fb3bfc3c8ca86a4",
+      "vc_sha256": "cea7eece426f81e221093c50e70ea51b75f6973ae22f3f7bcee3e95566426687",
+      "split": "unsupported",
+      "reason": "verification conditions differ: nonstuttering_step=sat"
+    },
+    {
+      "id": 216,
+      "family": "SyGuG2018_bk-nat",
+      "source_sha256": "65c0c193155795f075b23d1e42f53c2c8d38ec153030da06fc4c7f53711afe86",
+      "vc_sha256": "4be21c3bc48f9350f6137b6ee780e6cf76d4b4ecbe3e6b26b9d23e44f5de1a04",
+      "split": "unsupported",
+      "reason": "verification conditions differ: nonstuttering_step=sat"
+    },
+    {
+      "id": 217,
+      "family": "SyGuG2018_bk-nat",
+      "source_sha256": "a78e34e9f3761b4948e7223a8cdf525a040261ebcf013cb4dd2f24af333c08d4",
+      "vc_sha256": "4a7ca14e063eaa8e898612478136f5ea6d223cdcfcc64f838c9f9f349c85791b",
+      "split": "unsupported",
+      "reason": "verification conditions differ: nonstuttering_step=sat"
+    },
+    {
+      "id": 218,
+      "family": "svcomp_bin-suffix-5",
+      "source_sha256": "2d575894eb76d5a148f0427b719d92eb40d178020115dc0a1280b84a0f789f0f",
+      "vc_sha256": "64401a59906bdd914641342d7d557d8f8b10e3e0d49c2f7b62fa0d0fd8217405",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 219,
+      "family": "svcomp_const",
+      "source_sha256": "b086c08e4694f8929903cb15b9a8354a31725badb8525658be2aa682f1b15d6d",
+      "vc_sha256": "23ea8bd634c94f425f8a41578945c359c1b9e54ea3f035dc47c899165f29f9ef",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 220,
+      "family": "svcomp_eq1",
+      "source_sha256": "dce3cec3b3bb3e1043f44a80afa13dad11b475953c72482d02cbdcf8e00bc54f",
+      "vc_sha256": "ecf975fcc0ad0f9c95998ba34941beb437ecb04c4f7b7369b138555e2378198a",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 221,
+      "family": "svcomp_eq1",
+      "source_sha256": "7b07dc7838dfef11c3e6a2aa9432a0a8b08120ef078a330c98ecde427519eec2",
+      "vc_sha256": "4c6b72c393a4fddfa70a21b6e7463ac82cdb032ad7b2cc3f732ebaa919ba8fc2",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 222,
+      "family": "svcomp_eq2",
+      "source_sha256": "7c2fef6be4b8cabded83dbb4b3f67db6ab0623c401467e6fa2adf7b2790b6893",
+      "vc_sha256": "ad338e05ebcc4ac98a824174f47b92b735bdb47f10dad77c4b4473c38c82f164",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 223,
+      "family": "svcomp_even",
+      "source_sha256": "b427a5c23ad6a749d48f397ccbac6fa7a028042731848ae1439dd38cddcf172f",
+      "vc_sha256": "f99192942e79b5f4f3192fd8d7c161f35217c8479579ab4141902b3f58c69f3e",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 224,
+      "family": "svcomp_mod4",
+      "source_sha256": "e75bb7232abf4324bce468654b4a0e1a8832957044f0580ca0923229f724861e",
+      "vc_sha256": "4fab6fee8af6cf750c6aeb1a3d24767b6f0c3809a49db5b0a6d3f889407f882f",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 225,
+      "family": "svcomp_odd",
+      "source_sha256": "5116be192c924ee8096898576cb9b96b89bdc65964e78a7ec7266721e1fb4912",
+      "vc_sha256": "70b8b510fee5bceb4e5afcfd60426e6f70d849164347b799ab179fb85ccefca0",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 226,
+      "family": "svcomp_const_1-1",
+      "source_sha256": "7a498d710528fa3b0735348145376d680aded7717aa17db6ff8ecd4b44c4b4b1",
+      "vc_sha256": "89862a3bc68e05616842ad7ed93ee58b7cd6911ee8337223cc7faec76b370587",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_146",
+      "renaming": {
+        "y": "y",
+        "x": "x"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 227,
+      "family": "svcomp_diamond_2-2",
+      "source_sha256": "986c6d61b711e43cf1cb71af70c2b038cd7cc9daf2a76510f9c569e69b05144a",
+      "vc_sha256": "0f38ac1c4c3627e983e05c7bdf37e2662bd112b22b7c13ee44591732a25233f2",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 228,
+      "family": "svcomp_diamond_1-1",
+      "source_sha256": "b2bf0afcfb19d31a2e5e9e1fb0ef0f0801817996db998e1c06a223c9d4ac1dac",
+      "vc_sha256": "9929d1f82a45c51fddf3e7b39252c151290d14c42eae6bbb450a273ca73110fb",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 229,
+      "family": "svcomp_benchmark32_linear",
+      "source_sha256": "efe538d774f893b868fac04935d4c8a37186bc2a44fc81dab06c61bbb3637b19",
+      "vc_sha256": "bffc26d35edb0837953bdc100b38240800b23b3c141dffc6d862f13bd1e6963e",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 230,
+      "family": "svcomp_phases_1-1",
+      "source_sha256": "2755356b5c76fdcd0590fe017f8b7544a2eb00b633fadaf61c1f975cbdd37133",
+      "vc_sha256": "0e42c64be50dacf8cb022365098aa9371c2bc40e519fc4a4b5ba267a53b19e65",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 231,
+      "family": "svcomp_phases_1-2",
+      "source_sha256": "744938414f7ad1633fe08d5ac7286e345c01867120f3db16ed038ee33d63c215",
+      "vc_sha256": "650c778735ad026c12689f725c01d0e8c5d6c9522349c5ab9fd6885cced54f92",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 232,
+      "family": "svcomp_phases_2-1",
+      "source_sha256": "f5b83b1cfb0dc693f3031c1e4a1f6471d370bc70b7fbe58333d4a1334d88a180",
+      "vc_sha256": "1ffd5652bb8fe4c1d099e01a01362b87770fea903147674733bc9bbeb4c77e84",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 233,
+      "family": "svcomp_simple_1-1",
+      "source_sha256": "0118283e1817843017626316b15c0080f7e24d84eedad7c03c863a3c4a3f40f2",
+      "vc_sha256": "b32c06aeec5503d7aee1d6712a9d1f8fed8adcc3f84ef28ee37b1e88d62ba81c",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 234,
+      "family": "svcomp_simple_3-1",
+      "source_sha256": "f9db104ee632be26ba0b8b8e39e0ba60a6c408dfd91f4a70b12bf6a8a73ae4a3",
+      "vc_sha256": "8a0fb2a42aff5145c8a7b9789c85d75c143d3a7d5efa9113e2d612422cb4605f",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 235,
+      "family": "svcomp_simple_4-1",
+      "source_sha256": "c23a9c39b79e5d219212a5170510c219140db0dfddb5028fc2762ef582bb8279",
+      "vc_sha256": "a5de4d2670be63d6a36b948cb9057d7a76274f59d3aa34ec9406dd2b64a7992a",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 236,
+      "family": "svcomp_simple_4-2",
+      "source_sha256": "bf6cd6b0c24b1b2ad8b955ad0afce7cca9cf1d29daf238d51be2cb8f77a23bf1",
+      "vc_sha256": "2aedcbfdc0c6d61f87eec2cfd2f034ee22597f00e726b66e50670f0b0d87a05f",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 237,
+      "family": "svcomp_simple_vardep_1",
+      "source_sha256": "703221f7dd81dc5c008779774b6d9d9d978adfaa9a70f2f69539ede80b4ff012",
+      "vc_sha256": "51fa9323b755034cc1200daf62b4a15551b5b6202928f7a0788af53f6c717b44",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 238,
+      "family": "svcomp_simple_vardep_2",
+      "source_sha256": "1a486fd0ea528bc017d22060ff4d28545123483d429fbd9277c6fcce606eb59c",
+      "vc_sha256": "e6f86d0ef4cffc91794e2b4157e3d1033ad1edbbe3b2432a1096855c29763eb0",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 239,
+      "family": "svcomp_simple_vardep_2",
+      "source_sha256": "285a6b542b88f08bbe00a20edcf6789fec9238538e0edaa49aeed51975cf9a4e",
+      "vc_sha256": "5fbe2167e34f0e104a72a5fadde396cfffaa0bb19ea529fe4dc10dd567c5518b",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 240,
+      "family": "svcomp_loop1-1",
+      "source_sha256": "ffa3aaf890358ecddfbca3d25bc47934059324b597e80eecb7f07f14d57344b7",
+      "vc_sha256": "e4d15fb017a92ab1f8919937e6d440e6a61d83f123ec4bdbf5f1454f55b970ce",
+      "split": "floating-point"
+    },
+    {
+      "id": 241,
+      "family": "svcomp_loop2-1",
+      "source_sha256": "c37eae79367883c7c4b7eabb4c0e2ef2a0a4c88fff7f8e472b7f9200e709feb3",
+      "vc_sha256": "638a6459ea8d0d95b1560bd3c42bc33cc4ff5b60ea68f921af2c7591fc18b848",
+      "split": "floating-point"
+    },
+    {
+      "id": 242,
+      "family": "svcomp_loop3",
+      "source_sha256": "28f2f3f8c872e0e0e9eabc58fb8beec338fda87306f95e27ca1c7c98ca76c5e8",
+      "vc_sha256": "b0a171567d138e8fdee33057610fbdbeebd8e324dc8b12fe0176c56afc90fb1e",
+      "split": "floating-point"
+    },
+    {
+      "id": 243,
+      "family": "svcomp_mod3",
+      "source_sha256": "c77efe98fc9b8ef7dd502117c180c1a8e6b759580f81e5ae154d27712c9e5701",
+      "vc_sha256": "4f137e55c537079fc5286705baeab252e170d68e3dbf3a6258df41ecddf72cd6",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 244,
+      "family": "svcomp_nested-3",
+      "source_sha256": "bb1c60bad12e04200a45d3c8b63174f8b479277229a66794729ddc9871fab098",
+      "vc_sha256": "4515f8f4cc070f7f88a57058cfd93e092bea9ede1b3390db5db49aac3c1fc826",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 4,
+      "shear": true
+    },
+    {
+      "id": 245,
+      "family": "svcomp_nested-3",
+      "source_sha256": "bb70f9fef34e5b6c1e931b2c5afb08320fe9a0695cf71ad7a452ca4593f2e210",
+      "vc_sha256": "64425fd89cc90094c28f3463a28cfb7bbbaf56ceec0203a94d8dca955717d084",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 4,
+      "shear": true
+    },
+    {
+      "id": 246,
+      "family": "svcomp_id_trans",
+      "source_sha256": "029aea354ce96e0c1ac1fb192188366c6dd4b60b6b0cba5e83519f145f05b145",
+      "vc_sha256": "b9cdfaa7792594dc829d8fd74a0c773bac16827a3f18650ef9d3ee55283fad11",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 247,
+      "family": "svcomp_id_trans",
+      "source_sha256": "ecaea685db3405a8ef5a7775908364e1324cfeafbec76cbc479ef8ccac4e512c",
+      "vc_sha256": "9241515424f95ee00b52d036d6b18c1c55d64a75d4f1563b6aeba5174211a834",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 248,
+      "family": "svcomp_id_trans",
+      "source_sha256": "1395d783cb11a1ae76f71c8bffdc2b313a12542a6836a3f6260c883b3dec9735",
+      "vc_sha256": "78bea9b47dd7d51a13f6ffec1170aedd28ee084d6b11e764da84e160cd878868",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 249,
+      "family": "svcomp_css2003",
+      "source_sha256": "2a40b5ae16ae5a6d34618be0e43fa11c8687031130105582212b7cd968c245c4",
+      "vc_sha256": "7c6ec2b09e009d83b03906b18fbd62d253a884cf8b8b6cca06d713776f4e5a8e",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 250,
+      "family": "svcomp_css2003",
+      "source_sha256": "5ee2502209b351f629d41abfdd8b978a17bc13bf898a2f0a80f4e64f5d108852",
+      "vc_sha256": "23e52af3a6889042f0f73c5408042bc09a4ab368c7b5de5559ed3da5bd465ecf",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 251,
+      "family": "svcomp_css2003",
+      "source_sha256": "bd1a1f3735e0a6e6fc889720d9a1b21a3586da8f152ce02decc323ddc20b76ec",
+      "vc_sha256": "fe7cc607fdc66796afa4719e93cdee3c4ab356ab01b17f28093ec34df1046b82",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 252,
+      "family": "svcomp_ddlm2013",
+      "source_sha256": "693c7a335bfa9e9c22a4c71f45489e661d178cd921c41d5f77f0c8bb6cb20594",
+      "vc_sha256": "9c321b2dc336ed926d1b1e432e28289d26e8738eddee34064fc7e08cd7a779c5",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 253,
+      "family": "svcomp_ddlm2013",
+      "source_sha256": "9bdda2355e631bff59ad09bc72193f8b1c222d513c64b4c6a6e7a09d30c3c67f",
+      "vc_sha256": "32454cf1752cb2677bbec20138cbfdb376ce8795caab3c884ef537674efdd354",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 254,
+      "family": "svcomp_gr2006",
+      "source_sha256": "7bf53bb63829018869b323c2dda707fa0ceefe0f8464514170d956ccc551adf3",
+      "vc_sha256": "f5118a2bf969da367f81a67329a7fdb22d01c1f846dfbee20bdde392396a33f2",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 255,
+      "family": "svcomp_mine2017-ex4.10",
+      "source_sha256": "1ee631ed3718e5979d015357c42b27ba52f088248b746231e7b1d24f66adc45e",
+      "vc_sha256": "37f2b1060155847b05d22d1201f4daa40be979bce65a3fff8011b69e72d42b7d",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": false
+    },
+    {
+      "id": 256,
+      "family": "svcomp_mine2017-ex4.10",
+      "source_sha256": "fe32574aa2d9b6a0dbef794b9ada8e22143dc566b5baf8af978da89ee58da605",
+      "vc_sha256": "18628e2d350b541707864efd0e9807f52c17101c2ff0bb9f872d7a5139e0fe24",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 257,
+      "family": "svcomp_mine2017-ex4.6",
+      "source_sha256": "8c6822c6eb1f210c634b7ea53bf8be542dda5018f18c63f86aa8502d0549b28b",
+      "vc_sha256": "bf258d9951958f1b3ddff99940d1351f8816889b4d791b4b35854336e625ea07",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 258,
+      "family": "svcomp_mine2017-ex4.7",
+      "source_sha256": "e06e9109ac4a281f6785b58e09c8b06e5119591714ba6c31501559fbc70ea7f1",
+      "vc_sha256": "886991e7d2a68fd2daf4b3da113e41a46dca8241092e98f4d4c03db6d9422ca3",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 259,
+      "family": "svcomp_mine2017-ex4.7",
+      "source_sha256": "541d47e5962624a544025e18887655e6e3a281e3795b7dd76250691c12c7483c",
+      "vc_sha256": "6649fc0b78250c5f15c60b533d1d4e5b33e29620e50dbb3969da878d32887af4",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 260,
+      "family": "svcomp_mine2017-ex4.8",
+      "source_sha256": "052ef4cf310c40f64e2596cd988099e59d1cd9139e38c783fcda91f9f4c267e1",
+      "vc_sha256": "b225a573fc77d61d2910e391b9c7b45d311d22015631f17a8362b6962f9bceb3",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 261,
+      "family": "svcomp_mine2017-ex4.8",
+      "source_sha256": "0a626fb835b5a8bce4d289c56f1478e8b990e1582bb4bcea557e2dcff170e623",
+      "vc_sha256": "62d6654f4f53556eafb5a0fd07df51c9f83557e6f88bcca65f4e6f5c5c93b3fa",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 262,
+      "family": "svcomp_gauss_sum",
+      "source_sha256": "c61a9246c904115fde6d0a70d6170d9246064ae10315d0e91bb6f8e36840d12b",
+      "vc_sha256": "84c7ede5dab290b8eeac826a24035a4775870fbe57b893b2573477a50fd322fb",
+      "split": "unsupported",
+      "reason": "Expected an affine integer expression: n * (-1 + n)"
+    },
+    {
+      "id": 263,
+      "family": "svcomp_half",
+      "source_sha256": "a1d435129a51209d0355a6dacbdb1ec5f7e80655aa39a0e444f1a6475e410d57",
+      "vc_sha256": "ff5df4434ad4aa34184ccef3cc5a7af8eb0458acc4e93037cf56615a4fd50337",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 264,
+      "family": "svcomp_benchmark01_conjunctive",
+      "source_sha256": "9e0ec99a08be7c785f12349b3c2ef44b196cbb7da115b1cf5b327f0641041306",
+      "vc_sha256": "ef9e2a749b4309f181b6b7611ddea7c76911bb4ac59a2389512eadf76e2f7f8f",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 265,
+      "family": "svcomp_benchmark02_linear",
+      "source_sha256": "8f272580273c845281329074ea545d035c4f729e18f96fa45c81606f20b6c460",
+      "vc_sha256": "7bc5c584f8172fd3f9b061df739e6f0b9e7f0c06b89bcbcddbe698ae34450557",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 266,
+      "family": "svcomp_benchmark03_linear",
+      "source_sha256": "3f28ce7efa6095c29d4b56cdbf790d3f52a712b9550f55e10fcc53ee89c77fd2",
+      "vc_sha256": "ea07d38012d0e7d58ad5d632d2093f1de820d078b41e5c0d3ec81f605eb62d57",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 267,
+      "family": "svcomp_benchmark04_conjunctive",
+      "source_sha256": "28a7ec8e244962a48e5435a5fee99082d405fa1cd86b23de27ffcfbce499bb33",
+      "vc_sha256": "7bfeb80a49ffb05830f8f3b96640cd25cd980fcb340a581a57bf44b9656beb23",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 268,
+      "family": "svcomp_benchmark05_conjunctive",
+      "source_sha256": "ccdc3eaf86c158a711532faf1607affef7fa8f1d25eae95ff1379cc054c8fc26",
+      "vc_sha256": "cfd199ca73ee0507d50501e610dcbf3f8aa7bbbe0b4b8e97b6c54341c73e8e5e",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 269,
+      "family": "svcomp_benchmark08_conjunctive",
+      "source_sha256": "dc871725a25bb23de2aeb00b8314dfb5c88949be428bb9703d6b6579c781684c",
+      "vc_sha256": "a43644c4e255e9e17c9a8ea1eb59e37455c9e322ede640180a76db21d40baaef",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 270,
+      "family": "svcomp_benchmark09_conjunctive",
+      "source_sha256": "adfcb2710fe5f2bb54358e3c528562a1a724bf0eb4c3827c071e46f5e66e866c",
+      "vc_sha256": "dc6fb80222f2efa2b9707a7c130ee8b395752f264fed0bdbab39c15813b76445",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 271,
+      "family": "svcomp_benchmark12_linear",
+      "source_sha256": "51da4a41540b671a3ef12da91550dedd45511ab485cdbbc3aa785f8d35f7abc5",
+      "vc_sha256": "deda6f062bc183dedd004f9bb12a49ff5fca237e421a607fd6ab09f053701970",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 272,
+      "family": "svcomp_benchmark13_conjunctive",
+      "source_sha256": "a581bf2ba92877014821ffb16329c1fca3ff6220d49170ce2a24cfc4e01464ab",
+      "vc_sha256": "9e1ba09a4d4aca83c69bbcff2f29ce0149036f9e9533e399358fbef4f4e568e2",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 273,
+      "family": "svcomp_benchmark14_linear",
+      "source_sha256": "57912cfa8f21da92533aad80a0ead79a64ec5ec94f7d2d4ce25e4bc04fe6be2e",
+      "vc_sha256": "a4ce5e347cba4a9d34a88a3363405c33bcc316ad3d3df91e61ba078e34665daa",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": false
+    },
+    {
+      "id": 274,
+      "family": "svcomp_benchmark17_conjunctive",
+      "source_sha256": "b3c79e26eee07a1a1fd1453a7021d3fbafa6778b0c0e7253b06192d5b64db8ea",
+      "vc_sha256": "e4b3030cfa5e336062c87401d3fc6ce6bf52da5c0feeeabc13611e2ff3f171a7",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 275,
+      "family": "svcomp_benchmark21_disjunctive",
+      "source_sha256": "1c7bf717e03986bf96901392e998ef7df954e76c820a104d272ba009fd1d50e5",
+      "vc_sha256": "9b6f1573750147e186e9db3432b2547fbb2ce916ba493fe5cd4e77b42afe9975",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 276,
+      "family": "svcomp_benchmark23_conjunctive",
+      "source_sha256": "0b3cbec73659ee1759aa40c235d3dbbe32b1766fde8c1a5f893af864a161308a",
+      "vc_sha256": "1e01570f960df93d63f1d53030c537fa91d2e4d8ad83b80c639291fb2201bcbf",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 277,
+      "family": "svcomp_benchmark24_conjunctive",
+      "source_sha256": "046cbceb24e4eaba15a8b10129796b1fb7e2441e5e41408b9640795b401d1bc3",
+      "vc_sha256": "c200088a6a21c026872d39d2b5fde13521cdcc3eafd0827db67d4a156f4d7a6a",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 278,
+      "family": "svcomp_benchmark27_linear",
+      "source_sha256": "f32d43d98064a2b6834a7a20c490bc576b0f9b59e802792eee893331d41159c0",
+      "vc_sha256": "deb7572a4e110fb4e69548735f801a0c14d84b11f6cc164bd9e22632e6f28042",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 279,
+      "family": "svcomp_benchmark28_linear",
+      "source_sha256": "4f4edd78eb2b772947cc41509e0cbe42d35960e203544a6cf86c8b4c580e83af",
+      "vc_sha256": "070ded5cc4d884267519c082accfb9017ed7377e96d26d3824510d5af5dfc192",
+      "split": "unsupported",
+      "reason": "Expected an affine integer expression: i * i"
+    },
+    {
+      "id": 280,
+      "family": "svcomp_benchmark29_linear",
+      "source_sha256": "03f9b2d0e8a4d28e7707ccf2812766192995cb51d5d2fc6c7bd32e65e5ce939b",
+      "vc_sha256": "404a1c6cd356eb73ea509215fa0094ef06ba391314a1d1855d1b52904d16a523",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 281,
+      "family": "svcomp_benchmark29_linear",
+      "source_sha256": "1429137f312f806ba312596ad879516c27551bc392e3e0e522b2531566cee145",
+      "vc_sha256": "164aef2a1ee1874e558da8dc826434125f6e5a2431ed980c5bcee94fe903d48b",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 282,
+      "family": "svcomp_benchmark34_conjunctive",
+      "source_sha256": "4a410a614df13bc3f9e128fd82f3d6c68eb02c8f493ee6bac3bc6a96e0836da6",
+      "vc_sha256": "2facab7daf871ad8a8a624e9819a39b27453c3ee1f5bde26aadb0212d47b5c26",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 283,
+      "family": "svcomp_benchmark38_conjunctive",
+      "source_sha256": "ed10a8dd991f06e45ace0a98e7141141c7bec8dafbad7cb938d3cd985c2cd615",
+      "vc_sha256": "741f687ae655c815500cab8f138433514948ea77bb89b4498892c80dcd895ace",
+      "split": "unsupported",
+      "reason": "verification conditions differ: nonstuttering_step=sat"
+    },
+    {
+      "id": 284,
+      "family": "svcomp_benchmark39_conjunctive",
+      "source_sha256": "dcd68b1981e4e823a337528ba5af07450fe5d69947943507bc45f76e9725f0ce",
+      "vc_sha256": "f07acbfbcef5c9190df3cca2ab8767d76a8967c326edee86a83bde6d7f198c0a",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 285,
+      "family": "svcomp_benchmark41_conjunctive",
+      "source_sha256": "df3a6a6627d988df1a09a045140941f0d6e21d4d969ddac97678ad7d8999fd36",
+      "vc_sha256": "c86e8e40e080365893d64b3059aba96dee34fbde6ab9cbb2b53905d61b27cc94",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 286,
+      "family": "svcomp_benchmark42_conjunctive",
+      "source_sha256": "0e5dd0533d5e740bcf75754953d15f5529635da06ba2eb9c6cbe8265f356947a",
+      "vc_sha256": "77cc3fa7e27bc4c1378ce022f5c61be7ee8747fd3a06d73820f634391824b179",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 287,
+      "family": "svcomp_benchmark43_conjunctive",
+      "source_sha256": "e0377941327eac03d0436989fceb737aae763de318bddd1421c1f04fce4d54ca",
+      "vc_sha256": "4b89ff915cc1b1c076e78122a9b0fa529bba10cc84128999a07966cc9e8a154a",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 288,
+      "family": "svcomp_benchmark44_disjunctive",
+      "source_sha256": "b00bfe1688ed35e16cd47ce4c94cfb19654dc1c8ed4e08e74c738781800ecc84",
+      "vc_sha256": "0d1cd413675836af5f5e03b291f087791843815ffa6912ff83d2cbc945826446",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 289,
+      "family": "svcomp_benchmark44_disjunctive",
+      "source_sha256": "fd5be5a64ba5d4a8d6cc5d5bb659bff56d47ea9c1d21e4e481ce9c7c4db4f2f6",
+      "vc_sha256": "77a9a5bb47f5a5400cd26a0f9c54e4c1e1e078a7e36928ab17c6abec0bd55ab4",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 3,
+      "shear": true
+    },
+    {
+      "id": 290,
+      "family": "svcomp_benchmark47_linear",
+      "source_sha256": "4d2e649effb64b0e8a10cb7e0f46fa6b435279bf2355a6f7329ab12450f63769",
+      "vc_sha256": "94175130304112cf883dcf965623baaffd1806b87a740e81c93eeba28432f9e3",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "duplicate",
+      "duplicate_of": "lam4inv_289",
+      "renaming": {
+        "x": "x",
+        "y": "y"
+      },
+      "mismatch": "unsat"
+    },
+    {
+      "id": 291,
+      "family": "svcomp_benchmark47_linear",
+      "source_sha256": "26c07a89397c7cb43d2f69354ae886f59facce7a06b5691a9f1510929b87e0cf",
+      "vc_sha256": "80780201c057f71cb432f8d3a23d81af2a412015e474a97ae7060a9ac162cbad",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 292,
+      "family": "svcomp_benchmark48_linear",
+      "source_sha256": "a8313d36abb6b1ec5d75f3d2353f6d653b012540e5ee5cc3ee5963bcfcf22827",
+      "vc_sha256": "cd7d9c0552baa92ebe98557e27c2968bf5c032d1e8f39e272e463ed505e063ab",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 293,
+      "family": "svcomp_benchmark49_linear",
+      "source_sha256": "9799b331b677b6a6096c221781a94412ddfa486af65896667e7f80d23db2be06",
+      "vc_sha256": "e0a0bc109ddbe87fed91c7a128b73714b5d12ae6a35c367f045c44ff684dc32c",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 294,
+      "family": "svcomp_benchmark50_linear",
+      "source_sha256": "02cd4eef136ca1fb41627234616aa2011181f20f4c22aef5cf4bacee4194cc9b",
+      "vc_sha256": "b81dee8a9098c8340b9d81f6f182749e6a9526409e7d3ec17af17af7d09f5c64",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 295,
+      "family": "svcomp_Mono1_1-2",
+      "source_sha256": "2e86ce5746a6d7f554b9f8f93d0d7315b375e9bb6589e7f52b6c982b127b94f3",
+      "vc_sha256": "39fc2606d027f12f157dab96b1f4beb3d7c52ff9a54a217033e5a8f22e3b82b5",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": false
+    },
+    {
+      "id": 296,
+      "family": "svcomp_Mono3_1",
+      "source_sha256": "028421064b7f423db2d13ab4de258de99dee333ee7fdb1fe83f89fca2ac80c96",
+      "vc_sha256": "8bda6c5f0ef516c881d659e2eb1726ca895bed0c0a02e01f3f8fcdd19bea4f09",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 297,
+      "family": "svcomp_Mono4_1",
+      "source_sha256": "d1b92d83358e6ac6a7d78a6ce81c6e7c555fece91258ca197fbf6eeb0e8669c5",
+      "vc_sha256": "48fa9f9b6f976ea0d5c1be7b0d90732423acae866830b34f0face62be8021dff",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 298,
+      "family": "svcomp_Mono5_1",
+      "source_sha256": "40611366761351b4f60898aa40c2599dbd5322f8607390b1f72be4ad5b7eff5f",
+      "vc_sha256": "2aee7e3982c95ac93203476cde39bd2e46e053ad98318a4c0fba115959fdd9e1",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 299,
+      "family": "svcomp_Mono6_1",
+      "source_sha256": "74fcf3a98a0421f883a23ea8048a32d3afba3e1761fca8b514a55df0ec4c1cb3",
+      "vc_sha256": "31eab5bec8b519121a7d64ad374dc28a6621560aaa41f02e4a10db01d522bbfd",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": true
+    },
+    {
+      "id": 300,
+      "family": "svcomp_iftelse",
+      "source_sha256": "c2d7998445a34876f64b18f45d029635a5eef27f0864c2c7b170fc24cf4cf185",
+      "vc_sha256": "cb5ca77560e4874e2029253ba306669e8b3721be4a303ce72dcfac37327fd895",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 301,
+      "family": "svcomp_loopv1",
+      "source_sha256": "3a9713b7cc53985180acc6181418960c9ab0cb800f1758123b50150622b287bc",
+      "vc_sha256": "f3564919f27e0f3cb98048b114abda21a0a13bf678f8da64b11852cfd97b1777",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 302,
+      "family": "svcomp_loopv3",
+      "source_sha256": "3d3d4a63e170f0f62d5f5a10b62b776b5ed7f089517a802bc43a890f983316e3",
+      "vc_sha256": "1d6b9cfbe73a84dccc35d6ddfbfdda1624f01574f8d1a255331153034a0e127b",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "trivial",
+      "reason": "empty entry or empty bad-state set"
+    },
+    {
+      "id": 303,
+      "family": "svcomp_mono-crafted_11",
+      "source_sha256": "9f6a6dce1c3c5f0bf44d1be995a44be0330a5f476187288ed50c1d91683a2692",
+      "vc_sha256": "8ae37bddc31b05e2412e1f2a4da7b648cd6702b49911134811b8756cde56b75f",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 304,
+      "family": "svcomp_mono-crafted_12",
+      "source_sha256": "9c85f63a0ffe2f332641e3e99d03cf8dc36842523b6e90f0e4f3bbf5860a51d0",
+      "vc_sha256": "80c375bf9cdbddfaea77b6ab3293cb418f279fe09b5e4b0b0e4cf7741a43ef1d",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    },
+    {
+      "id": 305,
+      "family": "svcomp_mono-crafted_6",
+      "source_sha256": "c2c0a28ad25a82835d94002f1d334d7fe6933b0555dde4b64fbef1b077270b02",
+      "vc_sha256": "36c7d3dd4b0a73cf790434a29884804fa9a1a3b75f3f6e72870444434084b9f7",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 2,
+      "shear": false
+    },
+    {
+      "id": 306,
+      "family": "svcomp_sumt2",
+      "source_sha256": "6e7eb4a8984504acef3ff52fd4e5eddd6bd872cdd47368e1d58088622ab4321f",
+      "vc_sha256": "b93fc887565ab1a1d4cb6ab84a7bea70a7c1341aaa826a9ae3474eda59762881",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 307,
+      "family": "svcomp_sumt3",
+      "source_sha256": "5ba1cc32d8cf234efd136f3162ba81be2303f493e3c646436a9bd8e173492eb3",
+      "vc_sha256": "427622821c4fb3542af4d2e28fdc3bddec9ad923c249927dd0e586650dd25d61",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 308,
+      "family": "svcomp_sumt4",
+      "source_sha256": "6372f272ca99ad20d3d45184642945b6c135b37d5a1a6c9e07873f24d207152c",
+      "vc_sha256": "a164f7ee2d4cd6a01e131a1a4f9dc98b4e08761c106782cdc95d0c69b3e6bd79",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 309,
+      "family": "svcomp_sumt5",
+      "source_sha256": "3b717769c4cafc5bed70ed84c737403ee52dd5e8a567bd98cdcf7763a5f73960",
+      "vc_sha256": "2f62facfec078ad5605fa71470addb0475215214bcb87ec3c50b8c1c60fa5021",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 310,
+      "family": "svcomp_sumt6",
+      "source_sha256": "a126a43830626e9991d41cb869fb8ea589bc061f074b299af2c6a03f75665dc7",
+      "vc_sha256": "40179c4182f6800b9b2d674a11172f8ed21077b3169a7e35038b140d9829139f",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 311,
+      "family": "svcomp_sumt7",
+      "source_sha256": "50375fd819f69acb28adee77075ac2c0c2da9093533dc47c074fd72568c948ae",
+      "vc_sha256": "99923275a0b5e03a2280286543f27ad4569c86914576e5ed63a6727e3c29470e",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 312,
+      "family": "svcomp_sumt8",
+      "source_sha256": "d90b29c7840eb98f4ac666e6c80b1ee20d2cf9160a574d0caf63b0b5fb39eca1",
+      "vc_sha256": "826a12fd661ef53608414b5bd53014f5270fa8722c9da32ab0ea256b54de9829",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 313,
+      "family": "svcomp_sumt9",
+      "source_sha256": "a8a05c90267e6240a2cafcf37d564f81020a2a34137d609f1eeccedbf3b30365",
+      "vc_sha256": "05d33ba485092f2a57cf6b20fdff3af344946a5f52ca32a4ec9f45bbe17fa5b1",
+      "split": "unsupported",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 314,
+      "family": "svcomp_vnew2",
+      "source_sha256": "be855e5b036fdb5138d237608b020dbd68bbea77a206c89f70c8eded2aaa0e4e",
+      "vc_sha256": "958faaabb73b8efe82f3e798a39d75f4f3e1b030ef87cb782e1bc81f9556a2d7",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 315,
+      "family": "svcomp_vnew2",
+      "source_sha256": "8fd8f7296ffe7206825c765b662a854084f371e657a7f28b749ece6bf70562f3",
+      "vc_sha256": "ac5b0e726d6f7b6e43a1c5c923d9f12498b9e5326fe5b23532ec5d54dba3f375",
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "split": "b2-dev",
+      "branches": 1,
+      "shear": true
+    },
+    {
+      "id": 316,
+      "family": "svcomp_vnew2",
+      "source_sha256": "949a398774d8b50c257f1f09cc469c828b5424b31acfb3a9f3ffe9d87dd3c522",
+      "vc_sha256": "505e43654ede28156a30b283a6f38431a74cf1b33fb729a4f3175ec9bc7810ee",
+      "split": "unsupported",
+      "reason": "projected entry or exit condition is outside JSON integer syntax"
+    }
+  ]
+}

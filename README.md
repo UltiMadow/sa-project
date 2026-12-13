@@ -203,6 +203,54 @@ build/venv/bin/python -m loopinv.b1_audit --results benchmarks/m33/results --out
 
 前两条命令运行开发集并复核结果，第三条生成跨组对照表，最后一条直接复核归档。每组的 `summary.md` 按同一原版编号和换元系数配对，给出相对 M3.2 的新增证明、丢失证明、耗时差和查询差。[M3.3 对照报告](benchmarks/m33/RESULTS.md) · [自动生成的逐例对照](benchmarks/m33/results/comparison.md)
 
+### B2 公开开发集
+
+可直接从仓库中的[冻结输入](benchmarks/b2/b2-dev.json)运行。评测和复核均无需下载上游仓库或配置模型 API。
+
+```bash
+make bench-b2
+make bench-b2-audit B2_OUT=benchmarks/b2/results
+```
+
+第一条命令运行八种 ICE 模式和 Spacer，生成表格、检查等价改写、重新解析并验证所有 ICE 证明。
+第二条命令可单独复核归档 CSV。默认评测目录为 `build/b2/results/`，复核统计写入 `build/b2/audit.json`。
+每个原版及其改写在同一进程中依次评测，默认最多并行 8 组。资源有限时可用 `make bench-b2 WORKERS=1` 串行运行。
+计时预算为每种方法每输入 10 秒，ICE 最多 128 轮，常数仅取自当前输入。
+
+只有重新生成[筛选清单](benchmarks/b2/selection.json)时才需要 LaM4Inv 源文件。以下命令在新目录中检出固定版本，只读取 C 和 SMT 文件。
+
+```bash
+git clone --filter=blob:none --no-checkout https://github.com/SoftWiser-group/LaM4Inv.git build/lam4inv-source
+git -C build/lam4inv-source sparse-checkout set --cone Benchmarks/Linear/c Benchmarks/Linear/c_smt2
+git -C build/lam4inv-source checkout --detach a8898c609aed06da139d1a0797cc52c2d2f00d6d
+build/venv/bin/python -m loopinv.lam4inv --source build/lam4inv-source
+diff benchmarks/b2/selection.json build/b2/suites/selection.json
+diff benchmarks/b2/b2-dev.json build/b2/suites/b2-dev.json
+```
+
+[B2 的筛选规则与对照结果](benchmarks/b2/RESULTS.md) · [按方法对照](benchmarks/b2/results/comparison.md) · [逐程序结果](benchmarks/b2/results/summary.md)
+
+### B2.2 与 Golem、ICE-DT 对照
+
+在 Linux x86-64 或 WSL 中使用上面的 Python 环境。首次运行主实验时，脚本会下载 [Golem 0.10.0](https://github.com/usi-verification-and-security/golem/releases/tag/v0.10.0)，校验压缩包和可执行文件的 SHA-256，安装到 `build/b22/tools/golem`。使用离线发行包时，先运行 `build/venv/bin/python -m loopinv.golem --archive /path/to/golem-x64-linux.tar.bz2`。ICE-DT 使用项目内的论文算法复现版，无额外依赖。
+
+```bash
+make bench-b22
+make bench-b22-time
+```
+
+第一条命令从头运行 B2 的九种方法、Golem 和 ICE-DT，使用同一批 515 个输入和每项 10 秒预算。第二条命令可选，单独取消 ICE-DT 的 128 轮限制，并将结果追加到对照报告的补充表。两个命令使用相同的 `WORKERS` 设置，默认 8。结果写入 `build/b22/`，也可指定 `B22_OUT`。每个方法的累计秒数是各输入耗时之和。
+
+只复核归档时无需安装 Golem、下载上游基准或重新求解。以下命令检查输入覆盖、预算记录、改写等价性、判定冲突及全部已导出的证明，并在 `build/b22/audit/` 重新生成表格。
+
+```bash
+make bench-b22-audit B22_OUT=benchmarks/b22/results
+diff benchmarks/b22/results/audit.json build/b22/audit/audit.json
+diff benchmarks/b22/results/comparison.md build/b22/audit/comparison.md
+```
+
+[B2.2 实验分析和方法说明](benchmarks/b22/RESULTS.md) · [十一种方法及补充实验](benchmarks/b22/results/comparison.md) · [证明复核](benchmarks/b22/results/audit.json)
+
 ## 添加输入
 
 可以从 [sheared_counter.json](examples/sheared_counter.json) 或 [多分支样例](examples/branching_counter.json) 复制一份 JSON 并修改。

@@ -8,6 +8,8 @@ import json
 import platform
 from collections import Counter
 from dataclasses import asdict, dataclass, fields, replace
+from functools import partial
+from multiprocessing import get_context
 from pathlib import Path
 from statistics import median
 
@@ -64,7 +66,8 @@ def rate(count: int, total: int) -> str:
 
 
 def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
-              independent_constants: bool = False, max_disjunctions: int = 3) -> str:
+              independent_constants: bool = False, max_disjunctions: int = 3,
+              workers: int = 1) -> str:
     originals = [run for run in runs if run.coefficient is None]
     variants = [run for run in runs if run.coefficient is not None]
     cases = [run for run in originals if run.method == METHODS[0]]
@@ -82,6 +85,8 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
         f"原版的预先参考标签为 {label_counts['valid']} 个安全、{label_counts['invalid']} 个错误、"
         f"{label_counts['unclassified']} 个未定。{constants_note}",
         "",
+        *([f"原版及其改写在同一进程中串行求解，最多同时评测 {workers} 个原版组。", ""]
+          if workers > 1 else []),
         "## 证明率与换元保留率",
         "",
         "保留率的分母是该方法已证明原版的全部改写。新增数统计原版未获证明、改写后获证明的输入。",
@@ -198,51 +203,69 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
     return "\n".join(lines) + "\n"
 
 
+def evaluate_family(case: dict, *, manifest: Path, output: Path, coefficients: list[int],
+                    max_rounds: int, timeout_ms: int, independent_constants: bool,
+                    max_disjunctions: int) -> tuple[list[Run], list[dict]]:
+    runs, equivalence = [], []
+    name, expected = case["name"], case["expected"]
+    print(f"Evaluating {name}", flush=True)
+    if "original_only" in case:
+        inputs = [(None, parse_loop(case["spec"]))]
+    else:
+        verified = list(verified_variants(manifest, case, coefficients, output, timeout_ms))
+        equivalence.extend(record for _, _, record in verified)
+        inputs = [(None, verified[0][1].original)]
+        inputs.extend((k, checked.variant) for k, checked, _ in verified)
+    constants = tuple(sorted({value for _, loop in inputs for value in loop.constants}))
+    for k, loop in inputs:
+        ice_input = loop if independent_constants else replace(loop, constants=constants)
+        comparison = []
+        for mode in MODES:
+            result = synthesize(ice_input, mode=mode, max_rounds=max_rounds,
+                                timeout_ms=timeout_ms, max_disjunctions=max_disjunctions)
+            data = metrics(result, ice_input)
+            comparison.append(Run(
+                name, expected, k, mode, result.status, result.reason, result.elapsed_ms,
+                candidates=data["candidates"], syntax_added=result.candidate_counts.get("syntax", 0),
+                disjunctions_added=result.candidate_counts.get("disjunctive", 0),
+                rounds=result.rounds, queries=data["queries"], invariant=data["invariant"],
+                selection_ms=data["selection_ms"], **(result.adaptive or {}), **(result.linear or {}),
+            ))
+        spacer = check_safety(loop, timeout_ms)
+        comparison.append(Run(name, expected, k, "spacer", spacer.status, spacer.reason,
+                              spacer.elapsed_ms))
+        statuses = {run.status for run in comparison}
+        if ("PROVED" in statuses and ("VIOLATED" in statuses or expected == "invalid")
+                or "VIOLATED" in statuses and expected == "valid"):
+            raise ValueError(f"{name}, k={k}: conflicting safety results {comparison}")
+        runs.extend(comparison)
+    family = {r.status for r in runs}
+    if {"PROVED", "VIOLATED"} <= family:
+        raise ValueError(f"{name}: conflicting safety results across equivalent inputs")
+    return runs, equivalence
+
+
 def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int, *,
-                  independent_constants: bool = False, max_disjunctions: int = 3) -> None:
+                  independent_constants: bool = False, max_disjunctions: int = 3,
+                  workers: int = 1) -> None:
     if max_rounds <= 0 or timeout_ms <= 0:
         raise ValueError("max_rounds and timeout_ms must be positive")
     if max_disjunctions < 0:
         raise ValueError("max_disjunctions must be nonnegative")
     coefficients, cases = read_manifest(manifest)
-    runs = []
-    equivalence = []
-    for case in cases:
-        name, expected = case["name"], case["expected"]
-        print(f"Evaluating {name}", flush=True)
-        if "original_only" in case:
-            inputs = [(None, parse_loop(case["spec"]))]
-        else:
-            verified = list(verified_variants(manifest, case, coefficients, output, timeout_ms))
-            equivalence.extend(record for _, _, record in verified)
-            inputs = [(None, verified[0][1].original)]
-            inputs.extend((k, checked.variant) for k, checked, _ in verified)
-        constants = tuple(sorted({value for _, loop in inputs for value in loop.constants}))
-        for k, loop in inputs:
-            ice_input = loop if independent_constants else replace(loop, constants=constants)
-            comparison = []
-            for mode in MODES:
-                result = synthesize(ice_input, mode=mode, max_rounds=max_rounds,
-                                    timeout_ms=timeout_ms, max_disjunctions=max_disjunctions)
-                data = metrics(result, ice_input)
-                comparison.append(Run(
-                    name, expected, k, mode, result.status, result.reason, result.elapsed_ms,
-                    candidates=data["candidates"], syntax_added=result.candidate_counts.get("syntax", 0),
-                    disjunctions_added=result.candidate_counts.get("disjunctive", 0),
-                    rounds=result.rounds, queries=data["queries"], invariant=data["invariant"],
-                    selection_ms=data["selection_ms"], **(result.adaptive or {}), **(result.linear or {}),
-                ))
-            spacer = check_safety(loop, timeout_ms)
-            comparison.append(Run(name, expected, k, "spacer", spacer.status, spacer.reason,
-                                  spacer.elapsed_ms))
-            statuses = {run.status for run in comparison}
-            if ("PROVED" in statuses and ("VIOLATED" in statuses or expected == "invalid")
-                    or "VIOLATED" in statuses and expected == "valid"):
-                raise ValueError(f"{name}, k={k}: conflicting safety results {comparison}")
-            runs.extend(comparison)
-        family = {r.status for r in runs if r.case == name}
-        if {"PROVED", "VIOLATED"} <= family:
-            raise ValueError(f"{name}: conflicting safety results across equivalent inputs")
+    if workers < 1:
+        raise ValueError("workers must be positive")
+    evaluate = partial(evaluate_family, manifest=manifest, output=output, coefficients=coefficients,
+                       max_rounds=max_rounds, timeout_ms=timeout_ms,
+                       independent_constants=independent_constants, max_disjunctions=max_disjunctions)
+    if workers == 1:
+        families = list(map(evaluate, cases))
+    else:
+        # Fresh Z3 context per family. Preserve input order regardless of scheduling.
+        with get_context("spawn").Pool(workers, maxtasksperchild=1) as pool:
+            families = list(pool.imap(evaluate, cases))
+    runs = [run for group, _ in families for run in group]
+    equivalence = [record for _, records in families for record in records]
 
     output.mkdir(parents=True, exist_ok=True)
     with (output / "results.csv").open("w", encoding="utf-8", newline="") as file:
@@ -252,7 +275,7 @@ def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int
     (output / "equivalence.json").write_text(
         json.dumps(equivalence, indent=2) + "\n", encoding="utf-8")
     summary = summarize(runs, max_rounds, timeout_ms, independent_constants=independent_constants,
-                        max_disjunctions=max_disjunctions)
+                        max_disjunctions=max_disjunctions, workers=workers)
     (output / "summary.md").write_text(summary, encoding="utf-8")
 
 
@@ -265,11 +288,12 @@ def main() -> None:
     parser.add_argument("--independent-constants", action="store_true",
                         help="use only constants from the current input for each ICE run")
     parser.add_argument("--max-disjunctions", type=int, default=3)
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     try:
         run_benchmark(args.manifest, args.output_dir, args.max_rounds, args.timeout_ms,
                       independent_constants=args.independent_constants,
-                      max_disjunctions=args.max_disjunctions)
+                      max_disjunctions=args.max_disjunctions, workers=args.workers)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"error: {error}\n")
     print(args.output_dir / "summary.md")

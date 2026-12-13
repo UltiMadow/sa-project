@@ -63,6 +63,13 @@ class Code2InvTests(unittest.TestCase):
         with self.assertRaisesRegex(UnsupportedLoop, "nonstuttering_step=sat"):
             import_loop(C_LOOP.replace("total += 3", "total += 2"), VC)
 
+    def test_project_bad_preserves_negation_and_hidden_variables(self):
+        spec, _, checks = import_loop(C_LOOP, VC, project_bad=True)
+        self.assertNotIn("aux", spec["post"])
+        self.assertEqual(set(checks.values()), {"unsat"})
+        with self.assertRaisesRegex(UnsupportedLoop, "nonstuttering_step=sat"):
+            import_loop(C_LOOP.replace("total += 3", "total += 2"), VC, project_bad=True)
+
     def test_bad_exit_is_compared_and_can_be_classified_unsafe(self):
         spec, _, _ = import_loop(C_LOOP, VC)
         altered = parse_loop(dict(spec, post="total == 0"))

@@ -1,0 +1,14 @@
+{
+  "method": "golem",
+  "timeout_ms": 10000,
+  "workers": 8,
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "manifest_sha256": "44bd71cb24ea81c35794d06eb5e50734b94cca25edf57af3c82fd41f10b6070c",
+  "csv_sha256": "c4da9345917a41b8cec956eae7c489efd2080f7e10b1923ad0c8e907643f886d",
+  "version": "0.10.0",
+  "binary_sha256": "594b6df14e92a47f342b6aede9d0e38bad2b32de207fb0d520f70195a7665d24",
+  "engine": "spacer",
+  "logic": "QF_LIA",
+  "validate": true
+}

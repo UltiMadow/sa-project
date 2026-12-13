@@ -1,0 +1,3566 @@
+{
+  "upstream": "https://github.com/SoftWiser-group/LaM4Inv",
+  "revision": "a8898c609aed06da139d1a0797cc52c2d2f00d6d",
+  "split": "b2-dev",
+  "coefficients": [
+    -3,
+    -1,
+    1,
+    3
+  ],
+  "cases": [
+    {
+      "name": "lam4inv_134",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "c",
+          "cl",
+          "p"
+        ],
+        "pre": "(((cl + (-1 * c)) <= 0) and ((c + (-1 * cl)) <= 0) and (p <= 0) and (p >= 0))",
+        "guard": "((p) < (4)) and ((cl) > (0))",
+        "branches": [
+          {
+            "updates": {
+              "cl": "cl - 1",
+              "p": "p + 1"
+            }
+          }
+        ],
+        "post": "(not ((4 <= p) and ((p <= 3) or (p >= 5)) and (4 <= c)))"
+      },
+      "target": "cl",
+      "source": "p",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_136",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "t",
+          "v1",
+          "v2",
+          "v3",
+          "x1",
+          "x2",
+          "x3"
+        ],
+        "pre": "((x1 <= 100) and (x1 >= 100) and (x2 <= 75) and (x2 >= 75) and (x3 <= -50) and (x3 >= -50) and (t <= 0) and (t >= 0) and (v3 >= 0) and (v1 <= 5) and ((v1 + (-1 * v3)) >= 0) and (((2 * v2) + (-1 * v1) + (-1 * v3)) <= 0) and (((-2 * v2) + v1 + v3) <= 0) and (v2 >= -5) and (v2 <= 5))",
+        "guard": "((v2 + 5) >= (0)) and ((v2) <= (5))",
+        "branches": [
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 - 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and (not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0)))"
+          }
+        ],
+        "post": "(not ((v2 <= -6) and (v1 >= 6)))"
+      },
+      "target": "v2",
+      "source": "t",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_137",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "t",
+          "v1",
+          "v2",
+          "v3",
+          "x1",
+          "x2",
+          "x3"
+        ],
+        "pre": "((x1 <= 100) and (x1 >= 100) and (x2 <= 75) and (x2 >= 75) and (x3 <= -50) and (x3 >= -50) and (t <= 0) and (t >= 0) and (v3 >= 0) and (v1 <= 5) and ((v1 + (-1 * v3)) >= 0) and (((2 * v2) + (-1 * v1) + (-1 * v3)) <= 0) and (((-2 * v2) + v1 + v3) <= 0) and (v2 >= -5) and (v2 <= 5))",
+        "guard": "((v2 + 5) >= (0)) and ((v2) <= (5))",
+        "branches": [
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 - 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and (not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0)))"
+          }
+        ],
+        "post": "(not ((v2 <= -6) and (((2 * v2) + (2 * t) + (-1 * v1) + (-1 * v3)) <= -1)))"
+      },
+      "target": "v2",
+      "source": "t",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_138",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "t",
+          "v1",
+          "v2",
+          "v3",
+          "x1",
+          "x2",
+          "x3"
+        ],
+        "pre": "((x1 <= 100) and (x1 >= 100) and (x2 <= 75) and (x2 >= 75) and (x3 <= -50) and (x3 >= -50) and (t <= 0) and (t >= 0) and (v3 >= 0) and (v1 <= 5) and ((v1 + (-1 * v3)) >= 0) and (((2 * v2) + (-1 * v1) + (-1 * v3)) <= 0) and (((-2 * v2) + v1 + v3) <= 0) and (v2 >= -5) and (v2 <= 5))",
+        "guard": "((v2 + 5) >= (0)) and ((v2) <= (5))",
+        "branches": [
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 - 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and (not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0)))"
+          }
+        ],
+        "post": "(not ((v2 <= -6) and (((5 * t) + (-1 * x2)) <= -76)))"
+      },
+      "target": "v2",
+      "source": "t",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_140",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "t",
+          "v1",
+          "v2",
+          "v3",
+          "x1",
+          "x2",
+          "x3"
+        ],
+        "pre": "((x1 <= 100) and (x1 >= 100) and (x2 <= 75) and (x2 >= 75) and (x3 <= -50) and (x3 >= -50) and (t <= 0) and (t >= 0) and (v3 >= 0) and (v1 <= 5) and ((v1 + (-1 * v3)) >= 0) and (((2 * v2) + (-1 * v1) + (-1 * v3)) <= 0) and (((-2 * v2) + v1 + v3) <= 0) and (v2 >= -5) and (v2 <= 5))",
+        "guard": "((v2 + 5) >= (0)) and ((v2) <= (5))",
+        "branches": [
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 - 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and (not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0)))"
+          }
+        ],
+        "post": "(not ((v2 <= -6) and (v3 <= -1)))"
+      },
+      "target": "v2",
+      "source": "t",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_141",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "t",
+          "v1",
+          "v2",
+          "v3",
+          "x1",
+          "x2",
+          "x3"
+        ],
+        "pre": "((x1 <= 100) and (x1 >= 100) and (x2 <= 75) and (x2 >= 75) and (x3 <= -50) and (x3 >= -50) and (t <= 0) and (t >= 0) and (v3 >= 0) and (v1 <= 5) and ((v1 + (-1 * v3)) >= 0) and (((2 * v2) + (-1 * v1) + (-1 * v3)) <= 0) and (((-2 * v2) + v1 + v3) <= 0) and (v2 >= -5) and (v2 <= 5))",
+        "guard": "((v2 + 5) >= (0)) and ((v2) <= (5))",
+        "branches": [
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 - 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and (not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0)))"
+          }
+        ],
+        "post": "(not ((v2 <= -6) and (v2 <= -7)))"
+      },
+      "target": "v2",
+      "source": "t",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_142",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "t",
+          "v1",
+          "v2",
+          "v3",
+          "x1",
+          "x2",
+          "x3"
+        ],
+        "pre": "((x1 <= 100) and (x1 >= 100) and (x2 <= 75) and (x2 >= 75) and (x3 <= -50) and (x3 >= -50) and (t <= 0) and (t >= 0) and (v3 >= 0) and (v1 <= 5) and ((v1 + (-1 * v3)) >= 0) and (((2 * v2) + (-1 * v1) + (-1 * v3)) <= 0) and (((-2 * v2) + v1 + v3) <= 0) and (v2 >= -5) and (v2 <= 5))",
+        "guard": "((v2 + 5) >= (0)) and ((v2) <= (5))",
+        "branches": [
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 - 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and (not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0)))"
+          }
+        ],
+        "post": "(not ((v2 <= -6) and ((x2 + (5 * t)) <= 74)))"
+      },
+      "target": "v2",
+      "source": "t",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_143",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "t",
+          "v1",
+          "v2",
+          "v3",
+          "x1",
+          "x2",
+          "x3"
+        ],
+        "pre": "((x1 <= 100) and (x1 >= 100) and (x2 <= 75) and (x2 >= 75) and (x3 <= -50) and (x3 >= -50) and (t <= 0) and (t >= 0) and (v3 >= 0) and (v1 <= 5) and ((v1 + (-1 * v3)) >= 0) and (((2 * v2) + (-1 * v1) + (-1 * v3)) <= 0) and (((-2 * v2) + v1 + v3) <= 0) and (v2 >= -5) and (v2 <= 5))",
+        "guard": "((v2 + 5) >= (0)) and ((v2) <= (5))",
+        "branches": [
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 - 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and (not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0)))"
+          }
+        ],
+        "post": "(not ((v2 <= -6) and ((v1 + v3 + (2 * t) + (-2 * v2)) <= -1)))"
+      },
+      "target": "v2",
+      "source": "t",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_144",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "t",
+          "v1",
+          "v2",
+          "v3",
+          "x1",
+          "x2",
+          "x3"
+        ],
+        "pre": "((x1 <= 100) and (x1 >= 100) and (x2 <= 75) and (x2 >= 75) and (x3 <= -50) and (x3 >= -50) and (t <= 0) and (t >= 0) and (v3 >= 0) and (v1 <= 5) and ((v1 + (-1 * v3)) >= 0) and (((2 * v2) + (-1 * v1) + (-1 * v3)) <= 0) and (((-2 * v2) + v1 + v3) <= 0) and (v2 >= -5) and (v2 <= 5))",
+        "guard": "((v2 + 5) >= (0)) and ((v2) <= (5))",
+        "branches": [
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 - 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "v2": "v2 + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0))"
+          },
+          {
+            "updates": {
+              "t": "t + 1",
+              "x1": "v1 + x1",
+              "x2": "v2 + x2",
+              "x3": "v3 + x3"
+            },
+            "when": "(not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) >= (0))) and (not ((-v1 + 2*v2 - v3 - x1 + 2*x2 - x3) <= (0)))"
+          }
+        ],
+        "post": "(not ((v2 <= -6) and ((v1 + (-1 * v3)) <= -1)))"
+      },
+      "target": "v2",
+      "source": "t",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_145",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "hi",
+          "lo",
+          "mid"
+        ],
+        "pre": "(((hi + (-2 * mid)) <= 0) and (((2 * mid) + (-1 * hi)) <= 0) and (mid >= 1) and (lo <= 0) and (lo >= 0))",
+        "guard": "(mid) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "hi": "hi - 1",
+              "lo": "lo + 1",
+              "mid": "mid - 1"
+            }
+          }
+        ],
+        "post": "(not ((mid <= 0) and (((lo + (-1 * hi)) <= -1) or (((-1 * lo) + hi) <= -1))))"
+      },
+      "target": "mid",
+      "source": "hi",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_146",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "((y <= 0) and (y >= 0) and (x <= 1) and (x >= 1))",
+        "guard": "(y) < (1024)",
+        "branches": [
+          {
+            "updates": {
+              "x": "0",
+              "y": "y + 1"
+            }
+          }
+        ],
+        "post": "(not ((1024 <= y) and ((x <= -1) or (x >= 1))))"
+      },
+      "target": "y",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_147",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "xa",
+          "y",
+          "ya",
+          "tmp"
+        ],
+        "pre": "((ya <= 0) and (ya >= 0) and (xa <= 0) and (xa >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "xa + 2*ya + 1",
+              "xa": "3*xa - 4*ya - 1",
+              "y": "-xa + 3*ya + 1",
+              "ya": "xa + 7*ya + 3"
+            }
+          },
+          {
+            "updates": {
+              "x": "xa + 2*ya + 1",
+              "xa": "7*xa + 4*ya + 3",
+              "y": "-3*xa - ya - 1",
+              "ya": "-xa + 3*ya + 1"
+            }
+          }
+        ],
+        "post": "(not ((xa + (2 * ya)) <= -1))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "xa",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_148",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "((y <= 1) and (y >= 1) and (x <= 1) and (x >= 1))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + y",
+              "y": "x + 2*y"
+            }
+          }
+        ],
+        "post": "(not (y <= 0))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_149",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "((i <= 0) and (i >= 0) and (x <= 0) and (x >= 0) and (y <= 0) and (y >= 0) and (j <= 0) and (j >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + x + 1",
+              "j": "j + y + 1",
+              "x": "x + 1",
+              "y": "y + 1"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + x + 1",
+              "j": "j + y + 2",
+              "x": "x + 1",
+              "y": "y + 1"
+            }
+          }
+        ],
+        "post": "(not ((j + (-1 * i)) <= -1))",
+        "exit": "True"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_150",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "((y <= 0) and (y >= 0) and (x <= 0) and (x >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "((x) >= (4))"
+          },
+          {
+            "updates": {
+              "y": "y - 1"
+            },
+            "when": "(not ((x) >= (4))) and ((x) < (0))"
+          },
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 100"
+            },
+            "when": "(not ((x) >= (4))) and (not ((x) < (0)))"
+          }
+        ],
+        "post": "(not ((y <= 2) and (4 <= x)))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_152",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "n",
+          "pvlen",
+          "t",
+          "turn",
+          "tmp"
+        ],
+        "pre": "((turn <= 0) and (turn >= 0) and (k <= 0) and (k >= 0) and (i <= 0) and (i >= 0))",
+        "guard": "(turn) < (5)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "turn": "1"
+            },
+            "when": "((turn) == (0))"
+          },
+          {
+            "updates": {
+              "i": "i + 1"
+            },
+            "when": "((turn) == (0))"
+          },
+          {
+            "updates": {
+              "i": "0",
+              "pvlen": "i",
+              "turn": "2"
+            },
+            "when": "(not ((turn) == (0))) and ((turn) == (1)) and ((i) > (pvlen))"
+          },
+          {
+            "updates": {
+              "i": "0",
+              "turn": "2"
+            },
+            "when": "(not ((turn) == (0))) and ((turn) == (1)) and (not ((i) > (pvlen)))"
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "k": "k + 1",
+              "t": "i",
+              "turn": "3"
+            },
+            "when": "(not ((turn) == (0))) and (not ((turn) == (1))) and ((turn) == (2))"
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "k": "k + 1",
+              "t": "i"
+            },
+            "when": "(not ((turn) == (0))) and (not ((turn) == (1))) and ((turn) == (2))"
+          },
+          {
+            "updates": {
+              "turn": "4"
+            },
+            "when": "(not ((turn) == (0))) and (not ((turn) == (1))) and (not ((turn) == (2))) and ((turn) == (3))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((turn) == (0))) and (not ((turn) == (1))) and (not ((turn) == (2))) and ((turn) == (3))"
+          },
+          {
+            "updates": {
+              "j": "0",
+              "n": "i",
+              "turn": "5"
+            },
+            "when": "(not ((turn) == (0))) and (not ((turn) == (1))) and (not ((turn) == (2))) and (not ((turn) == (3))) and ((turn) == (4))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((turn) == (0))) and (not ((turn) == (1))) and (not ((turn) == (2))) and (not ((turn) == (3))) and (not ((turn) == (4)))"
+          }
+        ],
+        "post": "(not ((5 <= turn) and (k <= -1)))"
+      },
+      "target": "turn",
+      "source": "i",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_154",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "x"
+        ],
+        "pre": "((i <= 0) and (i >= 0) and (j <= 0) and (j >= 0) and (x >= 1))",
+        "guard": "(i) < (x)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + 2"
+            }
+          }
+        ],
+        "post": "(not ((x <= i) and (i >= x) and (((j + (-2 * x)) <= -1) or (((-1 * j) + (2 * x)) <= -1))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_155",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "j",
+          "k",
+          "t",
+          "tmp"
+        ],
+        "pre": "((k <= 0) and (k >= 0) and (j <= 2) and (j >= 2))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "j": "j + 4"
+            },
+            "when": "((t) == (0))"
+          },
+          {
+            "updates": {
+              "j": "j + 2",
+              "k": "k + 1"
+            },
+            "when": "(not ((t) == (0)))"
+          }
+        ],
+        "post": "(not (((t <= 0) and (t >= 0) and ((k <= -1) or (k >= 1))) or (((k <= -1) or (k >= 1)) and ((t <= -1) or (t >= 1)) and (((t <= -1) and (t >= 0)) or ((j + (-2 * k)) <= 1) or (((-1 * j) + (2 * k)) <= -3))) or (((k <= -1) or (k >= 1)) and (t <= -1) and (t >= 0) and (((t <= -1) and (t >= 0)) or ((j + (-2 * k)) <= 1) or (((-1 * j) + (2 * k)) <= -3))) or ((t <= -1) and (t >= 0) and ((k <= -1) or (k >= 1)) and ((((-1 * j) + (2 * k)) <= -3) or ((j + (-2 * k)) <= 1)))))",
+        "exit": "True"
+      },
+      "target": "j",
+      "source": "k",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_157",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "a",
+          "j",
+          "m",
+          "tmp"
+        ],
+        "pre": "((a <= 0) and (a >= 0) and (j <= 1) and (j >= 1) and (m >= 1))",
+        "guard": "(j) <= (m)",
+        "branches": [
+          {
+            "updates": {
+              "a": "a + 1",
+              "j": "j + 1"
+            }
+          },
+          {
+            "updates": {
+              "a": "a - 1",
+              "j": "j + 1"
+            }
+          }
+        ],
+        "post": "(not (((m + (-1 * j)) <= -1) and ((a + m) <= -1)))"
+      },
+      "target": "j",
+      "source": "a",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_158",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "a",
+          "j",
+          "m",
+          "tmp"
+        ],
+        "pre": "((a <= 0) and (a >= 0) and (j <= 1) and (j >= 1) and (m >= 1))",
+        "guard": "(j) <= (m)",
+        "branches": [
+          {
+            "updates": {
+              "a": "a + 1",
+              "j": "j + 1"
+            }
+          },
+          {
+            "updates": {
+              "a": "a - 1",
+              "j": "j + 1"
+            }
+          }
+        ],
+        "post": "(not (((m + (-1 * j)) <= -1) and ((m + (-1 * a)) <= -1)))"
+      },
+      "target": "j",
+      "source": "a",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_159",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "j",
+          "k",
+          "n"
+        ],
+        "pre": "((j <= 0) and (j >= 0) and (n >= 1) and ((n + (-1 * k)) <= -1))",
+        "guard": "(j) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "j": "j + 1",
+              "k": "k - 1"
+            }
+          }
+        ],
+        "post": "(not ((n <= j) and (j >= n) and (k <= -1)))"
+      },
+      "target": "j",
+      "source": "k",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_163",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "b",
+          "flag",
+          "j",
+          "n"
+        ],
+        "pre": "((j <= 0) and (j >= 0) and (b <= 0) and (b >= 0) and (n >= 1))",
+        "guard": "(b) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "b": "b + 1",
+              "j": "j + 1"
+            },
+            "when": "((flag) == (1))"
+          },
+          {
+            "updates": {
+              "b": "b + 1"
+            },
+            "when": "(not ((flag) == (1))) and ((flag) != (1))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((flag) == (1))) and (not ((flag) != (1)))"
+          }
+        ],
+        "post": "(not ((n <= b) and (flag <= 1) and (flag >= 1) and (((j + (-1 * n)) <= -1) or (((-1 * j) + n) <= -1))))"
+      },
+      "target": "b",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_165",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "m",
+          "n",
+          "x",
+          "y"
+        ],
+        "pre": "((x <= 0) and (x >= 0) and ((y + (-1 * m)) <= 0) and ((m + (-1 * y)) <= 0) and (n >= 0) and (m >= 0) and ((m + (-1 * n)) <= -1))",
+        "guard": "(x) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "((x + 1) <= (m))"
+          },
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((x + 1) <= (m))) and ((x + 1) > (m))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((x + 1) <= (m))) and (not ((x + 1) > (m)))"
+          }
+        ],
+        "post": "(not ((n <= x) and (x >= n) and (((y + (-1 * n)) <= -1) or (((-1 * y) + n) <= -1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_171",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "k",
+          "n",
+          "v",
+          "tmp"
+        ],
+        "pre": "((k <= 0) and (k >= 0) and (i <= 0) and (i >= 0) and (n >= 1) and (n <= 9))",
+        "guard": "(i) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "k": "k + 4000",
+              "v": "0"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "k": "k + 2000",
+              "v": "1"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and (i >= n) and (k <= n)))"
+      },
+      "target": "i",
+      "source": "k",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_172",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "sum"
+        ],
+        "pre": "((sum <= 0) and (sum >= 0) and (i <= 0) and (i >= 0) and (n >= 1))",
+        "guard": "(i) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "sum": "i + sum"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and (i >= n) and (sum <= -1)))"
+      },
+      "target": "i",
+      "source": "sum",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_173",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "turn",
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "((turn <= 0) and (turn >= 0) and (x <= 0) and (x >= 0) and (y <= 0) and (y >= 0) and (i <= 0) and (i >= 0) and (j <= 0) and (j >= 0))",
+        "guard": "((turn) >= (0)) and ((turn) < (3))",
+        "branches": [
+          {
+            "updates": {
+              "turn": "1"
+            },
+            "when": "((turn) == (0))"
+          },
+          {
+            "updates": {
+              "turn": "2"
+            },
+            "when": "((turn) == (0))"
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "turn": "1"
+            },
+            "when": "(not ((turn) == (0))) and (((turn) == (1)) and ((x) == (y))) and ((x) == (y))"
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "turn": "2"
+            },
+            "when": "(not ((turn) == (0))) and (((turn) == (1)) and ((x) == (y))) and ((x) == (y))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "turn": "1"
+            },
+            "when": "(not ((turn) == (0))) and (((turn) == (1)) and ((x) == (y))) and (not ((x) == (y)))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "turn": "2"
+            },
+            "when": "(not ((turn) == (0))) and (((turn) == (1)) and ((x) == (y))) and (not ((x) == (y)))"
+          },
+          {
+            "updates": {
+              "turn": "0",
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((turn) == (0))) and (not (((turn) == (1)) and ((x) == (y)))) and (((turn) == (2)) and ((i) >= (j))) and ((i) >= (j))"
+          },
+          {
+            "updates": {
+              "turn": "0",
+              "y": "y + 1"
+            },
+            "when": "(not ((turn) == (0))) and (not (((turn) == (1)) and ((x) == (y)))) and (((turn) == (2)) and ((i) >= (j))) and (not ((i) >= (j)))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((turn) == (0))) and (not (((turn) == (1)) and ((x) == (y)))) and (not (((turn) == (2)) and ((i) >= (j))))"
+          }
+        ],
+        "post": "(not ((turn <= -1) and ((i + (-1 * j)) <= -1)))"
+      },
+      "target": "turn",
+      "source": "i",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_174",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "n",
+          "x",
+          "y"
+        ],
+        "pre": "(((y + (-1 * x)) <= 0) and ((x + (-1 * y)) <= 0) and (n <= 0) and (n >= 0) and (x >= 0))",
+        "guard": "(x) != (n)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 1",
+              "y": "y - 1"
+            }
+          }
+        ],
+        "post": "(not (((x + (-1 * n)) <= 0) and ((n + (-1 * x)) <= 0) and (((y + (-1 * n)) <= -1) or (((-1 * y) + n) <= -1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_176",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "b",
+          "i",
+          "j",
+          "k",
+          "n"
+        ],
+        "pre": "(((j + (-1 * i)) <= 0) and ((i + (-1 * j)) <= 0) and (n <= 0) and (n >= 0) and (b <= 1) and (b >= 1) and (k >= 1) and (k <= 20000000))",
+        "guard": "(n) < (2*k)",
+        "branches": [
+          {
+            "updates": {
+              "b": "0",
+              "i": "i + 1",
+              "n": "n + 1"
+            },
+            "when": "((b) == (1))"
+          },
+          {
+            "updates": {
+              "b": "1",
+              "j": "j + 1",
+              "n": "n + 1"
+            },
+            "when": "(not ((b) == (1)))"
+          }
+        ],
+        "post": "(not (((2 * k) <= n) and (n >= (2 * k)) and (((i + (-1 * j)) <= -1) or (((-1 * i) + j) <= -1))))"
+      },
+      "target": "n",
+      "source": "b",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_178",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "n",
+          "x"
+        ],
+        "pre": "((x <= 0) and (x >= 0) and (n >= 1))",
+        "guard": "(x) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1"
+            }
+          }
+        ],
+        "post": "(not ((n <= x) and (x >= n) and (((x + (-1 * n)) <= -1) or (((-1 * x) + n) <= -1))))"
+      },
+      "target": "x",
+      "source": "n",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_179",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "m",
+          "n",
+          "x",
+          "tmp"
+        ],
+        "pre": "((x <= 0) and (x >= 0) and (m <= 0) and (m >= 0) and (n >= 1))",
+        "guard": "(x) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "m": "x",
+              "x": "x + 1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            }
+          }
+        ],
+        "post": "(not ((n <= x) and (x >= n) and (n >= 1) and (m <= -1)))"
+      },
+      "target": "x",
+      "source": "m",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_180",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "m",
+          "n",
+          "x",
+          "tmp"
+        ],
+        "pre": "((x <= 0) and (x >= 0) and (m <= 0) and (m >= 0) and (n >= 1))",
+        "guard": "(x) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "m": "x",
+              "x": "x + 1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            }
+          }
+        ],
+        "post": "(not ((n <= x) and (x >= n) and (n >= 1) and (n <= m)))"
+      },
+      "target": "x",
+      "source": "m",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_181",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "b",
+          "i",
+          "j",
+          "k",
+          "n"
+        ],
+        "pre": "(((j + (-1 * i)) <= 0) and ((i + (-1 * j)) <= 0) and (n <= 0) and (n >= 0) and (b <= 0) and (b >= 0) and (k >= 1) and (k <= 20000000))",
+        "guard": "(n) < (2*k)",
+        "branches": [
+          {
+            "updates": {
+              "b": "0",
+              "i": "i + 1",
+              "n": "n + 1"
+            },
+            "when": "((b) == (1))"
+          },
+          {
+            "updates": {
+              "b": "1",
+              "j": "j + 1",
+              "n": "n + 1"
+            },
+            "when": "(not ((b) == (1)))"
+          }
+        ],
+        "post": "(not (((2 * k) <= n) and (n >= (2 * k)) and (((i + (-1 * j)) <= -1) or (((-1 * i) + j) <= -1))))"
+      },
+      "target": "n",
+      "source": "b",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_182",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "n"
+        ],
+        "pre": "((j <= 0) and (j >= 0) and (i <= 0) and (i >= 0) and (n >= 0) and (n <= 20000001) and (k >= 0) and (k <= 20000001))",
+        "guard": "(i) <= (n)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + 1"
+            }
+          }
+        ],
+        "post": "(not (((n + (-1 * i)) <= -1) and ((k + i + j) <= (2 * n))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_183",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "t",
+          "x",
+          "y"
+        ],
+        "pre": "(((y + (-1 * t)) <= 0) and ((t + (-1 * y)) <= 0) and (i <= 0) and (i >= 0) and (((x + (-1 * t)) <= -1) or (((-1 * x) + t) <= -1)))",
+        "guard": "(x) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "y": "x + y"
+            }
+          }
+        ],
+        "post": "(not ((x <= 0) and ((y + (-1 * t)) <= -1)))"
+      },
+      "target": "y",
+      "source": "i",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_184",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "n"
+        ],
+        "pre": "(((i <= 0) and (i >= 0) and (n <= 2) and (n >= 2) and (j <= 0) and (j >= 0)) or ((i <= 0) and (i >= 0) and (n <= 1) and (n >= 1) and (j <= 0) and (j >= 0)) or ((i <= 0) and (i >= 0) and (j <= 0) and (j >= 0) and ((n <= 0) or (n >= 3)) and (((n <= 1) and (n >= 2)) or ((n <= 2) and (n >= 3)))) or ((i <= 0) and (i >= 0) and (j <= 0) and (j >= 0) and (n <= 1) and (n >= 2) and (((n <= 1) and (n >= 2)) or ((n <= 2) and (n >= 3)))))",
+        "guard": "(i) <= (k)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + n"
+            }
+          }
+        ],
+        "post": "(not (((k + (-1 * i)) <= -1) and (n <= 1) and (n >= 1) and (((i + (-1 * j)) <= -1) or (((-1 * i) + j) <= -1))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_186",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "w",
+          "x",
+          "y",
+          "z",
+          "tmp"
+        ],
+        "pre": "((w <= 0) and (w >= 0) and (x <= 0) and (x >= 0) and (y <= 0) and (y >= 0) and (z <= 0) and (z >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "w": "w + 10",
+              "x": "x + 1",
+              "y": "y + 3",
+              "z": "z + 10"
+            },
+            "when": "((x) >= (4))"
+          },
+          {
+            "updates": {
+              "x": "-x",
+              "y": "-y"
+            },
+            "when": "(not ((x) >= (4))) and (((x) >= (z)) and ((w) > (y)))"
+          },
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 2"
+            },
+            "when": "(not ((x) >= (4))) and (not (((x) >= (z)) and ((w) > (y))))"
+          }
+        ],
+        "post": "(not (((3 * x) + (-1 * y)) <= -1))",
+        "exit": "True"
+      },
+      "target": "w",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_187",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "w",
+          "x",
+          "y",
+          "z",
+          "tmp"
+        ],
+        "pre": "((w <= 0) and (w >= 0) and (x <= 0) and (x >= 0) and (y <= 0) and (y >= 0) and (z <= 0) and (z >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "w": "w + 1",
+              "x": "x + 1",
+              "y": "y + 2",
+              "z": "z + 10"
+            },
+            "when": "((x) >= (4))"
+          },
+          {
+            "updates": {
+              "w": "w + 1",
+              "y": "-y",
+              "z": "z + 10"
+            },
+            "when": "(not ((x) >= (4))) and (((y) > (10*w)) and ((z) >= (100*x)))"
+          },
+          {
+            "updates": {
+              "w": "w + 1",
+              "x": "x + 1",
+              "y": "y + 100",
+              "z": "z + 10"
+            },
+            "when": "(not ((x) >= (4))) and (not (((y) > (10*w)) and ((z) >= (100*x))))"
+          }
+        ],
+        "post": "(not ((x >= 4) and (y <= 2)))",
+        "exit": "True"
+      },
+      "target": "w",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_189",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "((y <= 50) and (y >= 50) and (x <= 0) and (x >= 0))",
+        "guard": "(x) < (100)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "((x) < (50))"
+          },
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((x) < (50)))"
+          }
+        ],
+        "post": "(not ((100 <= x) and ((y <= 99) or (y >= 101))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_190",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "((x <= -50) and (x >= -50) and (y >= -999) and (y <= 999))",
+        "guard": "(x) < (0)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + y",
+              "y": "y + 1"
+            }
+          }
+        ],
+        "post": "(not ((0 <= x) and (y <= 0)))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_191",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "a",
+          "b",
+          "cnt",
+          "res"
+        ],
+        "pre": "(((res + (-1 * a)) <= 0) and ((a + (-1 * res)) <= 0) and ((cnt + (-1 * b)) <= 0) and ((b + (-1 * cnt)) <= 0) and (a <= 1000000) and (b >= 0) and (b <= 1000000))",
+        "guard": "(cnt) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "cnt": "cnt - 1",
+              "res": "res + 1"
+            }
+          }
+        ],
+        "post": "(not ((cnt <= 0) and (((res + (-1 * a) + (-1 * b)) <= -1) or (((-1 * res) + a + b) <= -1))))"
+      },
+      "target": "cnt",
+      "source": "res",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_192",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "b",
+          "i",
+          "n"
+        ],
+        "pre": "((i <= 0) and (i >= 0) and ((i + (-1 * n)) <= -1))",
+        "guard": "((i) < (n)) and ((b) != (0))",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1"
+            }
+          }
+        ],
+        "post": "(not (((((-1 * i) + n) <= 0) and ((i + (-1 * n)) <= -1) and (((b <= -1) and (b >= 0)) or ((i + (-1 * n)) <= -1) or (((-1 * i) + n) <= -1))) or ((((-1 * i) + n) <= 0) and (((i + (-1 * n)) <= -1) or (((-1 * i) + n) <= -1)) and (((b <= -1) and (b >= 0)) or ((i + (-1 * n)) <= -1) or (((-1 * i) + n) <= -1))) or ((b <= 0) and (b >= 0) and (((-1 * i) + n) <= 0) and (((i + (-1 * n)) <= -1) or (((-1 * i) + n) <= -1))) or ((b <= 0) and (b >= 0) and (((-1 * i) + n) <= 0) and ((i + (-1 * n)) <= -1)) or ((b <= 0) and (b >= 0) and ((n + (-1 * i)) <= 0) and ((i + (-1 * n)) <= 0))))"
+      },
+      "target": "i",
+      "source": "b",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_193",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "b",
+          "i",
+          "n"
+        ],
+        "pre": "((i <= 0) and (i >= 0) and ((i + (-1 * n)) <= -1))",
+        "guard": "((i) < (n)) and ((b) != (0))",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and (b <= 0) and (b >= 0)))"
+      },
+      "target": "i",
+      "source": "b",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_194",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "x",
+          "y",
+          "z"
+        ],
+        "pre": "(((x + (-1 * i)) <= 0) and ((i + (-1 * x)) <= 0) and ((y + (-1 * i)) <= 0) and ((i + (-1 * y)) <= 0) and (z <= 0) and (z >= 0) and (i >= 0))",
+        "guard": "(x) != (0)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 1",
+              "y": "y - 2",
+              "z": "z + 1"
+            }
+          }
+        ],
+        "post": "(not ((x <= 0) and (x >= 0) and (((y + z) <= -1) or (((-1 * y) + (-1 * z)) <= -1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_196",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "m",
+          "n",
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "(((y + x + (-1 * k)) <= 0) and (((-1 * x) + k + (-1 * y)) <= 0) and (m <= 0) and (m >= 0) and (j <= 0) and (j >= 0))",
+        "guard": "(j) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "j": "j + 1",
+              "m": "j",
+              "x": "x + 1",
+              "y": "y - 1"
+            },
+            "when": "((j) == (i))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "m": "j",
+              "x": "x - 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((j) == (i)))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "x": "x + 1",
+              "y": "y - 1"
+            },
+            "when": "((j) == (i))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "x": "x - 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((j) == (i)))"
+          }
+        ],
+        "post": "(not ((n <= j) and (((k + (-1 * x) + (-1 * y)) <= -1) or (((-1 * k) + x + y) <= -1))))"
+      },
+      "target": "j",
+      "source": "m",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_197",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "m",
+          "n",
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "(((y + x + (-1 * k)) <= 0) and (((-1 * x) + k + (-1 * y)) <= 0) and (m <= 0) and (m >= 0) and (j <= 0) and (j >= 0))",
+        "guard": "(j) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "j": "j + 1",
+              "m": "j",
+              "x": "x + 1",
+              "y": "y - 1"
+            },
+            "when": "((j) == (i))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "m": "j",
+              "x": "x - 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((j) == (i)))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "x": "x + 1",
+              "y": "y - 1"
+            },
+            "when": "((j) == (i))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "x": "x - 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((j) == (i)))"
+          }
+        ],
+        "post": "(not ((n <= j) and (n >= 1) and (m <= -1)))"
+      },
+      "target": "j",
+      "source": "m",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_198",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "m",
+          "n",
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "(((y + (-1 * k) + x) <= 0) and ((k + (-1 * x) + (-1 * y)) <= 0) and (m <= 0) and (m >= 0) and (j <= 0) and (j >= 0))",
+        "guard": "(j) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "j": "j + 1",
+              "m": "j",
+              "x": "x + 1",
+              "y": "y - 1"
+            },
+            "when": "((j) == (i))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "m": "j",
+              "x": "x - 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((j) == (i)))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "x": "x + 1",
+              "y": "y - 1"
+            },
+            "when": "((j) == (i))"
+          },
+          {
+            "updates": {
+              "j": "j + 1",
+              "x": "x - 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((j) == (i)))"
+          }
+        ],
+        "post": "(not ((n <= j) and (n >= 1) and (n <= m)))"
+      },
+      "target": "j",
+      "source": "m",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_201",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "tmp"
+        ],
+        "pre": "((x <= -2) and (x >= -3))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 2"
+            },
+            "when": "((x) < (1))"
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "(not ((x) < (1))) and ((x) >= (1))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((x) < (1))) and (not ((x) >= (1)))"
+          }
+        ],
+        "post": "(not (x <= -6))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "tmp",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_202",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "((y <= -3) and (y >= -3) and (x <= 1) and (x >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 1",
+              "y": "y + 2"
+            },
+            "when": "((x - y) < (2))"
+          },
+          {
+            "updates": {
+              "y": "y + 1"
+            },
+            "when": "(not ((x - y) < (2))) and ((x - y) >= (2))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((x - y) < (2))) and (not ((x - y) >= (2)))"
+          }
+        ],
+        "post": "(not (y <= -4))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_203",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "((y <= -3) and (y >= -3) and (x <= 1) and (x >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 1",
+              "y": "y + 2"
+            },
+            "when": "((x - y) < (2))"
+          },
+          {
+            "updates": {
+              "y": "y + 1"
+            },
+            "when": "(not ((x - y) < (2))) and ((x - y) >= (2))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((x - y) < (2))) and (not ((x - y) >= (2)))"
+          }
+        ],
+        "post": "(not (x >= 2))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_204",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "((x <= 5) and (x >= 4) and (y <= 5) and (y >= 4))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 1"
+            },
+            "when": "(((x) >= (0)) and ((y) >= (0)))"
+          },
+          {
+            "updates": {
+              "y": "y - 1"
+            },
+            "when": "(not (((x) >= (0)) and ((y) >= (0)))) and (((x) < (0)) and ((y) >= (0)))"
+          },
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y - 1"
+            },
+            "when": "(not (((x) >= (0)) and ((y) >= (0)))) and (not (((x) < (0)) and ((y) >= (0)))) and ((y) < (0))"
+          },
+          {
+            "updates": {},
+            "when": "(not (((x) >= (0)) and ((y) >= (0)))) and (not (((x) < (0)) and ((y) >= (0)))) and (not ((y) < (0)))"
+          }
+        ],
+        "post": "(not (y >= 6))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_205",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "(((y + (-1 * x)) <= 0) and ((x + (-1 * y)) <= 0))",
+        "guard": "(x) < (1024)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1"
+            }
+          }
+        ],
+        "post": "(not ((1024 <= x) and (((x + (-1 * y)) <= -1) or (((-1 * x) + y) <= -1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_208",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "(x) < (6)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1"
+            }
+          }
+        ],
+        "post": "(not ((6 <= x) and ((x <= 5) or (x >= 7))))"
+      },
+      "original_only": "requires at least two integer state variables for a shear"
+    },
+    {
+      "name": "lam4inv_209",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "z",
+          "tmp"
+        ],
+        "pre": "((z <= 0) and (z >= 0) and (x <= 0) and (x >= 0) and (y <= 0) and (y >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 2",
+              "z": "z + 3"
+            }
+          }
+        ],
+        "post": "(not (x <= -1))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_210",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "z",
+          "tmp"
+        ],
+        "pre": "((z <= 0) and (z >= 0) and (x <= 0) and (x >= 0) and (y <= 0) and (y >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 2",
+              "z": "z + 3"
+            }
+          }
+        ],
+        "post": "(not (y <= -1))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_211",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "z",
+          "tmp"
+        ],
+        "pre": "((z <= 0) and (z >= 0) and (x <= 0) and (x >= 0) and (y <= 0) and (y >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 2",
+              "z": "z + 3"
+            }
+          }
+        ],
+        "post": "(not (z <= -1))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_219",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "s",
+          "tmp"
+        ],
+        "pre": "((s <= 0) and (s >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "s": "s + 1"
+            },
+            "when": "((s) != (0))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((s) != (0)))"
+          }
+        ],
+        "post": "(not ((s >= 1) or (s <= -1)))",
+        "exit": "True"
+      },
+      "target": "s",
+      "source": "tmp",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_220",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "w",
+          "x",
+          "y",
+          "z",
+          "tmp"
+        ],
+        "pre": "(((x + (-1 * w)) <= 0) and ((w + (-1 * x)) <= 0) and ((z + (-1 * y)) <= 0) and ((y + (-1 * z)) <= 0) and (x >= 1) and (y >= 1) and (z >= 1) and (w >= 1))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "w": "w + 1",
+              "x": "x + 1"
+            }
+          },
+          {
+            "updates": {
+              "y": "y - 1",
+              "z": "z - 1"
+            }
+          }
+        ],
+        "post": "(not ((((-1 * w) + x) <= -1) or ((w + (-1 * x)) <= -1)))",
+        "exit": "True"
+      },
+      "target": "w",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_221",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "w",
+          "x",
+          "y",
+          "z",
+          "tmp"
+        ],
+        "pre": "(((x + (-1 * w)) <= 0) and ((w + (-1 * x)) <= 0) and ((z + (-1 * y)) <= 0) and ((y + (-1 * z)) <= 0) and (x >= 1) and (y >= 1) and (z >= 1) and (w >= 1))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "w": "w + 1",
+              "x": "x + 1"
+            }
+          },
+          {
+            "updates": {
+              "y": "y - 1",
+              "z": "z - 1"
+            }
+          }
+        ],
+        "post": "(not ((((-1 * y) + z) <= -1) or ((y + (-1 * z)) <= -1)))",
+        "exit": "True"
+      },
+      "target": "w",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_222",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "w",
+          "x",
+          "y",
+          "z",
+          "tmp"
+        ],
+        "pre": "(((x + (-1 * w)) <= 0) and ((w + (-1 * x)) <= 0) and ((z + (-1 * x)) <= 1) and ((x + (-1 * z)) <= -1) and ((y + (-1 * w)) <= 1) and ((w + (-1 * y)) <= -1) and (x >= 1) and (y >= 1) and (z >= 1) and (w >= 1))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "y": "y + 1",
+              "z": "z + 1"
+            }
+          }
+        ],
+        "post": "(not (((y + (-1 * z)) <= -1) or (((-1 * y) + z) <= -1)))",
+        "exit": "True"
+      },
+      "target": "y",
+      "source": "z",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_229",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "tmp"
+        ],
+        "pre": "(((x <= 1) and (x >= 1) and (((x <= 1) and (x >= 1)) or ((x <= 2) and (x >= 2)))) or ((x <= 0) and (x >= 1)) or (((x <= 0) or (x >= 2)) and (((x <= 1) and (x >= 1)) or ((x <= 2) and (x >= 2)))) or ((x <= 1) and (x >= 2)))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "2"
+            },
+            "when": "((x) == (1))"
+          },
+          {
+            "updates": {
+              "x": "1"
+            },
+            "when": "(not ((x) == (1))) and ((x) == (2))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((x) == (1))) and (not ((x) == (2)))"
+          }
+        ],
+        "post": "(not (x >= 9))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "tmp",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_237",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k"
+        ],
+        "pre": "((k <= 0) and (k >= 0) and (i <= 0) and (i >= 0) and (j <= 0) and (j >= 0))",
+        "guard": "(k) < (268435455)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + 2",
+              "k": "k + 3"
+            }
+          }
+        ],
+        "post": "(not ((268435455 <= k) and (((k + (-1 * i) + (-1 * j)) <= -1) or (((-1 * k) + i + j) <= -1))))"
+      },
+      "target": "k",
+      "source": "i",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_238",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k"
+        ],
+        "pre": "((k <= 0) and (k >= 0) and (i <= 0) and (i >= 0) and (j <= 0) and (j >= 0))",
+        "guard": "(k) < (268435455)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + 2",
+              "k": "k + 3"
+            }
+          }
+        ],
+        "post": "(not ((268435455 <= k) and (((k + (-3 * i)) <= -1) or (((-1 * k) + (3 * i)) <= -1))))"
+      },
+      "target": "k",
+      "source": "i",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_239",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k"
+        ],
+        "pre": "((k <= 0) and (k >= 0) and (i <= 0) and (i >= 0) and (j <= 0) and (j >= 0))",
+        "guard": "(k) < (268435455)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + 2",
+              "k": "k + 3"
+            }
+          }
+        ],
+        "post": "(not ((268435455 <= k) and (((j + (-2 * i)) <= -1) or (((-1 * j) + (2 * i)) <= -1))))"
+      },
+      "target": "k",
+      "source": "i",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_244",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "a",
+          "b",
+          "c",
+          "last",
+          "st",
+          "tmp"
+        ],
+        "pre": "(((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (last <= 199999) and (last >= 199999) and (st <= 0) and (st >= 0)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (last <= 199999) and (last >= 199999) and ((st <= -2) or (st >= 1)) and (st <= 0) and (st >= 1) and (st <= -1) and (st >= 0)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (last <= 199999) and (last >= 199999) and (st <= -1) and (st >= 0)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (last <= 199999) and (last >= 199999) and ((st <= -2) or (st >= 1)) and ((st <= -1) or (st >= 2)) and (st <= -1) and (st >= 0)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (st <= 0) and (st >= 0) and (last >= 200000) and (last <= 199998)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (st <= 0) and (st >= 0) and (last <= 199998)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (st <= -1) and (st >= 0) and (last <= 199998) and (((st <= -1) and (st >= 0) and (last <= 199998)) or ((st <= 0) and (st >= 1) and (last >= 200000)))) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (st <= 1) and (st >= 1) and (last >= 200000)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and ((st <= -2) or (st >= 1)) and (st <= 0) and (st >= 1) and (((st <= -1) and (st >= 0) and (last <= 199998)) or ((st <= 0) and (st >= 1) and (last >= 200000)))) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (st <= -1) and (st >= 0) and (last >= 200000) and (st <= 0) and (st >= 1) and (((st <= -1) and (st >= 0) and (last <= 199998)) or ((st <= 0) and (st >= 1) and (last >= 200000)))) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (st <= -1) and (st >= 0) and (last >= 200000) and ((st <= -1) or (st >= 2)) and (((st <= -1) and (st >= 0) and (last <= 199998)) or ((st <= 0) and (st >= 1) and (last >= 200000)))) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and ((st <= -2) or (st >= 1)) and ((st <= -1) or (st >= 2)) and (((st <= -1) and (st >= 0) and (last <= 199998)) or ((st <= 0) and (st >= 1) and (last >= 200000)))))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "a": "a + 4",
+              "b": "b + 3",
+              "c": "c + 1"
+            },
+            "when": "(((st) == (0)) and ((c) == (last + 1))) and (((c) == (last)) and ((st) == (0)))"
+          },
+          {
+            "updates": {
+              "a": "a + 3",
+              "b": "b + 3"
+            },
+            "when": "(((st) == (0)) and ((c) == (last + 1))) and (not (((c) == (last)) and ((st) == (0))))"
+          },
+          {
+            "updates": {
+              "a": "a + 3",
+              "b": "b + 2",
+              "c": "c + 1"
+            },
+            "when": "(not (((st) == (0)) and ((c) == (last + 1)))) and (((c) == (last)) and ((st) == (0)))"
+          },
+          {
+            "updates": {
+              "a": "a + 2",
+              "b": "b + 2"
+            },
+            "when": "(not (((st) == (0)) and ((c) == (last + 1)))) and (not (((c) == (last)) and ((st) == (0))))"
+          }
+        ],
+        "post": "(not ((((-1 * a) + b) <= -1) or ((a + (-1 * b)) <= -1)))",
+        "exit": "True"
+      },
+      "target": "a",
+      "source": "b",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_245",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "a",
+          "b",
+          "c",
+          "last",
+          "st",
+          "tmp"
+        ],
+        "pre": "(((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (st <= 0) and (st >= 1) and (c <= 200000) and (c >= 200000) and (((-1 * c) + last) <= -2)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (st <= 1) and (st >= 2) and (c <= 200000) and (c >= 200000) and ((c + (-1 * last)) <= 0)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (st <= 0) and (st >= 1) and (c <= 200000) and (c >= 200000) and ((c + (-1 * last)) <= 0) and (((-1 * c) + last) <= -2)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (last <= 199999) and (last >= 199999) and (st <= 0) and (st >= 1)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (last <= 199999) and (last >= 199999) and ((st <= -1) or (st >= 1)) and ((st <= 0) or (st >= 2)) and (st <= 0) and (st >= 0)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (last <= 199999) and (last >= 199999) and (st <= 0) and (st >= 0)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (last <= 199999) and (last >= 199999) and ((st <= -1) or (st >= 1)) and (st <= 1) and (st >= 1) and (st <= 0) and (st >= 0)) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and ((st <= -1) or (st >= 1)) and ((st <= 0) or (st >= 2)) and (((st <= 0) and (st >= 0) and (((-1 * c) + last) <= -2)) or ((st <= 1) and (st >= 1) and ((c + (-1 * last)) <= 0)))) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (st <= 0) and (st >= 0) and ((c + (-1 * last)) <= 0) and ((st <= 0) or (st >= 2)) and (((st <= 0) and (st >= 0) and (((-1 * c) + last) <= -2)) or ((st <= 1) and (st >= 1) and ((c + (-1 * last)) <= 0)))) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and ((st <= -1) or (st >= 1)) and (st <= 1) and (st >= 1) and (((st <= 0) and (st >= 0) and (((-1 * c) + last) <= -2)) or ((st <= 1) and (st >= 1) and ((c + (-1 * last)) <= 0)))) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (st <= 0) and (st >= 0) and (((-1 * c) + last) <= -2) and (((st <= 0) and (st >= 0) and (((-1 * c) + last) <= -2)) or ((st <= 1) and (st >= 1) and ((c + (-1 * last)) <= 0)))) or ((a <= 0) and (a >= 0) and (b <= 0) and (b >= 0) and (c <= 200000) and (c >= 200000) and (st <= 0) and (st >= 0) and ((c + (-1 * last)) <= 0) and (st <= 1) and (st >= 1) and (((st <= 0) and (st >= 0) and (((-1 * c) + last) <= -2)) or ((st <= 1) and (st >= 1) and ((c + (-1 * last)) <= 0)))))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "a": "a + 4",
+              "b": "b + 3",
+              "c": "c + 1"
+            },
+            "when": "(((st) == (0)) and ((c) == (last + 1))) and (((c) == (last)) and ((st) == (0)))"
+          },
+          {
+            "updates": {
+              "a": "a + 3",
+              "b": "b + 3"
+            },
+            "when": "(((st) == (0)) and ((c) == (last + 1))) and (not (((c) == (last)) and ((st) == (0))))"
+          },
+          {
+            "updates": {
+              "a": "a + 3",
+              "b": "b + 2",
+              "c": "c + 1"
+            },
+            "when": "(not (((st) == (0)) and ((c) == (last + 1)))) and (((c) == (last)) and ((st) == (0)))"
+          },
+          {
+            "updates": {
+              "a": "a + 2",
+              "b": "b + 2"
+            },
+            "when": "(not (((st) == (0)) and ((c) == (last + 1)))) and (not (((c) == (last)) and ((st) == (0))))"
+          }
+        ],
+        "post": "(not ((c >= 200001) or (c <= 199999)))",
+        "exit": "True"
+      },
+      "target": "a",
+      "source": "b",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_249",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "tmp"
+        ],
+        "pre": "((i <= 1) and (i >= 1) and (j <= 1) and (j >= 1) and (k >= 0) and (k <= 1))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + k",
+              "k": "k - 1"
+            }
+          }
+        ],
+        "post": "(not ((i + k) <= 0))",
+        "exit": "True"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_250",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "tmp"
+        ],
+        "pre": "((i <= 1) and (i >= 1) and (j <= 1) and (j >= 1) and (k >= 0) and (k <= 1))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + k",
+              "k": "k - 1"
+            }
+          }
+        ],
+        "post": "(not (((-1 * i) + (-1 * k)) <= -3))",
+        "exit": "True"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_251",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "tmp"
+        ],
+        "pre": "((i <= 1) and (i >= 1) and (j <= 1) and (j >= 1) and (k >= 0) and (k <= 1))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + k",
+              "k": "k - 1"
+            }
+          }
+        ],
+        "post": "(not (i <= 0))",
+        "exit": "True"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_254",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "((y <= 1) and (y >= 1) and (x <= 1) and (x >= 1))",
+        "guard": "(y) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "((x) < (50))"
+          },
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y - 1"
+            },
+            "when": "(not ((x) < (50)))"
+          }
+        ],
+        "post": "(not ((y <= 0) and ((x <= 99) or (x >= 101))))"
+      },
+      "target": "y",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_255",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "v"
+        ],
+        "pre": "((v <= 1) and (v >= 1))",
+        "guard": "(v) <= (50)",
+        "branches": [
+          {
+            "updates": {
+              "v": "v + 2"
+            }
+          }
+        ],
+        "post": "(not ((v >= 51) and (v >= 53)))"
+      },
+      "original_only": "requires at least two integer state variables for a shear"
+    },
+    {
+      "name": "lam4inv_258",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "tmp"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "0"
+            },
+            "when": "((x + 1) > (40))"
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "(not ((x + 1) > (40)))"
+          },
+          {
+            "updates": {}
+          }
+        ],
+        "post": "(not (x <= -1))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "tmp",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_259",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "tmp"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "0"
+            },
+            "when": "((x + 1) > (40))"
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "(not ((x + 1) > (40)))"
+          },
+          {
+            "updates": {}
+          }
+        ],
+        "post": "(not (x >= 41))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "tmp",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_260",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "tmp"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "1"
+            },
+            "when": "((x) == (0))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((x) == (0)))"
+          }
+        ],
+        "post": "(not (x >= 2))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "tmp",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_261",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "tmp"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "1"
+            },
+            "when": "((x) == (0))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((x) == (0)))"
+          }
+        ],
+        "post": "(not (x <= -1))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "tmp",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_264",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "((y <= 1) and (y >= 1) and (x <= 1) and (x >= 1))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + y",
+              "y": "x + y"
+            }
+          }
+        ],
+        "post": "(not (y <= 0))",
+        "exit": "True"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_265",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "l",
+          "n"
+        ],
+        "pre": "(((i + (-1 * l)) <= 0) and ((l + (-1 * i)) <= 0) and (l >= 1))",
+        "guard": "(i) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and (l <= 0)))"
+      },
+      "target": "i",
+      "source": "l",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_266",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "flag",
+          "i",
+          "j",
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "((j <= 0) and (j >= 0) and (x <= 0) and (x >= 0) and (y <= 0) and (y >= 0) and (i <= 0) and (i >= 0))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + x + 1",
+              "j": "j + y + 2",
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "((flag) != (0))"
+          },
+          {
+            "updates": {
+              "i": "i + x + 1",
+              "j": "j + y + 1",
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((flag) != (0)))"
+          }
+        ],
+        "post": "(not ((j + (-1 * i)) <= -1))",
+        "exit": "True"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_267",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "j",
+          "k",
+          "n"
+        ],
+        "pre": "((j <= 0) and (j >= 0) and (n >= 1) and (k >= n))",
+        "guard": "(j) <= (n - 1)",
+        "branches": [
+          {
+            "updates": {
+              "j": "j + 1",
+              "k": "k - 1"
+            }
+          }
+        ],
+        "post": "(not (((n + (-1 * j)) <= 0) and (k <= -1)))"
+      },
+      "target": "j",
+      "source": "k",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_268",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "n",
+          "x",
+          "y"
+        ],
+        "pre": "((x >= 0) and (x <= y) and ((y + (-1 * n)) <= -1))",
+        "guard": "(x) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "((x + 1) > (y))"
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "(not ((x + 1) > (y)))"
+          }
+        ],
+        "post": "(not ((n <= x) and (((y + (-1 * n)) <= -1) or (((-1 * y) + n) <= -1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_269",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "sum"
+        ],
+        "pre": "((i <= 0) and (i >= 0) and (n >= 0) and (sum <= 0) and (sum >= 0))",
+        "guard": "(i) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "sum": "i + sum"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and (sum <= -1)))"
+      },
+      "target": "i",
+      "source": "sum",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_270",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "(((y + (-1 * x)) <= 0) and ((x + (-1 * y)) <= 0) and (x >= 0))",
+        "guard": "(x) != (0)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 1",
+              "y": "y - 1"
+            }
+          }
+        ],
+        "post": "(not ((x <= 0) and (x >= 0) and ((y <= -1) or (y >= 1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_271",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "t",
+          "x",
+          "y",
+          "tmp"
+        ],
+        "pre": "(((y + (-1 * t)) <= 0) and ((t + (-1 * y)) <= 0) and (((x + (-1 * y)) <= -1) or (((-1 * x) + y) <= -1)))",
+        "guard": "True",
+        "branches": [
+          {
+            "updates": {
+              "y": "x + y"
+            },
+            "when": "((x) > (0))"
+          },
+          {
+            "updates": {},
+            "when": "(not ((x) > (0)))"
+          }
+        ],
+        "post": "(not ((y + (-1 * t)) <= -1))",
+        "exit": "True"
+      },
+      "target": "y",
+      "source": "t",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_272",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k"
+        ],
+        "pre": "((j <= 0) and (j >= 0) and (i <= 0) and (i >= 0))",
+        "guard": "(i) <= (k)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + 1"
+            }
+          }
+        ],
+        "post": "(not (((k + (-1 * i)) <= -1) and (((i + (-1 * j)) <= -1) or (((-1 * i) + j) <= -1))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_273",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i"
+        ],
+        "pre": "((i >= 0) and (i <= 200))",
+        "guard": "(i) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i - 1"
+            }
+          }
+        ],
+        "post": "(not ((i <= 0) and (i <= -1)))"
+      },
+      "original_only": "requires at least two integer state variables for a shear"
+    },
+    {
+      "name": "lam4inv_274",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "k",
+          "n"
+        ],
+        "pre": "((k <= 0) and (k >= 0) and (i <= 0) and (i >= 0))",
+        "guard": "(i) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "k": "k + 1"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and ((k + (-1 * n)) <= -1)))"
+      },
+      "target": "i",
+      "source": "k",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_275",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "(((y <= 0) and ((x >= 1) or (y >= 1))) or ((y >= 1) and ((x >= 1) or (y >= 1))) or ((y <= 0) and (y >= 1) and (x >= 1)))",
+        "guard": "(x + y) <= (-2)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "((x) > (0))"
+          },
+          {
+            "updates": {
+              "y": "y + 1"
+            },
+            "when": "(not ((x) > (0)))"
+          }
+        ],
+        "post": "(not (((((-1 * x) + (-1 * y)) <= 1) and (x >= 1) and (x <= -1) and (y <= 0)) or ((((-1 * x) + (-1 * y)) <= 1) and (x <= -1) and (y <= 0)) or ((x <= 0) and (x >= 0) and (y >= -1) and (y <= 0)) or ((y <= 0) and (y >= 1) and (x >= -1) and (x <= -1)) or ((y <= 0) and (y >= 1) and (x >= -1) and (x >= 1) and (x <= -1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_276",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j"
+        ],
+        "pre": "((j <= 0) and (j >= 0) and (i <= 0) and (i >= 0))",
+        "guard": "(i) < (100)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "j": "j + 2"
+            }
+          }
+        ],
+        "post": "(not ((100 <= i) and ((j <= 199) or (j >= 201))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_277",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "k",
+          "n"
+        ],
+        "pre": "(((n + (-1 * k)) <= 0) and ((k + (-1 * n)) <= 0) and (i <= 0) and (i >= 0) and (k >= 0) and (k <= 20000001))",
+        "guard": "(i) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 2",
+              "k": "k - 1"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and (((2 * k) + (-1 * n)) <= -2)))"
+      },
+      "target": "i",
+      "source": "k",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_278",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k"
+        ],
+        "pre": "(((i + (-1 * j) + (-1 * k)) <= -1) and ((i + (-1 * j)) <= -1))",
+        "guard": "(i) < (j)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "k": "k + 1"
+            }
+          }
+        ],
+        "post": "(not ((j <= i) and (k <= 0)))"
+      },
+      "target": "i",
+      "source": "k",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_281",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "(((x + (-1 * y)) <= -1) and (y <= 20000001))",
+        "guard": "(x) < (y)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 100"
+            }
+          }
+        ],
+        "post": "(not ((y <= x) and ((y + (-1 * x)) <= -100)))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_282",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "k",
+          "n"
+        ],
+        "pre": "(((n + (-1 * k)) <= 0) and ((k + (-1 * n)) <= 0) and (i <= 0) and (i >= 0) and (k >= 1))",
+        "guard": "((i) < (n)) and ((n) > (0))",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "k": "k - 1"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and ((k <= -1) or (k >= 1))))"
+      },
+      "target": "i",
+      "source": "k",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_284",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "(((x + (-4 * y)) <= 0) and (((4 * y) + (-1 * x)) <= 0) and (y >= 0) and (y <= 20000001))",
+        "guard": "(x) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 4",
+              "y": "y - 1"
+            }
+          }
+        ],
+        "post": "(not ((x <= 0) and (y <= -1)))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_285",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "pre": "((z <= 0) and (z >= 0) and (x <= 0) and (x >= 0) and (y <= 0) and (y >= 0))",
+        "guard": "(x) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1",
+              "z": "z - 2"
+            }
+          }
+        ],
+        "post": "(not ((x <= 0) and (((x + y + z) <= -1) or (((-1 * x) + (-1 * y) + (-1 * z)) <= -1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_286",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "pre": "(((z + x + y) <= 0) and (((-1 * x) + (-1 * y) + (-1 * z)) <= 0) and ((x + (-1 * y)) <= 0) and ((y + (-1 * x)) <= 0) and (x >= 0))",
+        "guard": "(x) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 1",
+              "y": "y - 1",
+              "z": "z + 2"
+            }
+          }
+        ],
+        "post": "(not ((x <= 0) and (z >= 1)))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_287",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "((x <= 99) and (y <= 99))",
+        "guard": "((x) < (100)) and ((y) < (100))",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1"
+            }
+          }
+        ],
+        "post": "(not (((y <= 99) and (y >= 99) and (x >= 100) and ((x <= 98) or (x >= 101))) or ((x >= 100) and ((x <= 98) or (x >= 101)) and ((y <= 98) or (y >= 101))) or ((y <= 99) and (y >= 99) and (x >= 100) and (x <= 100) and ((x <= 98) or (x >= 101))) or ((x >= 100) and (x <= 100) and ((x <= 98) or (x >= 101)) and ((y <= 98) or (y >= 101)))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_289",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "(((x + (-1 * y)) <= -1) and (y <= 20000001))",
+        "guard": "(x) < (y)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 7",
+              "y": "y - 10"
+            },
+            "when": "(((x) < (0)) and ((y) < (0)))"
+          },
+          {
+            "updates": {
+              "x": "x + 7",
+              "y": "y + 3"
+            },
+            "when": "(not (((x) < (0)) and ((y) < (0)))) and (((x) < (0)) and ((y) >= (0)))"
+          },
+          {
+            "updates": {
+              "x": "x + 10",
+              "y": "y + 3"
+            },
+            "when": "(not (((x) < (0)) and ((y) < (0)))) and (not (((x) < (0)) and ((y) >= (0))))"
+          }
+        ],
+        "post": "(not ((y <= x) and ((y + (-1 * x)) <= -17)))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_292",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k"
+        ],
+        "pre": "(((i + (-1 * j)) <= -1) and (k >= 1))",
+        "guard": "(i) < (j)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "k": "k + 1"
+            }
+          }
+        ],
+        "post": "(not ((j <= i) and (k <= (j + (-1 * i)))))"
+      },
+      "target": "i",
+      "source": "k",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_293",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "r"
+        ],
+        "pre": "((i + j + (-1 * r)) <= -1)",
+        "guard": "(i) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i - 1",
+              "j": "j + 1"
+            }
+          }
+        ],
+        "post": "(not ((i <= 0) and (r <= (i + j))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_294",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "xa",
+          "ya"
+        ],
+        "pre": "(((-1 * xa) + (-1 * ya)) <= -1)",
+        "guard": "(xa) > (0)",
+        "branches": [
+          {
+            "updates": {
+              "xa": "xa - 1",
+              "ya": "ya + 1"
+            }
+          }
+        ],
+        "post": "(not ((xa <= 0) and (ya <= -1)))"
+      },
+      "target": "xa",
+      "source": "ya",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_295",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "(x) < (100000000)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "((x) < (10000000))"
+          },
+          {
+            "updates": {
+              "x": "x + 2"
+            },
+            "when": "(not ((x) < (10000000)))"
+          }
+        ],
+        "post": "(not ((100000000 <= x) and ((x <= 99999999) or (x >= 100000001))))"
+      },
+      "original_only": "requires at least two integer state variables for a shear"
+    },
+    {
+      "name": "lam4inv_296",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "((y <= 0) and (y >= 0) and (x <= 0) and (x >= 0))",
+        "guard": "(x) < (1000000)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "((x) < (500000))"
+          },
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y - 1"
+            },
+            "when": "(not ((x) < (500000)))"
+          }
+        ],
+        "post": "(not ((1000000 <= x) and ((y <= -1) or (y >= 1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_297",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "((y <= 500000) and (y >= 500000) and (x <= 0) and (x >= 0))",
+        "guard": "(x) < (1000000)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "((x) < (500000))"
+          },
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + 1"
+            },
+            "when": "(not ((x) < (500000)))"
+          }
+        ],
+        "post": "(not ((1000000 <= x) and (((y + (-1 * x)) <= -1) or (((-1 * y) + x) <= -1))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_298",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "z"
+        ],
+        "pre": "((z <= 5000000) and (z >= 5000000) and (x <= 0) and (x >= 0))",
+        "guard": "(x) < (10000000)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "z": "z - 1"
+            },
+            "when": "((x) >= (5000000))"
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "(not ((x) >= (5000000)))"
+          }
+        ],
+        "post": "(not ((10000000 <= x) and ((z <= -1) or (z >= 1))))"
+      },
+      "target": "x",
+      "source": "z",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_299",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "z"
+        ],
+        "pre": "((z <= 5000000) and (z >= 5000000) and (x <= 0) and (x >= 0))",
+        "guard": "(x) < (10000000)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "z": "z + 1"
+            },
+            "when": "((x) >= (5000000))"
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "(not ((x) >= (5000000)))"
+          }
+        ],
+        "post": "(not ((10000000 <= x) and (((z + (-1 * x)) <= -1) or (((-1 * z) + x) <= -1))))"
+      },
+      "target": "x",
+      "source": "z",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_305",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "(x) < (1000000)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "((x) < (750000))"
+          },
+          {
+            "updates": {
+              "x": "x + 2"
+            },
+            "when": "(not ((x) < (750000)))"
+          }
+        ],
+        "post": "(not ((1000000 <= x) and ((x <= 999999) or (x >= 1000001))))"
+      },
+      "original_only": "requires at least two integer state variables for a shear"
+    },
+    {
+      "name": "lam4inv_314",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "n"
+        ],
+        "pre": "((i <= 0) and (i >= 0) and (k <= 0) and (k >= 0) and (j <= 0) and (j >= 0) and (n <= 20000001))",
+        "guard": "(i) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 3",
+              "j": "j + 3",
+              "k": "k + 3"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and (((i + (-1 * j)) <= -1) or (((-1 * i) + j) <= -1))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "lam4inv_315",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "i",
+          "j",
+          "k",
+          "n"
+        ],
+        "pre": "((i <= 0) and (i >= 0) and (k <= 0) and (k >= 0) and (j <= 0) and (j >= 0) and (n <= 20000001))",
+        "guard": "(i) < (n)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 3",
+              "j": "j + 3",
+              "k": "k + 3"
+            }
+          }
+        ],
+        "post": "(not ((n <= i) and (((k + (-1 * j)) <= -1) or (((-1 * k) + j) <= -1))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    }
+  ]
+}

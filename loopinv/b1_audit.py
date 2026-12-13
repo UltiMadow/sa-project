@@ -30,11 +30,18 @@ def load_rows(path: Path) -> dict:
 
 
 def audit(directory: Path, split: str) -> dict:
-    rows = load_rows(directory / split / "results.csv")
+    return audit_table(directory / split / "results.csv", ROOT / f"{split}.json")
+
+
+def audit_table(table: Path, manifest: Path) -> dict:
+    rows = load_rows(table)
+    split = manifest.stem
+    if not rows:
+        raise ValueError(f"no results in {table}")
     # The pre-M3.3 archive has the original eight methods and no linear columns.
-    methods = METHODS if "linear_slots" in next(iter(rows.values())) else tuple(
+    methods = METHODS if split not in DEV or "linear_slots" in next(iter(rows.values())) else tuple(
         m for m in METHODS if m != "adaptive-linear")
-    coefficients, cases = read_manifest(ROOT / f"{split}.json")
+    coefficients, cases = read_manifest(manifest)
     counts = Counter()
     levels = {}
     errors = {}
@@ -55,7 +62,9 @@ def audit(directory: Path, split: str) -> dict:
             counts["inputs"] += 1
             for method in methods:
                 identifier = name, coefficient, method
-                row = rows.pop(identifier)
+                row = rows.pop(identifier, None)
+                if row is None or row["status"] not in ("PROVED", "VIOLATED", "UNKNOWN"):
+                    raise ValueError(f"missing or invalid result for {identifier}")
                 counts["runs"] += 1
                 statuses.add(row["status"])
                 if identifier in previous and row["status"] != previous[identifier]["status"]:
@@ -77,14 +86,18 @@ def audit(directory: Path, split: str) -> dict:
             errors[name] = witness(original, 1, error=True)
     if rows:
         raise ValueError("unexpected additional records")
+    if split not in DEV:
+        return dict(counts)
     return dict(counts, core_status_changes=changed, adaptive_cap_4=levels, error_traces=errors)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("build/b1"))
+    parser.add_argument("--manifest", type=Path, help="audit one manifest against RESULTS/results.csv")
     parser.add_argument("--output", type=Path, default=Path("build/b1/audit.json"))
     args = parser.parse_args()
-    report = {split: audit(args.results, split) for split in DEV}
+    report = (audit_table(args.results / "results.csv", args.manifest) if args.manifest else
+              {split: audit(args.results, split) for split in DEV})
     dump(args.output, report)
     print(args.output)

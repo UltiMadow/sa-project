@@ -123,15 +123,19 @@ def check_import(reference: Reference, loop: Loop, timeout_ms: int = CHECK_MS) -
 
 
 def import_loop(source: str, verification_conditions: str, *,
-                nondeterminism: bool = True) -> tuple[dict, Loop, dict[str, str]]:
+                nondeterminism: bool = True,
+                project_bad: bool = False) -> tuple[dict, Loop, dict[str, str]]:
     reference = read_reference(verification_conditions)
     guard, branches, any_exit = translate_body(source, reference.names, nondeterminism=nondeterminism)
+    pre = render(eliminate(reference.pre))
+    # Some LaM4Inv exits retain existential SSA variables under negation.
+    projected = z3.simplify(z3.Not(eliminate(reference.bad))) if project_bad else None
     spec = {
         "variables": list(reference.names),
-        "pre": render(eliminate(reference.pre)),
+        "pre": pre,
         "guard": guard,
         "branches": branches,
-        "post": render(eliminate(z3.Not(reference.bad))),
+        "post": render(projected if project_bad else eliminate(z3.Not(reference.bad))),
     }
     if any_exit:
         spec["exit"] = "True"

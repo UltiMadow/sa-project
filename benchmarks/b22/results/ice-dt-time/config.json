@@ -1,0 +1,17 @@
+{
+  "method": "ice-dt-time",
+  "timeout_ms": 10000,
+  "workers": 8,
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "manifest_sha256": "44bd71cb24ea81c35794d06eb5e50734b94cca25edf57af3c82fd41f10b6070c",
+  "csv_sha256": "022862d056417261d67b387667317540082c5e9c44d199994b8c17bf61842fbc",
+  "algorithm": "ICE-DT-penalty",
+  "max_rounds": null,
+  "teacher_bounds": [
+    2,
+    5,
+    10,
+    null
+  ]
+}

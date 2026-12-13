@@ -1,0 +1,31 @@
+{
+  "workers": 8,
+  "timeout_ms": 10000,
+  "manifest_sha256": "44bd71cb24ea81c35794d06eb5e50734b94cca25edf57af3c82fd41f10b6070c",
+  "results_sha256": {
+    "existing": "d4a7a2b766618c6fa9843872117fbba1fdf8e47adc9b803b52418d7129834bb8",
+    "golem": "c4da9345917a41b8cec956eae7c489efd2080f7e10b1923ad0c8e907643f886d",
+    "ice-dt": "f28a882df325e5309998a86fd457552ee7d3397166ccd1100abd5212cfae4256",
+    "ice-dt-time": "022862d056417261d67b387667317540082c5e9c44d199994b8c17bf61842fbc"
+  },
+  "inputs": 515,
+  "runs": 5665,
+  "proof_queries": 9891,
+  "extra_runs": 515,
+  "extra_proofs": 204,
+  "extra_proof_queries": 612,
+  "equivalence_queries": 1756,
+  "certificates": {
+    "fixed": 169,
+    "updates": 244,
+    "guard": 272,
+    "guard-branch": 275,
+    "syntax": 383,
+    "disjunctive": 424,
+    "adaptive": 424,
+    "adaptive-linear": 461,
+    "golem": 458,
+    "ice-dt": 187
+  },
+  "proofs": 3297
+}

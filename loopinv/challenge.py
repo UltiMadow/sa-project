@@ -11,11 +11,15 @@ from .model import ExpressionParser, Loop, parse_loop
 from .suites import COEFFICIENTS, case_for, dump
 
 
-def verify_proof(loop: Loop, text: str) -> dict[str, str]:
-    """Re-parse a serialized proof without using the synthesis candidate classes."""
-    parser = ExpressionParser(loop.names)
-    expr = parser.parse(text, "invariant")
-    now, later = (parser.boolean(expr, state) for state in (loop.state, loop.next_state))
+def verify_proof(loop: Loop, text: str | z3.BoolRef) -> dict[str, str]:
+    """Recheck serialized ICE predicates or a parsed SMT-LIB loop invariant."""
+    if isinstance(text, str):
+        parser = ExpressionParser(loop.names)
+        expr = parser.parse(text, "invariant")
+        now, later = (parser.boolean(expr, state) for state in (loop.state, loop.next_state))
+    else:
+        now = text
+        later = z3.substitute(now, *zip(loop.state, loop.next_state))
     checks = {
         "initialization": z3.And(loop.precondition, z3.Not(now)),
         "preservation": z3.And(now, loop.guard, loop.transition, z3.Not(later)),
