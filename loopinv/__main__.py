@@ -7,6 +7,7 @@ from pathlib import Path
 import z3
 
 from .model import load_loop
+from .linear import DEFAULT_BOUND, DEFAULT_SLOTS
 from .synthesis import MODES, SEARCHES, synthesize
 
 
@@ -19,6 +20,10 @@ def main() -> None:
     parser.add_argument("--timeout-ms", type=int, default=10000)
     parser.add_argument("--max-disjunctions", type=int, default=3,
                         help="maximum symbolic clauses for adaptive ICE (default 3)")
+    parser.add_argument("--max-linear", type=int, default=DEFAULT_SLOTS,
+                        help="maximum number of fitted atoms for adaptive-linear")
+    parser.add_argument("--coefficient-bound", type=int, default=DEFAULT_BOUND,
+                        help="absolute bound on fitted coefficients and intercepts")
     parser.add_argument("--proof-dir", type=Path, help="export three SMT-LIB queries for a proof")
     args = parser.parse_args()
 
@@ -26,7 +31,8 @@ def main() -> None:
         loop = load_loop(args.loop)
         result = synthesize(loop, mode=args.mode, search=args.search,
                             max_rounds=args.max_rounds, timeout_ms=args.timeout_ms,
-                            max_disjunctions=args.max_disjunctions)
+                            max_disjunctions=args.max_disjunctions, max_linear=args.max_linear,
+                            coefficient_bound=args.coefficient_bound)
         proof_files = {}
         if args.proof_dir is not None and result.checks:
             args.proof_dir.mkdir(parents=True, exist_ok=True)
@@ -52,6 +58,7 @@ def main() -> None:
         "elapsed_ms": round(result.elapsed_ms, 2),
         "selection_ms": round(result.selection_ms, 2),
         **({"adaptive": result.adaptive} if result.adaptive is not None else {}),
+        **({"linear": result.linear} if result.linear is not None else {}),
         "proof_files": proof_files,
     }, ensure_ascii=False))
 

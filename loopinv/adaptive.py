@@ -97,24 +97,35 @@ class AdaptiveIceSearch(IceSearch):
                 return candidate
             if self.conflicting_examples():
                 raise SearchStopped("conflicting ICE examples")
-            if len(self.clauses) == self.available:
+            if not self.grow(budget):
                 return None
-            if len(self.clauses) >= self.limit:
-                raise SearchStopped("adaptive disjunction limit reached")
-            self.expand(budget)
+
+    def grow(self, budget: Budget) -> bool:
+        if len(self.clauses) == self.available:
+            return False
+        if len(self.clauses) >= self.limit:
+            raise SearchStopped("adaptive disjunction limit reached")
+        self.expand(budget)
+        return True
 
     def expand(self, budget: Budget) -> None:
         budget.remaining_ms()
         self.clauses.append(SymbolicClause(len(self.clauses), self.entry, self.exit_atoms))
-        # The old acceptance formulas mention fewer clauses and are already UNSAT.
+        self.rebuild(budget)
+
+    def rebuild(self, budget: Budget) -> None:
+        # The old acceptance formulas only describe the previous search space.
         # Re-encode all examples under the new language, without recording them twice.
         self.reset_optimizer()
-        for clause in self.clauses:
-            clause.constrain(self.optimizer)
+        self.constrain()
         for example in self.history:
             budget.remaining_ms()
             super().refine(example)
             self.replayed += 1
+
+    def constrain(self) -> None:
+        for clause in self.clauses:
+            clause.constrain(self.optimizer)
 
     def statistics(self) -> dict[str, int]:
         counts = Counter(example.phase for example in self.history)

@@ -1,0 +1,10 @@
+{
+  "variables": ["i", "n", "y"],
+  "pre": "n >= 0 and i == 0 and y == 0",
+  "guard": "i < n",
+  "branches": [
+    {"updates": {"i": "i + 1", "y": "y + 2"}},
+    {"updates": {"i": "i + 1", "y": "y + 3"}}
+  ],
+  "post": "y >= 2*n"
+}

@@ -35,11 +35,13 @@ build/venv/bin/python -m loopinv examples/sheared_counter.json \
 
 | 参数 | 可选值与含义 |
 | --- | --- |
-| `--mode` | `fixed` 使用固定模板。 `updates` 加入更新等式。 `guard` 加入按最大增量推导的守卫边界，也是默认模式。`guard-branch` 再结合分支条件求更紧的边界。`syntax` 继续加入程序中的原子比较，`disjunctive` 进一步加入受限的二元析取。`adaptive` 从 `syntax` 起步，按反例需要逐次学习二元析取。 |
-| `--search` | `ice` 用反例反馈选择候选，默认使用此方法。 `enumerate` 按子句数量枚举候选组合。`adaptive` 仅支持 `ice`。 |
+| `--mode` | `fixed` 使用固定模板。`updates` 加入更新等式。`guard` 加入按最大增量推导的守卫边界，也是默认模式。`guard-branch` 再结合分支条件求更紧的边界。`syntax` 加入程序中的原子比较，`disjunctive` 进一步加入受限的二元析取。`adaptive` 按反例需要逐次学习二元析取，`adaptive-linear` 还可合成新的线性谓词。 |
+| `--search` | 默认 `ice` 用反例反馈选择候选。`enumerate` 按子句数量枚举候选组合。两种自适应模式仅支持 `ice`。 |
 | `--max-rounds` | 候选组合的最大检查轮数，默认 `128`。 |
 | `--timeout-ms` | 合成时间预算，默认 `10000` 毫秒。 |
-| `--max-disjunctions` | `adaptive` 的析取子句上限，默认 `3`。设为 `0` 时只搜索 M1 的原子合取。 |
+| `--max-disjunctions` | 两种自适应模式的析取子句上限，默认 `3`。带分支条件的线性谓词也占用一个子句。设为 `0` 仍可合成无条件线性谓词。 |
+| `--max-linear` | `adaptive-linear` 同时拟合的新线性原子数上限，默认 `2`。设为 `0` 关闭线性扩展，行为与 `adaptive` 相同。 |
+| `--coefficient-bound` | 新原子所有整数系数与常数项的绝对值上限，默认 `32`。 |
 | `--proof-dir` | 证明成功时导出 `initialization.smt2`、`preservation.smt2` 和 `exit.smt2`。 |
 
 输出为一行 JSON。查看 `status` 和 `invariant` 获取结果。 `PROVED` 表示三个反例查询均为 `unsat`，从合法入口出发且最终退出的执行都满足断言。 `UNKNOWN` 表示当前搜索未找到证明，`reason` 给出停止原因。输出也包含候选数量、求解查询次数和耗时。上述样例在默认预算内应得到 `PROVED`。
@@ -60,6 +62,24 @@ build/venv/bin/python -m loopinv examples/sheared_counter.json \
 
 输出的 `adaptive` 字段包含扩展次数 `expansions`、当前析取选择变量数 `selectors`、累计重放数 `replayed_examples`，以及原始反例数 `positive`、`negative`、`implications`。重放不重复计入原始反例。静态候选计入 `candidate_counts`，`selection_ms` 统计 ICE 选择候选的耗时，包含扩展和重放。
 
+### 反例驱动的线性谓词合成（M3.3）
+
+用 [linear_counter.json](examples/linear_counter.json) 比较两种自适应模式，每轮 `i` 加 1，`y` 非确定地加 2 或 3。
+
+```bash
+build/venv/bin/python -m loopinv examples/linear_counter.json --mode adaptive
+build/venv/bin/python -m loopinv examples/linear_counter.json --mode adaptive-linear \
+  --max-linear 2 --coefficient-bound 32 --proof-dir build/proof/linear_counter
+```
+
+`adaptive` 用尽现有候选后返回 `UNKNOWN`。`adaptive-linear` 从反例中求出 `2*i - y <= 0`。退出时 `i >= n`，由此得到 `y >= 2*n`。
+
+线性扩展只在原搜索的选择查询为 `unsat` 且没有更多可用析取子句时启动，之前的样本、计时和轮数都保留。先检查零至两步的可达错误路径。若发现冲突样本，返回 `UNKNOWN`。随后将整数系数和常数项作为未知数，联合选择已有原子与新关系。对每个具体样本代入状态的数值，要求正例成立、负例不成立、蕴含例满足前件推出后件。全局证明仍只由具体不变量的三个验证条件决定。
+
+存在分支比较且数量在预算内时，先为各比较尝试带条件的等式。若样本约束不可满足，再逐个加入一般的线性等式或不等式，并按需重引入入口与后置原子的析取。所有扩展都重放反例。搜索受模板、系数、时间与轮数限制，`UNKNOWN` 不表示断言错误。
+
+JSON 输出的 `linear.learned` 只展示成功证明采用的新关系。`linear_slots` 表示最后一轮的拟合原子数，`prior_expansions` 表示原阶段扩展次数。`linear_ms` 和 `linear_queries` 覆盖从短路径检查开始的新增阶段，已计入总开销。`linear_rounds` 统计该阶段交给验证器的候选数。单次证明中的 `selection_ms` 与线性阶段时间有重叠。
+
 ## 等价换元与批量评测
 
 先运行 `bash evaluate.sh` 准备默认虚拟环境。用下面的命令把 `x` 换成 `z = x + y`：
@@ -77,7 +97,7 @@ build/venv/bin/python -m loopinv.shear examples/scaled_counter.json build/sheare
 build/venv/bin/python -m loopinv.benchmark
 ```
 
-脚本读取 [配对清单](benchmarks/pairs.json)，生成四种系数的改写并验证等价性，然后用相同的 ICE 预算比较 `fixed`、`updates`、`guard`、`guard-branch`、`syntax`、`disjunctive` 和 `adaptive`。每对程序共享改写前后的候选常数并集。可以用 `--manifest` 替换清单，清单里的输入路径相对于清单文件所在目录。可用 `--output-dir`、`--max-rounds` 和 `--timeout-ms` 调整输出位置和合成预算。
+脚本读取 [配对清单](benchmarks/pairs.json)，生成四种系数的改写并验证等价性，然后用相同的 ICE 预算比较八种模式。每对程序共享改写前后的候选常数并集。可以用 `--manifest` 替换清单，清单里的输入路径相对于清单文件所在目录。可用 `--output-dir`、`--max-rounds` 和 `--timeout-ms` 调整输出位置和合成预算。
 
 默认产物位于 `build/benchmark/`：
 
@@ -123,7 +143,7 @@ build/venv/bin/python -m loopinv build/code2inv/inputs/code2inv_3.json \
 
 ### M3 开发集对照
 
-在编号 3 上运行自适应搜索并导出证明，再复现七种 ICE 模式与 Spacer 的开发集对照：
+以下命令在编号 3 上运行自适应搜索并导出证明，然后对照八种 ICE 模式与 Spacer。
 
 ```bash
 build/venv/bin/python -m loopinv build/code2inv/inputs/code2inv_3.json \
@@ -133,7 +153,7 @@ build/venv/bin/python -m loopinv.spacer_benchmark --manifest build/code2inv/pair
   --max-disjunctions 3 --independent-constants
 ```
 
-脚本只评测清单内的程序。每个原版和四个经核验的改写各运行一次，12 个原版和 48 个改写共 480 次求解。每次求解预算为 10 秒，ICE 另有 128 轮上限。`--independent-constants` 让每次合成只使用当前输入的候选常数。省略该参数则沿用之前的设置，在同一原版及其改写之间共享常数并集。
+脚本只评测清单内的程序。12 个原版和 48 个改写每种方法各运行一次，当前共 540 次求解。加入 M3.3 前的归档有 480 次。每次求解预算为 10 秒，ICE 另有 128 轮上限。`--independent-constants` 让每次合成只使用当前输入的候选常数。省略该参数则在同一原版及其改写之间共享常数并集。
 
 Spacer 以 Horn 规则表示初始状态、守卫成立时的循环转移，以及断言失败的退出。错误退出不可达时返回 `PROVED`，可达时返回 `VIOLATED`，查询超时或未定时返回 `UNKNOWN`。计时包括 ICE 的生成、搜索和验证，或 Spacer 的规则构造和可达性查询。求解计时在输入准备和等价核验完成后开始。
 
@@ -149,7 +169,7 @@ Spacer 以 Horn 规则表示初始状态、守卫成立时的循环转移，以�
 | `make bench-core` | `-m loopinv.b1 core` | 原 12 个 Code2Inv 程序 |
 | `make bench-extended` | `-m loopinv.b1 extended-dev` | 29 个新增开发程序 |
 | `make bench-challenge` | `-m loopinv.b1 challenge` | 24 个带参考证明或错误轨迹的人工程序 |
-| `make bench-dev` | `-m loopinv.b1 dev` | 依次运行上述三组，七种 ICE 模式和 Spacer |
+| `make bench-dev` | `-m loopinv.b1 dev` | 依次运行上述三组，八种 ICE 模式和 Spacer |
 | `make bench-audit` | `-m loopinv.b1_audit` | 对开发集 CSV 重做换元与不变量核验，另测四子句上限 |
 | `make bench-scale REPEAT=5` | `-m loopinv.scale --repeat 5` | M2 和 M3.2 的 30 组固定反例与端到端实验 |
 | `make bench-final` | `-m loopinv.b1 final` | 仅在算法冻结后使用，运行 9 个 Extended-Test 和 33 个 Holdout |
@@ -171,6 +191,17 @@ build/venv/bin/python -m loopinv.challenge
 导入器支持独立出现的 `if (unknown())` 和 `while (unknown())`。前者在每次执行时允许两条路径，后者允许在任意循环头继续或退出，包括执行零轮。旧版 `loopinv.code2inv --count 12` 继续按原筛选条件复现 Core。B1 对没有合适守卫变量的循环优先选择首个变化变量，单变量程序只测原版。每个改写核验入口、继续条件、转移和后置条件，有显式退出条件时再核验该条件。
 
 [B1 评测结果与局限](benchmarks/b1/RESULTS.md) · [上游导入核验与分组](benchmarks/b1/selection.json) · [人工程序参考答案](benchmarks/b1/certificates.json)
+
+### M3.3 开发集复现
+
+```bash
+make bench-dev B1_OUT=build/m33-dev
+make bench-audit B1_OUT=build/m33-dev
+build/venv/bin/python -m loopinv.m33_report --results build/m33-dev
+build/venv/bin/python -m loopinv.b1_audit --results benchmarks/m33/results --output build/m33-recheck.json
+```
+
+前两条命令运行开发集并复核结果，第三条生成跨组对照表，最后一条直接复核归档。每组的 `summary.md` 按同一原版编号和换元系数配对，给出相对 M3.2 的新增证明、丢失证明、耗时差和查询差。[M3.3 对照报告](benchmarks/m33/RESULTS.md) · [自动生成的逐例对照](benchmarks/m33/results/comparison.md)
 
 ## 添加输入
 

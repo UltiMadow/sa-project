@@ -14,6 +14,7 @@ from statistics import median
 import z3
 
 from .benchmark import metrics, read_manifest, verified_variants
+from .linear import DEFAULT_BOUND, DEFAULT_SLOTS
 from .model import parse_loop
 from .spacer import check_safety
 from .synthesis import MODES, synthesize
@@ -44,6 +45,12 @@ class Run:
     positive: int | None = None
     negative: int | None = None
     implications: int | None = None
+    linear_slots: int | None = None
+    linear_rounds: int | None = None
+    linear_queries: int | None = None
+    linear_ms: float | None = None
+    prior_expansions: int | None = None
+    learned: str = ""
 
     @property
     def timed_out(self) -> bool:
@@ -70,6 +77,7 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
         f"Python {platform.python_version()}，Z3 {z3.get_version_string()}。"
         f"每种方法对每个输入的求解预算为 {timeout_ms} ms，ICE 模式另有 {max_rounds} 轮上限。",
         f"自适应模式最多使用 {max_disjunctions} 个符号析取子句。",
+        f"adaptive-linear 最多合成 {DEFAULT_SLOTS} 个新原子，系数与常数项绝对值上限 {DEFAULT_BOUND}。",
         f"每种方法评测 {len(cases)} 个原版和 {len(variants) // len(METHODS)} 个等价改写。"
         f"原版的预先参考标签为 {label_counts['valid']} 个安全、{label_counts['invalid']} 个错误、"
         f"{label_counts['unclassified']} 个未定。{constants_note}",
@@ -113,6 +121,22 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
                           f"{median(run.queries for run in after):g} | "
                           f"{median(run.selection_ms for run in after):.1f} |")
     adaptive = [run for run in runs if run.method == "adaptive"]
+    baseline = {(r.case, r.coefficient): r for r in adaptive}
+    linear = [run for run in runs if run.method == "adaptive-linear"]
+
+    def gained(run: Run) -> bool:
+        return run.status == "PROVED" and baseline[run.case, run.coefficient].status != "PROVED"
+
+    changes = []
+    for title, group in (("原版", [r for r in linear if r.coefficient is None]),
+                         ("改写", [r for r in linear if r.coefficient is not None])):
+        old = [baseline[r.case, r.coefficient] for r in group]
+        lost = sum(a.status == "PROVED" and b.status != "PROVED" for a, b in zip(old, group))
+        extra_ms = sum(r.elapsed_ms for r in group) - sum(r.elapsed_ms for r in old)
+        extra_queries = sum(r.queries for r in group) - sum(r.queries for r in old)
+        changes.append(f"| {title} | {sum(bool(r.linear_queries) for r in group)} | "
+                       f"{sum(map(gained, group))} | {lost} | {extra_ms / 1000:+.3f} | "
+                       f"{extra_queries:+d} | {sum(r.linear_ms for r in group) / 1000:.3f} |")
     levels = Counter(run.expansions for run in adaptive if run.expansions is not None)
     expansion_rows = []
     for level, count in sorted(levels.items()):
@@ -142,7 +166,15 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
         *search,
         "",
-        "## 自适应扩展分布（原版与改写合计）",
+        "## adaptive-linear 相对 adaptive 的逐输入变化",
+        "",
+        "线性阶段计时包含重新编码反例、求解系数和后续验证，已计入总时间。",
+        "",
+        "| 输入 | 进入线性阶段 | 新增证明 | 丢失证明 | 总耗时差 s | 总查询差 | 线性阶段 s |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        *changes,
+        "",
+        "## adaptive 扩展分布（原版与改写合计）",
         "",
         "| 扩展次数 | 输入数 | 证明数 | 累计重放反例数 | 析取选择变量数中位数 |",
         "| ---: | ---: | ---: | ---: | ---: |",
@@ -198,7 +230,7 @@ def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int
                     candidates=data["candidates"], syntax_added=result.candidate_counts.get("syntax", 0),
                     disjunctions_added=result.candidate_counts.get("disjunctive", 0),
                     rounds=result.rounds, queries=data["queries"], invariant=data["invariant"],
-                    selection_ms=data["selection_ms"], **(result.adaptive or {}),
+                    selection_ms=data["selection_ms"], **(result.adaptive or {}), **(result.linear or {}),
                 ))
             spacer = check_safety(loop, timeout_ms)
             comparison.append(Run(name, expected, k, "spacer", spacer.status, spacer.reason,

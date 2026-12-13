@@ -18,7 +18,7 @@ fi
 "$venv_python" -m unittest discover -s tests -v
 
 for example in scaled_counter sheared_counter; do
-    for mode in fixed updates guard guard-branch syntax disjunctive adaptive; do
+    for mode in fixed updates guard guard-branch syntax disjunctive adaptive adaptive-linear; do
         printf '\n%s / %s\n' "$example" "$mode"
         "$venv_python" -m loopinv "examples/$example.json" --mode "$mode"
     done
@@ -26,6 +26,11 @@ done
 
 printf '\nwrong_assertion / guard\n'
 "$venv_python" -m loopinv examples/wrong_assertion.json
+
+for mode in adaptive adaptive-linear; do
+    printf '\nlinear_counter / %s\n' "$mode"
+    "$venv_python" -m loopinv examples/linear_counter.json --mode "$mode"
+done
 
 printf '\nscaled_counter / updates / direct enumeration\n'
 "$venv_python" -m loopinv examples/scaled_counter.json --mode updates --search enumerate

@@ -3,9 +3,7 @@
 from __future__ import annotations
 
 import ast
-import math
 from dataclasses import dataclass
-from fractions import Fraction
 from itertools import combinations
 from time import monotonic
 from typing import Iterable, Iterator
@@ -14,12 +12,13 @@ import z3
 
 from .adaptive import AdaptiveIceSearch
 from .ice import Budget, Candidate, Counterexample, Disjunction, IceSearch, Predicate, SearchStopped, dot
+from .linear import DEFAULT_BOUND, DEFAULT_SLOTS, LinearIceSearch, nullspace
 from .model import ExpressionParser, Linear, Loop
 
 
 # Both disjunction strategies start from the same syntax-based pool.
 ATOM_MODES = ("fixed", "updates", "guard", "guard-branch", "syntax")
-MODES = (*ATOM_MODES, "disjunctive", "adaptive")
+MODES = (*ATOM_MODES, "disjunctive", "adaptive", "adaptive-linear")
 SEARCHES = ("ice", "enumerate")
 
 
@@ -40,39 +39,6 @@ def fixed_predicates(loop: Loop, budget: Budget) -> list[Predicate]:
         budget.remaining_ms()
         predicates.extend(Predicate(direction, bound) for bound in loop.constants)
     return predicates
-
-
-def nullspace(rows: list[tuple[int, ...]], width: int) -> list[tuple[int, ...]]:
-    """Integer-scaled basis for the rational nullspace of the supplied rows."""
-    matrix = [[Fraction(value) for value in row] for row in rows if any(row)]
-    pivots = []
-    for column in range(width):
-        rank = len(pivots)
-        pivot = next((index for index in range(rank, len(matrix)) if matrix[index][column]), None)
-        if pivot is None:
-            continue
-        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]
-        leading = matrix[rank][column]
-        matrix[rank] = [value / leading for value in matrix[rank]]
-        for index, row in enumerate(matrix):
-            if index != rank and row[column]:
-                matrix[index] = [a - row[column] * b for a, b in zip(row, matrix[rank])]
-        pivots.append(column)
-
-    basis = []
-    for free in range(width):
-        if free in pivots:
-            continue
-        vector = [Fraction(0)] * width
-        vector[free] = Fraction(1)
-        for index, pivot in enumerate(pivots):
-            vector[pivot] = -matrix[index][free]
-        multiplier = math.lcm(*(value.denominator for value in vector))
-        integral = tuple(int(multiplier * value) for value in vector)
-        if next(value for value in integral if value) < 0:
-            integral = tuple(-value for value in integral)
-        basis.append(integral)
-    return basis
 
 
 def update_equalities(loop: Loop, budget: Budget) -> list[Predicate]:
@@ -221,18 +187,22 @@ class Result:
     elapsed_ms: float
     selection_ms: float = 0.0
     adaptive: dict[str, int] | None = None
+    linear: dict | None = None
 
 
 def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                max_rounds: int = 128, timeout_ms: int = 10000,
-               max_disjunctions: int = 3) -> Result:
+               max_disjunctions: int = 3, max_linear: int = DEFAULT_SLOTS,
+               coefficient_bound: int = DEFAULT_BOUND) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
         raise ValueError("max_rounds and timeout_ms must be positive")
 
-    if mode == "adaptive" and search != "ice":
-        raise ValueError("adaptive mode requires --search ice")
+    if mode in ("adaptive", "adaptive-linear") and search != "ice":
+        raise ValueError(f"{mode} mode requires --search ice")
+    if max_linear < 0 or coefficient_bound < 1:
+        raise ValueError("max_linear must be nonnegative and coefficient_bound must be positive")
     if max_disjunctions < 0:
         raise ValueError("max_disjunctions must be nonnegative")
 
@@ -244,10 +214,15 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
 
     def result(reason: str, invariant: tuple[Candidate, ...] | None = None,
                checks: dict[str, z3.BoolRef] | None = None) -> Result:
+        linear = None
+        if isinstance(ice, LinearIceSearch):
+            linear = ice.linear_statistics(budget)
+            linear["learned"] = (" and ".join(c.display(loop.names) for c in ice.fitted)
+                                 if invariant is not None else "")
         return Result("PROVED" if invariant is not None else "UNKNOWN", reason,
                       invariant, {} if checks is None else checks, counts, rounds,
                       budget.queries, (monotonic() - budget.started) * 1000, selection_ms,
-                      ice.statistics() if isinstance(ice, AdaptiveIceSearch) else None)
+                      ice.statistics() if isinstance(ice, AdaptiveIceSearch) else None, linear)
 
     pool: dict[Candidate, None] = {}
 
@@ -277,7 +252,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                 add_candidates("disjunctive", restricted_disjunctions(entry, exit_atoms, budget))
 
         items = list(pool)
-        if mode == "adaptive":
+        if mode == "adaptive-linear":
+            ice = LinearIceSearch(items, entry, exit_atoms, max_disjunctions, loop,
+                                  max_linear, coefficient_bound)
+        elif mode == "adaptive":
             ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions)
         elif search == "ice":
             ice = IceSearch(items)

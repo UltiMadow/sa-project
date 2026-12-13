@@ -31,6 +31,9 @@ def load_rows(path: Path) -> dict:
 
 def audit(directory: Path, split: str) -> dict:
     rows = load_rows(directory / split / "results.csv")
+    # The pre-M3.3 archive has the original eight methods and no linear columns.
+    methods = METHODS if "linear_slots" in next(iter(rows.values())) else tuple(
+        m for m in METHODS if m != "adaptive-linear")
     coefficients, cases = read_manifest(ROOT / f"{split}.json")
     counts = Counter()
     levels = {}
@@ -50,12 +53,12 @@ def audit(directory: Path, split: str) -> dict:
         statuses = set()
         for coefficient, loop in inputs.items():
             counts["inputs"] += 1
-            for method in METHODS:
+            for method in methods:
                 identifier = name, coefficient, method
                 row = rows.pop(identifier)
                 counts["runs"] += 1
                 statuses.add(row["status"])
-                if previous and row["status"] != previous[identifier]["status"]:
+                if identifier in previous and row["status"] != previous[identifier]["status"]:
                     changed.append(identifier)
                 if row["status"] == "PROVED" and method != "spacer":
                     counts["proof_queries"] += len(verify_proof(loop, row["invariant"]))

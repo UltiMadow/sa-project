@@ -44,6 +44,8 @@ def metrics(result: Result, loop: Loop) -> dict:
         "expansions": (result.adaptive or {}).get("expansions"),
         "selectors": (result.adaptive or {}).get("selectors"),
         "replayed_examples": (result.adaptive or {}).get("replayed_examples"),
+        **{key: (result.linear or {}).get(key) for key in
+           ("linear_slots", "linear_rounds", "linear_queries", "linear_ms", "prior_expansions", "learned")},
     }
 
 
