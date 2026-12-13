@@ -2,19 +2,21 @@
 
 from __future__ import annotations
 
+import ast
 import math
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 from time import monotonic
-from typing import Sequence
+from typing import Iterable, Iterator, Sequence
 
 import z3
 
-from .model import Linear, Loop
+from .model import ExpressionParser, Linear, Loop
 
 
-MODES = ("fixed", "updates", "guard", "guard-branch")
+# Each mode extends the previous one with a new source of candidates.
+MODES = ("fixed", "updates", "guard", "guard-branch", "syntax", "disjunctive")
 SEARCHES = ("ice", "enumerate")
 
 
@@ -22,23 +24,45 @@ def dot(left: tuple[int, ...], right: tuple[int, ...]) -> int:
     return sum(a * b for a, b in zip(left, right))
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, order=True)
 class Predicate:
     coefficients: tuple[int, ...]
     bound: int
     equality: bool = False
+    negated: bool = False
 
     def encode(self, state: Sequence[z3.ArithRef]) -> z3.BoolRef:
         term = Linear(self.coefficients).encode(state)
-        return term == self.bound if self.equality else term <= self.bound
+        comparison = term == self.bound if self.equality else term <= self.bound
+        return z3.Not(comparison) if self.negated else comparison
 
     def holds(self, state: tuple[int, ...]) -> bool:
         value = dot(self.coefficients, state)
-        return value == self.bound if self.equality else value <= self.bound
+        comparison = value == self.bound if self.equality else value <= self.bound
+        return not comparison if self.negated else comparison
 
     def display(self, names: tuple[str, ...]) -> str:
         operator = "==" if self.equality else "<="
-        return f"{Linear(self.coefficients).display(names)} {operator} {self.bound}"
+        comparison = f"{Linear(self.coefficients).display(names)} {operator} {self.bound}"
+        return f"not ({comparison})" if self.negated else comparison
+
+
+@dataclass(frozen=True)
+class Disjunction:
+    left: Predicate
+    right: Predicate
+
+    def encode(self, state: Sequence[z3.ArithRef]) -> z3.BoolRef:
+        return z3.Or(self.left.encode(state), self.right.encode(state))
+
+    def holds(self, state: tuple[int, ...]) -> bool:
+        return self.left.holds(state) or self.right.holds(state)
+
+    def display(self, names: tuple[str, ...]) -> str:
+        return f"({self.left.display(names)} or {self.right.display(names)})"
+
+
+Candidate = Predicate | Disjunction
 
 
 class SearchStopped(Exception):
@@ -202,6 +226,36 @@ def branch_guard_predicates(loop: Loop, budget: Budget) -> list[Predicate]:
     return candidates
 
 
+def syntax_atoms(parser: ExpressionParser, expressions: Iterable[ast.expr],
+                 budget: Budget) -> tuple[Predicate, ...]:
+    """Mine syntax as hypotheses. Only the three verification queries establish validity."""
+    atoms = {}
+    for expression in expressions:
+        for difference, operator in parser.comparisons(expression):
+            budget.remaining_ms()
+            if not any(difference.coefficients):
+                continue
+            atom = Predicate(difference.coefficients, -difference.constant,
+                             equality=operator != "<=", negated=operator == "!=")
+            atoms[atom] = None
+            if operator == "==":
+                # Each half may remain inductive even when the equality is lost.
+                atoms[Predicate(atom.coefficients, atom.bound)] = None
+                opposite = tuple(-coefficient for coefficient in atom.coefficients)
+                atoms[Predicate(opposite, -atom.bound)] = None
+    return tuple(atoms)
+
+
+def restricted_disjunctions(entry: tuple[Predicate, ...], exit_atoms: tuple[Predicate, ...],
+                            budget: Budget) -> Iterator[Disjunction]:
+    for left in entry:
+        for right in exit_atoms:
+            budget.remaining_ms()
+            if left != right:
+                # Canonical order lets the candidate pool deduplicate p OR q and q OR p.
+                yield Disjunction(*sorted((left, right)))
+
+
 @dataclass(frozen=True)
 class Counterexample:
     phase: str
@@ -209,7 +263,7 @@ class Counterexample:
     next_state: tuple[int, ...] | None = None
 
 
-def obligations(loop: Loop, candidate: tuple[Predicate, ...]) -> dict[str, z3.BoolRef]:
+def obligations(loop: Loop, candidate: tuple[Candidate, ...]) -> dict[str, z3.BoolRef]:
     now = z3.And(*(item.encode(loop.state) for item in candidate))
     later = z3.And(*(item.encode(loop.next_state) for item in candidate))
     return {
@@ -232,13 +286,13 @@ def verify(loop: Loop, checks: dict[str, z3.BoolRef], budget: Budget) -> Counter
 
 
 class IceSearch:
-    def __init__(self, pool: list[Predicate]) -> None:
+    def __init__(self, pool: list[Candidate]) -> None:
         self.pool = pool
         self.choices = [z3.Bool(f"select_{index}") for index in range(len(pool))]
         self.optimizer = z3.Optimize()
         self.optimizer.minimize(z3.Sum([z3.If(choice, 1, 0) for choice in self.choices]))
 
-    def select(self, budget: Budget) -> tuple[Predicate, ...] | None:
+    def select(self, budget: Budget) -> tuple[Candidate, ...] | None:
         if budget.check(self.optimizer, "selection") == z3.unsat:
             return None
         model = self.optimizer.model()
@@ -263,7 +317,7 @@ class IceSearch:
 class Result:
     status: str
     reason: str
-    invariant: tuple[Predicate, ...] | None
+    invariant: tuple[Candidate, ...] | None
     checks: dict[str, z3.BoolRef]
     candidate_counts: dict[str, int]
     rounds: int
@@ -282,27 +336,37 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     counts = {"fixed": 0, "updates": 0, "guard": 0}
     rounds = 0
 
-    def result(reason: str, invariant: tuple[Predicate, ...] | None = None,
+    def result(reason: str, invariant: tuple[Candidate, ...] | None = None,
                checks: dict[str, z3.BoolRef] | None = None) -> Result:
         return Result("PROVED" if invariant is not None else "UNKNOWN", reason,
                       invariant, {} if checks is None else checks, counts, rounds,
                       budget.queries, (monotonic() - budget.started) * 1000)
 
+    pool: dict[Candidate, None] = {}
+
+    def add_candidates(stage: str, candidates: Iterable[Candidate]) -> None:
+        previous = len(pool)
+        for candidate in candidates:
+            pool[candidate] = None
+        counts[stage] = len(pool) - previous
+
     try:
-        fixed = fixed_predicates(loop, budget)
-        count_before = counts["fixed"] = len(fixed)
-        pool = dict.fromkeys(fixed)
-        if mode in ("updates", "guard", "guard-branch"):
-            pool.update(dict.fromkeys(update_equalities(loop, budget)))
-            counts["updates"] = len(pool) - count_before
-        if mode in ("guard", "guard-branch"):
-            count_before = len(pool)
-            pool.update(dict.fromkeys(guard_predicates(loop, budget)))
-            counts["guard"] = len(pool) - count_before
-        if mode == "guard-branch":
-            count_before = len(pool)
-            pool.update(dict.fromkeys(branch_guard_predicates(loop, budget)))
-            counts["guard-branch"] = len(pool) - count_before
+        active = MODES[:MODES.index(mode) + 1]
+        add_candidates("fixed", fixed_predicates(loop, budget))
+        if "updates" in active:
+            add_candidates("updates", update_equalities(loop, budget))
+        if "guard" in active:
+            add_candidates("guard", guard_predicates(loop, budget))
+        if "guard-branch" in active:
+            add_candidates("guard-branch", branch_guard_predicates(loop, budget))
+        if "syntax" in active and loop.syntax is not None:
+            parser = ExpressionParser(loop.names)
+            entry = syntax_atoms(parser, (loop.syntax.entry,), budget)
+            exit_atoms = syntax_atoms(parser, (loop.syntax.exit,), budget)
+            conditions = syntax_atoms(parser, loop.syntax.conditions, budget)
+            add_candidates("syntax", entry + exit_atoms + conditions)
+            if "disjunctive" in active:
+                add_candidates("disjunctive", restricted_disjunctions(entry, exit_atoms, budget))
 
         items = list(pool)
         ice = IceSearch(items) if search == "ice" else None

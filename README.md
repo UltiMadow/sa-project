@@ -6,7 +6,7 @@
 
 - Linux 或 WSL，使用 Bash 运行评测脚本。
 - Python 3.10 或更高版本，带 `venv` 和 `pip`。Ubuntu 或 Debian 缺少虚拟环境模块时，可运行 `sudo apt install python3-venv`。
-- [requirements.txt](requirements.txt) 将 Z3 的 Python 依赖锁定在 `z3-solver==4.15.4.0`。首次运行需要能访问 PyPI 或 pip 配置的镜像。
+- [requirements.txt](requirements.txt) 锁定 `z3-solver==4.15.4.0` 和用于 Code2Inv 导入的 `pycparser==2.23`。首次运行需要能访问 PyPI 或 pip 配置的镜像。
 
 ## 一键评测
 
@@ -35,7 +35,7 @@ build/venv/bin/python -m loopinv examples/sheared_counter.json \
 
 | 参数 | 可选值与含义 |
 | --- | --- |
-| `--mode` | `fixed` 使用固定模板。 `updates` 加入更新等式。 `guard` 加入按最大增量推导的守卫边界，也是默认模式。`guard-branch` 再结合分支条件求更紧的边界。 |
+| `--mode` | `fixed` 使用固定模板。 `updates` 加入更新等式。 `guard` 加入按最大增量推导的守卫边界，也是默认模式。`guard-branch` 再结合分支条件求更紧的边界。`syntax` 继续加入程序中的原子比较，`disjunctive` 进一步加入受限的二元析取。 |
 | `--search` | `ice` 用反例反馈选择候选，默认使用此方法。 `enumerate` 按子句数量枚举候选组合。 |
 | `--max-rounds` | 候选组合的最大检查轮数，默认 `128`。 |
 | `--timeout-ms` | 合成时间预算，默认 `10000` 毫秒。 |
@@ -44,6 +44,12 @@ build/venv/bin/python -m loopinv examples/sheared_counter.json \
 输出为一行 JSON。查看 `status` 和 `invariant` 获取结果。 `PROVED` 表示三个反例查询均为 `unsat`，从合法入口出发且最终退出的执行都满足断言。 `UNKNOWN` 表示当前搜索未找到证明，`reason` 给出停止原因。输出也包含候选数量、求解查询次数和耗时。上述样例在默认预算内应得到 `PROVED`。
 
 `guard-branch` 对守卫中的线性表达式求上界，取值范围包括入口状态及满足守卫的一步后继状态。一步转移包含分支条件和更新关系。每个不同的守卫方向最多增加一次 Z3 优化查询。细化阶段最多使用当时剩余预算的五分之一，同时上限为 1 秒。求界超时或上界无穷时，工具继续用已有候选搜索。
+
+### 原子谓词与受限析取
+
+`syntax`（M1）递归提取入口、循环守卫、各分支的 `when` 和退出断言中的整数线性比较。它会处理嵌套否定、链式比较及严格不等式，把等式和它的两个单侧界都作为候选。只有运行在当前输入上的验证查询能决定哪些候选可用于最终证明。
+
+`disjunctive`（M2）在 M1 上增加形如 `(p or q)` 的子句。每个子句从入口和退出断言各取一个原子，跳过相同两项并合并顺序相反的重复子句。ICE 将单个原子和二元析取都作为可选项，最终不变量是选中各项的合取。`candidate_counts` 按生成阶段统计去重后新增的候选。
 
 ## 等价换元与批量评测
 
@@ -56,13 +62,13 @@ build/venv/bin/python -m loopinv.shear examples/scaled_counter.json build/sheare
 
 `--coefficient` 指定非零整数 `k`，换元为 `z = x + k*y`，逆变换为 `x = z - k*y`。生成器重写入口、守卫、分支条件、同时赋值和退出断言。Z3 分别检查换元前后的入口、守卫、转移和退出断言是否存在差异。四项查询均为 `unsat` 时，命令才写出变体并打印核验结果。
 
-运行四个模式的批量对照：
+运行六个 ICE 模式的批量对照：
 
 ```bash
 build/venv/bin/python -m loopinv.benchmark
 ```
 
-脚本读取 [配对清单](benchmarks/pairs.json)，生成四种系数的改写并验证等价性，然后用相同的 ICE 预算比较 `fixed`、`updates`、`guard` 和 `guard-branch`。每对程序共享改写前后的候选常数并集。可以用 `--manifest` 替换清单，清单里的输入路径相对于清单文件所在目录。可用 `--output-dir`、`--max-rounds` 和 `--timeout-ms` 调整输出位置和合成预算。
+脚本读取 [配对清单](benchmarks/pairs.json)，生成四种系数的改写并验证等价性，然后用相同的 ICE 预算比较 `fixed`、`updates`、`guard`、`guard-branch`、`syntax` 和 `disjunctive`。每对程序共享改写前后的候选常数并集。可以用 `--manifest` 替换清单，清单里的输入路径相对于清单文件所在目录。可用 `--output-dir`、`--max-rounds` 和 `--timeout-ms` 调整输出位置和合成预算。
 
 默认产物位于 `build/benchmark/`：
 
@@ -73,7 +79,51 @@ build/venv/bin/python -m loopinv.benchmark
 | `results.csv` | 每个程序对、每种模式的原版和改写版结果、查询数及耗时 |
 | `summary.md` | 配对和分样例汇总表 |
 
-四模式的证明结果和求解开销已记入评测报告。[评测结果](benchmarks/RESULTS.md)
+历史报告记录了最初四种模式的证明结果和求解开销。[评测结果](benchmarks/RESULTS.md)
+
+## Code2Inv 公开基准
+
+先运行 `bash evaluate.sh` 准备虚拟环境。公开实验固定使用 Code2Inv 提交 `336a7063ae0d6313a6993dfb897766d01d5ba41a` 的线性 C 用例及其验证条件。[Code2Inv 数据目录](https://github.com/PL-ML/code2inv/tree/336a7063ae0d6313a6993dfb897766d01d5ba41a/benchmarks/C_instances)
+
+```bash
+git clone --filter=blob:none --no-checkout https://github.com/PL-ML/code2inv.git build/code2inv-upstream
+git -C build/code2inv-upstream sparse-checkout set benchmarks/C_instances/c benchmarks/C_instances/c_smt2
+git -C build/code2inv-upstream checkout --detach 336a7063ae0d6313a6993dfb897766d01d5ba41a
+build/venv/bin/python -m loopinv.code2inv --source build/code2inv-upstream --count 12
+build/venv/bin/python -m loopinv.benchmark --manifest build/code2inv/pairs.json \
+  --output-dir build/code2inv/benchmark
+```
+
+导入器使用锁定的 `pycparser` 读取 C 循环体和分支条件，用官方 SMT-LIB 验证条件恢复入口和错误退出。Z3 检查入口、一轮非自环转移和错误退出的等价性。编译器产生的恒等转移可以从比较中去掉，因为它对不变量归纳保持没有约束。证明语义沿用官方验证条件中的数学整数。
+
+抽样按数字编号升序，在单路径和多路径两类中各取一半。选样依据是当前 JSON 语法、适合换元的守卫变量和导入核验结果。独立的 Spacer 判定在选样之后运行，用于标注断言的参考状态。随后生成四个换元系数的改写、逐个验证等价，并用相同预算运行各个 ICE 模式。
+
+选样记录和生成的模型位于 `build/code2inv/`，逐例实验数据位于 `build/code2inv/benchmark/`。本轮的选样、核验和实验数据已归档。[Code2Inv 实验报告](benchmarks/code2inv/RESULTS.md)
+
+### M1、M2 与 Spacer 对照
+
+准备好上面的 12 个开发集输入后，可以单独运行一个改写和一个需要析取的原版：
+
+```bash
+build/venv/bin/python -m loopinv.shear build/code2inv/inputs/code2inv_1.json build/m1.json \
+  --target y --source x --coefficient 3 --new-name shear
+build/venv/bin/python -m loopinv build/m1.json --mode syntax
+build/venv/bin/python -m loopinv build/code2inv/inputs/code2inv_3.json \
+  --mode disjunctive --proof-dir build/proof/m2-code2inv-3
+```
+
+用以下命令复现六种 ICE 模式和 Spacer 的对照：
+
+```bash
+build/venv/bin/python -m loopinv.spacer_benchmark --manifest build/code2inv/pairs.json \
+  --output-dir build/code2inv/m1-m2 --timeout-ms 10000 --max-rounds 128 --independent-constants
+```
+
+脚本只评测清单内的程序。每个原版和四个经核验的改写各运行一次，12 个原版和 48 个改写共 420 次求解。每次求解预算为 10 秒，ICE 另有 128 轮上限。`--independent-constants` 让每次合成只使用当前输入的候选常数。省略该参数则沿用之前的设置，在同一原版及其改写之间共享常数并集。
+
+Spacer 以 Horn 规则表示初始状态、守卫成立时的循环转移，以及断言失败的退出。错误退出不可达时返回 `PROVED`，可达时返回 `VIOLATED`，查询超时或未定时返回 `UNKNOWN`。计时包括 ICE 的生成、搜索和验证，或 Spacer 的规则构造和可达性查询。求解计时在输入准备和等价核验完成后开始。
+
+输出目录包含 `summary.md`、逐次求解的 `results.csv`、换元核验记录 `equivalence.json` 和改写文件 `variants/`。CSV 中的 `coefficient` 留空表示原版，ICE 行还记录不变量、候选数量、轮数和查询数。[M1/M2 评测报告](benchmarks/code2inv/M1_M2_RESULTS.md) · [运行明细](benchmarks/code2inv/m1_m2_results.csv) · [先前五方法报告](benchmarks/code2inv/SPACER_RESULTS.md)
 
 ## 添加输入
 

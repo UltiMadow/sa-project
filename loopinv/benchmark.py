@@ -10,11 +10,12 @@ from collections import Counter
 from dataclasses import dataclass, replace
 from pathlib import Path
 from statistics import median
+from typing import Iterator
 
 import z3
 
 from .model import Loop, read_spec
-from .shear import Shear, generate_verified
+from .shear import Shear, VerifiedVariant, generate_verified
 from .synthesis import MODES, Result, synthesize
 
 
@@ -43,7 +44,7 @@ def metrics(result: Result, loop: Loop) -> dict:
 
 
 def summarize(results: list[PairResult], max_rounds: int, timeout_ms: int) -> str:
-    valid = [pair for pair in results if pair.expected == "valid"]
+    evaluated = [pair for pair in results if pair.expected != "invalid"]
     counts = Counter(pair.expected for pair in results if pair.mode == MODES[0])
     lines = [
         "# 等价换元对照评测",
@@ -51,22 +52,26 @@ def summarize(results: list[PairResult], max_rounds: int, timeout_ms: int) -> st
         f"环境为 Python {platform.python_version()} 和 Z3 {z3.get_full_version()}。"
         f"各模式使用 ICE，每次合成最多 {max_rounds} 轮、{timeout_ms} 毫秒。",
         f"共核验 {sum(counts.values())} 对程序，其中 {counts['valid']} 对为已知正确断言，"
-        f"{counts['invalid']} 对为错误断言对照。每对的四项等价性反例查询均为 `unsat`。",
+        f"{counts['invalid']} 对为错误断言对照，{counts['unclassified']} 对参考判定未定。"
+        "每对的四项等价性反例查询均为 `unsat`。",
         "每对原版和改写版共享两版候选常数的并集。原版计数按程序对统计。",
         "",
-        "## 正确断言的配对结果",
+        "## 配对结果",
         "",
-        "| 模式 | 两版均证明 | 仅原版证明 | 仅改写版证明 | 两版均 UNKNOWN | 改写版总查询数中位数 |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "| 模式 | 两版均证明 | 仅原版证明 | 仅改写版证明 | 两版均 UNKNOWN | 改写版证明率 | 改写版查询数中位数 | 改写版耗时中位数（ms） |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for mode in MODES:
-        pairs = [pair for pair in valid if pair.mode == mode]
+        pairs = [pair for pair in evaluated if pair.mode == mode]
         outcomes = Counter((pair.original.status, pair.variant.status) for pair in pairs)
         query_counts = [sum(pair.variant.queries.values()) for pair in pairs]
         median_queries = f"{median(query_counts):g}" if query_counts else "—"
+        elapsed = f"{median(pair.variant.elapsed_ms for pair in pairs):.1f}" if pairs else "—"
+        proved = outcomes["PROVED", "PROVED"] + outcomes["UNKNOWN", "PROVED"]
+        rate = f"{proved}/{len(pairs)} ({proved / len(pairs):.1%})" if pairs else "—"
         lines.append(f"| `{mode}` | {outcomes['PROVED', 'PROVED']} | "
                      f"{outcomes['PROVED', 'UNKNOWN']} | {outcomes['UNKNOWN', 'PROVED']} | "
-                     f"{outcomes['UNKNOWN', 'UNKNOWN']} | {median_queries} |")
+                     f"{outcomes['UNKNOWN', 'UNKNOWN']} | {rate} | {median_queries} | {elapsed} |")
 
     lines.extend((
         "",
@@ -79,7 +84,7 @@ def summarize(results: list[PairResult], max_rounds: int, timeout_ms: int) -> st
     ))
     for name in dict.fromkeys(pair.case for pair in results):
         case = [pair for pair in results if pair.case == name]
-        expected = "正确" if case[0].expected == "valid" else "错误对照"
+        expected = {"valid": "正确", "invalid": "错误对照", "unclassified": "未定"}[case[0].expected]
         counts_by_mode = []
         for mode in MODES:
             pairs = [pair for pair in case if pair.mode == mode]
@@ -89,22 +94,22 @@ def summarize(results: list[PairResult], max_rounds: int, timeout_ms: int) -> st
         lines.append(f"| `{name}` | {expected} | {len(case) // len(MODES)} | "
                      + " | ".join(counts_by_mode) + " |")
 
-    guard_by_pair = {(pair.case, pair.coefficient): pair.variant for pair in valid
+    guard_by_pair = {(pair.case, pair.coefficient): pair.variant for pair in evaluated
                      if pair.mode == "guard"}
-    branch_by_pair = {(pair.case, pair.coefficient): pair.variant for pair in valid
+    branch_by_pair = {(pair.case, pair.coefficient): pair.variant for pair in evaluated
                       if pair.mode == "guard-branch"}
     if guard_by_pair:
         lines.extend((
             "",
             "## 分支边界的配对开销",
             "",
-            "只统计正确断言的改写版。查询增量为 `guard-branch` 减去同一改写的 `guard`，"
+            "统计排除错误断言对照后的改写版。查询增量为 `guard-branch` 减去同一改写的 `guard`，"
             "然后按样例取中位数。",
             "",
             "| 样例 | `guard` 证明数 | `guard-branch` 证明数 | 生成查询增量 | 总查询增量 |",
             "| --- | ---: | ---: | ---: | ---: |",
         ))
-        for name in dict.fromkeys(pair.case for pair in valid):
+        for name in dict.fromkeys(pair.case for pair in evaluated):
             comparisons = [(before, branch_by_pair[key]) for key, before in guard_by_pair.items()
                            if key[0] == name]
             proven_before = sum(before.status == "PROVED" for before, _ in comparisons)
@@ -124,7 +129,7 @@ def summarize(results: list[PairResult], max_rounds: int, timeout_ms: int) -> st
     return "\n".join(lines) + "\n"
 
 
-def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int) -> None:
+def read_manifest(manifest: Path) -> tuple[list[int], list[dict]]:
     configuration = read_spec(manifest)
     coefficients = configuration.get("coefficients")
     cases = configuration.get("cases")
@@ -135,38 +140,50 @@ def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int
     if (not isinstance(cases, list) or not cases
             or any(not isinstance(case, dict) for case in cases)):
         raise ValueError("Manifest requires a nonempty list of case objects")
-    if max_rounds <= 0 or timeout_ms <= 0:
-        raise ValueError("max_rounds and timeout_ms must be positive")
-
-    variants = output / "variants"
-    variants.mkdir(parents=True, exist_ok=True)
     names = set()
-    pair_results = []
-    equivalence = []
-    rows = []
     for case in cases:
         name, expected = case["name"], case["expected"]
         if (not isinstance(name, str) or not name.isascii() or not name.isidentifier()
                 or name in names):
             raise ValueError("Case names must be distinct ASCII identifiers")
-        if expected not in ("valid", "invalid"):
-            raise ValueError(f"{name}: expected must be valid or invalid")
+        if expected not in ("valid", "invalid", "unclassified"):
+            raise ValueError(f"{name}: expected must be valid, invalid, or unclassified")
         names.add(name)
-        source = manifest.parent / case["input"]
-        spec = read_spec(source)
-        for k in coefficients:
-            shear = Shear(case["target"], case["source"], k, case["new_name"])
-            checked = generate_verified(spec, shear, timeout_ms)
-            variant_path = variants / f"{name}_k{k:+d}.json"
-            if variant_path.resolve() == source.resolve():
-                raise ValueError(f"{name}: variant path would replace its input")
-            if variant_path.exists() and variant_path.samefile(source):
-                raise ValueError(f"{name}: variant and input refer to the same file")
-            variant_path.write_text(json.dumps(checked.spec, indent=2) + "\n", encoding="utf-8")
-            equivalence.append({"case": name, "coefficient": k,
-                                "input": case["input"],
-                                "variant": variant_path.relative_to(output).as_posix(),
-                                "queries": checked.checks})
+    return coefficients, cases
+
+
+def verified_variants(manifest: Path, case: dict, coefficients: list[int], output: Path,
+                      timeout_ms: int) -> Iterator[tuple[int, VerifiedVariant, dict]]:
+    name = case["name"]
+    source = manifest.parent / case["input"]
+    spec = read_spec(source)
+    variants = output / "variants"
+    variants.mkdir(parents=True, exist_ok=True)
+    for k in coefficients:
+        shear = Shear(case["target"], case["source"], k, case["new_name"])
+        checked = generate_verified(spec, shear, timeout_ms)
+        variant_path = variants / f"{name}_k{k:+d}.json"
+        if variant_path.resolve() == source.resolve():
+            raise ValueError(f"{name}: variant path would replace its input")
+        if variant_path.exists() and variant_path.samefile(source):
+            raise ValueError(f"{name}: variant and input refer to the same file")
+        variant_path.write_text(json.dumps(checked.spec, indent=2) + "\n", encoding="utf-8")
+        record = {"case": name, "coefficient": k, "input": case["input"],
+                  "variant": variant_path.relative_to(output).as_posix(), "queries": checked.checks}
+        yield k, checked, record
+
+
+def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int) -> None:
+    if max_rounds <= 0 or timeout_ms <= 0:
+        raise ValueError("max_rounds and timeout_ms must be positive")
+    coefficients, cases = read_manifest(manifest)
+    pair_results = []
+    equivalence = []
+    rows = []
+    for case in cases:
+        name, expected = case["name"], case["expected"]
+        for k, checked, record in verified_variants(manifest, case, coefficients, output, timeout_ms):
+            equivalence.append(record)
             common = tuple(sorted(set(checked.original.constants) | set(checked.variant.constants)))
             original = replace(checked.original, constants=common)
             variant = replace(checked.variant, constants=common)

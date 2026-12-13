@@ -1,0 +1,1114 @@
+{
+  "revision": "336a7063ae0d6313a6993dfb897766d01d5ba41a",
+  "requested": 12,
+  "scan": [
+    {
+      "id": 1,
+      "c": "benchmarks/C_instances/c/1.c",
+      "vc": "benchmarks/C_instances/c_smt2/1.c.smt",
+      "status": "selected",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "342761cfce1c784ea931444e8aae358af59594144cf81c9d8c695c9fd10dac0e",
+      "vc_sha256": "19d97fdbdf823a8de4602abdd59a3fd0b10f5b8ceac36b32eed19b36f10ee60b",
+      "target": "y",
+      "source": "x",
+      "new_name": "shear",
+      "expected": "unclassified"
+    },
+    {
+      "id": 2,
+      "c": "benchmarks/C_instances/c/2.c",
+      "vc": "benchmarks/C_instances/c_smt2/2.c.smt",
+      "status": "selected",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "64936d289361ea66486020a9eea1ddc7d6f719b6c55927e733f6821caad9d0af",
+      "vc_sha256": "9eea077a74542af5582b894ca5e6187e2e2f70dc63ba0bc77744aa5b33da03cf",
+      "target": "y",
+      "source": "x",
+      "new_name": "shear",
+      "expected": "unclassified"
+    },
+    {
+      "id": 3,
+      "c": "benchmarks/C_instances/c/3.c",
+      "vc": "benchmarks/C_instances/c_smt2/3.c.smt",
+      "status": "selected",
+      "branches": 2,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "4ee1a679cfb372dcefc55d93debfbb5192e0c7df13b38fc018b7cb92f73866de",
+      "vc_sha256": "297d29fc66f349c20621cf8d8cfb3adb7ca83b8bddbe8bc67e9e9d42e4a630c6",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear",
+      "expected": "valid"
+    },
+    {
+      "id": 4,
+      "c": "benchmarks/C_instances/c/4.c",
+      "vc": "benchmarks/C_instances/c_smt2/4.c.smt",
+      "status": "selected",
+      "branches": 2,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "e6d0d5da1a8ed58513dfbf0c2763ac848e80d0278e52baeeb1231ccb8ae27f0f",
+      "vc_sha256": "c5cbd3a6a18017fe2eefef277554366d730ffda4f7f94f016566a013aa7a0cc9",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear",
+      "expected": "valid"
+    },
+    {
+      "id": 5,
+      "c": "benchmarks/C_instances/c/5.c",
+      "vc": "benchmarks/C_instances/c_smt2/5.c.smt",
+      "status": "selected",
+      "branches": 2,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "ff7894656753889558fea7c4888263bcb6cd5fcf9389bc5ece639846ea6770dd",
+      "vc_sha256": "ff6bd5bc1ae25b6b18fcdae1e4b802ea1db445c735ec24066f786b8711061747",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear",
+      "expected": "valid"
+    },
+    {
+      "id": 6,
+      "c": "benchmarks/C_instances/c/6.c",
+      "vc": "benchmarks/C_instances/c_smt2/6.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 7,
+      "c": "benchmarks/C_instances/c/7.c",
+      "vc": "benchmarks/C_instances/c_smt2/7.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 8,
+      "c": "benchmarks/C_instances/c/8.c",
+      "vc": "benchmarks/C_instances/c_smt2/8.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 9,
+      "c": "benchmarks/C_instances/c/9.c",
+      "vc": "benchmarks/C_instances/c_smt2/9.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 10,
+      "c": "benchmarks/C_instances/c/10.c",
+      "vc": "benchmarks/C_instances/c_smt2/10.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 11,
+      "c": "benchmarks/C_instances/c/11.c",
+      "vc": "benchmarks/C_instances/c_smt2/11.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 12,
+      "c": "benchmarks/C_instances/c/12.c",
+      "vc": "benchmarks/C_instances/c_smt2/12.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 13,
+      "c": "benchmarks/C_instances/c/13.c",
+      "vc": "benchmarks/C_instances/c_smt2/13.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 14,
+      "c": "benchmarks/C_instances/c/14.c",
+      "vc": "benchmarks/C_instances/c_smt2/14.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 15,
+      "c": "benchmarks/C_instances/c/15.c",
+      "vc": "benchmarks/C_instances/c_smt2/15.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 16,
+      "c": "benchmarks/C_instances/c/16.c",
+      "vc": "benchmarks/C_instances/c_smt2/16.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 17,
+      "c": "benchmarks/C_instances/c/17.c",
+      "vc": "benchmarks/C_instances/c_smt2/17.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 18,
+      "c": "benchmarks/C_instances/c/18.c",
+      "vc": "benchmarks/C_instances/c_smt2/18.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 19,
+      "c": "benchmarks/C_instances/c/19.c",
+      "vc": "benchmarks/C_instances/c_smt2/19.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 20,
+      "c": "benchmarks/C_instances/c/20.c",
+      "vc": "benchmarks/C_instances/c_smt2/20.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 21,
+      "c": "benchmarks/C_instances/c/21.c",
+      "vc": "benchmarks/C_instances/c_smt2/21.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 22,
+      "c": "benchmarks/C_instances/c/22.c",
+      "vc": "benchmarks/C_instances/c_smt2/22.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 23,
+      "c": "benchmarks/C_instances/c/23.c",
+      "vc": "benchmarks/C_instances/c_smt2/23.c.smt",
+      "status": "selected",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "948e3fbdbc16b4702ff2798b97467302085bb9cce0ef3ad4abda6af76fcb983f",
+      "vc_sha256": "9be3ad4ad014c51ffd4fb028e4105d3549b4f9bcbfc3527b43efdeb60018225a",
+      "target": "i",
+      "source": "j",
+      "new_name": "shear",
+      "expected": "valid"
+    },
+    {
+      "id": 24,
+      "c": "benchmarks/C_instances/c/24.c",
+      "vc": "benchmarks/C_instances/c_smt2/24.c.smt",
+      "status": "selected",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "378711bc2a3892ee81f5bc6f10718801e8b5c04a677135abf3bec7ea439915c8",
+      "vc_sha256": "860e38ae3217e5523935d72b1a2f65825a22e851aa91d01035666c495039ad24",
+      "target": "i",
+      "source": "j",
+      "new_name": "shear",
+      "expected": "valid"
+    },
+    {
+      "id": 25,
+      "c": "benchmarks/C_instances/c/25.c",
+      "vc": "benchmarks/C_instances/c_smt2/25.c.smt",
+      "status": "skipped",
+      "reason": "requires at least two integer state variables for a shear"
+    },
+    {
+      "id": 26,
+      "c": "benchmarks/C_instances/c/26.c",
+      "vc": "benchmarks/C_instances/c_smt2/26.c.smt",
+      "status": "selected",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "0c7e5c2f10d9570d4e225b37523b4887dcef712e1343329ed0952728943159f1",
+      "vc_sha256": "8e6bd9bd7aff263ac9bd0771d23f9c1a7967dd7bf8582eb41bbd88210dd1c5d0",
+      "target": "x",
+      "source": "n",
+      "new_name": "shear",
+      "expected": "invalid"
+    },
+    {
+      "id": 27,
+      "c": "benchmarks/C_instances/c/27.c",
+      "vc": "benchmarks/C_instances/c_smt2/27.c.smt",
+      "status": "selected",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "499fafd0d97a20f9eacd402b40da4c9ec742b1966749814861124d996388ab42",
+      "vc_sha256": "d463e1ea5e66295e165134de36a1b7978784c8b18c73907d1bce008b7c9e93f5",
+      "target": "x",
+      "source": "n",
+      "new_name": "shear",
+      "expected": "invalid"
+    },
+    {
+      "id": 28,
+      "c": "benchmarks/C_instances/c/28.c",
+      "vc": "benchmarks/C_instances/c_smt2/28.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "8f73abbd30a5313fc385eb9e503b7162df86d295bba4b41bec43d48c3d43f5d4",
+      "vc_sha256": "b23379b10f33b0bcee879bb4dd67779e5e5496108517f3cd380b83717c5676e4",
+      "target": "x",
+      "source": "n",
+      "new_name": "shear"
+    },
+    {
+      "id": 29,
+      "c": "benchmarks/C_instances/c/29.c",
+      "vc": "benchmarks/C_instances/c_smt2/29.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "6a790fa671a87b1083f30589008afbf1440fac5bca0b33414a93f08b5a4a311b",
+      "vc_sha256": "24344a7443db907edb3a35743d6128f7fe82bad7880b66a7f82adb2ae6fe9716",
+      "target": "x",
+      "source": "n",
+      "new_name": "shear"
+    },
+    {
+      "id": 30,
+      "c": "benchmarks/C_instances/c/30.c",
+      "vc": "benchmarks/C_instances/c_smt2/30.c.smt",
+      "status": "skipped",
+      "reason": "requires at least two integer state variables for a shear"
+    },
+    {
+      "id": 31,
+      "c": "benchmarks/C_instances/c/31.c",
+      "vc": "benchmarks/C_instances/c_smt2/31.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 32,
+      "c": "benchmarks/C_instances/c/32.c",
+      "vc": "benchmarks/C_instances/c_smt2/32.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 33,
+      "c": "benchmarks/C_instances/c/33.c",
+      "vc": "benchmarks/C_instances/c_smt2/33.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 34,
+      "c": "benchmarks/C_instances/c/34.c",
+      "vc": "benchmarks/C_instances/c_smt2/34.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 35,
+      "c": "benchmarks/C_instances/c/35.c",
+      "vc": "benchmarks/C_instances/c_smt2/35.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 36,
+      "c": "benchmarks/C_instances/c/36.c",
+      "vc": "benchmarks/C_instances/c_smt2/36.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 37,
+      "c": "benchmarks/C_instances/c/37.c",
+      "vc": "benchmarks/C_instances/c_smt2/37.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 38,
+      "c": "benchmarks/C_instances/c/38.c",
+      "vc": "benchmarks/C_instances/c_smt2/38.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 39,
+      "c": "benchmarks/C_instances/c/39.c",
+      "vc": "benchmarks/C_instances/c_smt2/39.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 40,
+      "c": "benchmarks/C_instances/c/40.c",
+      "vc": "benchmarks/C_instances/c_smt2/40.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 41,
+      "c": "benchmarks/C_instances/c/41.c",
+      "vc": "benchmarks/C_instances/c_smt2/41.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 42,
+      "c": "benchmarks/C_instances/c/42.c",
+      "vc": "benchmarks/C_instances/c_smt2/42.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 43,
+      "c": "benchmarks/C_instances/c/43.c",
+      "vc": "benchmarks/C_instances/c_smt2/43.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 44,
+      "c": "benchmarks/C_instances/c/44.c",
+      "vc": "benchmarks/C_instances/c_smt2/44.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 45,
+      "c": "benchmarks/C_instances/c/45.c",
+      "vc": "benchmarks/C_instances/c_smt2/45.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 46,
+      "c": "benchmarks/C_instances/c/46.c",
+      "vc": "benchmarks/C_instances/c_smt2/46.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 47,
+      "c": "benchmarks/C_instances/c/47.c",
+      "vc": "benchmarks/C_instances/c_smt2/47.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 48,
+      "c": "benchmarks/C_instances/c/48.c",
+      "vc": "benchmarks/C_instances/c_smt2/48.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 49,
+      "c": "benchmarks/C_instances/c/49.c",
+      "vc": "benchmarks/C_instances/c_smt2/49.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 50,
+      "c": "benchmarks/C_instances/c/50.c",
+      "vc": "benchmarks/C_instances/c_smt2/50.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 51,
+      "c": "benchmarks/C_instances/c/51.c",
+      "vc": "benchmarks/C_instances/c_smt2/51.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 52,
+      "c": "benchmarks/C_instances/c/52.c",
+      "vc": "benchmarks/C_instances/c_smt2/52.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 53,
+      "c": "benchmarks/C_instances/c/53.c",
+      "vc": "benchmarks/C_instances/c_smt2/53.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 54,
+      "c": "benchmarks/C_instances/c/54.c",
+      "vc": "benchmarks/C_instances/c_smt2/54.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 55,
+      "c": "benchmarks/C_instances/c/55.c",
+      "vc": "benchmarks/C_instances/c_smt2/55.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 56,
+      "c": "benchmarks/C_instances/c/56.c",
+      "vc": "benchmarks/C_instances/c_smt2/56.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 57,
+      "c": "benchmarks/C_instances/c/57.c",
+      "vc": "benchmarks/C_instances/c_smt2/57.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 58,
+      "c": "benchmarks/C_instances/c/58.c",
+      "vc": "benchmarks/C_instances/c_smt2/58.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 59,
+      "c": "benchmarks/C_instances/c/59.c",
+      "vc": "benchmarks/C_instances/c_smt2/59.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 60,
+      "c": "benchmarks/C_instances/c/60.c",
+      "vc": "benchmarks/C_instances/c_smt2/60.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 61,
+      "c": "benchmarks/C_instances/c/61.c",
+      "vc": "benchmarks/C_instances/c_smt2/61.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 62,
+      "c": "benchmarks/C_instances/c/62.c",
+      "vc": "benchmarks/C_instances/c_smt2/62.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 63,
+      "c": "benchmarks/C_instances/c/63.c",
+      "vc": "benchmarks/C_instances/c_smt2/63.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "40d245a4dc8918f519fdf122189725de51c8b4f17616bf07a223c622ffaa3f2f",
+      "vc_sha256": "46bf27abeff72cfebfd36bdbb08c45984536b62d3d32ed197df13292eba8d590",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 64,
+      "c": "benchmarks/C_instances/c/64.c",
+      "vc": "benchmarks/C_instances/c_smt2/64.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "ea1395f35607a3bedca0082ccbbc6568c2840fcffda515c9f3ac3be12bd469e0",
+      "vc_sha256": "c64013b8bad9be3aee8d01b04acc4e33cc73a263534317be696a25f4ff0d00ce",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 65,
+      "c": "benchmarks/C_instances/c/65.c",
+      "vc": "benchmarks/C_instances/c_smt2/65.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "0438e825a1baef50050c670cc97376cb16d3b74dd17a590d112d4ffe851433e4",
+      "vc_sha256": "688cbb4fb0c9261a83f02434b398df2cfd3fa879d5b8d557fe2f757c5b0e4f72",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 66,
+      "c": "benchmarks/C_instances/c/66.c",
+      "vc": "benchmarks/C_instances/c_smt2/66.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "dd6b415ae9e0d939afe8cdb355b23f9bae8af85d24682776102ac5b9d253ad17",
+      "vc_sha256": "aea081836f03368125183fd76cd9d59c76d6e5a4fd5162a73f3d78e457a4733d",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 67,
+      "c": "benchmarks/C_instances/c/67.c",
+      "vc": "benchmarks/C_instances/c_smt2/67.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "63cacf87d92467d1940ca4f13b283f22841d15ef84e891b79daaa47abbc7ae07",
+      "vc_sha256": "96a636d97583444666c257dfb7e88bb622fc1de0b71b3006d0a8b0b0ee614836",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 68,
+      "c": "benchmarks/C_instances/c/68.c",
+      "vc": "benchmarks/C_instances/c_smt2/68.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "b61fa3d726050f9e73ba46e50ad49551a369b15fa1e2c6c48a242ac57aaf89f0",
+      "vc_sha256": "a77a3ed33bef1fa6457e9d2df4f74e2af5ca34293e7c85cf73d8ca668f59b49a",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 69,
+      "c": "benchmarks/C_instances/c/69.c",
+      "vc": "benchmarks/C_instances/c_smt2/69.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 70,
+      "c": "benchmarks/C_instances/c/70.c",
+      "vc": "benchmarks/C_instances/c_smt2/70.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "b8daf65f0378af365f40647368b0e865e4e255ca69f0961474ff01eed1509f8b",
+      "vc_sha256": "f8551142ec40f35943cb7454bf32df7ae6265fccb3175edbbef64b92b885f5c5",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 71,
+      "c": "benchmarks/C_instances/c/71.c",
+      "vc": "benchmarks/C_instances/c_smt2/71.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 72,
+      "c": "benchmarks/C_instances/c/72.c",
+      "vc": "benchmarks/C_instances/c_smt2/72.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 73,
+      "c": "benchmarks/C_instances/c/73.c",
+      "vc": "benchmarks/C_instances/c_smt2/73.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 74,
+      "c": "benchmarks/C_instances/c/74.c",
+      "vc": "benchmarks/C_instances/c_smt2/74.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 75,
+      "c": "benchmarks/C_instances/c/75.c",
+      "vc": "benchmarks/C_instances/c_smt2/75.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 76,
+      "c": "benchmarks/C_instances/c/76.c",
+      "vc": "benchmarks/C_instances/c_smt2/76.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 77,
+      "c": "benchmarks/C_instances/c/77.c",
+      "vc": "benchmarks/C_instances/c_smt2/77.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 78,
+      "c": "benchmarks/C_instances/c/78.c",
+      "vc": "benchmarks/C_instances/c_smt2/78.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 79,
+      "c": "benchmarks/C_instances/c/79.c",
+      "vc": "benchmarks/C_instances/c_smt2/79.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 80,
+      "c": "benchmarks/C_instances/c/80.c",
+      "vc": "benchmarks/C_instances/c_smt2/80.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 81,
+      "c": "benchmarks/C_instances/c/81.c",
+      "vc": "benchmarks/C_instances/c_smt2/81.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 82,
+      "c": "benchmarks/C_instances/c/82.c",
+      "vc": "benchmarks/C_instances/c_smt2/82.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 83,
+      "c": "benchmarks/C_instances/c/83.c",
+      "vc": "benchmarks/C_instances/c_smt2/83.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "43d7cb38a19d27c3afffe48be3ea39e5cc1946a95a70b5dd1e961df89164cda9",
+      "vc_sha256": "523b17c23140d9d7073d9a04f32839f1c135dc120155adfeb8ac238df1bc7045",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 84,
+      "c": "benchmarks/C_instances/c/84.c",
+      "vc": "benchmarks/C_instances/c_smt2/84.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "9e3cb59836eae0510a86c6cbe8aea21c632d57bcd0adb9b87b99a8729c247480",
+      "vc_sha256": "fcf2df1bc3e09303928fba2c93e7d8b3690d6bd6aa97805e46789230930658c9",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 85,
+      "c": "benchmarks/C_instances/c/85.c",
+      "vc": "benchmarks/C_instances/c_smt2/85.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "ecf64f5665d923f92db30e4862666a00b8d6819769856d2329c2cba6a71c788f",
+      "vc_sha256": "e5fb817cc5903f3245e12409c5fd12c80fd801adb672e2bc45f3241e069d2e72",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 86,
+      "c": "benchmarks/C_instances/c/86.c",
+      "vc": "benchmarks/C_instances/c_smt2/86.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 87,
+      "c": "benchmarks/C_instances/c/87.c",
+      "vc": "benchmarks/C_instances/c_smt2/87.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 88,
+      "c": "benchmarks/C_instances/c/88.c",
+      "vc": "benchmarks/C_instances/c_smt2/88.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 89,
+      "c": "benchmarks/C_instances/c/89.c",
+      "vc": "benchmarks/C_instances/c_smt2/89.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 90,
+      "c": "benchmarks/C_instances/c/90.c",
+      "vc": "benchmarks/C_instances/c_smt2/90.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 91,
+      "c": "benchmarks/C_instances/c/91.c",
+      "vc": "benchmarks/C_instances/c_smt2/91.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "06c724c45195fa213fdde5afb840de719bfb03514ab466e3398f872f33e413c1",
+      "vc_sha256": "44671bfbe767a0878cd17790055048bf0afaa57dfb930e629de5a855d2ee8c85",
+      "target": "y",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "id": 92,
+      "c": "benchmarks/C_instances/c/92.c",
+      "vc": "benchmarks/C_instances/c_smt2/92.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 93,
+      "c": "benchmarks/C_instances/c/93.c",
+      "vc": "benchmarks/C_instances/c_smt2/93.c.smt",
+      "status": "skipped",
+      "reason": "loop uses an expression outside affine integer arithmetic"
+    },
+    {
+      "id": 94,
+      "c": "benchmarks/C_instances/c/94.c",
+      "vc": "benchmarks/C_instances/c_smt2/94.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "fc437d36df6b1696c669d3e2804057c7a94a9e4387e593166ba7a8574730590d",
+      "vc_sha256": "a89f3685e226f32e0bcf5232747490ab29c3223431bbb1ccc865b58628241a10",
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "id": 95,
+      "c": "benchmarks/C_instances/c/95.c",
+      "vc": "benchmarks/C_instances/c_smt2/95.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "9055285a1eae933b26716064449bc767add7d5982803c25a1f0061de3bd713d9",
+      "vc_sha256": "8cb76c3b97682e423be86ca232745f4397edc3760ac82c5208b998adcee60c09",
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "id": 96,
+      "c": "benchmarks/C_instances/c/96.c",
+      "vc": "benchmarks/C_instances/c_smt2/96.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "5a8d41424abef714ce36ec47f684e9af484324440fda0c8b592d31cc180d7bc7",
+      "vc_sha256": "cfd1e3c6e37b09ced841ea1566b776dbc165b8d791ad675b51c434997b708c86",
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "id": 97,
+      "c": "benchmarks/C_instances/c/97.c",
+      "vc": "benchmarks/C_instances/c_smt2/97.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "43a42403d93b8fc61e3e9e6b0fb08db4ce6857a04f8f023a68d0733fd88fc40a",
+      "vc_sha256": "eb72ba4a46f0d93a17088f480cd28f3d1a3dc4a717af9a2a9878480b11cdd869",
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "id": 98,
+      "c": "benchmarks/C_instances/c/98.c",
+      "vc": "benchmarks/C_instances/c_smt2/98.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "6562719f60ce0b108a585fefa7674bcf2cfbb5cef86714d05c8e2cc8823b8640",
+      "vc_sha256": "c40709de378b9bbcccb5b19b9e78338d6e3691a4ae5b09f4a9ac7a3febc3715f",
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "id": 99,
+      "c": "benchmarks/C_instances/c/99.c",
+      "vc": "benchmarks/C_instances/c_smt2/99.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "025c9d5db12bf12d17825ede8d39f91f010ad26df0e2e359430e750893a3c25f",
+      "vc_sha256": "4951852ee2a1d64c2ff94f2e13a2dc5b9091c2f57106e6cab1e30513b7205d9c",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 100,
+      "c": "benchmarks/C_instances/c/100.c",
+      "vc": "benchmarks/C_instances/c_smt2/100.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "f4a35ff7cc8136d496924c621a53c92470353d1c63b159b58769377122958087",
+      "vc_sha256": "70dd008205a1f6280bad891905627ec5fcce4166ace6b75bfc4818f18b8737bf",
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "id": 101,
+      "c": "benchmarks/C_instances/c/101.c",
+      "vc": "benchmarks/C_instances/c_smt2/101.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "812d0193f60f43eb224a45bf35b93a196701111aa4df2a9b4cfa2d8a777775e1",
+      "vc_sha256": "e86dd83e9e544bb98e8e0907634849d3d69f77dcebacf55270f7355078079ebe",
+      "target": "x",
+      "source": "n",
+      "new_name": "shear"
+    },
+    {
+      "id": 102,
+      "c": "benchmarks/C_instances/c/102.c",
+      "vc": "benchmarks/C_instances/c_smt2/102.c.smt",
+      "status": "eligible",
+      "branches": 1,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "2fe9ff814d6fa0cee7b78dfc9e9ee04f8c0a05f402b3526a02549d032eba84f3",
+      "vc_sha256": "136ff9988ca293ec495a5e064791ac6ec241435c5ff286d4b80dc7cbbbcb299b",
+      "target": "x",
+      "source": "n",
+      "new_name": "shear"
+    },
+    {
+      "id": 103,
+      "c": "benchmarks/C_instances/c/103.c",
+      "vc": "benchmarks/C_instances/c_smt2/103.c.smt",
+      "status": "skipped",
+      "reason": "requires at least two integer state variables for a shear"
+    },
+    {
+      "id": 104,
+      "c": "benchmarks/C_instances/c/104.c",
+      "vc": "benchmarks/C_instances/c_smt2/104.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 105,
+      "c": "benchmarks/C_instances/c/105.c",
+      "vc": "benchmarks/C_instances/c_smt2/105.c.smt",
+      "status": "skipped",
+      "reason": "duplicate translated loop"
+    },
+    {
+      "id": 106,
+      "c": "benchmarks/C_instances/c/106.c",
+      "vc": "benchmarks/C_instances/c_smt2/106.c.smt",
+      "status": "selected",
+      "branches": 2,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "ba5d8a47274d9f8333c1ae439081b12a2cf38c4d3b9a5a111d4a2c965af1ed6a",
+      "vc_sha256": "2d9951497a7c0868382b386188cab3507d2015416fbd034eb7156bf00c41ed27",
+      "target": "k",
+      "source": "m",
+      "new_name": "shear",
+      "expected": "invalid"
+    },
+    {
+      "id": 107,
+      "c": "benchmarks/C_instances/c/107.c",
+      "vc": "benchmarks/C_instances/c_smt2/107.c.smt",
+      "status": "selected",
+      "branches": 2,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "5623212d3d2809f63b88a4299c81aab396a83314cbe86d271231baebccf03441",
+      "vc_sha256": "0bed8bcf0cb2a2c7d27a0bd280d1136e7ded81fa7e7331ad8eee24c64bc238c4",
+      "target": "k",
+      "source": "m",
+      "new_name": "shear",
+      "expected": "valid"
+    },
+    {
+      "id": 108,
+      "c": "benchmarks/C_instances/c/108.c",
+      "vc": "benchmarks/C_instances/c_smt2/108.c.smt",
+      "status": "selected",
+      "branches": 2,
+      "checks": {
+        "entry": "unsat",
+        "nonstuttering_step": "unsat",
+        "bad_exit": "unsat"
+      },
+      "source_sha256": "d4e15566813099b731b5f0f2b2e74c23e58756b2f679e496db7f2faca13d3e0c",
+      "vc_sha256": "54263f037d872294742d72aab554498e91305b9c43c0a14ffbfca9267bfb7612",
+      "target": "k",
+      "source": "m",
+      "new_name": "shear",
+      "expected": "valid"
+    }
+  ]
+}

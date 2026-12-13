@@ -1,0 +1,205 @@
+"""Compare Spacer and all ICE modes on verified original/shear families."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import platform
+from collections import Counter
+from dataclasses import asdict, dataclass, fields, replace
+from pathlib import Path
+from statistics import median
+
+import z3
+
+from .benchmark import metrics, read_manifest, verified_variants
+from .spacer import check_safety
+from .synthesis import MODES, synthesize
+
+
+METHODS = (*MODES, "spacer")
+
+
+@dataclass(frozen=True)
+class Run:
+    case: str
+    expected: str
+    coefficient: int | None
+    method: str
+    status: str
+    reason: str
+    elapsed_ms: float
+    candidates: int | None = None
+    syntax_added: int | None = None
+    disjunctions_added: int | None = None
+    rounds: int | None = None
+    queries: int | None = None
+    invariant: str = ""
+
+    @property
+    def timed_out(self) -> bool:
+        return self.status == "UNKNOWN" and any(
+            phrase in self.reason.lower() for phrase in ("timeout", "timed out", "time budget", "canceled")
+        )
+
+
+def rate(count: int, total: int) -> str:
+    return f"{count}/{total} ({count / total:.1%})" if total else "—"
+
+
+def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
+              independent_constants: bool = False) -> str:
+    originals = [run for run in runs if run.coefficient is None]
+    variants = [run for run in runs if run.coefficient is not None]
+    cases = [run for run in originals if run.method == METHODS[0]]
+    label_counts = Counter(run.expected for run in cases)
+    constants_note = ("每次合成仅使用当前输入的候选常数。" if independent_constants else
+                      "每个原版及其全部改写共享候选常数的并集。")
+    lines = [
+        "# Code2Inv 的 ICE 模式与 Spacer 对照",
+        "",
+        f"Python {platform.python_version()}，Z3 {z3.get_version_string()}。"
+        f"每种方法对每个输入的求解预算为 {timeout_ms} ms，ICE 模式另有 {max_rounds} 轮上限。",
+        f"每种方法评测 {len(cases)} 个原版和 {len(variants) // len(METHODS)} 个等价改写。"
+        f"原版的预先参考标签为 {label_counts['valid']} 个安全、{label_counts['invalid']} 个错误、"
+        f"{label_counts['unclassified']} 个未定。{constants_note}",
+        "",
+        "## 证明率与换元保留率",
+        "",
+        "保留率的分母是该方法已证明原版的全部改写。新增数统计原版未获证明、改写后获证明的输入。",
+        "安全子集依据选样时的参考标签统计。证明率计入全部输入，只有 `PROVED` 计入分子。",
+        "",
+        "| 方法 | 原版证明率 | 改写证明率 | 换元后保留 | 换元后新增 | 安全子集原版 | 安全子集改写 |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    runs_per_method = len(runs) // len(METHODS)
+    timing = []
+    search = []
+    for method in METHODS:
+        before = [run for run in originals if run.method == method]
+        after = [run for run in variants if run.method == method]
+        proved_originals = {run.case for run in before if run.status == "PROVED"}
+        proved_variants = [run for run in after if run.status == "PROVED"]
+        eligible = sum(run.case in proved_originals for run in after)
+        retained = sum(run.case in proved_originals for run in proved_variants)
+        safe_originals = [run for run in before if run.expected == "valid"]
+        safe_variants = [run for run in after if run.expected == "valid"]
+        safe_proved_before = sum(run.status == "PROVED" for run in safe_originals)
+        safe_proved_after = sum(run.status == "PROVED" for run in safe_variants)
+        lines.append(f"| `{method}` | {rate(len(proved_originals), len(before))} | "
+                     f"{rate(len(proved_variants), len(after))} | {rate(retained, eligible)} | "
+                     f"{len(proved_variants) - retained} | {safe_proved_before}/{len(safe_originals)} | "
+                     f"{safe_proved_after}/{len(safe_variants)} |")
+        timing.append(f"| `{method}` | {median(run.elapsed_ms for run in before):.1f} | "
+                      f"{median(run.elapsed_ms for run in after):.1f} | "
+                      f"{sum(run.elapsed_ms for run in before + after) / 1000:.2f} | "
+                      f"{sum(run.timed_out for run in before)} / {sum(run.timed_out for run in after)} |")
+        if method in MODES:
+            search.append(f"| `{method}` | {median(run.candidates for run in after):g} | "
+                          f"{median(run.syntax_added for run in after):g} | "
+                          f"{median(run.disjunctions_added for run in after):g} | "
+                          f"{median(run.rounds for run in after):g} | "
+                          f"{median(run.queries for run in after):g} |")
+    lines.extend([
+        "",
+        "## 求解耗时",
+        "",
+        "耗时包括 ICE 的谓词生成、搜索和验证，或 Spacer 的 Horn 规则构造和可达性查询。"
+        "统计覆盖全部求解状态，求解计时在输入准备和等价核验完成后开始。",
+        "",
+        f"| 方法 | 原版中位数（ms） | 改写中位数（ms） | {runs_per_method} 项总耗时（s） | 超时数（原版 / 改写） |",
+        "| --- | ---: | ---: | ---: | ---: |",
+        *timing,
+        "",
+        "## 改写版的 ICE 搜索开销",
+        "",
+        "各列为全部改写的中位数。新增列只计入与此前各阶段去重后保留的候选。查询数包含生成、选择和验证。",
+        "",
+        "| 模式 | 候选总数 | 新增原子 | 新增析取 | 搜索轮数 | Z3 查询数 |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        *search,
+        "",
+        "## 逐例结果",
+        "",
+        "单元格显示原版状态和改写的 PROVED / VIOLATED / UNKNOWN 计数。",
+        "",
+        "| 样例 | 参考标签 | " + " | ".join(f"`{method}`" for method in METHODS) + " |",
+        "| --- | --- | " + " | ".join("---:" for _ in METHODS) + " |",
+    ])
+    for case in cases:
+        cells = []
+        for method in METHODS:
+            original = next(run for run in originals if run.case == case.case and run.method == method)
+            counts = Counter(run.status for run in variants if run.case == case.case and run.method == method)
+            cells.append(f"{original.status} · {counts['PROVED']}/{counts['VIOLATED']}/{counts['UNKNOWN']}")
+        label = {"valid": "安全", "invalid": "错误对照", "unclassified": "未定"}[case.expected]
+        lines.append(f"| `{case.case}` | {label} | " + " | ".join(cells) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int, *,
+                  independent_constants: bool = False) -> None:
+    if max_rounds <= 0 or timeout_ms <= 0:
+        raise ValueError("max_rounds and timeout_ms must be positive")
+    coefficients, cases = read_manifest(manifest)
+    runs = []
+    equivalence = []
+    for case in cases:
+        name, expected = case["name"], case["expected"]
+        print(f"Evaluating {name}", flush=True)
+        verified = list(verified_variants(manifest, case, coefficients, output, timeout_ms))
+        equivalence.extend(record for _, _, record in verified)
+        inputs = [(None, verified[0][1].original)]
+        inputs.extend((k, checked.variant) for k, checked, _ in verified)
+        constants = tuple(sorted({value for _, loop in inputs for value in loop.constants}))
+        for k, loop in inputs:
+            ice_input = loop if independent_constants else replace(loop, constants=constants)
+            comparison = []
+            for mode in MODES:
+                result = synthesize(ice_input, mode=mode, max_rounds=max_rounds, timeout_ms=timeout_ms)
+                data = metrics(result, ice_input)
+                comparison.append(Run(
+                    name, expected, k, mode, result.status, result.reason, result.elapsed_ms,
+                    candidates=data["candidates"], syntax_added=result.candidate_counts.get("syntax", 0),
+                    disjunctions_added=result.candidate_counts.get("disjunctive", 0),
+                    rounds=result.rounds, queries=data["queries"], invariant=data["invariant"],
+                ))
+            spacer = check_safety(loop, timeout_ms)
+            comparison.append(Run(name, expected, k, "spacer", spacer.status, spacer.reason,
+                                  spacer.elapsed_ms))
+            statuses = {run.status for run in comparison}
+            if ("PROVED" in statuses and ("VIOLATED" in statuses or expected == "invalid")
+                    or "VIOLATED" in statuses and expected == "valid"):
+                raise ValueError(f"{name}, k={k}: conflicting safety results {comparison}")
+            runs.extend(comparison)
+
+    with (output / "results.csv").open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=[field.name for field in fields(Run)])
+        writer.writeheader()
+        writer.writerows(dict(asdict(run), elapsed_ms=f"{run.elapsed_ms:.3f}") for run in runs)
+    (output / "equivalence.json").write_text(
+        json.dumps(equivalence, indent=2) + "\n", encoding="utf-8")
+    summary = summarize(runs, max_rounds, timeout_ms, independent_constants=independent_constants)
+    (output / "summary.md").write_text(summary, encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, default=Path("build/code2inv/pairs.json"))
+    parser.add_argument("--output-dir", type=Path, default=Path("build/code2inv/spacer-benchmark"))
+    parser.add_argument("--max-rounds", type=int, default=128)
+    parser.add_argument("--timeout-ms", type=int, default=10000)
+    parser.add_argument("--independent-constants", action="store_true",
+                        help="use only constants from the current input for each ICE run")
+    args = parser.parse_args()
+    try:
+        run_benchmark(args.manifest, args.output_dir, args.max_rounds, args.timeout_ms,
+                      independent_constants=args.independent_constants)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(2, f"error: {error}\n")
+    print(args.output_dir / "summary.md")
+
+
+if __name__ == "__main__":
+    main()

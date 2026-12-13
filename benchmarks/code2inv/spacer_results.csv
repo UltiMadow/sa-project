@@ -1,0 +1,301 @@
+case,expected,coefficient,method,status,reason,elapsed_ms
+code2inv_1,unclassified,,fixed,PROVED,all three verification conditions are unsatisfiable,160.463
+code2inv_1,unclassified,,updates,PROVED,all three verification conditions are unsatisfiable,149.526
+code2inv_1,unclassified,,guard,PROVED,all three verification conditions are unsatisfiable,192.150
+code2inv_1,unclassified,,guard-branch,PROVED,all three verification conditions are unsatisfiable,176.157
+code2inv_1,unclassified,,spacer,UNKNOWN,Spacer query timed out,10009.406
+code2inv_1,unclassified,-3,fixed,UNKNOWN,candidate space exhausted,168.720
+code2inv_1,unclassified,-3,updates,UNKNOWN,candidate space exhausted,129.112
+code2inv_1,unclassified,-3,guard,UNKNOWN,candidate space exhausted,185.863
+code2inv_1,unclassified,-3,guard-branch,UNKNOWN,candidate space exhausted,130.955
+code2inv_1,unclassified,-3,spacer,UNKNOWN,Spacer query timed out,10000.885
+code2inv_1,unclassified,-1,fixed,UNKNOWN,candidate space exhausted,180.242
+code2inv_1,unclassified,-1,updates,UNKNOWN,candidate space exhausted,220.154
+code2inv_1,unclassified,-1,guard,UNKNOWN,candidate space exhausted,225.784
+code2inv_1,unclassified,-1,guard-branch,UNKNOWN,candidate space exhausted,224.774
+code2inv_1,unclassified,-1,spacer,UNKNOWN,Spacer query timed out,10000.807
+code2inv_1,unclassified,1,fixed,UNKNOWN,candidate space exhausted,403.278
+code2inv_1,unclassified,1,updates,UNKNOWN,candidate space exhausted,415.747
+code2inv_1,unclassified,1,guard,UNKNOWN,candidate space exhausted,436.700
+code2inv_1,unclassified,1,guard-branch,UNKNOWN,candidate space exhausted,416.776
+code2inv_1,unclassified,1,spacer,UNKNOWN,Spacer query timed out,10000.939
+code2inv_1,unclassified,3,fixed,UNKNOWN,candidate space exhausted,103.026
+code2inv_1,unclassified,3,updates,UNKNOWN,candidate space exhausted,96.114
+code2inv_1,unclassified,3,guard,UNKNOWN,candidate space exhausted,91.464
+code2inv_1,unclassified,3,guard-branch,UNKNOWN,candidate space exhausted,96.878
+code2inv_1,unclassified,3,spacer,UNKNOWN,Spacer query timed out,10000.827
+code2inv_2,unclassified,,fixed,PROVED,all three verification conditions are unsatisfiable,324.403
+code2inv_2,unclassified,,updates,PROVED,all three verification conditions are unsatisfiable,410.824
+code2inv_2,unclassified,,guard,PROVED,all three verification conditions are unsatisfiable,396.743
+code2inv_2,unclassified,,guard-branch,PROVED,all three verification conditions are unsatisfiable,378.206
+code2inv_2,unclassified,,spacer,UNKNOWN,Spacer query timed out,10000.881
+code2inv_2,unclassified,-3,fixed,UNKNOWN,candidate space exhausted,201.095
+code2inv_2,unclassified,-3,updates,UNKNOWN,candidate space exhausted,149.659
+code2inv_2,unclassified,-3,guard,UNKNOWN,candidate space exhausted,91.930
+code2inv_2,unclassified,-3,guard-branch,UNKNOWN,candidate space exhausted,94.189
+code2inv_2,unclassified,-3,spacer,UNKNOWN,Spacer query timed out,10000.703
+code2inv_2,unclassified,-1,fixed,UNKNOWN,candidate space exhausted,244.916
+code2inv_2,unclassified,-1,updates,UNKNOWN,candidate space exhausted,178.821
+code2inv_2,unclassified,-1,guard,UNKNOWN,candidate space exhausted,252.826
+code2inv_2,unclassified,-1,guard-branch,UNKNOWN,candidate space exhausted,252.449
+code2inv_2,unclassified,-1,spacer,UNKNOWN,Spacer query timed out,10003.293
+code2inv_2,unclassified,1,fixed,UNKNOWN,candidate space exhausted,498.699
+code2inv_2,unclassified,1,updates,UNKNOWN,candidate space exhausted,505.778
+code2inv_2,unclassified,1,guard,UNKNOWN,candidate space exhausted,468.196
+code2inv_2,unclassified,1,guard-branch,UNKNOWN,candidate space exhausted,469.553
+code2inv_2,unclassified,1,spacer,UNKNOWN,Spacer query timed out,10000.974
+code2inv_2,unclassified,3,fixed,UNKNOWN,candidate space exhausted,104.003
+code2inv_2,unclassified,3,updates,UNKNOWN,candidate space exhausted,110.994
+code2inv_2,unclassified,3,guard,UNKNOWN,candidate space exhausted,108.169
+code2inv_2,unclassified,3,guard-branch,UNKNOWN,candidate space exhausted,144.134
+code2inv_2,unclassified,3,spacer,UNKNOWN,Spacer query timed out,10001.812
+code2inv_3,valid,,fixed,UNKNOWN,candidate space exhausted,80.529
+code2inv_3,valid,,updates,UNKNOWN,candidate space exhausted,78.211
+code2inv_3,valid,,guard,UNKNOWN,candidate space exhausted,81.156
+code2inv_3,valid,,guard-branch,UNKNOWN,candidate space exhausted,67.213
+code2inv_3,valid,,spacer,PROVED,bad exit is unreachable,57.889
+code2inv_3,valid,-3,fixed,UNKNOWN,candidate space exhausted,34.786
+code2inv_3,valid,-3,updates,UNKNOWN,candidate space exhausted,28.763
+code2inv_3,valid,-3,guard,UNKNOWN,candidate space exhausted,32.083
+code2inv_3,valid,-3,guard-branch,UNKNOWN,candidate space exhausted,36.006
+code2inv_3,valid,-3,spacer,PROVED,bad exit is unreachable,56.017
+code2inv_3,valid,-1,fixed,UNKNOWN,candidate space exhausted,34.475
+code2inv_3,valid,-1,updates,UNKNOWN,candidate space exhausted,30.096
+code2inv_3,valid,-1,guard,UNKNOWN,candidate space exhausted,30.566
+code2inv_3,valid,-1,guard-branch,UNKNOWN,candidate space exhausted,38.330
+code2inv_3,valid,-1,spacer,PROVED,bad exit is unreachable,43.739
+code2inv_3,valid,1,fixed,UNKNOWN,candidate space exhausted,92.624
+code2inv_3,valid,1,updates,UNKNOWN,candidate space exhausted,108.533
+code2inv_3,valid,1,guard,UNKNOWN,candidate space exhausted,103.004
+code2inv_3,valid,1,guard-branch,UNKNOWN,candidate space exhausted,95.597
+code2inv_3,valid,1,spacer,PROVED,bad exit is unreachable,58.680
+code2inv_3,valid,3,fixed,UNKNOWN,candidate space exhausted,37.057
+code2inv_3,valid,3,updates,UNKNOWN,candidate space exhausted,36.908
+code2inv_3,valid,3,guard,UNKNOWN,candidate space exhausted,35.683
+code2inv_3,valid,3,guard-branch,UNKNOWN,candidate space exhausted,35.537
+code2inv_3,valid,3,spacer,PROVED,bad exit is unreachable,72.175
+code2inv_4,valid,,fixed,UNKNOWN,candidate space exhausted,75.483
+code2inv_4,valid,,updates,UNKNOWN,candidate space exhausted,79.499
+code2inv_4,valid,,guard,UNKNOWN,candidate space exhausted,58.559
+code2inv_4,valid,,guard-branch,UNKNOWN,candidate space exhausted,101.689
+code2inv_4,valid,,spacer,PROVED,bad exit is unreachable,1367.841
+code2inv_4,valid,-3,fixed,UNKNOWN,candidate space exhausted,42.778
+code2inv_4,valid,-3,updates,UNKNOWN,candidate space exhausted,53.257
+code2inv_4,valid,-3,guard,UNKNOWN,candidate space exhausted,50.551
+code2inv_4,valid,-3,guard-branch,UNKNOWN,candidate space exhausted,52.368
+code2inv_4,valid,-3,spacer,PROVED,bad exit is unreachable,70.801
+code2inv_4,valid,-1,fixed,UNKNOWN,candidate space exhausted,37.119
+code2inv_4,valid,-1,updates,UNKNOWN,candidate space exhausted,40.902
+code2inv_4,valid,-1,guard,UNKNOWN,candidate space exhausted,34.910
+code2inv_4,valid,-1,guard-branch,UNKNOWN,candidate space exhausted,35.173
+code2inv_4,valid,-1,spacer,PROVED,bad exit is unreachable,31.490
+code2inv_4,valid,1,fixed,UNKNOWN,candidate space exhausted,90.627
+code2inv_4,valid,1,updates,UNKNOWN,candidate space exhausted,96.816
+code2inv_4,valid,1,guard,UNKNOWN,candidate space exhausted,100.051
+code2inv_4,valid,1,guard-branch,UNKNOWN,candidate space exhausted,92.026
+code2inv_4,valid,1,spacer,PROVED,bad exit is unreachable,39.710
+code2inv_4,valid,3,fixed,UNKNOWN,candidate space exhausted,41.237
+code2inv_4,valid,3,updates,UNKNOWN,candidate space exhausted,41.262
+code2inv_4,valid,3,guard,UNKNOWN,candidate space exhausted,39.116
+code2inv_4,valid,3,guard-branch,UNKNOWN,candidate space exhausted,36.370
+code2inv_4,valid,3,spacer,PROVED,bad exit is unreachable,52.295
+code2inv_5,valid,,fixed,UNKNOWN,candidate space exhausted,50.681
+code2inv_5,valid,,updates,UNKNOWN,candidate space exhausted,53.044
+code2inv_5,valid,,guard,UNKNOWN,candidate space exhausted,60.270
+code2inv_5,valid,,guard-branch,UNKNOWN,candidate space exhausted,59.645
+code2inv_5,valid,,spacer,PROVED,bad exit is unreachable,35.268
+code2inv_5,valid,-3,fixed,UNKNOWN,candidate space exhausted,41.383
+code2inv_5,valid,-3,updates,UNKNOWN,candidate space exhausted,47.541
+code2inv_5,valid,-3,guard,UNKNOWN,candidate space exhausted,44.819
+code2inv_5,valid,-3,guard-branch,UNKNOWN,candidate space exhausted,50.559
+code2inv_5,valid,-3,spacer,PROVED,bad exit is unreachable,58.813
+code2inv_5,valid,-1,fixed,UNKNOWN,candidate space exhausted,51.343
+code2inv_5,valid,-1,updates,UNKNOWN,candidate space exhausted,47.257
+code2inv_5,valid,-1,guard,UNKNOWN,candidate space exhausted,50.272
+code2inv_5,valid,-1,guard-branch,UNKNOWN,candidate space exhausted,48.064
+code2inv_5,valid,-1,spacer,PROVED,bad exit is unreachable,50.031
+code2inv_5,valid,1,fixed,UNKNOWN,candidate space exhausted,57.801
+code2inv_5,valid,1,updates,UNKNOWN,candidate space exhausted,83.281
+code2inv_5,valid,1,guard,UNKNOWN,candidate space exhausted,82.691
+code2inv_5,valid,1,guard-branch,UNKNOWN,candidate space exhausted,79.433
+code2inv_5,valid,1,spacer,PROVED,bad exit is unreachable,51.661
+code2inv_5,valid,3,fixed,UNKNOWN,candidate space exhausted,44.398
+code2inv_5,valid,3,updates,UNKNOWN,candidate space exhausted,48.514
+code2inv_5,valid,3,guard,UNKNOWN,candidate space exhausted,45.376
+code2inv_5,valid,3,guard-branch,UNKNOWN,candidate space exhausted,52.121
+code2inv_5,valid,3,spacer,PROVED,bad exit is unreachable,55.607
+code2inv_23,valid,,fixed,UNKNOWN,candidate space exhausted,258.443
+code2inv_23,valid,,updates,PROVED,all three verification conditions are unsatisfiable,285.547
+code2inv_23,valid,,guard,PROVED,all three verification conditions are unsatisfiable,337.375
+code2inv_23,valid,,guard-branch,PROVED,all three verification conditions are unsatisfiable,365.522
+code2inv_23,valid,,spacer,PROVED,bad exit is unreachable,144.255
+code2inv_23,valid,-3,fixed,UNKNOWN,candidate space exhausted,23.027
+code2inv_23,valid,-3,updates,PROVED,all three verification conditions are unsatisfiable,129.866
+code2inv_23,valid,-3,guard,PROVED,all three verification conditions are unsatisfiable,94.184
+code2inv_23,valid,-3,guard-branch,PROVED,all three verification conditions are unsatisfiable,93.457
+code2inv_23,valid,-3,spacer,PROVED,bad exit is unreachable,140.957
+code2inv_23,valid,-1,fixed,UNKNOWN,candidate space exhausted,182.930
+code2inv_23,valid,-1,updates,PROVED,all three verification conditions are unsatisfiable,177.123
+code2inv_23,valid,-1,guard,PROVED,all three verification conditions are unsatisfiable,140.088
+code2inv_23,valid,-1,guard-branch,PROVED,all three verification conditions are unsatisfiable,142.849
+code2inv_23,valid,-1,spacer,PROVED,bad exit is unreachable,109.569
+code2inv_23,valid,1,fixed,UNKNOWN,candidate space exhausted,177.600
+code2inv_23,valid,1,updates,PROVED,all three verification conditions are unsatisfiable,177.385
+code2inv_23,valid,1,guard,PROVED,all three verification conditions are unsatisfiable,141.687
+code2inv_23,valid,1,guard-branch,PROVED,all three verification conditions are unsatisfiable,173.661
+code2inv_23,valid,1,spacer,PROVED,bad exit is unreachable,126.627
+code2inv_23,valid,3,fixed,UNKNOWN,candidate space exhausted,26.679
+code2inv_23,valid,3,updates,PROVED,all three verification conditions are unsatisfiable,54.050
+code2inv_23,valid,3,guard,PROVED,all three verification conditions are unsatisfiable,59.253
+code2inv_23,valid,3,guard-branch,PROVED,all three verification conditions are unsatisfiable,57.656
+code2inv_23,valid,3,spacer,PROVED,bad exit is unreachable,116.077
+code2inv_24,valid,,fixed,UNKNOWN,candidate space exhausted,197.160
+code2inv_24,valid,,updates,PROVED,all three verification conditions are unsatisfiable,215.757
+code2inv_24,valid,,guard,PROVED,all three verification conditions are unsatisfiable,186.211
+code2inv_24,valid,,guard-branch,PROVED,all three verification conditions are unsatisfiable,285.309
+code2inv_24,valid,,spacer,PROVED,bad exit is unreachable,76.607
+code2inv_24,valid,-3,fixed,UNKNOWN,candidate space exhausted,25.013
+code2inv_24,valid,-3,updates,PROVED,all three verification conditions are unsatisfiable,44.649
+code2inv_24,valid,-3,guard,PROVED,all three verification conditions are unsatisfiable,53.527
+code2inv_24,valid,-3,guard-branch,PROVED,all three verification conditions are unsatisfiable,57.067
+code2inv_24,valid,-3,spacer,PROVED,bad exit is unreachable,90.361
+code2inv_24,valid,-1,fixed,UNKNOWN,candidate space exhausted,126.090
+code2inv_24,valid,-1,updates,PROVED,all three verification conditions are unsatisfiable,141.076
+code2inv_24,valid,-1,guard,PROVED,all three verification conditions are unsatisfiable,227.012
+code2inv_24,valid,-1,guard-branch,PROVED,all three verification conditions are unsatisfiable,207.879
+code2inv_24,valid,-1,spacer,PROVED,bad exit is unreachable,50.531
+code2inv_24,valid,1,fixed,UNKNOWN,candidate space exhausted,158.780
+code2inv_24,valid,1,updates,PROVED,all three verification conditions are unsatisfiable,168.495
+code2inv_24,valid,1,guard,PROVED,all three verification conditions are unsatisfiable,116.319
+code2inv_24,valid,1,guard-branch,PROVED,all three verification conditions are unsatisfiable,126.693
+code2inv_24,valid,1,spacer,PROVED,bad exit is unreachable,55.876
+code2inv_24,valid,3,fixed,UNKNOWN,candidate space exhausted,17.342
+code2inv_24,valid,3,updates,PROVED,all three verification conditions are unsatisfiable,61.945
+code2inv_24,valid,3,guard,PROVED,all three verification conditions are unsatisfiable,46.217
+code2inv_24,valid,3,guard-branch,PROVED,all three verification conditions are unsatisfiable,58.322
+code2inv_24,valid,3,spacer,PROVED,bad exit is unreachable,84.131
+code2inv_26,invalid,,fixed,UNKNOWN,candidate space exhausted,11.162
+code2inv_26,invalid,,updates,UNKNOWN,candidate space exhausted,17.178
+code2inv_26,invalid,,guard,UNKNOWN,candidate space exhausted,17.863
+code2inv_26,invalid,,guard-branch,UNKNOWN,candidate space exhausted,27.584
+code2inv_26,invalid,,spacer,VIOLATED,bad exit is reachable,23.992
+code2inv_26,invalid,-3,fixed,UNKNOWN,candidate space exhausted,12.821
+code2inv_26,invalid,-3,updates,UNKNOWN,candidate space exhausted,15.471
+code2inv_26,invalid,-3,guard,UNKNOWN,candidate space exhausted,20.110
+code2inv_26,invalid,-3,guard-branch,UNKNOWN,candidate space exhausted,20.665
+code2inv_26,invalid,-3,spacer,VIOLATED,bad exit is reachable,79.599
+code2inv_26,invalid,-1,fixed,UNKNOWN,candidate space exhausted,9.627
+code2inv_26,invalid,-1,updates,UNKNOWN,candidate space exhausted,10.886
+code2inv_26,invalid,-1,guard,UNKNOWN,candidate space exhausted,12.280
+code2inv_26,invalid,-1,guard-branch,UNKNOWN,candidate space exhausted,16.731
+code2inv_26,invalid,-1,spacer,VIOLATED,bad exit is reachable,67.512
+code2inv_26,invalid,1,fixed,UNKNOWN,candidate space exhausted,10.738
+code2inv_26,invalid,1,updates,UNKNOWN,candidate space exhausted,16.827
+code2inv_26,invalid,1,guard,UNKNOWN,candidate space exhausted,22.369
+code2inv_26,invalid,1,guard-branch,UNKNOWN,candidate space exhausted,23.675
+code2inv_26,invalid,1,spacer,VIOLATED,bad exit is reachable,50.662
+code2inv_26,invalid,3,fixed,UNKNOWN,candidate space exhausted,12.897
+code2inv_26,invalid,3,updates,UNKNOWN,candidate space exhausted,15.542
+code2inv_26,invalid,3,guard,UNKNOWN,candidate space exhausted,23.354
+code2inv_26,invalid,3,guard-branch,UNKNOWN,candidate space exhausted,24.392
+code2inv_26,invalid,3,spacer,VIOLATED,bad exit is reachable,39.101
+code2inv_27,invalid,,fixed,UNKNOWN,candidate space exhausted,12.299
+code2inv_27,invalid,,updates,UNKNOWN,candidate space exhausted,18.262
+code2inv_27,invalid,,guard,UNKNOWN,candidate space exhausted,25.098
+code2inv_27,invalid,,guard-branch,UNKNOWN,candidate space exhausted,24.620
+code2inv_27,invalid,,spacer,VIOLATED,bad exit is reachable,57.641
+code2inv_27,invalid,-3,fixed,UNKNOWN,candidate space exhausted,14.851
+code2inv_27,invalid,-3,updates,UNKNOWN,candidate space exhausted,15.673
+code2inv_27,invalid,-3,guard,UNKNOWN,candidate space exhausted,20.703
+code2inv_27,invalid,-3,guard-branch,UNKNOWN,candidate space exhausted,25.527
+code2inv_27,invalid,-3,spacer,VIOLATED,bad exit is reachable,29.990
+code2inv_27,invalid,-1,fixed,UNKNOWN,candidate space exhausted,9.665
+code2inv_27,invalid,-1,updates,UNKNOWN,candidate space exhausted,14.051
+code2inv_27,invalid,-1,guard,UNKNOWN,candidate space exhausted,12.756
+code2inv_27,invalid,-1,guard-branch,UNKNOWN,candidate space exhausted,15.811
+code2inv_27,invalid,-1,spacer,VIOLATED,bad exit is reachable,54.139
+code2inv_27,invalid,1,fixed,UNKNOWN,candidate space exhausted,10.764
+code2inv_27,invalid,1,updates,UNKNOWN,candidate space exhausted,14.625
+code2inv_27,invalid,1,guard,UNKNOWN,candidate space exhausted,18.913
+code2inv_27,invalid,1,guard-branch,UNKNOWN,candidate space exhausted,22.592
+code2inv_27,invalid,1,spacer,VIOLATED,bad exit is reachable,28.429
+code2inv_27,invalid,3,fixed,UNKNOWN,candidate space exhausted,12.546
+code2inv_27,invalid,3,updates,UNKNOWN,candidate space exhausted,17.032
+code2inv_27,invalid,3,guard,UNKNOWN,candidate space exhausted,17.682
+code2inv_27,invalid,3,guard-branch,UNKNOWN,candidate space exhausted,19.551
+code2inv_27,invalid,3,spacer,VIOLATED,bad exit is reachable,19.304
+code2inv_106,invalid,,fixed,UNKNOWN,candidate space exhausted,46.191
+code2inv_106,invalid,,updates,UNKNOWN,candidate space exhausted,42.624
+code2inv_106,invalid,,guard,UNKNOWN,candidate space exhausted,39.524
+code2inv_106,invalid,,guard-branch,UNKNOWN,candidate space exhausted,55.264
+code2inv_106,invalid,,spacer,VIOLATED,bad exit is reachable,40.969
+code2inv_106,invalid,-3,fixed,UNKNOWN,candidate space exhausted,34.439
+code2inv_106,invalid,-3,updates,UNKNOWN,candidate space exhausted,32.036
+code2inv_106,invalid,-3,guard,UNKNOWN,candidate space exhausted,31.485
+code2inv_106,invalid,-3,guard-branch,UNKNOWN,candidate space exhausted,38.287
+code2inv_106,invalid,-3,spacer,VIOLATED,bad exit is reachable,39.899
+code2inv_106,invalid,-1,fixed,UNKNOWN,candidate space exhausted,34.958
+code2inv_106,invalid,-1,updates,UNKNOWN,candidate space exhausted,35.695
+code2inv_106,invalid,-1,guard,UNKNOWN,candidate space exhausted,30.812
+code2inv_106,invalid,-1,guard-branch,UNKNOWN,candidate space exhausted,39.237
+code2inv_106,invalid,-1,spacer,VIOLATED,bad exit is reachable,40.894
+code2inv_106,invalid,1,fixed,UNKNOWN,candidate space exhausted,71.157
+code2inv_106,invalid,1,updates,UNKNOWN,candidate space exhausted,67.373
+code2inv_106,invalid,1,guard,UNKNOWN,candidate space exhausted,58.269
+code2inv_106,invalid,1,guard-branch,UNKNOWN,candidate space exhausted,54.272
+code2inv_106,invalid,1,spacer,VIOLATED,bad exit is reachable,38.190
+code2inv_106,invalid,3,fixed,UNKNOWN,candidate space exhausted,40.609
+code2inv_106,invalid,3,updates,UNKNOWN,candidate space exhausted,38.040
+code2inv_106,invalid,3,guard,UNKNOWN,candidate space exhausted,39.130
+code2inv_106,invalid,3,guard-branch,UNKNOWN,candidate space exhausted,40.099
+code2inv_106,invalid,3,spacer,VIOLATED,bad exit is reachable,39.169
+code2inv_107,valid,,fixed,UNKNOWN,candidate space exhausted,37.755
+code2inv_107,valid,,updates,UNKNOWN,candidate space exhausted,35.404
+code2inv_107,valid,,guard,UNKNOWN,candidate space exhausted,37.645
+code2inv_107,valid,,guard-branch,UNKNOWN,candidate space exhausted,42.657
+code2inv_107,valid,,spacer,PROVED,bad exit is unreachable,49.538
+code2inv_107,valid,-3,fixed,UNKNOWN,candidate space exhausted,27.733
+code2inv_107,valid,-3,updates,UNKNOWN,candidate space exhausted,29.558
+code2inv_107,valid,-3,guard,UNKNOWN,candidate space exhausted,33.245
+code2inv_107,valid,-3,guard-branch,UNKNOWN,candidate space exhausted,31.868
+code2inv_107,valid,-3,spacer,PROVED,bad exit is unreachable,47.442
+code2inv_107,valid,-1,fixed,UNKNOWN,candidate space exhausted,27.534
+code2inv_107,valid,-1,updates,UNKNOWN,candidate space exhausted,36.727
+code2inv_107,valid,-1,guard,UNKNOWN,candidate space exhausted,31.101
+code2inv_107,valid,-1,guard-branch,UNKNOWN,candidate space exhausted,38.415
+code2inv_107,valid,-1,spacer,PROVED,bad exit is unreachable,37.524
+code2inv_107,valid,1,fixed,UNKNOWN,candidate space exhausted,39.961
+code2inv_107,valid,1,updates,UNKNOWN,candidate space exhausted,63.181
+code2inv_107,valid,1,guard,UNKNOWN,candidate space exhausted,65.490
+code2inv_107,valid,1,guard-branch,UNKNOWN,candidate space exhausted,57.056
+code2inv_107,valid,1,spacer,PROVED,bad exit is unreachable,45.523
+code2inv_107,valid,3,fixed,UNKNOWN,candidate space exhausted,31.644
+code2inv_107,valid,3,updates,UNKNOWN,candidate space exhausted,34.043
+code2inv_107,valid,3,guard,UNKNOWN,candidate space exhausted,29.724
+code2inv_107,valid,3,guard-branch,UNKNOWN,candidate space exhausted,33.791
+code2inv_107,valid,3,spacer,PROVED,bad exit is unreachable,51.403
+code2inv_108,valid,,fixed,PROVED,all three verification conditions are unsatisfiable,41.926
+code2inv_108,valid,,updates,PROVED,all three verification conditions are unsatisfiable,35.570
+code2inv_108,valid,,guard,PROVED,all three verification conditions are unsatisfiable,37.103
+code2inv_108,valid,,guard-branch,PROVED,all three verification conditions are unsatisfiable,38.531
+code2inv_108,valid,,spacer,PROVED,bad exit is unreachable,41.635
+code2inv_108,valid,-3,fixed,PROVED,all three verification conditions are unsatisfiable,33.065
+code2inv_108,valid,-3,updates,PROVED,all three verification conditions are unsatisfiable,32.177
+code2inv_108,valid,-3,guard,PROVED,all three verification conditions are unsatisfiable,45.885
+code2inv_108,valid,-3,guard-branch,PROVED,all three verification conditions are unsatisfiable,35.697
+code2inv_108,valid,-3,spacer,PROVED,bad exit is unreachable,38.799
+code2inv_108,valid,-1,fixed,PROVED,all three verification conditions are unsatisfiable,33.618
+code2inv_108,valid,-1,updates,PROVED,all three verification conditions are unsatisfiable,39.768
+code2inv_108,valid,-1,guard,PROVED,all three verification conditions are unsatisfiable,39.089
+code2inv_108,valid,-1,guard-branch,PROVED,all three verification conditions are unsatisfiable,40.727
+code2inv_108,valid,-1,spacer,PROVED,bad exit is unreachable,39.405
+code2inv_108,valid,1,fixed,PROVED,all three verification conditions are unsatisfiable,58.362
+code2inv_108,valid,1,updates,PROVED,all three verification conditions are unsatisfiable,48.020
+code2inv_108,valid,1,guard,PROVED,all three verification conditions are unsatisfiable,44.155
+code2inv_108,valid,1,guard-branch,PROVED,all three verification conditions are unsatisfiable,48.685
+code2inv_108,valid,1,spacer,PROVED,bad exit is unreachable,33.686
+code2inv_108,valid,3,fixed,PROVED,all three verification conditions are unsatisfiable,44.628
+code2inv_108,valid,3,updates,PROVED,all three verification conditions are unsatisfiable,45.664
+code2inv_108,valid,3,guard,PROVED,all three verification conditions are unsatisfiable,41.869
+code2inv_108,valid,3,guard-branch,PROVED,all three verification conditions are unsatisfiable,54.327
+code2inv_108,valid,3,spacer,PROVED,bad exit is unreachable,68.946

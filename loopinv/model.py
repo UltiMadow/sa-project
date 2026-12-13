@@ -7,7 +7,7 @@ import json
 import keyword
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
+from typing import Iterator, Sequence
 
 import z3
 
@@ -46,6 +46,13 @@ class Linear:
 
 
 @dataclass(frozen=True)
+class LoopSyntax:
+    entry: ast.expr
+    exit: ast.expr
+    conditions: tuple[ast.expr, ...]
+
+
+@dataclass(frozen=True)
 class Loop:
     names: tuple[str, ...]
     state: tuple[z3.ArithRef, ...]
@@ -57,6 +64,7 @@ class Loop:
     guard_bounds: tuple[Linear, ...]
     deltas: tuple[tuple[int, ...], ...] | None
     constants: tuple[int, ...]
+    syntax: LoopSyntax | None = None
 
 
 class ExpressionParser:
@@ -123,23 +131,37 @@ class ExpressionParser:
                                 for a, op, b in zip(terms, ops, terms[1:])))
         raise ValueError(f"Expected a Boolean condition: {ast.unparse(node)}")
 
+    def comparisons(self, node: ast.expr, negated: bool = False) -> Iterator[tuple[Linear, str]]:
+        """Yield individual comparisons, normalized against zero, as candidate sources."""
+        if isinstance(node, ast.BoolOp):
+            for part in node.values:
+                yield from self.comparisons(part, negated)
+        elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+            yield from self.comparisons(node.operand, not negated)
+        elif isinstance(node, ast.Compare):
+            terms = [self.linear(term) for term in (node.left, *node.comparators)]
+            for left, op, right in zip(terms, node.ops, terms[1:]):
+                difference = left.add(right.scale(-1))
+                if isinstance(op, (ast.Eq, ast.NotEq)):
+                    yield difference, "==" if isinstance(op, ast.Eq) != negated else "!="
+                    continue
+                if isinstance(op, (ast.Gt, ast.GtE)) != negated:
+                    difference = difference.scale(-1)
+                if isinstance(op, (ast.Lt, ast.Gt)) != negated:
+                    difference = difference.add(Linear(self.zeros, 1))
+                yield difference, "<="
+
     def bounds(self, node: ast.expr) -> tuple[Linear, ...]:
         """Extract conjuncts of the form expression <= 0, using integer strictness."""
         if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.And):
             return tuple(bound for part in node.values for bound in self.bounds(part))
         if not isinstance(node, ast.Compare):
             return ()
-        terms = [self.linear(term) for term in (node.left, *node.comparators)]
         bounds = []
-        for left, op, right in zip(terms, node.ops, terms[1:]):
-            difference = left.add(right.scale(-1))
-            if isinstance(op, (ast.Gt, ast.GtE)):
-                difference = difference.scale(-1)
-            if isinstance(op, (ast.Lt, ast.Gt)):
-                difference = difference.add(Linear(self.zeros, 1))
-            if isinstance(op, (ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq)):
+        for difference, operator in self.comparisons(node):
+            if operator != "!=":
                 bounds.append(difference)
-            if isinstance(op, ast.Eq):
+            if operator == "==":
                 bounds.append(difference.scale(-1))
         return tuple(bounds)
 
@@ -170,14 +192,17 @@ def parse_loop(data: dict) -> Loop:
     def expression(field: str) -> ast.expr:
         return parser.parse(data.get(field), field)
 
-    precondition = parser.boolean(expression("pre"), state)
+    entry_expression = expression("pre")
+    precondition = parser.boolean(entry_expression, state)
     guard_expression = expression("guard")
     guard = parser.boolean(guard_expression, state)
-    postcondition = parser.boolean(expression("post"), state)
+    exit_expression = expression("post")
+    postcondition = parser.boolean(exit_expression, state)
     branches = data.get("branches")
     if not isinstance(branches, list) or not branches:
         raise ValueError("branches must be a nonempty list")
 
+    conditions = [guard_expression]
     transitions = []
     all_deltas = []
     for number, branch in enumerate(branches, start=1):
@@ -188,6 +213,7 @@ def parse_loop(data: dict) -> Loop:
         if unexpected:
             raise ValueError(f"branch {number}: unknown updated variables {sorted(unexpected)}")
         condition = parser.parse(branch.get("when", "True"), f"branch {number} condition")
+        conditions.append(condition)
         rhs = [
             parser.linear(parser.parse(updates[name], f"branch {number} update {name}"))
             if name in updates else parser.variables[name]
@@ -202,4 +228,5 @@ def parse_loop(data: dict) -> Loop:
     return Loop(names, state, next_state, precondition, guard, z3.Or(*transitions),
                 postcondition, parser.bounds(guard_expression),
                 tuple(all_deltas) if len(all_deltas) == len(branches) else None,
-                tuple(sorted(parser.constants)))
+                tuple(sorted(parser.constants)),
+                LoopSyntax(entry_expression, exit_expression, tuple(conditions)))

@@ -1,0 +1,193 @@
+case,expected,coefficient,mode,shared_constants,original_status,original_reason,original_invariant,original_candidates,original_rounds,original_generation_queries,original_selection_queries,original_verification_queries,original_queries,original_elapsed_ms,variant_status,variant_reason,variant_invariant,variant_candidates,variant_rounds,variant_generation_queries,variant_selection_queries,variant_verification_queries,variant_queries,variant_elapsed_ms
+code2inv_1,unclassified,-3,fixed,-100000 -9 -4 -3 -2 -1 0 1 2 3 4 9 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,32,0,32,65,97,376.47,UNKNOWN,candidate space exhausted,,79,16,0,17,32,49,174.16
+code2inv_1,unclassified,-3,updates,-100000 -9 -4 -3 -2 -1 0 1 2 3 4 9 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,28,0,28,57,85,544.93,UNKNOWN,candidate space exhausted,,79,12,0,13,24,37,176.33
+code2inv_1,unclassified,-3,guard,-100000 -9 -4 -3 -2 -1 0 1 2 3 4 9 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,30,0,30,61,91,432.29,UNKNOWN,candidate space exhausted,,79,11,0,12,22,34,131.46
+code2inv_1,unclassified,-3,guard-branch,-100000 -9 -4 -3 -2 -1 0 1 2 3 4 9 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,27,1,27,55,83,267.27,UNKNOWN,candidate space exhausted,,80,14,1,15,28,44,166.63
+code2inv_1,unclassified,-1,fixed,-100000 -2 -1 0 1 2 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,17,0,17,35,52,237.37,UNKNOWN,candidate space exhausted,,43,11,0,12,22,34,168.6
+code2inv_1,unclassified,-1,updates,-100000 -2 -1 0 1 2 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,15,0,15,31,46,209.3,UNKNOWN,candidate space exhausted,,43,11,0,12,22,34,133.61
+code2inv_1,unclassified,-1,guard,-100000 -2 -1 0 1 2 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,16,0,16,33,49,210.85,UNKNOWN,candidate space exhausted,,43,11,0,12,22,34,154.35
+code2inv_1,unclassified,-1,guard-branch,-100000 -2 -1 0 1 2 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,14,1,14,29,44,161.66,UNKNOWN,candidate space exhausted,,44,11,1,12,22,35,95.11
+code2inv_1,unclassified,1,fixed,-100000 -2 -1 0 1 2 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,15,0,15,31,46,126.43,UNKNOWN,candidate space exhausted,,43,16,0,17,33,50,134.32
+code2inv_1,unclassified,1,updates,-100000 -2 -1 0 1 2 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,13,0,13,27,40,91.57,UNKNOWN,candidate space exhausted,,43,15,0,16,31,47,139.95
+code2inv_1,unclassified,1,guard,-100000 -2 -1 0 1 2 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,14,0,14,29,43,202.27,UNKNOWN,candidate space exhausted,,43,15,0,16,31,47,114.76
+code2inv_1,unclassified,1,guard-branch,-100000 -2 -1 0 1 2 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,15,1,15,31,47,106.68,UNKNOWN,candidate space exhausted,,43,15,1,16,31,48,116.86
+code2inv_1,unclassified,3,fixed,-100000 -9 -4 -3 -2 -1 0 1 2 3 4 9 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,29,0,29,59,88,256.81,UNKNOWN,candidate space exhausted,,79,10,0,11,20,31,93.21
+code2inv_1,unclassified,3,updates,-100000 -9 -4 -3 -2 -1 0 1 2 3 4 9 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,32,0,32,65,97,293.72,UNKNOWN,candidate space exhausted,,79,11,0,12,22,34,109.0
+code2inv_1,unclassified,3,guard,-100000 -9 -4 -3 -2 -1 0 1 2 3 4 9 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,27,0,27,55,82,258.37,UNKNOWN,candidate space exhausted,,79,11,0,12,22,34,122.9
+code2inv_1,unclassified,3,guard-branch,-100000 -9 -4 -3 -2 -1 0 1 2 3 4 9 100000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,30,1,30,61,92,582.29,UNKNOWN,candidate space exhausted,,80,11,1,12,22,35,218.95
+code2inv_2,unclassified,-3,fixed,-1000 -9 -4 -3 -2 -1 0 1 2 3 4 9 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,26,0,26,53,79,519.22,UNKNOWN,candidate space exhausted,,79,10,0,11,20,31,198.2
+code2inv_2,unclassified,-3,updates,-1000 -9 -4 -3 -2 -1 0 1 2 3 4 9 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,32,0,32,65,97,368.43,UNKNOWN,candidate space exhausted,,79,9,0,10,18,28,71.88
+code2inv_2,unclassified,-3,guard,-1000 -9 -4 -3 -2 -1 0 1 2 3 4 9 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,26,0,26,53,79,204.75,UNKNOWN,candidate space exhausted,,79,11,0,12,22,34,92.09
+code2inv_2,unclassified,-3,guard-branch,-1000 -9 -4 -3 -2 -1 0 1 2 3 4 9 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,27,1,27,55,83,231.46,UNKNOWN,candidate space exhausted,,80,10,1,11,20,32,99.44
+code2inv_2,unclassified,-1,fixed,-1000 -2 -1 0 1 2 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,16,0,16,33,49,128.04,UNKNOWN,candidate space exhausted,,43,11,0,12,22,34,83.12
+code2inv_2,unclassified,-1,updates,-1000 -2 -1 0 1 2 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,14,0,14,29,43,79.89,UNKNOWN,candidate space exhausted,,43,11,0,12,22,34,96.8
+code2inv_2,unclassified,-1,guard,-1000 -2 -1 0 1 2 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,15,0,15,31,46,320.37,UNKNOWN,candidate space exhausted,,43,11,0,12,22,34,104.47
+code2inv_2,unclassified,-1,guard-branch,-1000 -2 -1 0 1 2 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,13,1,13,27,41,92.86,UNKNOWN,candidate space exhausted,,44,11,1,12,22,35,128.35
+code2inv_2,unclassified,1,fixed,-1000 -2 -1 0 1 2 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,15,0,15,31,46,219.49,UNKNOWN,candidate space exhausted,,43,16,0,17,33,50,291.49
+code2inv_2,unclassified,1,updates,-1000 -2 -1 0 1 2 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,16,0,16,33,49,330.23,UNKNOWN,candidate space exhausted,,43,15,0,16,31,47,305.48
+code2inv_2,unclassified,1,guard,-1000 -2 -1 0 1 2 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,15,0,15,31,46,205.78,UNKNOWN,candidate space exhausted,,43,16,0,17,33,50,237.61
+code2inv_2,unclassified,1,guard-branch,-1000 -2 -1 0 1 2 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,43,15,1,15,31,47,228.77,UNKNOWN,candidate space exhausted,,43,15,1,16,31,48,251.02
+code2inv_2,unclassified,3,fixed,-1000 -9 -4 -3 -2 -1 0 1 2 3 4 9 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,24,0,24,49,73,441.6,UNKNOWN,candidate space exhausted,,79,10,0,11,20,31,204.55
+code2inv_2,unclassified,3,updates,-1000 -9 -4 -3 -2 -1 0 1 2 3 4 9 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,25,0,25,51,76,375.12,UNKNOWN,candidate space exhausted,,79,10,0,11,20,31,97.83
+code2inv_2,unclassified,3,guard,-1000 -9 -4 -3 -2 -1 0 1 2 3 4 9 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,28,0,28,57,85,266.91,UNKNOWN,candidate space exhausted,,79,12,0,13,24,37,102.36
+code2inv_2,unclassified,3,guard-branch,-1000 -9 -4 -3 -2 -1 0 1 2 3 4 9 1000,PROVED,all three verification conditions are unsatisfiable,-x <= -1 and -y <= 0 and -x + y <= 0,79,32,1,32,65,98,244.61,UNKNOWN,candidate space exhausted,,80,10,1,11,20,32,82.94
+code2inv_3,valid,-3,fixed,-5 -3 -1 0 1 3 5,UNKNOWN,candidate space exhausted,,85,8,0,9,13,22,53.86,UNKNOWN,candidate space exhausted,,85,4,0,5,6,11,28.58
+code2inv_3,valid,-3,updates,-5 -3 -1 0 1 3 5,UNKNOWN,candidate space exhausted,,85,11,0,12,16,28,68.4,UNKNOWN,candidate space exhausted,,85,4,0,5,6,11,45.91
+code2inv_3,valid,-3,guard,-5 -3 -1 0 1 3 5,UNKNOWN,candidate space exhausted,,85,8,0,9,13,22,114.35,UNKNOWN,candidate space exhausted,,85,4,0,5,6,11,51.1
+code2inv_3,valid,-3,guard-branch,-5 -3 -1 0 1 3 5,UNKNOWN,candidate space exhausted,,85,9,1,10,14,25,126.26,UNKNOWN,candidate space exhausted,,86,4,1,5,6,12,58.94
+code2inv_3,valid,-1,fixed,-5 -1 0 1 5,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,108.77,UNKNOWN,candidate space exhausted,,61,5,0,6,7,13,66.54
+code2inv_3,valid,-1,updates,-5 -1 0 1 5,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,91.62,UNKNOWN,candidate space exhausted,,61,5,0,6,7,13,57.95
+code2inv_3,valid,-1,guard,-5 -1 0 1 5,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,135.1,UNKNOWN,candidate space exhausted,,61,5,0,6,7,13,42.05
+code2inv_3,valid,-1,guard-branch,-5 -1 0 1 5,UNKNOWN,candidate space exhausted,,61,9,1,10,13,24,62.04,UNKNOWN,candidate space exhausted,,62,5,1,6,7,14,26.55
+code2inv_3,valid,1,fixed,-5 -1 0 1 5,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,50.76,UNKNOWN,candidate space exhausted,,61,9,0,10,13,23,62.33
+code2inv_3,valid,1,updates,-5 -1 0 1 5,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,54.92,UNKNOWN,candidate space exhausted,,61,8,0,9,12,21,43.25
+code2inv_3,valid,1,guard,-5 -1 0 1 5,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,45.16,UNKNOWN,candidate space exhausted,,61,9,0,10,13,23,46.86
+code2inv_3,valid,1,guard-branch,-5 -1 0 1 5,UNKNOWN,candidate space exhausted,,61,10,1,11,14,26,54.49,UNKNOWN,candidate space exhausted,,61,10,1,11,14,26,65.54
+code2inv_3,valid,3,fixed,-5 -3 -1 0 1 3 5,UNKNOWN,candidate space exhausted,,85,10,0,11,15,26,64.28,UNKNOWN,candidate space exhausted,,85,4,0,5,6,11,31.44
+code2inv_3,valid,3,updates,-5 -3 -1 0 1 3 5,UNKNOWN,candidate space exhausted,,85,10,0,11,15,26,70.57,UNKNOWN,candidate space exhausted,,85,4,0,5,6,11,34.26
+code2inv_3,valid,3,guard,-5 -3 -1 0 1 3 5,UNKNOWN,candidate space exhausted,,85,10,0,11,15,26,58.21,UNKNOWN,candidate space exhausted,,85,4,0,5,6,11,23.6
+code2inv_3,valid,3,guard-branch,-5 -3 -1 0 1 3 5,UNKNOWN,candidate space exhausted,,85,9,1,10,14,25,52.59,UNKNOWN,candidate space exhausted,,86,4,1,5,6,12,25.71
+code2inv_4,valid,-3,fixed,-500 -3 -1 0 1 3 500,UNKNOWN,candidate space exhausted,,85,8,0,9,13,22,83.97,UNKNOWN,candidate space exhausted,,85,6,0,7,8,15,45.69
+code2inv_4,valid,-3,updates,-500 -3 -1 0 1 3 500,UNKNOWN,candidate space exhausted,,85,11,0,12,16,28,73.82,UNKNOWN,candidate space exhausted,,85,6,0,7,8,15,75.15
+code2inv_4,valid,-3,guard,-500 -3 -1 0 1 3 500,UNKNOWN,candidate space exhausted,,85,8,0,9,13,22,139.95,UNKNOWN,candidate space exhausted,,85,6,0,7,8,15,86.59
+code2inv_4,valid,-3,guard-branch,-500 -3 -1 0 1 3 500,UNKNOWN,candidate space exhausted,,85,7,1,8,12,21,122.69,UNKNOWN,candidate space exhausted,,86,6,1,7,8,16,86.76
+code2inv_4,valid,-1,fixed,-500 -1 0 1 500,UNKNOWN,candidate space exhausted,,61,9,0,10,13,23,119.82,UNKNOWN,candidate space exhausted,,61,5,0,6,7,13,58.96
+code2inv_4,valid,-1,updates,-500 -1 0 1 500,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,122.43,UNKNOWN,candidate space exhausted,,61,5,0,6,7,13,55.31
+code2inv_4,valid,-1,guard,-500 -1 0 1 500,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,114.92,UNKNOWN,candidate space exhausted,,61,5,0,6,7,13,56.43
+code2inv_4,valid,-1,guard-branch,-500 -1 0 1 500,UNKNOWN,candidate space exhausted,,61,9,1,10,13,24,196.87,UNKNOWN,candidate space exhausted,,62,5,1,6,7,14,69.55
+code2inv_4,valid,1,fixed,-500 -1 0 1 500,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,247.12,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,223.14
+code2inv_4,valid,1,updates,-500 -1 0 1 500,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,169.39,UNKNOWN,candidate space exhausted,,61,11,0,12,15,27,203.1
+code2inv_4,valid,1,guard,-500 -1 0 1 500,UNKNOWN,candidate space exhausted,,61,10,0,11,14,25,157.64,UNKNOWN,candidate space exhausted,,61,9,0,10,13,23,108.69
+code2inv_4,valid,1,guard-branch,-500 -1 0 1 500,UNKNOWN,candidate space exhausted,,61,9,1,10,13,24,159.47,UNKNOWN,candidate space exhausted,,61,10,1,11,14,26,117.61
+code2inv_4,valid,3,fixed,-500 -3 -1 0 1 3 500,UNKNOWN,candidate space exhausted,,85,8,0,9,13,22,159.9,UNKNOWN,candidate space exhausted,,85,5,0,6,7,13,80.8
+code2inv_4,valid,3,updates,-500 -3 -1 0 1 3 500,UNKNOWN,candidate space exhausted,,85,9,0,10,14,24,196.13,UNKNOWN,candidate space exhausted,,85,5,0,6,7,13,55.07
+code2inv_4,valid,3,guard,-500 -3 -1 0 1 3 500,UNKNOWN,candidate space exhausted,,85,7,0,8,12,20,55.74,UNKNOWN,candidate space exhausted,,85,5,0,6,7,13,35.13
+code2inv_4,valid,3,guard-branch,-500 -3 -1 0 1 3 500,UNKNOWN,candidate space exhausted,,85,9,1,10,14,25,58.41,UNKNOWN,candidate space exhausted,,86,5,1,6,7,14,27.79
+code2inv_5,valid,-3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,8,0,9,11,20,51.51,UNKNOWN,candidate space exhausted,,101,6,0,7,8,15,50.64
+code2inv_5,valid,-3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,8,0,9,11,20,60.41,UNKNOWN,candidate space exhausted,,101,6,0,7,8,15,41.64
+code2inv_5,valid,-3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,0,8,10,18,49.18,UNKNOWN,candidate space exhausted,,101,6,0,7,8,15,43.1
+code2inv_5,valid,-3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,8,1,9,11,21,60.67,UNKNOWN,candidate space exhausted,,101,6,1,7,8,16,46.36
+code2inv_5,valid,-1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,61,8,0,9,11,20,46.42,UNKNOWN,candidate space exhausted,,61,8,0,9,10,19,41.59
+code2inv_5,valid,-1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,61,7,0,8,10,18,37.0,UNKNOWN,candidate space exhausted,,61,8,0,9,10,19,39.24
+code2inv_5,valid,-1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,61,8,0,9,11,20,50.86,UNKNOWN,candidate space exhausted,,61,8,0,9,10,19,51.1
+code2inv_5,valid,-1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,61,8,1,9,11,21,54.5,UNKNOWN,candidate space exhausted,,61,8,1,9,10,20,48.23
+code2inv_5,valid,1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,61,7,0,8,10,18,40.54,UNKNOWN,candidate space exhausted,,61,9,0,10,12,22,53.6
+code2inv_5,valid,1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,61,7,0,8,10,18,43.61,UNKNOWN,candidate space exhausted,,61,10,0,11,13,24,68.28
+code2inv_5,valid,1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,61,9,0,10,12,22,52.48,UNKNOWN,candidate space exhausted,,61,8,0,9,11,20,109.94
+code2inv_5,valid,1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,61,8,1,9,11,21,97.2,UNKNOWN,candidate space exhausted,,61,9,1,10,12,23,144.44
+code2inv_5,valid,3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,8,0,9,11,20,130.04,UNKNOWN,candidate space exhausted,,101,6,0,7,8,15,91.41
+code2inv_5,valid,3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,0,8,10,18,130.11,UNKNOWN,candidate space exhausted,,101,6,0,7,8,15,106.23
+code2inv_5,valid,3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,0,8,10,18,111.92,UNKNOWN,candidate space exhausted,,101,6,0,7,8,15,143.08
+code2inv_5,valid,3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,1,8,10,19,159.59,UNKNOWN,candidate space exhausted,,101,6,1,7,8,16,112.05
+code2inv_23,valid,-3,fixed,-20 -13 -5 -3 -2 -1 0 1 2 3 5 13 20,UNKNOWN,candidate space exhausted,,79,20,0,21,40,61,435.12,UNKNOWN,candidate space exhausted,,79,3,0,4,6,10,59.56
+code2inv_23,valid,-3,updates,-20 -13 -5 -3 -2 -1 0 1 2 3 5 13 20,PROVED,all three verification conditions are unsatisfiable,i - j <= 3 and i + 2*j == 41,80,15,2,15,32,49,333.4,PROVED,all three verification conditions are unsatisfiable,shear <= -20 and shear + 5*j == 41,80,7,2,7,18,27,161.89
+code2inv_23,valid,-3,guard,-20 -13 -5 -3 -2 -1 0 1 2 3 5 13 20,PROVED,all three verification conditions are unsatisfiable,i - j <= 3 and i + 2*j == 41,80,14,3,14,31,48,163.55,PROVED,all three verification conditions are unsatisfiable,shear <= -20 and shear + 5*j == 41,81,9,3,9,23,35,99.28
+code2inv_23,valid,-3,guard-branch,-20 -13 -5 -3 -2 -1 0 1 2 3 5 13 20,PROVED,all three verification conditions are unsatisfiable,i - j <= 3 and i + 2*j == 41,80,23,4,23,50,77,408.01,PROVED,all three verification conditions are unsatisfiable,shear <= -20 and shear + 5*j == 41,81,9,4,9,23,36,190.78
+code2inv_23,valid,-1,fixed,-20 -13 -3 -2 -1 0 1 2 3 13 20,UNKNOWN,candidate space exhausted,,67,19,0,20,38,58,207.24,UNKNOWN,candidate space exhausted,,67,10,0,11,20,31,89.74
+code2inv_23,valid,-1,updates,-20 -13 -3 -2 -1 0 1 2 3 13 20,PROVED,all three verification conditions are unsatisfiable,-j <= -13 and i + 2*j == 41,68,21,2,21,45,68,243.34,PROVED,all three verification conditions are unsatisfiable,shear <= 3 and shear + 3*j == 41,68,20,2,20,44,66,249.05
+code2inv_23,valid,-1,guard,-20 -13 -3 -2 -1 0 1 2 3 13 20,PROVED,all three verification conditions are unsatisfiable,i - j <= 2 and i + 2*j == 41,68,15,3,15,32,50,224.04,PROVED,all three verification conditions are unsatisfiable,shear <= 2 and shear + 3*j == 41,68,15,3,15,34,52,176.81
+code2inv_23,valid,-1,guard-branch,-20 -13 -3 -2 -1 0 1 2 3 13 20,PROVED,all three verification conditions are unsatisfiable,i - j <= 3 and i + 2*j == 41,68,12,4,12,27,43,110.08,PROVED,all three verification conditions are unsatisfiable,-j <= -13 and shear + 3*j == 41,68,12,4,12,26,42,125.5
+code2inv_23,valid,1,fixed,-20 -13 -2 -1 0 1 2 13 20,UNKNOWN,candidate space exhausted,,55,16,0,17,32,49,197.22,UNKNOWN,candidate space exhausted,,55,7,0,8,14,22,57.46
+code2inv_23,valid,1,updates,-20 -13 -2 -1 0 1 2 13 20,PROVED,all three verification conditions are unsatisfiable,-j <= -13 and i + 2*j == 41,56,15,2,15,34,51,155.94,PROVED,all three verification conditions are unsatisfiable,-j <= -13 and shear + j == 41,56,11,2,11,26,39,103.54
+code2inv_23,valid,1,guard,-20 -13 -2 -1 0 1 2 13 20,PROVED,all three verification conditions are unsatisfiable,i + 2*j == 41 and i - j <= 3,57,20,3,20,45,68,193.09,PROVED,all three verification conditions are unsatisfiable,shear + j == 41 and shear - 2*j <= 3,57,8,3,8,19,30,69.71
+code2inv_23,valid,1,guard-branch,-20 -13 -2 -1 0 1 2 13 20,PROVED,all three verification conditions are unsatisfiable,-j <= -13 and i + 2*j == 41,57,19,4,19,41,64,311.01,PROVED,all three verification conditions are unsatisfiable,shear + j == 41 and shear - 2*j <= 3,57,8,4,8,19,31,329.98
+code2inv_23,valid,3,fixed,-20 -13 -3 -2 -1 0 1 2 3 13 20,UNKNOWN,candidate space exhausted,,67,19,0,20,38,58,699.2,UNKNOWN,candidate space exhausted,,67,3,0,4,6,10,99.83
+code2inv_23,valid,3,updates,-20 -13 -3 -2 -1 0 1 2 3 13 20,PROVED,all three verification conditions are unsatisfiable,i - j <= 2 and i + 2*j == 41,68,12,2,12,26,40,293.7,PROVED,all three verification conditions are unsatisfiable,-j <= -13 and shear - j == 41,68,7,2,7,17,26,85.8
+code2inv_23,valid,3,guard,-20 -13 -3 -2 -1 0 1 2 3 13 20,PROVED,all three verification conditions are unsatisfiable,i - j <= 3 and i + 2*j == 41,68,18,3,18,40,61,336.19,PROVED,all three verification conditions are unsatisfiable,-j <= -13 and shear - j == 41,69,6,3,6,15,24,118.2
+code2inv_23,valid,3,guard-branch,-20 -13 -3 -2 -1 0 1 2 3 13 20,PROVED,all three verification conditions are unsatisfiable,-j <= -13 and i + 2*j == 41,68,15,4,15,33,52,282.39,PROVED,all three verification conditions are unsatisfiable,-j <= -13 and shear - j == 41,69,6,4,6,15,25,119.64
+code2inv_24,valid,-3,fixed,-10 -6 -5 -3 -2 -1 0 1 2 3 5 6 10,UNKNOWN,candidate space exhausted,,79,20,0,21,40,61,365.67,UNKNOWN,candidate space exhausted,,79,3,0,4,6,10,53.44
+code2inv_24,valid,-3,updates,-10 -6 -5 -3 -2 -1 0 1 2 3 5 6 10,PROVED,all three verification conditions are unsatisfiable,i <= 10 and i + 2*j == 21,80,16,2,16,35,53,248.29,PROVED,all three verification conditions are unsatisfiable,shear <= -5 and shear + 5*j == 21,80,5,2,5,12,19,63.73
+code2inv_24,valid,-3,guard,-10 -6 -5 -3 -2 -1 0 1 2 3 5 6 10,PROVED,all three verification conditions are unsatisfiable,-j <= -6 and i + 2*j == 21,80,14,3,14,30,47,290.55,PROVED,all three verification conditions are unsatisfiable,shear <= -5 and shear + 5*j == 21,81,6,3,6,15,24,168.85
+code2inv_24,valid,-3,guard-branch,-10 -6 -5 -3 -2 -1 0 1 2 3 5 6 10,PROVED,all three verification conditions are unsatisfiable,i <= 10 and i + 2*j == 21,80,12,4,12,26,42,186.23,PROVED,all three verification conditions are unsatisfiable,shear <= -5 and shear + 5*j == 21,81,6,4,6,15,25,133.63
+code2inv_24,valid,-1,fixed,-10 -6 -3 -2 -1 0 1 2 3 6 10,UNKNOWN,candidate space exhausted,,67,15,0,16,30,46,314.9,UNKNOWN,candidate space exhausted,,67,12,0,13,24,37,486.34
+code2inv_24,valid,-1,updates,-10 -6 -3 -2 -1 0 1 2 3 6 10,PROVED,all three verification conditions are unsatisfiable,i - j <= 3 and i + 2*j == 21,68,18,2,18,40,60,467.73,PROVED,all three verification conditions are unsatisfiable,shear - j <= -2 and shear + 3*j == 21,68,14,2,14,30,46,254.35
+code2inv_24,valid,-1,guard,-10 -6 -3 -2 -1 0 1 2 3 6 10,PROVED,all three verification conditions are unsatisfiable,i <= 10 and i + 2*j == 21,68,18,3,18,39,60,222.04,PROVED,all three verification conditions are unsatisfiable,-j <= -6 and shear + 3*j == 21,68,14,3,14,31,48,204.18
+code2inv_24,valid,-1,guard-branch,-10 -6 -3 -2 -1 0 1 2 3 6 10,PROVED,all three verification conditions are unsatisfiable,-j <= -6 and i + 2*j == 21,68,12,4,12,26,42,164.89,PROVED,all three verification conditions are unsatisfiable,-j <= -6 and shear + 3*j == 21,68,19,4,19,42,65,416.63
+code2inv_24,valid,1,fixed,-10 -6 -2 -1 0 1 2 6 10,UNKNOWN,candidate space exhausted,,55,17,0,18,34,52,259.73,UNKNOWN,candidate space exhausted,,55,7,0,8,14,22,124.23
+code2inv_24,valid,1,updates,-10 -6 -2 -1 0 1 2 6 10,PROVED,all three verification conditions are unsatisfiable,-j <= -6 and i + 2*j == 21,56,16,2,16,36,54,327.91,PROVED,all three verification conditions are unsatisfiable,shear - j <= 10 and shear + j == 21,56,8,2,8,19,29,135.89
+code2inv_24,valid,1,guard,-10 -6 -2 -1 0 1 2 6 10,PROVED,all three verification conditions are unsatisfiable,i <= 10 and i + 2*j == 21,57,12,3,12,26,41,187.37,PROVED,all three verification conditions are unsatisfiable,shear + j == 21 and shear - 2*j <= 3,57,7,3,7,16,26,43.46
+code2inv_24,valid,1,guard-branch,-10 -6 -2 -1 0 1 2 6 10,PROVED,all three verification conditions are unsatisfiable,i <= 10 and i + 2*j == 21,57,12,4,12,26,42,80.99,PROVED,all three verification conditions are unsatisfiable,shear + j == 21 and shear - 2*j <= 3,57,7,4,7,16,27,57.17
+code2inv_24,valid,3,fixed,-10 -6 -3 -2 -1 0 1 2 3 6 10,UNKNOWN,candidate space exhausted,,67,18,0,19,36,55,151.12,UNKNOWN,candidate space exhausted,,67,3,0,4,6,10,22.9
+code2inv_24,valid,3,updates,-10 -6 -3 -2 -1 0 1 2 3 6 10,PROVED,all three verification conditions are unsatisfiable,i - j <= 3 and i + 2*j == 21,68,16,2,16,35,53,140.11,PROVED,all three verification conditions are unsatisfiable,-j <= -6 and shear - j == 21,68,7,2,7,17,26,43.31
+code2inv_24,valid,3,guard,-10 -6 -3 -2 -1 0 1 2 3 6 10,PROVED,all three verification conditions are unsatisfiable,i - j <= 3 and i + 2*j == 21,68,19,3,19,41,63,156.8,PROVED,all three verification conditions are unsatisfiable,-j <= -6 and shear - j == 21,69,6,3,6,15,24,52.82
+code2inv_24,valid,3,guard-branch,-10 -6 -3 -2 -1 0 1 2 3 6 10,PROVED,all three verification conditions are unsatisfiable,i <= 10 and i + 2*j == 21,68,17,4,17,36,57,134.65,PROVED,all three verification conditions are unsatisfiable,-j <= -6 and shear - j == 21,69,6,4,6,15,25,64.65
+code2inv_26,invalid,-3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,0,3,4,7,33.86,UNKNOWN,candidate space exhausted,,31,2,0,3,4,7,30.99
+code2inv_26,invalid,-3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,2,3,4,9,29.29,UNKNOWN,candidate space exhausted,,31,2,2,3,4,9,42.4
+code2inv_26,invalid,-3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,4,3,4,11,29.15,UNKNOWN,candidate space exhausted,,31,2,4,3,4,11,19.2
+code2inv_26,invalid,-3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,5,3,4,12,16.69,UNKNOWN,candidate space exhausted,,31,2,5,3,4,12,21.35
+code2inv_26,invalid,-1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,0,3,4,7,9.72,UNKNOWN,candidate space exhausted,,19,2,0,3,4,7,9.53
+code2inv_26,invalid,-1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,2,3,4,9,12.77,UNKNOWN,candidate space exhausted,,19,2,2,3,4,9,22.28
+code2inv_26,invalid,-1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,4,3,4,11,19.86,UNKNOWN,candidate space exhausted,,19,2,4,3,4,11,18.7
+code2inv_26,invalid,-1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,5,3,4,12,21.96,UNKNOWN,candidate space exhausted,,19,2,5,3,4,12,24.65
+code2inv_26,invalid,1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,0,3,4,7,30.27,UNKNOWN,candidate space exhausted,,19,2,0,3,4,7,16.68
+code2inv_26,invalid,1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,2,3,4,9,12.57,UNKNOWN,candidate space exhausted,,19,2,2,3,4,9,12.14
+code2inv_26,invalid,1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,4,3,4,11,14.92,UNKNOWN,candidate space exhausted,,19,2,4,3,4,11,15.72
+code2inv_26,invalid,1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,5,3,4,12,21.44,UNKNOWN,candidate space exhausted,,19,2,5,3,4,12,22.17
+code2inv_26,invalid,3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,0,3,4,7,11.32,UNKNOWN,candidate space exhausted,,31,2,0,3,4,7,11.84
+code2inv_26,invalid,3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,2,3,4,9,15.48,UNKNOWN,candidate space exhausted,,31,2,2,3,4,9,17.14
+code2inv_26,invalid,3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,4,3,4,11,25.67,UNKNOWN,candidate space exhausted,,31,2,4,3,4,11,19.32
+code2inv_26,invalid,3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,5,3,4,12,21.43,UNKNOWN,candidate space exhausted,,31,2,5,3,4,12,22.58
+code2inv_27,invalid,-3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,0,3,4,7,14.02,UNKNOWN,candidate space exhausted,,31,2,0,3,4,7,13.27
+code2inv_27,invalid,-3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,2,3,4,9,18.25,UNKNOWN,candidate space exhausted,,31,2,2,3,4,9,17.95
+code2inv_27,invalid,-3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,4,3,4,11,20.84,UNKNOWN,candidate space exhausted,,31,2,4,3,4,11,16.17
+code2inv_27,invalid,-3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,5,3,4,12,25.53,UNKNOWN,candidate space exhausted,,31,2,5,3,4,12,27.48
+code2inv_27,invalid,-1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,0,3,4,7,12.36,UNKNOWN,candidate space exhausted,,19,2,0,3,4,7,7.97
+code2inv_27,invalid,-1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,2,3,4,9,13.63,UNKNOWN,candidate space exhausted,,19,2,2,3,4,9,11.16
+code2inv_27,invalid,-1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,4,3,4,11,14.79,UNKNOWN,candidate space exhausted,,19,2,4,3,4,11,13.52
+code2inv_27,invalid,-1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,5,3,4,12,16.89,UNKNOWN,candidate space exhausted,,19,2,5,3,4,12,15.34
+code2inv_27,invalid,1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,0,3,4,7,9.28,UNKNOWN,candidate space exhausted,,19,2,0,3,4,7,8.65
+code2inv_27,invalid,1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,2,3,4,9,14.36,UNKNOWN,candidate space exhausted,,19,2,2,3,4,9,13.58
+code2inv_27,invalid,1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,4,3,4,11,14.06,UNKNOWN,candidate space exhausted,,19,2,4,3,4,11,14.98
+code2inv_27,invalid,1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,19,2,5,3,4,12,21.35,UNKNOWN,candidate space exhausted,,19,2,5,3,4,12,19.03
+code2inv_27,invalid,3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,0,3,4,7,14.29,UNKNOWN,candidate space exhausted,,31,2,0,3,4,7,11.52
+code2inv_27,invalid,3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,2,3,4,9,18.71,UNKNOWN,candidate space exhausted,,31,2,2,3,4,9,16.39
+code2inv_27,invalid,3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,4,3,4,11,19.0,UNKNOWN,candidate space exhausted,,31,2,4,3,4,11,16.88
+code2inv_27,invalid,3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,31,2,5,3,4,12,16.47,UNKNOWN,candidate space exhausted,,31,2,5,3,4,12,17.94
+code2inv_106,invalid,-3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,0,8,11,19,56.5,UNKNOWN,candidate space exhausted,,101,4,0,5,6,11,35.16
+code2inv_106,invalid,-3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,0,8,11,19,61.18,UNKNOWN,candidate space exhausted,,101,4,0,5,6,11,33.55
+code2inv_106,invalid,-3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,5,0,6,8,14,45.02,UNKNOWN,candidate space exhausted,,101,4,0,5,6,11,38.34
+code2inv_106,invalid,-3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,1,8,11,20,74.48,UNKNOWN,candidate space exhausted,,102,4,1,5,6,12,41.29
+code2inv_106,invalid,-1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,61,6,0,7,9,16,36.86,UNKNOWN,candidate space exhausted,,61,4,0,5,6,11,30.32
+code2inv_106,invalid,-1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,61,8,0,9,12,21,55.55,UNKNOWN,candidate space exhausted,,61,4,0,5,6,11,23.03
+code2inv_106,invalid,-1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,61,7,0,8,10,18,44.34,UNKNOWN,candidate space exhausted,,61,4,0,5,6,11,23.61
+code2inv_106,invalid,-1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,61,8,1,9,12,22,40.44,UNKNOWN,candidate space exhausted,,62,4,1,5,6,12,20.43
+code2inv_106,invalid,1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,61,7,0,8,10,18,32.19,UNKNOWN,candidate space exhausted,,61,7,0,8,11,19,56.23
+code2inv_106,invalid,1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,61,8,0,9,12,21,99.65,UNKNOWN,candidate space exhausted,,61,7,0,8,11,19,97.16
+code2inv_106,invalid,1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,61,7,0,8,10,18,70.07,UNKNOWN,candidate space exhausted,,61,7,0,8,11,19,54.97
+code2inv_106,invalid,1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,61,8,1,9,12,22,63.64,UNKNOWN,candidate space exhausted,,61,6,1,7,9,17,47.84
+code2inv_106,invalid,3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,6,0,7,9,16,49.47,UNKNOWN,candidate space exhausted,,101,5,0,6,7,13,33.84
+code2inv_106,invalid,3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,0,8,11,19,45.17,UNKNOWN,candidate space exhausted,,101,5,0,6,7,13,38.2
+code2inv_106,invalid,3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,0,8,11,19,96.34,UNKNOWN,candidate space exhausted,,101,5,0,6,7,13,78.79
+code2inv_106,invalid,3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,7,1,8,11,20,80.09,UNKNOWN,candidate space exhausted,,102,5,1,6,7,14,41.71
+code2inv_107,valid,-3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,5,0,6,8,14,47.27,UNKNOWN,candidate space exhausted,,101,4,0,5,6,11,44.03
+code2inv_107,valid,-3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,5,0,6,8,14,45.57,UNKNOWN,candidate space exhausted,,101,4,0,5,6,11,40.11
+code2inv_107,valid,-3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,5,0,6,8,14,41.69,UNKNOWN,candidate space exhausted,,101,4,0,5,6,11,37.43
+code2inv_107,valid,-3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,6,1,7,9,17,58.74,UNKNOWN,candidate space exhausted,,102,4,1,5,6,12,37.87
+code2inv_107,valid,-1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,61,4,0,5,7,12,27.17,UNKNOWN,candidate space exhausted,,61,3,0,4,5,9,20.42
+code2inv_107,valid,-1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,61,4,0,5,7,12,27.62,UNKNOWN,candidate space exhausted,,61,3,0,4,5,9,24.38
+code2inv_107,valid,-1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,61,4,0,5,7,12,35.12,UNKNOWN,candidate space exhausted,,61,3,0,4,5,9,19.86
+code2inv_107,valid,-1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,61,5,1,6,8,15,26.2,UNKNOWN,candidate space exhausted,,62,3,1,4,5,10,26.24
+code2inv_107,valid,1,fixed,-1 0 1,UNKNOWN,candidate space exhausted,,61,4,0,5,7,12,23.1,UNKNOWN,candidate space exhausted,,61,5,0,6,8,14,31.83
+code2inv_107,valid,1,updates,-1 0 1,UNKNOWN,candidate space exhausted,,61,5,0,6,8,14,32.65,UNKNOWN,candidate space exhausted,,61,4,0,5,7,12,24.73
+code2inv_107,valid,1,guard,-1 0 1,UNKNOWN,candidate space exhausted,,61,5,0,6,8,14,39.14,UNKNOWN,candidate space exhausted,,61,5,0,6,8,14,43.54
+code2inv_107,valid,1,guard-branch,-1 0 1,UNKNOWN,candidate space exhausted,,61,5,1,6,8,15,37.57,UNKNOWN,candidate space exhausted,,61,5,1,6,8,15,32.03
+code2inv_107,valid,3,fixed,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,5,0,6,8,14,44.55,UNKNOWN,candidate space exhausted,,101,4,0,5,6,11,37.03
+code2inv_107,valid,3,updates,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,6,0,7,9,16,73.2,UNKNOWN,candidate space exhausted,,101,4,0,5,6,11,69.75
+code2inv_107,valid,3,guard,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,5,0,6,8,14,76.89,UNKNOWN,candidate space exhausted,,101,4,0,5,6,11,41.0
+code2inv_107,valid,3,guard-branch,-3 -1 0 1 3,UNKNOWN,candidate space exhausted,,101,5,1,6,8,15,46.21,UNKNOWN,candidate space exhausted,,102,4,1,5,6,12,41.81
+code2inv_108,valid,-3,fixed,-3 -1 0 1 3,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,0,4,8,12,41.23,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,0,4,8,12,66.21
+code2inv_108,valid,-3,updates,-3 -1 0 1 3,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,0,4,8,12,46.58,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,0,4,8,12,34.42
+code2inv_108,valid,-3,guard,-3 -1 0 1 3,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,0,4,8,12,47.07,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,0,4,8,12,42.17
+code2inv_108,valid,-3,guard-branch,-3 -1 0 1 3,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,1,4,8,13,53.95,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,1,4,8,13,50.84
+code2inv_108,valid,-1,fixed,-1 0 1,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,4,0,4,8,12,124.93,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,3,0,3,7,10,67.88
+code2inv_108,valid,-1,updates,-1 0 1,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,4,0,4,8,12,94.13,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,3,0,3,7,10,78.3
+code2inv_108,valid,-1,guard,-1 0 1,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,4,0,4,8,12,64.94,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,3,0,3,7,10,125.34
+code2inv_108,valid,-1,guard-branch,-1 0 1,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,4,1,4,8,13,87.51,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,3,1,3,7,11,97.56
+code2inv_108,valid,1,fixed,-1 0 1,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,4,0,4,8,12,51.77,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,5,0,5,11,16,86.76
+code2inv_108,valid,1,updates,-1 0 1,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,4,0,4,8,12,68.73,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,5,0,5,11,16,89.75
+code2inv_108,valid,1,guard,-1 0 1,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,4,0,4,8,12,47.32,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,5,0,5,11,16,60.22
+code2inv_108,valid,1,guard-branch,-1 0 1,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,4,1,4,8,13,55.61,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,91,5,1,5,11,17,88.34
+code2inv_108,valid,3,fixed,-3 -1 0 1 3,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,0,4,8,12,84.74,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,5,0,5,9,14,86.12
+code2inv_108,valid,3,updates,-3 -1 0 1 3,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,0,4,8,12,53.47,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,5,0,5,9,14,86.27
+code2inv_108,valid,3,guard,-3 -1 0 1 3,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,0,4,8,12,58.74,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,5,0,5,9,14,96.46
+code2inv_108,valid,3,guard-branch,-3 -1 0 1 3,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,4,1,4,8,13,110.19,PROVED,all three verification conditions are unsatisfiable,a - m <= 0,151,5,1,5,9,15,96.91
