@@ -1,0 +1,601 @@
+stage,width,k,method,status,reason,elapsed_ms,rounds,queries,candidates,expansions,selectors,peak_mib,trial
+replay,4,0,disjunctive,CONSISTENT,,4.739,,1,24,,,55.21,1
+replay,4,0,adaptive,CONSISTENT,,1.987,,1,8,0,0,54.84,1
+full,4,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,25.626,6,22,50,,,58.71,1
+full,4,0,adaptive,PROVED,all three verification conditions are unsatisfiable,29.755,8,25,34,0,0,59.21,1
+replay,4,1,adaptive,CONSISTENT,,3.259,,2,8,1,8,54.96,1
+replay,4,1,disjunctive,CONSISTENT,,2.267,,1,24,,,54.84,1
+full,4,1,adaptive,PROVED,all three verification conditions are unsatisfiable,45.726,12,36,35,1,8,58.96,1
+full,4,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,18.249,4,14,51,,,58.71,1
+replay,4,2,disjunctive,CONSISTENT,,2.453,,1,24,,,54.84,1
+replay,4,2,adaptive,CONSISTENT,,5.764,,3,8,2,16,55.09,1
+full,4,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,54.864,13,37,80,,,59.21,1
+full,4,2,adaptive,PROVED,all three verification conditions are unsatisfiable,80.576,14,41,64,2,16,59.34,1
+replay,4,3,adaptive,CONSISTENT,,9.725,,4,8,3,24,55.09,1
+replay,4,3,disjunctive,CONSISTENT,,2.565,,1,24,,,54.84,1
+full,4,3,adaptive,PROVED,all three verification conditions are unsatisfiable,130.219,16,48,103,3,24,59.46,1
+full,4,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,65.103,12,35,119,,,58.71,1
+replay,4,4,disjunctive,CONSISTENT,,2.706,,1,24,,,54.83,1
+replay,4,4,adaptive,CONSISTENT,,16.523,,5,8,4,32,55.21,1
+full,4,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,101.519,16,45,169,,,59.59,1
+full,4,4,adaptive,PROVED,all three verification conditions are unsatisfiable,220.428,19,55,153,4,32,59.59,1
+replay,8,0,disjunctive,CONSISTENT,,4.988,,1,80,,,55.09,1
+replay,8,0,adaptive,CONSISTENT,,2.274,,1,16,0,0,54.84,1
+full,8,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,38.402,7,25,106,,,59.09,1
+full,8,0,adaptive,PROVED,all three verification conditions are unsatisfiable,14.446,3,11,42,0,0,58.84,1
+replay,8,1,adaptive,CONSISTENT,,4.303,,2,16,1,16,54.96,1
+replay,8,1,disjunctive,CONSISTENT,,4.882,,1,80,,,54.84,1
+full,8,1,adaptive,PROVED,all three verification conditions are unsatisfiable,42.806,9,30,43,1,16,58.84,1
+full,8,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,56.9,12,38,107,,,58.84,1
+replay,8,2,disjunctive,CONSISTENT,,5.148,,1,80,,,55.09,1
+replay,8,2,adaptive,CONSISTENT,,8.744,,3,16,2,32,55.21,1
+full,8,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,72.475,13,37,136,,,59.46,1
+full,8,2,adaptive,PROVED,all three verification conditions are unsatisfiable,77.958,11,35,72,2,32,59.46,1
+replay,8,3,adaptive,CONSISTENT,,16.262,,4,16,3,48,55.21,1
+replay,8,3,disjunctive,CONSISTENT,,5.032,,1,80,,,54.96,1
+full,8,3,adaptive,PROVED,all three verification conditions are unsatisfiable,164.275,19,56,111,3,48,59.59,1
+full,8,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,97.292,16,45,175,,,59.46,1
+replay,8,4,disjunctive,CONSISTENT,,6.151,,1,80,,,54.96,1
+replay,8,4,adaptive,CONSISTENT,,25.856,,5,16,4,64,55.45,1
+full,8,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,118.75,17,47,224,,,59.71,1
+full,8,4,adaptive,PROVED,all three verification conditions are unsatisfiable,327.175,26,75,160,4,64,59.71,1
+replay,16,0,disjunctive,CONSISTENT,,18.211,,1,288,,,55.84,1
+replay,16,0,adaptive,CONSISTENT,,3.261,,1,32,0,0,55.09,1
+full,16,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,51.16,6,21,314,,,59.84,1
+full,16,0,adaptive,PROVED,all three verification conditions are unsatisfiable,24.126,5,17,58,0,0,59.09,1
+replay,16,1,adaptive,CONSISTENT,,7.059,,2,32,1,32,55.21,1
+replay,16,1,disjunctive,CONSISTENT,,12.916,,1,288,,,55.59,1
+full,16,1,adaptive,PROVED,all three verification conditions are unsatisfiable,96.942,21,60,59,1,32,59.59,1
+full,16,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,127.236,19,43,315,,,59.71,1
+replay,16,2,disjunctive,CONSISTENT,,13.303,,1,288,,,55.59,1
+replay,16,2,adaptive,CONSISTENT,,16.022,,3,32,2,64,55.71,1
+full,16,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,184.312,25,61,344,,,60.21,1
+full,16,2,adaptive,PROVED,all three verification conditions are unsatisfiable,196.732,28,83,88,2,64,59.96,1
+replay,16,3,adaptive,CONSISTENT,,26.805,,4,32,3,96,55.71,1
+replay,16,3,disjunctive,CONSISTENT,,18.776,,1,288,,,55.59,1
+full,16,3,adaptive,PROVED,all three verification conditions are unsatisfiable,293.446,29,86,127,3,96,59.96,1
+full,16,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,222.926,28,69,383,,,60.21,1
+replay,16,4,disjunctive,CONSISTENT,,14.604,,1,288,,,55.58,1
+replay,16,4,adaptive,CONSISTENT,,42.401,,5,32,4,128,55.96,1
+full,16,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,267.03,30,73,432,,,60.34,1
+full,16,4,adaptive,PROVED,all three verification conditions are unsatisfiable,675.769,39,113,176,4,128,60.46,1
+replay,32,0,disjunctive,CONSISTENT,,55.994,,1,1088,,,58.21,1
+replay,32,0,adaptive,CONSISTENT,,5.516,,1,64,0,0,55.71,1
+full,32,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,130.386,5,17,1114,,,62.21,1
+full,32,0,adaptive,PROVED,all three verification conditions are unsatisfiable,24.141,4,14,90,0,0,60.21,1
+replay,32,1,adaptive,CONSISTENT,,15.901,,2,64,1,64,55.96,1
+replay,32,1,disjunctive,CONSISTENT,,49.815,,1,1088,,,57.84,1
+full,32,1,adaptive,PROVED,all three verification conditions are unsatisfiable,181.655,33,78,91,1,64,60.71,1
+full,32,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,533.746,35,75,1115,,,62.59,1
+replay,32,2,disjunctive,CONSISTENT,,52.213,,1,1088,,,57.84,1
+replay,32,2,adaptive,CONSISTENT,,26.217,,3,64,2,128,56.59,1
+full,32,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,622.718,40,91,1144,,,63.21,1
+full,32,2,adaptive,PROVED,all three verification conditions are unsatisfiable,311.098,38,103,120,2,128,61.21,1
+replay,32,3,adaptive,CONSISTENT,,49.939,,4,64,3,192,56.71,1
+replay,32,3,disjunctive,CONSISTENT,,51.629,,1,1088,,,57.96,1
+full,32,3,adaptive,PROVED,all three verification conditions are unsatisfiable,460.186,38,96,159,3,192,61.21,1
+full,32,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,695.149,42,97,1183,,,63.08,1
+replay,32,4,disjunctive,CONSISTENT,,51.408,,1,1088,,,57.84,1
+replay,32,4,adaptive,CONSISTENT,,78.101,,5,64,4,256,57.08,1
+full,32,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,813.734,46,107,1232,,,63.34,1
+full,32,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1154.648,64,193,208,4,256,62.59,1
+replay,64,0,disjunctive,CONSISTENT,,201.235,,1,4224,,,66.31,1
+replay,64,0,adaptive,CONSISTENT,,10.683,,1,128,0,0,58.46,1
+full,64,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,432.933,6,19,4250,,,70.79,1
+full,64,0,adaptive,PROVED,all three verification conditions are unsatisfiable,32.8,4,14,154,0,0,62.96,1
+replay,64,1,adaptive,CONSISTENT,,26.268,,2,128,1,128,58.71,1
+replay,64,1,disjunctive,CONSISTENT,,199.542,,1,4224,,,65.71,1
+full,64,1,adaptive,PROVED,all three verification conditions are unsatisfiable,483.74,66,148,155,1,128,63.84,1
+full,64,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,3040.519,63,131,4251,,,72.28,1
+replay,64,2,disjunctive,CONSISTENT,,192.615,,1,4224,,,65.7,1
+replay,64,2,adaptive,CONSISTENT,,53.009,,3,128,2,256,59.46,1
+full,64,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,3312.967,68,147,4280,,,73.05,1
+full,64,2,adaptive,PROVED,all three verification conditions are unsatisfiable,460.627,39,93,184,2,256,64.09,1
+replay,64,3,adaptive,CONSISTENT,,97.626,,4,128,3,384,59.59,1
+replay,64,3,disjunctive,CONSISTENT,,198.463,,1,4224,,,65.57,1
+full,64,3,adaptive,PROVED,all three verification conditions are unsatisfiable,1140.992,68,160,223,3,384,64.96,1
+full,64,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,3625.967,73,159,4319,,,73.15,1
+replay,64,4,disjunctive,CONSISTENT,,200.935,,1,4224,,,65.62,1
+replay,64,4,adaptive,CONSISTENT,,157.306,,5,128,4,512,59.96,1
+full,64,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,3802.865,76,169,4368,,,73.2,1
+full,64,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1752.034,70,167,272,4,512,65.59,1
+replay,128,0,disjunctive,CONSISTENT,,820.049,,1,16640,,,119.55,1
+replay,128,0,adaptive,CONSISTENT,,35.572,,1,256,0,0,68.3,1
+full,128,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,1545.002,5,17,16666,,,124.42,1
+full,128,0,adaptive,PROVED,all three verification conditions are unsatisfiable,63.097,4,14,282,0,0,72.85,1
+replay,128,1,adaptive,CONSISTENT,,60.986,,2,256,1,256,68.64,1
+replay,128,1,disjunctive,CONSISTENT,,798.028,,1,16640,,,118.34,1
+full,128,1,adaptive,PROVED,all three verification conditions are unsatisfiable,1446.24,123,258,283,1,256,75.7,1
+full,128,1,disjunctive,UNKNOWN,time budget exhausted,10028.982,54,110,16667,,,127.25,1
+replay,128,2,disjunctive,CONSISTENT,,799.688,,1,16640,,,118.48,1
+replay,128,2,adaptive,CONSISTENT,,110.394,,3,256,2,512,69.59,1
+full,128,2,disjunctive,UNKNOWN,selection: Z3 returned unknown (sat.canceled),10012.8,52,108,16696,,,127.69,1
+full,128,2,adaptive,UNKNOWN,candidate round budget exhausted,1675.338,128,274,312,1,256,76.03,1
+replay,128,3,adaptive,CONSISTENT,,209.376,,4,256,3,768,69.96,1
+replay,128,3,disjunctive,CONSISTENT,,847.377,,1,16640,,,118.41,1
+full,128,3,adaptive,UNKNOWN,candidate round budget exhausted,1786.933,128,272,351,1,256,76.19,1
+full,128,3,disjunctive,UNKNOWN,selection: Z3 returned unknown (unknown),10008.741,51,106,16735,,,128.0,1
+replay,128,4,disjunctive,CONSISTENT,,818.401,,1,16640,,,118.21,1
+replay,128,4,adaptive,CONSISTENT,,307.992,,5,256,4,1024,70.37,1
+full,128,4,disjunctive,UNKNOWN,selection: Z3 returned unknown (no reason given),10004.603,51,106,16784,,,128.95,1
+full,128,4,adaptive,UNKNOWN,candidate round budget exhausted,2843.298,128,275,400,2,512,77.32,1
+replay,4,0,adaptive,CONSISTENT,,2.206,,1,8,0,0,54.83,2
+replay,4,0,disjunctive,CONSISTENT,,3.184,,1,24,,,55.21,2
+full,4,0,adaptive,PROVED,all three verification conditions are unsatisfiable,31.289,8,25,34,0,0,59.34,2
+full,4,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,26.071,6,22,50,,,58.58,2
+replay,4,1,disjunctive,CONSISTENT,,2.706,,1,24,,,54.84,2
+replay,4,1,adaptive,CONSISTENT,,3.549,,2,8,1,8,54.96,2
+full,4,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,17.613,4,14,51,,,58.46,2
+full,4,1,adaptive,PROVED,all three verification conditions are unsatisfiable,45.484,12,36,35,1,8,58.84,2
+replay,4,2,adaptive,CONSISTENT,,6.016,,3,8,2,16,55.09,2
+replay,4,2,disjunctive,CONSISTENT,,2.567,,1,24,,,54.84,2
+full,4,2,adaptive,PROVED,all three verification conditions are unsatisfiable,77.376,14,41,64,2,16,59.34,2
+full,4,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,59.883,13,37,80,,,59.46,2
+replay,4,3,disjunctive,CONSISTENT,,2.796,,1,24,,,54.84,2
+replay,4,3,adaptive,CONSISTENT,,10.924,,4,8,3,24,55.09,2
+full,4,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,64.779,12,35,119,,,58.84,2
+full,4,3,adaptive,PROVED,all three verification conditions are unsatisfiable,133.465,16,48,103,3,24,59.46,2
+replay,4,4,adaptive,CONSISTENT,,18.147,,5,8,4,32,55.21,2
+replay,4,4,disjunctive,CONSISTENT,,2.954,,1,24,,,54.71,2
+full,4,4,adaptive,PROVED,all three verification conditions are unsatisfiable,227.243,19,55,153,4,32,59.71,2
+full,4,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,102.27,16,45,169,,,59.59,2
+replay,8,0,adaptive,CONSISTENT,,2.231,,1,16,0,0,54.96,2
+replay,8,0,disjunctive,CONSISTENT,,5.905,,1,80,,,55.09,2
+full,8,0,adaptive,PROVED,all three verification conditions are unsatisfiable,14.701,3,11,42,0,0,58.84,2
+full,8,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,40.8,7,25,106,,,59.21,2
+replay,8,1,disjunctive,CONSISTENT,,4.867,,1,80,,,54.96,2
+replay,8,1,adaptive,CONSISTENT,,4.521,,2,16,1,16,54.96,2
+full,8,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,57.707,12,38,107,,,58.96,2
+full,8,1,adaptive,PROVED,all three verification conditions are unsatisfiable,40.403,9,30,43,1,16,58.84,2
+replay,8,2,adaptive,CONSISTENT,,8.23,,3,16,2,32,55.21,2
+replay,8,2,disjunctive,CONSISTENT,,5.243,,1,80,,,54.96,2
+full,8,2,adaptive,PROVED,all three verification conditions are unsatisfiable,66.704,11,35,72,2,32,59.46,2
+full,8,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,67.899,13,37,136,,,59.59,2
+replay,8,3,disjunctive,CONSISTENT,,5.554,,1,80,,,54.96,2
+replay,8,3,adaptive,CONSISTENT,,16.164,,4,16,3,48,55.34,2
+full,8,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,96.061,16,45,175,,,59.46,2
+full,8,3,adaptive,PROVED,all three verification conditions are unsatisfiable,168.769,19,56,111,3,48,59.46,2
+replay,8,4,adaptive,CONSISTENT,,26.509,,5,16,4,64,55.33,2
+replay,8,4,disjunctive,CONSISTENT,,7.57,,1,80,,,54.96,2
+full,8,4,adaptive,PROVED,all three verification conditions are unsatisfiable,328.162,26,75,160,4,64,59.71,2
+full,8,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,120.237,17,47,224,,,59.71,2
+replay,16,0,adaptive,CONSISTENT,,2.915,,1,32,0,0,55.09,2
+replay,16,0,disjunctive,CONSISTENT,,14.721,,1,288,,,55.84,2
+full,16,0,adaptive,PROVED,all three verification conditions are unsatisfiable,22.586,5,17,58,0,0,59.21,2
+full,16,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,55.563,6,21,314,,,59.71,2
+replay,16,1,disjunctive,CONSISTENT,,12.999,,1,288,,,55.46,2
+replay,16,1,adaptive,CONSISTENT,,6.971,,2,32,1,32,55.34,2
+full,16,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,130.837,19,43,315,,,59.71,2
+full,16,1,adaptive,PROVED,all three verification conditions are unsatisfiable,94.973,21,60,59,1,32,59.59,2
+replay,16,2,adaptive,CONSISTENT,,13.9,,3,32,2,64,55.84,2
+replay,16,2,disjunctive,CONSISTENT,,14.509,,1,288,,,55.59,2
+full,16,2,adaptive,PROVED,all three verification conditions are unsatisfiable,195.593,28,83,88,2,64,60.09,2
+full,16,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,183.624,25,61,344,,,60.21,2
+replay,16,3,disjunctive,CONSISTENT,,15.899,,1,288,,,55.46,2
+replay,16,3,adaptive,CONSISTENT,,25.94,,4,32,3,96,55.71,2
+full,16,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,229.736,28,69,383,,,60.34,2
+full,16,3,adaptive,PROVED,all three verification conditions are unsatisfiable,289.381,29,86,127,3,96,60.21,2
+replay,16,4,adaptive,CONSISTENT,,45.654,,5,32,4,128,55.96,2
+replay,16,4,disjunctive,CONSISTENT,,15.63,,1,288,,,55.58,2
+full,16,4,adaptive,PROVED,all three verification conditions are unsatisfiable,575.609,39,113,176,4,128,60.59,2
+full,16,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,276.785,30,73,432,,,60.34,2
+replay,32,0,adaptive,CONSISTENT,,5.412,,1,64,0,0,55.71,2
+replay,32,0,disjunctive,CONSISTENT,,52.348,,1,1088,,,58.21,2
+full,32,0,adaptive,PROVED,all three verification conditions are unsatisfiable,23.631,4,14,90,0,0,60.21,2
+full,32,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,118.015,5,17,1114,,,62.09,2
+replay,32,1,disjunctive,CONSISTENT,,51.217,,1,1088,,,57.84,2
+replay,32,1,adaptive,CONSISTENT,,16.079,,2,64,1,64,56.09,2
+full,32,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,553.141,35,75,1115,,,62.59,2
+full,32,1,adaptive,PROVED,all three verification conditions are unsatisfiable,175.115,33,78,91,1,64,60.71,2
+replay,32,2,adaptive,CONSISTENT,,29.479,,3,64,2,128,56.59,2
+replay,32,2,disjunctive,CONSISTENT,,48.87,,1,1088,,,57.84,2
+full,32,2,adaptive,PROVED,all three verification conditions are unsatisfiable,324.933,38,103,120,2,128,61.21,2
+full,32,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,658.319,40,91,1144,,,63.08,2
+replay,32,3,disjunctive,CONSISTENT,,47.44,,1,1088,,,57.84,2
+replay,32,3,adaptive,CONSISTENT,,48.824,,4,64,3,192,56.71,2
+full,32,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,715.722,42,97,1183,,,63.21,2
+full,32,3,adaptive,PROVED,all three verification conditions are unsatisfiable,469.282,38,96,159,3,192,61.46,2
+replay,32,4,adaptive,CONSISTENT,,86.677,,5,64,4,256,56.96,2
+replay,32,4,disjunctive,CONSISTENT,,49.629,,1,1088,,,57.96,2
+full,32,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1177.844,64,193,208,4,256,62.58,2
+full,32,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,818.867,46,107,1232,,,63.34,2
+replay,64,0,adaptive,CONSISTENT,,10.853,,1,128,0,0,58.46,2
+replay,64,0,disjunctive,CONSISTENT,,205.001,,1,4224,,,66.18,2
+full,64,0,adaptive,PROVED,all three verification conditions are unsatisfiable,37.93,4,14,154,0,0,62.96,2
+full,64,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,437.742,6,19,4250,,,70.78,2
+replay,64,1,disjunctive,CONSISTENT,,199.831,,1,4224,,,65.71,2
+replay,64,1,adaptive,CONSISTENT,,28.641,,2,128,1,128,58.84,2
+full,64,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,3155.426,63,131,4251,,,72.34,2
+full,64,1,adaptive,PROVED,all three verification conditions are unsatisfiable,483.121,66,148,155,1,128,63.84,2
+replay,64,2,adaptive,CONSISTENT,,51.125,,3,128,2,256,59.46,2
+replay,64,2,disjunctive,CONSISTENT,,194.691,,1,4224,,,65.7,2
+full,64,2,adaptive,PROVED,all three verification conditions are unsatisfiable,460.378,39,93,184,2,256,63.96,2
+full,64,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,3363.681,68,147,4280,,,73.05,2
+replay,64,3,disjunctive,CONSISTENT,,191.227,,1,4224,,,65.69,2
+replay,64,3,adaptive,CONSISTENT,,90.076,,4,128,3,384,59.71,2
+full,64,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,3617.354,73,159,4319,,,73.02,2
+full,64,3,adaptive,PROVED,all three verification conditions are unsatisfiable,1144.205,68,160,223,3,384,64.84,2
+replay,64,4,adaptive,CONSISTENT,,154.267,,5,128,4,512,59.84,2
+replay,64,4,disjunctive,CONSISTENT,,197.582,,1,4224,,,65.49,2
+full,64,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1775.193,70,167,272,4,512,65.71,2
+full,64,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,3925.708,76,169,4368,,,73.07,2
+replay,128,0,adaptive,CONSISTENT,,36.664,,1,256,0,0,68.3,2
+replay,128,0,disjunctive,CONSISTENT,,811.315,,1,16640,,,119.36,2
+full,128,0,adaptive,PROVED,all three verification conditions are unsatisfiable,65.772,4,14,282,0,0,72.97,2
+full,128,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,1577.959,5,17,16666,,,124.54,2
+replay,128,1,disjunctive,CONSISTENT,,793.755,,1,16640,,,118.46,2
+replay,128,1,adaptive,CONSISTENT,,66.671,,2,256,1,256,68.64,2
+full,128,1,disjunctive,UNKNOWN,selection: Z3 returned unknown (no reason given),10002.058,52,108,16667,,,128.12,2
+full,128,1,adaptive,PROVED,all three verification conditions are unsatisfiable,1496.457,123,258,283,1,256,75.72,2
+replay,128,2,adaptive,CONSISTENT,,109.731,,3,256,2,512,69.55,2
+replay,128,2,disjunctive,CONSISTENT,,808.116,,1,16640,,,118.48,2
+full,128,2,adaptive,UNKNOWN,candidate round budget exhausted,1658.368,128,274,312,1,256,76.03,2
+full,128,2,disjunctive,UNKNOWN,time budget exhausted,10023.418,52,106,16696,,,127.32,2
+replay,128,3,disjunctive,CONSISTENT,,854.882,,1,16640,,,118.29,2
+replay,128,3,adaptive,CONSISTENT,,195.894,,4,256,3,768,69.84,2
+full,128,3,disjunctive,UNKNOWN,time budget exhausted,10033.617,51,104,16735,,,127.63,2
+full,128,3,adaptive,UNKNOWN,candidate round budget exhausted,1791.384,128,272,351,1,256,76.06,2
+replay,128,4,adaptive,CONSISTENT,,319.323,,5,256,4,1024,70.37,2
+replay,128,4,disjunctive,CONSISTENT,,835.764,,1,16640,,,118.08,2
+full,128,4,adaptive,UNKNOWN,candidate round budget exhausted,2822.477,128,275,400,2,512,77.32,2
+full,128,4,disjunctive,UNKNOWN,time budget exhausted,10111.217,51,104,16784,,,128.32,2
+replay,4,0,disjunctive,CONSISTENT,,3.232,,1,24,,,55.21,3
+replay,4,0,adaptive,CONSISTENT,,1.789,,1,8,0,0,54.71,3
+full,4,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,24.0,6,22,50,,,58.83,3
+full,4,0,adaptive,PROVED,all three verification conditions are unsatisfiable,28.506,8,25,34,0,0,59.34,3
+replay,4,1,adaptive,CONSISTENT,,3.15,,2,8,1,8,54.96,3
+replay,4,1,disjunctive,CONSISTENT,,2.474,,1,24,,,54.71,3
+full,4,1,adaptive,PROVED,all three verification conditions are unsatisfiable,51.129,12,36,35,1,8,58.96,3
+full,4,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,17.042,4,14,51,,,58.59,3
+replay,4,2,disjunctive,CONSISTENT,,2.798,,1,24,,,54.84,3
+replay,4,2,adaptive,CONSISTENT,,7.355,,3,8,2,16,55.09,3
+full,4,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,57.394,13,37,80,,,59.21,3
+full,4,2,adaptive,PROVED,all three verification conditions are unsatisfiable,83.832,14,41,64,2,16,59.34,3
+replay,4,3,adaptive,CONSISTENT,,9.878,,4,8,3,24,55.21,3
+replay,4,3,disjunctive,CONSISTENT,,2.879,,1,24,,,54.84,3
+full,4,3,adaptive,PROVED,all three verification conditions are unsatisfiable,137.701,16,48,103,3,24,59.46,3
+full,4,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,57.935,12,35,119,,,58.96,3
+replay,4,4,disjunctive,CONSISTENT,,2.831,,1,24,,,54.84,3
+replay,4,4,adaptive,CONSISTENT,,17.891,,5,8,4,32,55.21,3
+full,4,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,99.297,16,45,169,,,59.59,3
+full,4,4,adaptive,PROVED,all three verification conditions are unsatisfiable,239.159,19,55,153,4,32,59.59,3
+replay,8,0,disjunctive,CONSISTENT,,5.179,,1,80,,,55.21,3
+replay,8,0,adaptive,CONSISTENT,,3.861,,1,16,0,0,54.84,3
+full,8,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,36.826,7,25,106,,,59.09,3
+full,8,0,adaptive,PROVED,all three verification conditions are unsatisfiable,13.467,3,11,42,0,0,58.84,3
+replay,8,1,adaptive,CONSISTENT,,5.429,,2,16,1,16,55.09,3
+replay,8,1,disjunctive,CONSISTENT,,5.342,,1,80,,,54.84,3
+full,8,1,adaptive,PROVED,all three verification conditions are unsatisfiable,44.833,9,30,43,1,16,58.96,3
+full,8,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,51.961,12,38,107,,,58.96,3
+replay,8,2,disjunctive,CONSISTENT,,5.274,,1,80,,,55.09,3
+replay,8,2,adaptive,CONSISTENT,,9.435,,3,16,2,32,55.34,3
+full,8,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,70.545,13,37,136,,,59.34,3
+full,8,2,adaptive,PROVED,all three verification conditions are unsatisfiable,77.936,11,35,72,2,32,59.46,3
+replay,8,3,adaptive,CONSISTENT,,15.278,,4,16,3,48,55.34,3
+replay,8,3,disjunctive,CONSISTENT,,5.454,,1,80,,,54.96,3
+full,8,3,adaptive,PROVED,all three verification conditions are unsatisfiable,176.977,19,56,111,3,48,59.59,3
+full,8,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,99.088,16,45,175,,,59.59,3
+replay,8,4,disjunctive,CONSISTENT,,6.611,,1,80,,,55.09,3
+replay,8,4,adaptive,CONSISTENT,,30.869,,5,16,4,64,55.34,3
+full,8,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,128.558,17,47,224,,,59.71,3
+full,8,4,adaptive,PROVED,all three verification conditions are unsatisfiable,330.608,26,75,160,4,64,59.71,3
+replay,16,0,disjunctive,CONSISTENT,,13.807,,1,288,,,55.84,3
+replay,16,0,adaptive,CONSISTENT,,3.136,,1,32,0,0,54.96,3
+full,16,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,53.741,6,21,314,,,59.59,3
+full,16,0,adaptive,PROVED,all three verification conditions are unsatisfiable,22.312,5,17,58,0,0,59.21,3
+replay,16,1,adaptive,CONSISTENT,,7.104,,2,32,1,32,55.09,3
+replay,16,1,disjunctive,CONSISTENT,,19.149,,1,288,,,55.59,3
+full,16,1,adaptive,PROVED,all three verification conditions are unsatisfiable,101.765,21,60,59,1,32,59.46,3
+full,16,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,135.44,19,43,315,,,59.84,3
+replay,16,2,disjunctive,CONSISTENT,,19.014,,1,288,,,55.59,3
+replay,16,2,adaptive,CONSISTENT,,16.356,,3,32,2,64,55.84,3
+full,16,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,191.106,25,61,344,,,60.09,3
+full,16,2,adaptive,PROVED,all three verification conditions are unsatisfiable,190.997,28,83,88,2,64,59.96,3
+replay,16,3,adaptive,CONSISTENT,,27.474,,4,32,3,96,55.84,3
+replay,16,3,disjunctive,CONSISTENT,,17.523,,1,288,,,55.58,3
+full,16,3,adaptive,PROVED,all three verification conditions are unsatisfiable,285.846,29,86,127,3,96,60.09,3
+full,16,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,217.917,28,69,383,,,60.34,3
+replay,16,4,disjunctive,CONSISTENT,,14.438,,1,288,,,55.71,3
+replay,16,4,adaptive,CONSISTENT,,44.349,,5,32,4,128,55.96,3
+full,16,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,260.651,30,73,432,,,60.46,3
+full,16,4,adaptive,PROVED,all three verification conditions are unsatisfiable,543.122,39,113,176,4,128,60.59,3
+replay,32,0,disjunctive,CONSISTENT,,51.832,,1,1088,,,58.09,3
+replay,32,0,adaptive,CONSISTENT,,5.301,,1,64,0,0,55.84,3
+full,32,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,115.125,5,17,1114,,,62.21,3
+full,32,0,adaptive,PROVED,all three verification conditions are unsatisfiable,24.44,4,14,90,0,0,60.21,3
+replay,32,1,adaptive,CONSISTENT,,14.847,,2,64,1,64,55.96,3
+replay,32,1,disjunctive,CONSISTENT,,47.46,,1,1088,,,57.71,3
+full,32,1,adaptive,PROVED,all three verification conditions are unsatisfiable,178.72,33,78,91,1,64,60.59,3
+full,32,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,549.978,35,75,1115,,,62.59,3
+replay,32,2,disjunctive,CONSISTENT,,54.397,,1,1088,,,57.84,3
+replay,32,2,adaptive,CONSISTENT,,29.627,,3,64,2,128,56.46,3
+full,32,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,632.664,40,91,1144,,,63.09,3
+full,32,2,adaptive,PROVED,all three verification conditions are unsatisfiable,327.51,38,103,120,2,128,61.09,3
+replay,32,3,adaptive,CONSISTENT,,45.769,,4,64,3,192,56.84,3
+replay,32,3,disjunctive,CONSISTENT,,55.707,,1,1088,,,57.84,3
+full,32,3,adaptive,PROVED,all three verification conditions are unsatisfiable,473.696,38,96,159,3,192,61.46,3
+full,32,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,703.617,42,97,1183,,,63.21,3
+replay,32,4,disjunctive,CONSISTENT,,48.565,,1,1088,,,57.83,3
+replay,32,4,adaptive,CONSISTENT,,74.868,,5,64,4,256,56.96,3
+full,32,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,842.02,46,107,1232,,,63.34,3
+full,32,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1169.949,64,193,208,4,256,62.59,3
+replay,64,0,disjunctive,CONSISTENT,,205.369,,1,4224,,,66.3,3
+replay,64,0,adaptive,CONSISTENT,,11.418,,1,128,0,0,58.33,3
+full,64,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,440.511,6,19,4250,,,70.78,3
+full,64,0,adaptive,PROVED,all three verification conditions are unsatisfiable,34.647,4,14,154,0,0,62.84,3
+replay,64,1,adaptive,CONSISTENT,,24.993,,2,128,1,128,58.71,3
+replay,64,1,disjunctive,CONSISTENT,,196.332,,1,4224,,,65.71,3
+full,64,1,adaptive,PROVED,all three verification conditions are unsatisfiable,489.311,66,148,155,1,128,63.96,3
+full,64,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,2982.863,63,131,4251,,,72.45,3
+replay,64,2,disjunctive,CONSISTENT,,186.337,,1,4224,,,65.58,3
+replay,64,2,adaptive,CONSISTENT,,53.714,,3,128,2,256,59.46,3
+full,64,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,3355.579,68,147,4280,,,73.05,3
+full,64,2,adaptive,PROVED,all three verification conditions are unsatisfiable,439.984,39,93,184,2,256,64.09,3
+replay,64,3,adaptive,CONSISTENT,,96.361,,4,128,3,384,59.71,3
+replay,64,3,disjunctive,CONSISTENT,,194.852,,1,4224,,,65.58,3
+full,64,3,adaptive,PROVED,all three verification conditions are unsatisfiable,1122.315,68,160,223,3,384,65.09,3
+full,64,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,3764.204,73,159,4319,,,73.15,3
+replay,64,4,disjunctive,CONSISTENT,,198.941,,1,4224,,,65.62,3
+replay,64,4,adaptive,CONSISTENT,,165.589,,5,128,4,512,59.96,3
+full,64,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,3960.842,76,169,4368,,,73.2,3
+full,64,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1767.313,70,167,272,4,512,65.71,3
+replay,128,0,disjunctive,CONSISTENT,,821.738,,1,16640,,,119.38,3
+replay,128,0,adaptive,CONSISTENT,,32.616,,1,256,0,0,68.17,3
+full,128,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,1527.395,5,17,16666,,,124.43,3
+full,128,0,adaptive,PROVED,all three verification conditions are unsatisfiable,67.56,4,14,282,0,0,72.97,3
+replay,128,1,adaptive,CONSISTENT,,59.935,,2,256,1,256,68.77,3
+replay,128,1,disjunctive,CONSISTENT,,785.735,,1,16640,,,118.34,3
+full,128,1,adaptive,PROVED,all three verification conditions are unsatisfiable,1497.359,123,258,283,1,256,75.7,3
+full,128,1,disjunctive,UNKNOWN,time budget exhausted,10072.581,52,106,16667,,,127.25,3
+replay,128,2,disjunctive,CONSISTENT,,843.17,,1,16640,,,118.4,3
+replay,128,2,adaptive,CONSISTENT,,115.575,,3,256,2,512,69.41,3
+full,128,2,disjunctive,UNKNOWN,time budget exhausted,10094.074,53,108,16696,,,127.32,3
+full,128,2,adaptive,UNKNOWN,candidate round budget exhausted,1672.347,128,274,312,1,256,76.16,3
+replay,128,3,adaptive,CONSISTENT,,189.327,,4,256,3,768,70.24,3
+replay,128,3,disjunctive,CONSISTENT,,797.811,,1,16640,,,118.45,3
+full,128,3,adaptive,UNKNOWN,candidate round budget exhausted,1779.534,128,272,351,1,256,76.37,3
+full,128,3,disjunctive,UNKNOWN,time budget exhausted,10105.852,52,106,16735,,,128.52,3
+replay,128,4,disjunctive,CONSISTENT,,804.203,,1,16640,,,118.37,3
+replay,128,4,adaptive,CONSISTENT,,344.285,,5,256,4,1024,70.43,3
+full,128,4,disjunctive,UNKNOWN,time budget exhausted,10059.08,52,106,16784,,,128.11,3
+full,128,4,adaptive,UNKNOWN,candidate round budget exhausted,2799.922,128,275,400,2,512,77.78,3
+replay,4,0,adaptive,CONSISTENT,,1.701,,1,8,0,0,54.94,4
+replay,4,0,disjunctive,CONSISTENT,,3.117,,1,24,,,55.31,4
+full,4,0,adaptive,PROVED,all three verification conditions are unsatisfiable,30.246,8,25,34,0,0,59.43,4
+full,4,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,28.898,6,22,50,,,58.93,4
+replay,4,1,disjunctive,CONSISTENT,,2.711,,1,24,,,55.05,4
+replay,4,1,adaptive,CONSISTENT,,3.362,,2,8,1,8,55.18,4
+full,4,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,16.961,4,14,51,,,58.93,4
+full,4,1,adaptive,PROVED,all three verification conditions are unsatisfiable,41.878,12,36,35,1,8,58.94,4
+replay,4,2,adaptive,CONSISTENT,,6.098,,3,8,2,16,55.06,4
+replay,4,2,disjunctive,CONSISTENT,,2.752,,1,24,,,55.06,4
+full,4,2,adaptive,PROVED,all three verification conditions are unsatisfiable,78.004,14,41,64,2,16,59.43,4
+full,4,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,56.536,13,37,80,,,59.43,4
+replay,4,3,disjunctive,CONSISTENT,,2.649,,1,24,,,55.06,4
+replay,4,3,adaptive,CONSISTENT,,9.614,,4,8,3,24,55.43,4
+full,4,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,61.109,12,35,119,,,59.06,4
+full,4,3,adaptive,PROVED,all three verification conditions are unsatisfiable,123.069,16,48,103,3,24,59.55,4
+replay,4,4,adaptive,CONSISTENT,,15.622,,5,8,4,32,55.43,4
+replay,4,4,disjunctive,CONSISTENT,,2.661,,1,24,,,55.19,4
+full,4,4,adaptive,PROVED,all three verification conditions are unsatisfiable,227.708,19,55,153,4,32,59.68,4
+full,4,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,99.388,16,45,169,,,59.68,4
+replay,8,0,adaptive,CONSISTENT,,2.525,,1,16,0,0,55.06,4
+replay,8,0,disjunctive,CONSISTENT,,5.134,,1,80,,,55.43,4
+full,8,0,adaptive,PROVED,all three verification conditions are unsatisfiable,14.867,3,11,42,0,0,59.05,4
+full,8,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,36.575,7,25,106,,,59.05,4
+replay,8,1,disjunctive,CONSISTENT,,5.016,,1,80,,,55.05,4
+replay,8,1,adaptive,CONSISTENT,,4.724,,2,16,1,16,55.31,4
+full,8,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,56.342,12,38,107,,,59.18,4
+full,8,1,adaptive,PROVED,all three verification conditions are unsatisfiable,40.643,9,30,43,1,16,59.06,4
+replay,8,2,adaptive,CONSISTENT,,9.476,,3,16,2,32,55.31,4
+replay,8,2,disjunctive,CONSISTENT,,5.175,,1,80,,,55.31,4
+full,8,2,adaptive,PROVED,all three verification conditions are unsatisfiable,78.278,11,35,72,2,32,59.56,4
+full,8,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,66.424,13,37,136,,,59.68,4
+replay,8,3,disjunctive,CONSISTENT,,5.062,,1,80,,,55.18,4
+replay,8,3,adaptive,CONSISTENT,,14.984,,4,16,3,48,55.43,4
+full,8,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,98.911,16,45,175,,,59.68,4
+full,8,3,adaptive,PROVED,all three verification conditions are unsatisfiable,169.767,19,56,111,3,48,59.68,4
+replay,8,4,adaptive,CONSISTENT,,25.705,,5,16,4,64,55.55,4
+replay,8,4,disjunctive,CONSISTENT,,4.923,,1,80,,,55.18,4
+full,8,4,adaptive,PROVED,all three verification conditions are unsatisfiable,333.546,26,75,160,4,64,59.93,4
+full,8,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,117.863,17,47,224,,,59.93,4
+replay,16,0,adaptive,CONSISTENT,,3.167,,1,32,0,0,55.19,4
+replay,16,0,disjunctive,CONSISTENT,,14.172,,1,288,,,56.05,4
+full,16,0,adaptive,PROVED,all three verification conditions are unsatisfiable,28.955,5,17,58,0,0,59.31,4
+full,16,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,53.574,6,21,314,,,59.94,4
+replay,16,1,disjunctive,CONSISTENT,,14.379,,1,288,,,55.81,4
+replay,16,1,adaptive,CONSISTENT,,7.18,,2,32,1,32,55.3,4
+full,16,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,125.837,19,43,315,,,59.93,4
+full,16,1,adaptive,PROVED,all three verification conditions are unsatisfiable,96.657,21,60,59,1,32,59.56,4
+replay,16,2,adaptive,CONSISTENT,,15.499,,3,32,2,64,55.81,4
+replay,16,2,disjunctive,CONSISTENT,,14.355,,1,288,,,55.69,4
+full,16,2,adaptive,PROVED,all three verification conditions are unsatisfiable,222.936,28,83,88,2,64,60.06,4
+full,16,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,229.907,25,61,344,,,60.43,4
+replay,16,3,disjunctive,CONSISTENT,,15.484,,1,288,,,55.81,4
+replay,16,3,adaptive,CONSISTENT,,26.586,,4,32,3,96,56.06,4
+full,16,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,226.672,28,69,383,,,60.56,4
+full,16,3,adaptive,PROVED,all three verification conditions are unsatisfiable,294.97,29,86,127,3,96,60.05,4
+replay,16,4,adaptive,CONSISTENT,,44.081,,5,32,4,128,56.06,4
+replay,16,4,disjunctive,CONSISTENT,,15.749,,1,288,,,55.68,4
+full,16,4,adaptive,PROVED,all three verification conditions are unsatisfiable,542.736,39,113,176,4,128,60.68,4
+full,16,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,266.484,30,73,432,,,60.55,4
+replay,32,0,adaptive,CONSISTENT,,5.204,,1,64,0,0,55.93,4
+replay,32,0,disjunctive,CONSISTENT,,52.441,,1,1088,,,58.43,4
+full,32,0,adaptive,PROVED,all three verification conditions are unsatisfiable,24.987,4,14,90,0,0,60.3,4
+full,32,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,116.041,5,17,1114,,,62.31,4
+replay,32,1,disjunctive,CONSISTENT,,49.341,,1,1088,,,58.18,4
+replay,32,1,adaptive,CONSISTENT,,15.722,,2,64,1,64,56.18,4
+full,32,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,549.735,35,75,1115,,,62.68,4
+full,32,1,adaptive,PROVED,all three verification conditions are unsatisfiable,186.896,33,78,91,1,64,60.93,4
+replay,32,2,adaptive,CONSISTENT,,28.282,,3,64,2,128,56.68,4
+replay,32,2,disjunctive,CONSISTENT,,51.766,,1,1088,,,58.06,4
+full,32,2,adaptive,PROVED,all three verification conditions are unsatisfiable,312.152,38,103,120,2,128,61.31,4
+full,32,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,670.751,40,91,1144,,,63.18,4
+replay,32,3,disjunctive,CONSISTENT,,55.298,,1,1088,,,58.18,4
+replay,32,3,adaptive,CONSISTENT,,52.108,,4,64,3,192,56.93,4
+full,32,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,728.545,42,97,1183,,,63.31,4
+full,32,3,adaptive,PROVED,all three verification conditions are unsatisfiable,494.889,38,96,159,3,192,61.68,4
+replay,32,4,adaptive,CONSISTENT,,85.603,,5,64,4,256,57.05,4
+replay,32,4,disjunctive,CONSISTENT,,58.99,,1,1088,,,58.18,4
+full,32,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1187.697,64,193,208,4,256,62.68,4
+full,32,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,835.973,46,107,1232,,,63.56,4
+replay,64,0,adaptive,CONSISTENT,,10.763,,1,128,0,0,58.81,4
+replay,64,0,disjunctive,CONSISTENT,,184.209,,1,4224,,,66.34,4
+full,64,0,adaptive,PROVED,all three verification conditions are unsatisfiable,33.903,4,14,154,0,0,63.0,4
+full,64,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,444.863,6,19,4250,,,71.17,4
+replay,64,1,disjunctive,CONSISTENT,,189.655,,1,4224,,,66.25,4
+replay,64,1,adaptive,CONSISTENT,,25.236,,2,128,1,128,58.81,4
+full,64,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,3197.999,63,131,4251,,,72.6,4
+full,64,1,adaptive,PROVED,all three verification conditions are unsatisfiable,495.005,66,148,155,1,128,63.89,4
+replay,64,2,adaptive,CONSISTENT,,51.624,,3,128,2,256,59.55,4
+replay,64,2,disjunctive,CONSISTENT,,188.731,,1,4224,,,66.25,4
+full,64,2,adaptive,PROVED,all three verification conditions are unsatisfiable,452.735,39,93,184,2,256,64.13,4
+full,64,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,3408.611,68,147,4280,,,73.14,4
+replay,64,3,disjunctive,CONSISTENT,,204.329,,1,4224,,,66.12,4
+replay,64,3,adaptive,CONSISTENT,,103.952,,4,128,3,384,59.93,4
+full,64,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,3842.405,73,159,4319,,,73.16,4
+full,64,3,adaptive,PROVED,all three verification conditions are unsatisfiable,1203.88,68,160,223,3,384,65.14,4
+replay,64,4,adaptive,CONSISTENT,,169.143,,5,128,4,512,59.93,4
+replay,64,4,disjunctive,CONSISTENT,,214.242,,1,4224,,,65.85,4
+full,64,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1859.613,70,167,272,4,512,65.76,4
+full,64,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,3945.312,76,169,4368,,,73.24,4
+replay,128,0,adaptive,CONSISTENT,,32.62,,1,256,0,0,68.47,4
+replay,128,0,disjunctive,CONSISTENT,,832.383,,1,16640,,,119.52,4
+full,128,0,adaptive,PROVED,all three verification conditions are unsatisfiable,64.492,4,14,282,0,0,73.12,4
+full,128,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,1565.749,5,17,16666,,,124.54,4
+replay,128,1,disjunctive,CONSISTENT,,814.285,,1,16640,,,118.6,4
+replay,128,1,adaptive,CONSISTENT,,67.912,,2,256,1,256,68.81,4
+full,128,1,disjunctive,UNKNOWN,time budget exhausted,10107.408,52,106,16667,,,127.25,4
+full,128,1,adaptive,PROVED,all three verification conditions are unsatisfiable,1480.311,123,258,283,1,256,75.86,4
+replay,128,2,adaptive,CONSISTENT,,118.794,,3,256,2,512,69.72,4
+replay,128,2,disjunctive,CONSISTENT,,837.452,,1,16640,,,118.52,4
+full,128,2,adaptive,UNKNOWN,candidate round budget exhausted,1715.424,128,274,312,1,256,76.1,4
+full,128,2,disjunctive,UNKNOWN,selection: Z3 returned unknown (unknown),10001.608,51,106,16696,,,128.46,4
+replay,128,3,disjunctive,CONSISTENT,,835.51,,1,16640,,,118.45,4
+replay,128,3,adaptive,CONSISTENT,,203.602,,4,256,3,768,70.14,4
+full,128,3,disjunctive,UNKNOWN,time budget exhausted,10081.371,52,106,16735,,,128.65,4
+full,128,3,adaptive,UNKNOWN,candidate round budget exhausted,1782.064,128,272,351,1,256,76.25,4
+replay,128,4,adaptive,CONSISTENT,,345.471,,5,256,4,1024,70.55,4
+replay,128,4,disjunctive,CONSISTENT,,842.306,,1,16640,,,118.37,4
+full,128,4,adaptive,UNKNOWN,candidate round budget exhausted,2778.228,128,275,400,2,512,77.55,4
+full,128,4,disjunctive,UNKNOWN,selection: Z3 returned unknown (no reason given),10001.447,51,106,16784,,,128.62,4
+replay,4,0,disjunctive,CONSISTENT,,2.473,,1,24,,,55.31,5
+replay,4,0,adaptive,CONSISTENT,,2.192,,1,8,0,0,54.93,5
+full,4,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,28.068,6,22,50,,,58.93,5
+full,4,0,adaptive,PROVED,all three verification conditions are unsatisfiable,29.67,8,25,34,0,0,59.43,5
+replay,4,1,adaptive,CONSISTENT,,3.758,,2,8,1,8,55.18,5
+replay,4,1,disjunctive,CONSISTENT,,3.44,,1,24,,,55.05,5
+full,4,1,adaptive,PROVED,all three verification conditions are unsatisfiable,50.497,12,36,35,1,8,59.06,5
+full,4,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,15.875,4,14,51,,,58.93,5
+replay,4,2,disjunctive,CONSISTENT,,2.639,,1,24,,,55.18,5
+replay,4,2,adaptive,CONSISTENT,,5.876,,3,8,2,16,55.18,5
+full,4,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,53.824,13,37,80,,,59.43,5
+full,4,2,adaptive,PROVED,all three verification conditions are unsatisfiable,82.589,14,41,64,2,16,59.43,5
+replay,4,3,adaptive,CONSISTENT,,9.781,,4,8,3,24,55.3,5
+replay,4,3,disjunctive,CONSISTENT,,2.625,,1,24,,,55.06,5
+full,4,3,adaptive,PROVED,all three verification conditions are unsatisfiable,130.087,16,48,103,3,24,59.56,5
+full,4,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,67.78,12,35,119,,,58.93,5
+replay,4,4,disjunctive,CONSISTENT,,2.68,,1,24,,,55.19,5
+replay,4,4,adaptive,CONSISTENT,,14.796,,5,8,4,32,55.43,5
+full,4,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,94.847,16,45,169,,,59.68,5
+full,4,4,adaptive,PROVED,all three verification conditions are unsatisfiable,221.671,19,55,153,4,32,59.68,5
+replay,8,0,disjunctive,CONSISTENT,,5.269,,1,80,,,55.31,5
+replay,8,0,adaptive,CONSISTENT,,2.56,,1,16,0,0,55.05,5
+full,8,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,37.696,7,25,106,,,59.18,5
+full,8,0,adaptive,PROVED,all three verification conditions are unsatisfiable,16.364,3,11,42,0,0,58.93,5
+replay,8,1,adaptive,CONSISTENT,,4.241,,2,16,1,16,55.15,5
+replay,8,1,disjunctive,CONSISTENT,,4.784,,1,80,,,55.18,5
+full,8,1,adaptive,PROVED,all three verification conditions are unsatisfiable,38.911,9,30,43,1,16,58.93,5
+full,8,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,55.606,12,38,107,,,59.19,5
+replay,8,2,disjunctive,CONSISTENT,,5.383,,1,80,,,55.18,5
+replay,8,2,adaptive,CONSISTENT,,9.495,,3,16,2,32,55.55,5
+full,8,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,70.445,13,37,136,,,59.68,5
+full,8,2,adaptive,PROVED,all three verification conditions are unsatisfiable,68.29,11,35,72,2,32,59.43,5
+replay,8,3,adaptive,CONSISTENT,,16.131,,4,16,3,48,55.43,5
+replay,8,3,disjunctive,CONSISTENT,,4.907,,1,80,,,55.18,5
+full,8,3,adaptive,PROVED,all three verification conditions are unsatisfiable,176.967,19,56,111,3,48,59.68,5
+full,8,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,93.137,16,45,175,,,59.68,5
+replay,8,4,disjunctive,CONSISTENT,,6.594,,1,80,,,55.18,5
+replay,8,4,adaptive,CONSISTENT,,23.208,,5,16,4,64,55.55,5
+full,8,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,123.735,17,47,224,,,59.81,5
+full,8,4,adaptive,PROVED,all three verification conditions are unsatisfiable,326.182,26,75,160,4,64,59.93,5
+replay,16,0,disjunctive,CONSISTENT,,13.646,,1,288,,,56.05,5
+replay,16,0,adaptive,CONSISTENT,,4.932,,1,32,0,0,55.18,5
+full,16,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,52.604,6,21,314,,,59.93,5
+full,16,0,adaptive,PROVED,all three verification conditions are unsatisfiable,26.662,5,17,58,0,0,59.3,5
+replay,16,1,adaptive,CONSISTENT,,7.13,,2,32,1,32,55.3,5
+replay,16,1,disjunctive,CONSISTENT,,16.437,,1,288,,,55.68,5
+full,16,1,adaptive,PROVED,all three verification conditions are unsatisfiable,107.022,21,60,59,1,32,59.56,5
+full,16,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,132.679,19,43,315,,,59.93,5
+replay,16,2,disjunctive,CONSISTENT,,13.756,,1,288,,,55.81,5
+replay,16,2,adaptive,CONSISTENT,,14.168,,3,32,2,64,55.8,5
+full,16,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,181.809,25,61,344,,,60.43,5
+full,16,2,adaptive,PROVED,all three verification conditions are unsatisfiable,197.066,28,83,88,2,64,60.18,5
+replay,16,3,adaptive,CONSISTENT,,25.002,,4,32,3,96,56.05,5
+replay,16,3,disjunctive,CONSISTENT,,21.721,,1,288,,,55.79,5
+full,16,3,adaptive,PROVED,all three verification conditions are unsatisfiable,291.721,29,86,127,3,96,60.18,5
+full,16,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,216.951,28,69,383,,,60.43,5
+replay,16,4,disjunctive,CONSISTENT,,13.783,,1,288,,,55.81,5
+replay,16,4,adaptive,CONSISTENT,,43.953,,5,32,4,128,56.18,5
+full,16,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,271.128,30,73,432,,,60.53,5
+full,16,4,adaptive,PROVED,all three verification conditions are unsatisfiable,577.365,39,113,176,4,128,60.68,5
+replay,32,0,disjunctive,CONSISTENT,,50.355,,1,1088,,,58.43,5
+replay,32,0,adaptive,CONSISTENT,,4.989,,1,64,0,0,56.06,5
+full,32,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,118.392,5,17,1114,,,62.31,5
+full,32,0,adaptive,PROVED,all three verification conditions are unsatisfiable,27.225,4,14,90,0,0,60.43,5
+replay,32,1,adaptive,CONSISTENT,,12.097,,2,64,1,64,56.17,5
+replay,32,1,disjunctive,CONSISTENT,,50.537,,1,1088,,,58.06,5
+full,32,1,adaptive,PROVED,all three verification conditions are unsatisfiable,166.415,33,78,91,1,64,60.81,5
+full,32,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,552.05,35,75,1115,,,62.68,5
+replay,32,2,disjunctive,CONSISTENT,,57.166,,1,1088,,,58.19,5
+replay,32,2,adaptive,CONSISTENT,,26.367,,3,64,2,128,56.81,5
+full,32,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,663.201,40,91,1144,,,63.06,5
+full,32,2,adaptive,PROVED,all three verification conditions are unsatisfiable,311.788,38,103,120,2,128,61.31,5
+replay,32,3,adaptive,CONSISTENT,,45.748,,4,64,3,192,56.81,5
+replay,32,3,disjunctive,CONSISTENT,,53.661,,1,1088,,,58.05,5
+full,32,3,adaptive,PROVED,all three verification conditions are unsatisfiable,473.844,38,96,159,3,192,61.56,5
+full,32,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,711.784,42,97,1183,,,63.43,5
+replay,32,4,disjunctive,CONSISTENT,,59.499,,1,1088,,,58.18,5
+replay,32,4,adaptive,CONSISTENT,,80.701,,5,64,4,256,57.06,5
+full,32,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,820.81,46,107,1232,,,63.56,5
+full,32,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1168.843,64,193,208,4,256,62.69,5
+replay,64,0,disjunctive,CONSISTENT,,194.839,,1,4224,,,66.59,5
+replay,64,0,adaptive,CONSISTENT,,10.022,,1,128,0,0,58.56,5
+full,64,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,441.143,6,19,4250,,,71.04,5
+full,64,0,adaptive,PROVED,all three verification conditions are unsatisfiable,33.664,4,14,154,0,0,62.87,5
+replay,64,1,adaptive,CONSISTENT,,25.146,,2,128,1,128,58.81,5
+replay,64,1,disjunctive,CONSISTENT,,183.805,,1,4224,,,66.25,5
+full,64,1,adaptive,PROVED,all three verification conditions are unsatisfiable,482.85,66,148,155,1,128,64.01,5
+full,64,1,disjunctive,PROVED,all three verification conditions are unsatisfiable,3061.543,63,131,4251,,,72.55,5
+replay,64,2,disjunctive,CONSISTENT,,201.597,,1,4224,,,65.88,5
+replay,64,2,adaptive,CONSISTENT,,56.166,,3,128,2,256,59.44,5
+full,64,2,disjunctive,PROVED,all three verification conditions are unsatisfiable,3288.736,68,147,4280,,,73.09,5
+full,64,2,adaptive,PROVED,all three verification conditions are unsatisfiable,455.089,39,93,184,2,256,64.13,5
+replay,64,3,adaptive,CONSISTENT,,96.907,,4,128,3,384,59.81,5
+replay,64,3,disjunctive,CONSISTENT,,202.105,,1,4224,,,65.87,5
+full,64,3,adaptive,PROVED,all three verification conditions are unsatisfiable,1174.582,68,160,223,3,384,65.01,5
+full,64,3,disjunctive,PROVED,all three verification conditions are unsatisfiable,3715.712,73,159,4319,,,73.29,5
+replay,64,4,disjunctive,CONSISTENT,,197.608,,1,4224,,,65.84,5
+replay,64,4,adaptive,CONSISTENT,,150.381,,5,128,4,512,59.93,5
+full,64,4,disjunctive,PROVED,all three verification conditions are unsatisfiable,3899.144,76,169,4368,,,73.24,5
+full,64,4,adaptive,PROVED,all three verification conditions are unsatisfiable,1748.797,70,167,272,4,512,65.76,5
+replay,128,0,disjunctive,CONSISTENT,,827.258,,1,16640,,,119.52,5
+replay,128,0,adaptive,CONSISTENT,,38.442,,1,256,0,0,68.34,5
+full,128,0,disjunctive,PROVED,all three verification conditions are unsatisfiable,1563.229,5,17,16666,,,124.7,5
+full,128,0,adaptive,PROVED,all three verification conditions are unsatisfiable,65.358,4,14,282,0,0,73.13,5
+replay,128,1,adaptive,CONSISTENT,,65.078,,2,256,1,256,68.82,5
+replay,128,1,disjunctive,CONSISTENT,,789.52,,1,16640,,,118.48,5
+full,128,1,adaptive,PROVED,all three verification conditions are unsatisfiable,1504.418,123,258,283,1,256,75.98,5
+full,128,1,disjunctive,UNKNOWN,time budget exhausted,10026.184,52,106,16667,,,127.14,5
+replay,128,2,disjunctive,CONSISTENT,,800.444,,1,16640,,,118.52,5
+replay,128,2,adaptive,CONSISTENT,,114.776,,3,256,2,512,69.72,5
+full,128,2,disjunctive,UNKNOWN,time budget exhausted,10066.868,52,106,16696,,,127.96,5
+full,128,2,adaptive,UNKNOWN,candidate round budget exhausted,1665.273,128,274,312,1,256,76.1,5
+replay,128,3,adaptive,CONSISTENT,,190.64,,4,256,3,768,70.02,5
+replay,128,3,disjunctive,CONSISTENT,,806.473,,1,16640,,,118.45,5
+full,128,3,adaptive,UNKNOWN,candidate round budget exhausted,1794.406,128,272,351,1,256,76.25,5
+full,128,3,disjunctive,UNKNOWN,time budget exhausted,10016.101,52,106,16735,,,128.52,5
+replay,128,4,disjunctive,CONSISTENT,,820.26,,1,16640,,,118.37,5
+replay,128,4,adaptive,CONSISTENT,,335.248,,5,256,4,1024,70.55,5
+full,128,4,disjunctive,UNKNOWN,time budget exhausted,10041.988,52,106,16784,,,128.12,5
+full,128,4,adaptive,UNKNOWN,candidate round budget exhausted,2870.561,128,275,400,2,512,77.66,5

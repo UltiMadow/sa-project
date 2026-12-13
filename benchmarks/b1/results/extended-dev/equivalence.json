@@ -1,0 +1,1346 @@
+[
+  {
+    "case": "code2inv_7",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_7",
+    "variant": "variants/code2inv_7_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_7",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_7",
+    "variant": "variants/code2inv_7_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_7",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_7",
+    "variant": "variants/code2inv_7_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_7",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_7",
+    "variant": "variants/code2inv_7_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_9",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_9",
+    "variant": "variants/code2inv_9_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_9",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_9",
+    "variant": "variants/code2inv_9_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_9",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_9",
+    "variant": "variants/code2inv_9_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_9",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_9",
+    "variant": "variants/code2inv_9_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_35",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_35",
+    "variant": "variants/code2inv_35_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_35",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_35",
+    "variant": "variants/code2inv_35_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_35",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_35",
+    "variant": "variants/code2inv_35_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_35",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_35",
+    "variant": "variants/code2inv_35_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_36",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_36",
+    "variant": "variants/code2inv_36_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_36",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_36",
+    "variant": "variants/code2inv_36_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_36",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_36",
+    "variant": "variants/code2inv_36_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_36",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_36",
+    "variant": "variants/code2inv_36_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_37",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_37",
+    "variant": "variants/code2inv_37_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_37",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_37",
+    "variant": "variants/code2inv_37_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_37",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_37",
+    "variant": "variants/code2inv_37_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_37",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_37",
+    "variant": "variants/code2inv_37_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_38",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_38",
+    "variant": "variants/code2inv_38_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_38",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_38",
+    "variant": "variants/code2inv_38_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_38",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_38",
+    "variant": "variants/code2inv_38_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_38",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_38",
+    "variant": "variants/code2inv_38_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_40",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_40",
+    "variant": "variants/code2inv_40_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_40",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_40",
+    "variant": "variants/code2inv_40_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_40",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_40",
+    "variant": "variants/code2inv_40_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_40",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_40",
+    "variant": "variants/code2inv_40_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_41",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_41",
+    "variant": "variants/code2inv_41_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_41",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_41",
+    "variant": "variants/code2inv_41_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_41",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_41",
+    "variant": "variants/code2inv_41_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_41",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_41",
+    "variant": "variants/code2inv_41_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_42",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_42",
+    "variant": "variants/code2inv_42_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_42",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_42",
+    "variant": "variants/code2inv_42_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_42",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_42",
+    "variant": "variants/code2inv_42_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_42",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_42",
+    "variant": "variants/code2inv_42_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_43",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_43",
+    "variant": "variants/code2inv_43_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_43",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_43",
+    "variant": "variants/code2inv_43_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_43",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_43",
+    "variant": "variants/code2inv_43_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_43",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_43",
+    "variant": "variants/code2inv_43_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_45",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_45",
+    "variant": "variants/code2inv_45_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_45",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_45",
+    "variant": "variants/code2inv_45_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_45",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_45",
+    "variant": "variants/code2inv_45_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_45",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_45",
+    "variant": "variants/code2inv_45_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_46",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_46",
+    "variant": "variants/code2inv_46_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_46",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_46",
+    "variant": "variants/code2inv_46_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_46",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_46",
+    "variant": "variants/code2inv_46_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_46",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_46",
+    "variant": "variants/code2inv_46_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_47",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_47",
+    "variant": "variants/code2inv_47_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_47",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_47",
+    "variant": "variants/code2inv_47_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_47",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_47",
+    "variant": "variants/code2inv_47_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_47",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_47",
+    "variant": "variants/code2inv_47_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_48",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_48",
+    "variant": "variants/code2inv_48_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_48",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_48",
+    "variant": "variants/code2inv_48_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_48",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_48",
+    "variant": "variants/code2inv_48_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_48",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_48",
+    "variant": "variants/code2inv_48_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_50",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_50",
+    "variant": "variants/code2inv_50_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_50",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_50",
+    "variant": "variants/code2inv_50_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_50",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_50",
+    "variant": "variants/code2inv_50_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_50",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_50",
+    "variant": "variants/code2inv_50_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_51",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_51",
+    "variant": "variants/code2inv_51_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_51",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_51",
+    "variant": "variants/code2inv_51_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_51",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_51",
+    "variant": "variants/code2inv_51_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_51",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_51",
+    "variant": "variants/code2inv_51_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_52",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_52",
+    "variant": "variants/code2inv_52_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_52",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_52",
+    "variant": "variants/code2inv_52_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_52",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_52",
+    "variant": "variants/code2inv_52_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_52",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_52",
+    "variant": "variants/code2inv_52_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_56",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_56",
+    "variant": "variants/code2inv_56_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_56",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_56",
+    "variant": "variants/code2inv_56_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_56",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_56",
+    "variant": "variants/code2inv_56_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_56",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_56",
+    "variant": "variants/code2inv_56_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_61",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_61",
+    "variant": "variants/code2inv_61_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_61",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_61",
+    "variant": "variants/code2inv_61_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_61",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_61",
+    "variant": "variants/code2inv_61_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_61",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_61",
+    "variant": "variants/code2inv_61_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_77",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_77",
+    "variant": "variants/code2inv_77_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_77",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_77",
+    "variant": "variants/code2inv_77_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_77",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_77",
+    "variant": "variants/code2inv_77_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_77",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_77",
+    "variant": "variants/code2inv_77_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_78",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_78",
+    "variant": "variants/code2inv_78_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_78",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_78",
+    "variant": "variants/code2inv_78_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_78",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_78",
+    "variant": "variants/code2inv_78_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_78",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_78",
+    "variant": "variants/code2inv_78_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_79",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_79",
+    "variant": "variants/code2inv_79_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_79",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_79",
+    "variant": "variants/code2inv_79_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_79",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_79",
+    "variant": "variants/code2inv_79_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_79",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_79",
+    "variant": "variants/code2inv_79_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_93",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_93",
+    "variant": "variants/code2inv_93_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_93",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_93",
+    "variant": "variants/code2inv_93_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_93",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_93",
+    "variant": "variants/code2inv_93_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_93",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_93",
+    "variant": "variants/code2inv_93_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_114",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_114",
+    "variant": "variants/code2inv_114_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_114",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_114",
+    "variant": "variants/code2inv_114_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_114",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_114",
+    "variant": "variants/code2inv_114_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_114",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_114",
+    "variant": "variants/code2inv_114_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_124",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_124",
+    "variant": "variants/code2inv_124_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_124",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_124",
+    "variant": "variants/code2inv_124_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_124",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_124",
+    "variant": "variants/code2inv_124_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_124",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_124",
+    "variant": "variants/code2inv_124_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_132",
+    "coefficient": -3,
+    "input": "extended-dev.json#code2inv_132",
+    "variant": "variants/code2inv_132_k-3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_132",
+    "coefficient": -1,
+    "input": "extended-dev.json#code2inv_132",
+    "variant": "variants/code2inv_132_k-1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_132",
+    "coefficient": 1,
+    "input": "extended-dev.json#code2inv_132",
+    "variant": "variants/code2inv_132_k+1.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  },
+  {
+    "case": "code2inv_132",
+    "coefficient": 3,
+    "input": "extended-dev.json#code2inv_132",
+    "variant": "variants/code2inv_132_k+3.json",
+    "queries": {
+      "precondition": "unsat",
+      "guard": "unsat",
+      "transition": "unsat",
+      "postcondition": "unsat",
+      "exit_condition": "unsat"
+    }
+  }
+]

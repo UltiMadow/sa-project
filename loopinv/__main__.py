@@ -17,13 +17,16 @@ def main() -> None:
     parser.add_argument("--search", choices=SEARCHES, default="ice")
     parser.add_argument("--max-rounds", type=int, default=128)
     parser.add_argument("--timeout-ms", type=int, default=10000)
+    parser.add_argument("--max-disjunctions", type=int, default=3,
+                        help="maximum symbolic clauses for adaptive ICE (default 3)")
     parser.add_argument("--proof-dir", type=Path, help="export three SMT-LIB queries for a proof")
     args = parser.parse_args()
 
     try:
         loop = load_loop(args.loop)
         result = synthesize(loop, mode=args.mode, search=args.search,
-                            max_rounds=args.max_rounds, timeout_ms=args.timeout_ms)
+                            max_rounds=args.max_rounds, timeout_ms=args.timeout_ms,
+                            max_disjunctions=args.max_disjunctions)
         proof_files = {}
         if args.proof_dir is not None and result.checks:
             args.proof_dir.mkdir(parents=True, exist_ok=True)
@@ -47,6 +50,8 @@ def main() -> None:
         "rounds": result.rounds,
         "solver_queries": result.queries,
         "elapsed_ms": round(result.elapsed_ms, 2),
+        "selection_ms": round(result.selection_ms, 2),
+        **({"adaptive": result.adaptive} if result.adaptive is not None else {}),
         "proof_files": proof_files,
     }, ensure_ascii=False))
 

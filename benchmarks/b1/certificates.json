@@ -1,0 +1,519 @@
+{
+  "linear_1": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 1
+      }
+    ],
+    "invariant": "y >= 1*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "linear_2": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 3
+      }
+    ],
+    "invariant": "y >= 2*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "linear_3": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 5
+      }
+    ],
+    "invariant": "y >= 3*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "linear_4": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 4
+      }
+    ],
+    "invariant": "y >= 4*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "linear_7": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 7
+      }
+    ],
+    "invariant": "y >= 7*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "linear_bug": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 1
+      }
+    ]
+  },
+  "multi_1": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "x": 0,
+        "y": 2
+      }
+    ],
+    "invariant": "i <= n and x + y == 2*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "multi_2": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "invariant": "i <= n and x + y == 4*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "multi_3": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "x": 1,
+        "y": 3
+      }
+    ],
+    "invariant": "i <= n and 2*x + y == 5*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "multi_4": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "x": 3,
+        "y": 1,
+        "z": 2
+      }
+    ],
+    "invariant": "i <= n and x + y + z == 6*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "multi_5": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "x": 3,
+        "y": 1,
+        "z": 1
+      }
+    ],
+    "invariant": "i <= n and 2*x - 3*y + z == 4*i",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "multi_bug": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "x": 2,
+        "y": 2
+      }
+    ]
+  },
+  "disj_0": {
+    "trace": [
+      {
+        "x": 0,
+        "y0": 0
+      },
+      {
+        "x": 1,
+        "y0": 0
+      },
+      {
+        "x": 2,
+        "y0": 0
+      }
+    ],
+    "invariant": "y0 <= 0",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "disj_1": {
+    "trace": [
+      {
+        "x": 0,
+        "y0": 0
+      },
+      {
+        "x": 1,
+        "y0": 0
+      },
+      {
+        "x": 2,
+        "y0": 0
+      }
+    ],
+    "invariant": "(x == 0 or y0 <= 0)",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "disj_2": {
+    "trace": [
+      {
+        "x": 0,
+        "y0": 0,
+        "y1": 0
+      },
+      {
+        "x": 1,
+        "y0": 0,
+        "y1": 0
+      },
+      {
+        "x": 2,
+        "y0": 0,
+        "y1": 0
+      }
+    ],
+    "invariant": "(x == 0 or y0 <= 0) and (x == 0 or y1 <= 0)",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "disj_3": {
+    "trace": [
+      {
+        "x": 0,
+        "y0": 0,
+        "y1": 0,
+        "y2": 0
+      },
+      {
+        "x": 1,
+        "y0": 0,
+        "y1": 0,
+        "y2": 0
+      },
+      {
+        "x": 2,
+        "y0": 0,
+        "y1": 0,
+        "y2": 0
+      }
+    ],
+    "invariant": "(x == 0 or y0 <= 0) and (x == 0 or y1 <= 0) and (x == 0 or y2 <= 0)",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "disj_4": {
+    "trace": [
+      {
+        "x": 0,
+        "y0": 0,
+        "y1": 0,
+        "y2": 0,
+        "y3": 0
+      },
+      {
+        "x": 1,
+        "y0": 0,
+        "y1": 0,
+        "y2": 0,
+        "y3": 0
+      },
+      {
+        "x": 2,
+        "y0": 0,
+        "y1": 0,
+        "y2": 0,
+        "y3": 0
+      }
+    ],
+    "invariant": "(x == 0 or y0 <= 0) and (x == 0 or y1 <= 0) and (x == 0 or y2 <= 0) and (x == 0 or y3 <= 0)",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "disj_bug": {
+    "trace": [
+      {
+        "x": 0,
+        "y0": 0,
+        "y1": 0
+      },
+      {
+        "x": 1,
+        "y0": 0,
+        "y1": 1
+      },
+      {
+        "x": 2,
+        "y0": 0,
+        "y1": 1
+      }
+    ]
+  },
+  "mixed_1_2": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0,
+        "mode": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 1,
+        "mode": 0
+      }
+    ],
+    "invariant": "i <= n and (mode == 0 or mode == 1) and ((mode != 0 or y == 1*i) and (mode != 1 or y == 2*i))",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "mixed_2_3": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0,
+        "mode": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 2,
+        "mode": 0
+      }
+    ],
+    "invariant": "i <= n and (mode == 0 or mode == 1) and ((mode != 0 or y == 2*i) and (mode != 1 or y == 3*i))",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "mixed_2_5": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0,
+        "mode": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 2,
+        "mode": 0
+      }
+    ],
+    "invariant": "i <= n and (mode == 0 or mode == 1) and ((mode != 0 or y == 2*i) and (mode != 1 or y == 5*i))",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "mixed_3_4": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0,
+        "mode": 1
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 4,
+        "mode": 1
+      }
+    ],
+    "invariant": "i <= n and (mode == 0 or mode == 1) and ((mode != 0 or y == 3*i) and (mode != 1 or y == 4*i))",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "mixed_4_7": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0,
+        "mode": 0
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 4,
+        "mode": 0
+      }
+    ],
+    "invariant": "i <= n and (mode == 0 or mode == 1) and ((mode != 0 or y == 4*i) and (mode != 1 or y == 7*i))",
+    "checks": {
+      "initialization": "unsat",
+      "preservation": "unsat",
+      "exit": "unsat"
+    }
+  },
+  "mixed_bug": {
+    "trace": [
+      {
+        "i": 0,
+        "n": 1,
+        "y": 0,
+        "mode": 1
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "y": 4,
+        "mode": 1
+      }
+    ]
+  }
+}

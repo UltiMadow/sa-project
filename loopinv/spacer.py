@@ -33,7 +33,7 @@ def check_safety(loop: Loop, timeout_ms: int = 10000) -> SpacerResult:
     checker.declare_var(*(loop.state + loop.next_state))
     checker.rule(reachable(*loop.state), loop.precondition)
     checker.rule(reachable(*loop.next_state), [reachable(*loop.state), loop.guard, loop.transition])
-    checker.rule(bad(), [reachable(*loop.state), z3.Not(loop.guard), z3.Not(loop.postcondition)])
+    checker.rule(bad(), [reachable(*loop.state), loop.exit_condition, z3.Not(loop.postcondition)])
 
     remaining = timeout_ms - (monotonic() - start) * 1000
     if remaining <= 0:

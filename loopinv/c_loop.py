@@ -20,8 +20,14 @@ class PathUpdate:
     values: dict[str, Linear]
 
 
+def unknown_choice(node: c_ast.Node) -> bool:
+    return (isinstance(node, c_ast.FuncCall) and isinstance(node.name, c_ast.ID)
+            and node.name.name == "unknown" and node.args is None)
+
+
 class LoopBody:
-    def __init__(self, names: tuple[str, ...]) -> None:
+    def __init__(self, names: tuple[str, ...], nondeterminism: bool) -> None:
+        self.nondeterminism = nondeterminism
         self.names = names
         parser = ExpressionParser(names)
         self.initial = parser.variables
@@ -78,6 +84,9 @@ class LoopBody:
                     raise UnsupportedLoop("loop exceeds 64 conditional update paths")
             return choices
         if isinstance(statement, c_ast.If):
+            if self.nondeterminism and unknown_choice(statement.cond):
+                # Both successors inherit the enclosing path. Each call makes a fresh choice.
+                return self.execute(statement.iftrue, path) + self.execute(statement.iffalse, path)
             test = self.condition(statement.cond, path.values)
             left = PathUpdate((*path.conditions, test), path.values)
             right = PathUpdate((*path.conditions, f"not ({test})"), path.values)
@@ -99,7 +108,8 @@ class LoopBody:
         raise UnsupportedLoop(f"unsupported loop statement: {type(statement).__name__}")
 
 
-def translate_body(source: str, names: tuple[str, ...]) -> tuple[str, list[dict]]:
+def translate_body(source: str, names: tuple[str, ...], *,
+                   nondeterminism: bool = True) -> tuple[str, list[dict], bool]:
     text = re.sub(r"/\*.*?\*/|//[^\n]*", "", source, flags=re.DOTALL)
     try:
         tree = c_parser.CParser().parse(text)
@@ -113,9 +123,10 @@ def translate_body(source: str, names: tuple[str, ...]) -> tuple[str, list[dict]
     if len(loops) != 1:
         raise UnsupportedLoop("requires one top-level while in main")
 
-    compiler = LoopBody(names)
+    compiler = LoopBody(names, nondeterminism)
     loop = loops[0]
-    guard = compiler.condition(loop.cond, compiler.initial)
+    may_exit_anytime = nondeterminism and unknown_choice(loop.cond)
+    guard = "True" if may_exit_anytime else compiler.condition(loop.cond, compiler.initial)
     branches = []
     for path in compiler.execute(loop.stmt, PathUpdate((), compiler.initial)):
         branch = {"updates": {name: path.values[name].display(names) for name in names
@@ -125,4 +136,4 @@ def translate_body(source: str, names: tuple[str, ...]) -> tuple[str, list[dict]
         branches.append(branch)
     if len(branches) > 64:
         raise UnsupportedLoop("loop exceeds 64 conditional update paths")
-    return guard, branches
+    return guard, branches, may_exit_anytime

@@ -1,0 +1,96 @@
+{
+  "core": {
+    "equivalence_queries": 192,
+    "inputs": 60,
+    "runs": 480,
+    "proof_queries": 519,
+    "ice_proofs": 173,
+    "core_status_changes": [],
+    "adaptive_cap_4": {},
+    "error_traces": {}
+  },
+  "extended-dev": {
+    "equivalence_queries": 512,
+    "inputs": 133,
+    "runs": 1064,
+    "proof_queries": 2205,
+    "ice_proofs": 735,
+    "core_status_changes": [],
+    "adaptive_cap_4": {},
+    "error_traces": {
+      "code2inv_61": [
+        {
+          "c": 0,
+          "n": 1,
+          "tmp": 0
+        },
+        {
+          "c": 1,
+          "n": 1,
+          "tmp": 0
+        }
+      ]
+    }
+  },
+  "challenge": {
+    "equivalence_queries": 384,
+    "inputs": 120,
+    "runs": 960,
+    "proof_queries": 642,
+    "ice_proofs": 214,
+    "core_status_changes": [],
+    "adaptive_cap_4": {
+      "original": {
+        "status": "PROVED",
+        "expansions": 4,
+        "invariant": "(y0 <= 0 or x == 0) and (y2 <= 0 or x == 0) and (y1 <= 0 or x == 0) and (y3 <= 0 or x <= 0)",
+        "checks": {
+          "initialization": "unsat",
+          "preservation": "unsat",
+          "exit": "unsat"
+        }
+      },
+      "-3": {
+        "status": "PROVED",
+        "expansions": 4,
+        "invariant": "(y0 <= 0 or shear + 3*y0 == 0) and (y1 <= 0 or shear + 3*y0 == 0) and (y3 <= 0 or shear + 3*y0 <= 0) and (y2 <= 0 or shear + 3*y0 <= 0)",
+        "checks": {
+          "initialization": "unsat",
+          "preservation": "unsat",
+          "exit": "unsat"
+        }
+      },
+      "-1": {
+        "status": "PROVED",
+        "expansions": 4,
+        "invariant": "(y0 <= 0 or shear + y0 == 0) and (y2 <= 0 or shear + y0 == 0) and (y1 <= 0 or shear + y0 == 0) and (y3 <= 0 or shear + y0 <= 0)",
+        "checks": {
+          "initialization": "unsat",
+          "preservation": "unsat",
+          "exit": "unsat"
+        }
+      },
+      "1": {
+        "status": "PROVED",
+        "expansions": 4,
+        "invariant": "(y0 <= 0 or shear - y0 == 0) and (y2 <= 0 or shear - y0 == 0) and (y1 <= 0 or shear - y0 == 0) and (y3 <= 0 or shear - y0 <= 0)",
+        "checks": {
+          "initialization": "unsat",
+          "preservation": "unsat",
+          "exit": "unsat"
+        }
+      },
+      "3": {
+        "status": "PROVED",
+        "expansions": 4,
+        "invariant": "(y0 <= 0 or shear - 3*y0 == 0) and (y1 <= 0 or shear - 3*y0 == 0) and (y2 <= 0 or shear - 3*y0 == 0) and (y3 <= 0 or shear - 3*y0 <= 0)",
+        "checks": {
+          "initialization": "unsat",
+          "preservation": "unsat",
+          "exit": "unsat"
+        }
+      }
+    },
+    "error_traces": {}
+  }
+}

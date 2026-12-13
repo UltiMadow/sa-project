@@ -57,8 +57,8 @@ def read_reference(text: str) -> Reference:
     parameter = r"\(\s*([A-Za-z_][A-Za-z0-9_]*)\s+Int\s*\)"
     signature = declaration.group(1)
     names = tuple(re.findall(parameter, signature))
-    if len(names) < 2 or re.sub(parameter, "", signature).strip():
-        raise UnsupportedLoop("requires at least two integer state variables for a shear")
+    if not names or re.sub(parameter, "", signature).strip():
+        raise UnsupportedLoop("requires integer state variables")
 
     header = blocks[0] + "true" + blocks[1]
     now = tuple(z3.Int(name) for name in names)
@@ -111,7 +111,7 @@ def check_import(reference: Reference, loop: Loop, timeout_ms: int = CHECK_MS) -
         # An identity transition cannot violate preservation for any invariant.
         "nonstuttering_step": z3.And(changed, z3.Xor(upstream_step,
                                                     z3.And(loop.guard, loop.transition))),
-        "bad_exit": z3.Xor(reference.bad, z3.And(z3.Not(loop.guard), z3.Not(loop.postcondition))),
+        "bad_exit": z3.Xor(reference.bad, z3.And(loop.exit_condition, z3.Not(loop.postcondition))),
     }
     answers = {}
     for name, mismatch in comparisons.items():
@@ -122,9 +122,10 @@ def check_import(reference: Reference, loop: Loop, timeout_ms: int = CHECK_MS) -
     return answers
 
 
-def import_loop(source: str, verification_conditions: str) -> tuple[dict, Loop, dict[str, str]]:
+def import_loop(source: str, verification_conditions: str, *,
+                nondeterminism: bool = True) -> tuple[dict, Loop, dict[str, str]]:
     reference = read_reference(verification_conditions)
-    guard, branches = translate_body(source, reference.names)
+    guard, branches, any_exit = translate_body(source, reference.names, nondeterminism=nondeterminism)
     spec = {
         "variables": list(reference.names),
         "pre": render(eliminate(reference.pre)),
@@ -132,6 +133,8 @@ def import_loop(source: str, verification_conditions: str) -> tuple[dict, Loop, 
         "branches": branches,
         "post": render(eliminate(z3.Not(reference.bad))),
     }
+    if any_exit:
+        spec["exit"] = "True"
     loop = parse_loop(spec)
     results = check_import(reference, loop)
     failed = [f"{name}={answer}" for name, answer in results.items() if answer != "unsat"]
@@ -140,11 +143,15 @@ def import_loop(source: str, verification_conditions: str) -> tuple[dict, Loop, 
     return spec, loop, results
 
 
-def choose_shear(loop: Loop, spec: dict) -> tuple[str, str, str]:
+def choose_shear(loop: Loop, spec: dict, *, allow_fallback: bool = False) -> tuple[str, str, str]:
+    if len(loop.names) < 2:
+        raise UnsupportedLoop("requires at least two integer state variables for a shear")
     changing = {name for branch in spec["branches"] for name in branch["updates"]}
     target = next((name for index, name in enumerate(loop.names)
                    if name in changing and any(guard.coefficients[index] for guard in loop.guard_bounds)),
                   None)
+    if target is None and allow_fallback:
+        target = next((name for name in loop.names if name in changing), None)
     if target is None:
         raise UnsupportedLoop("no changing variable in a linear guard bound")
     others = [name for name in loop.names if name != target]
@@ -200,7 +207,9 @@ def choose_cases(source: Path, count: int) -> tuple[list[Imported], list[dict]]:
         try:
             c_bytes = path.read_bytes()
             vc_bytes = vc.read_bytes()
-            spec, loop, checks = import_loop(c_bytes.decode("utf-8"), vc_bytes.decode("utf-8"))
+            # Preserve the original Core selection used in the M1–M3 experiments.
+            spec, loop, checks = import_loop(c_bytes.decode("utf-8"), vc_bytes.decode("utf-8"),
+                                             nondeterminism=False)
             target, other, fresh = choose_shear(loop, spec)
             signature = json.dumps(spec, sort_keys=True)
             if signature in seen:

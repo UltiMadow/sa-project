@@ -51,6 +51,12 @@ class SpacerTests(unittest.TestCase):
                     self.assertTrue(row["invariant"])
                 elif row["method"] == "syntax":
                     self.assertEqual(row["disjunctions_added"], "0")
+                elif row["method"] == "adaptive":
+                    self.assertEqual(row["disjunctions_added"], "0")
+                    self.assertEqual(row["expansions"], "0")
+                    self.assertEqual(row["selectors"], "0")
+                    self.assertGreaterEqual(float(row["selection_ms"]), 0)
+                    self.assertEqual(row["status"], "PROVED")
             checks = json.loads((output / "equivalence.json").read_text(encoding="utf-8"))
             self.assertEqual(len(checks), 2)
             for record in checks:

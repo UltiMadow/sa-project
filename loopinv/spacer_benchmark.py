@@ -14,6 +14,7 @@ from statistics import median
 import z3
 
 from .benchmark import metrics, read_manifest, verified_variants
+from .model import parse_loop
 from .spacer import check_safety
 from .synthesis import MODES, synthesize
 
@@ -36,6 +37,13 @@ class Run:
     rounds: int | None = None
     queries: int | None = None
     invariant: str = ""
+    selection_ms: float | None = None
+    expansions: int | None = None
+    selectors: int | None = None
+    replayed_examples: int | None = None
+    positive: int | None = None
+    negative: int | None = None
+    implications: int | None = None
 
     @property
     def timed_out(self) -> bool:
@@ -49,7 +57,7 @@ def rate(count: int, total: int) -> str:
 
 
 def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
-              independent_constants: bool = False) -> str:
+              independent_constants: bool = False, max_disjunctions: int = 3) -> str:
     originals = [run for run in runs if run.coefficient is None]
     variants = [run for run in runs if run.coefficient is not None]
     cases = [run for run in originals if run.method == METHODS[0]]
@@ -57,10 +65,11 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
     constants_note = ("每次合成仅使用当前输入的候选常数。" if independent_constants else
                       "每个原版及其全部改写共享候选常数的并集。")
     lines = [
-        "# Code2Inv 的 ICE 模式与 Spacer 对照",
+        "# ICE 模式与 Spacer 对照",
         "",
         f"Python {platform.python_version()}，Z3 {z3.get_version_string()}。"
         f"每种方法对每个输入的求解预算为 {timeout_ms} ms，ICE 模式另有 {max_rounds} 轮上限。",
+        f"自适应模式最多使用 {max_disjunctions} 个符号析取子句。",
         f"每种方法评测 {len(cases)} 个原版和 {len(variants) // len(METHODS)} 个等价改写。"
         f"原版的预先参考标签为 {label_counts['valid']} 个安全、{label_counts['invalid']} 个错误、"
         f"{label_counts['unclassified']} 个未定。{constants_note}",
@@ -68,7 +77,7 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
         "## 证明率与换元保留率",
         "",
         "保留率的分母是该方法已证明原版的全部改写。新增数统计原版未获证明、改写后获证明的输入。",
-        "安全子集依据选样时的参考标签统计。证明率计入全部输入，只有 `PROVED` 计入分子。",
+        "安全子集依据评测前的参考标签统计。破折号表示无相应样本。证明率计入全部输入，只有 `PROVED` 计入分子。",
         "",
         "| 方法 | 原版证明率 | 改写证明率 | 换元后保留 | 换元后新增 | 安全子集原版 | 安全子集改写 |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -89,18 +98,29 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
         safe_proved_after = sum(run.status == "PROVED" for run in safe_variants)
         lines.append(f"| `{method}` | {rate(len(proved_originals), len(before))} | "
                      f"{rate(len(proved_variants), len(after))} | {rate(retained, eligible)} | "
-                     f"{len(proved_variants) - retained} | {safe_proved_before}/{len(safe_originals)} | "
-                     f"{safe_proved_after}/{len(safe_variants)} |")
+                     f"{len(proved_variants) - retained} | {rate(safe_proved_before, len(safe_originals))} | "
+                     f"{rate(safe_proved_after, len(safe_variants))} |")
+        after_ms = f"{median(run.elapsed_ms for run in after):.1f}" if after else "—"
         timing.append(f"| `{method}` | {median(run.elapsed_ms for run in before):.1f} | "
-                      f"{median(run.elapsed_ms for run in after):.1f} | "
+                      f"{after_ms} | "
                       f"{sum(run.elapsed_ms for run in before + after) / 1000:.2f} | "
                       f"{sum(run.timed_out for run in before)} / {sum(run.timed_out for run in after)} |")
-        if method in MODES:
+        if method in MODES and after:
             search.append(f"| `{method}` | {median(run.candidates for run in after):g} | "
                           f"{median(run.syntax_added for run in after):g} | "
                           f"{median(run.disjunctions_added for run in after):g} | "
                           f"{median(run.rounds for run in after):g} | "
-                          f"{median(run.queries for run in after):g} |")
+                          f"{median(run.queries for run in after):g} | "
+                          f"{median(run.selection_ms for run in after):.1f} |")
+    adaptive = [run for run in runs if run.method == "adaptive"]
+    levels = Counter(run.expansions for run in adaptive if run.expansions is not None)
+    expansion_rows = []
+    for level, count in sorted(levels.items()):
+        group = [run for run in adaptive if run.expansions == level]
+        proved = sum(run.status == "PROVED" for run in group)
+        expansion_rows.append(f"| {level} | {count} | {proved} | "
+                              f"{sum(run.replayed_examples for run in group)} | "
+                              f"{median(run.selectors for run in group):g} |")
     lines.extend([
         "",
         "## 求解耗时",
@@ -116,9 +136,17 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
         "",
         "各列为全部改写的中位数。新增列只计入与此前各阶段去重后保留的候选。查询数包含生成、选择和验证。",
         "",
-        "| 模式 | 候选总数 | 新增原子 | 新增析取 | 搜索轮数 | Z3 查询数 |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "静态候选数包含显式生成的子句。自适应模式的左右选择变量单独统计。选择耗时含按需扩展和反例重放。",
+        "",
+        "| 模式 | 静态候选数 | 新增原子 | 显式析取 | 搜索轮数 | Z3 查询数 | 选择耗时（ms） |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
         *search,
+        "",
+        "## 自适应扩展分布（原版与改写合计）",
+        "",
+        "| 扩展次数 | 输入数 | 证明数 | 累计重放反例数 | 析取选择变量数中位数 |",
+        "| ---: | ---: | ---: | ---: | ---: |",
+        *expansion_rows,
         "",
         "## 逐例结果",
         "",
@@ -139,31 +167,38 @@ def summarize(runs: list[Run], max_rounds: int, timeout_ms: int, *,
 
 
 def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int, *,
-                  independent_constants: bool = False) -> None:
+                  independent_constants: bool = False, max_disjunctions: int = 3) -> None:
     if max_rounds <= 0 or timeout_ms <= 0:
         raise ValueError("max_rounds and timeout_ms must be positive")
+    if max_disjunctions < 0:
+        raise ValueError("max_disjunctions must be nonnegative")
     coefficients, cases = read_manifest(manifest)
     runs = []
     equivalence = []
     for case in cases:
         name, expected = case["name"], case["expected"]
         print(f"Evaluating {name}", flush=True)
-        verified = list(verified_variants(manifest, case, coefficients, output, timeout_ms))
-        equivalence.extend(record for _, _, record in verified)
-        inputs = [(None, verified[0][1].original)]
-        inputs.extend((k, checked.variant) for k, checked, _ in verified)
+        if "original_only" in case:
+            inputs = [(None, parse_loop(case["spec"]))]
+        else:
+            verified = list(verified_variants(manifest, case, coefficients, output, timeout_ms))
+            equivalence.extend(record for _, _, record in verified)
+            inputs = [(None, verified[0][1].original)]
+            inputs.extend((k, checked.variant) for k, checked, _ in verified)
         constants = tuple(sorted({value for _, loop in inputs for value in loop.constants}))
         for k, loop in inputs:
             ice_input = loop if independent_constants else replace(loop, constants=constants)
             comparison = []
             for mode in MODES:
-                result = synthesize(ice_input, mode=mode, max_rounds=max_rounds, timeout_ms=timeout_ms)
+                result = synthesize(ice_input, mode=mode, max_rounds=max_rounds,
+                                    timeout_ms=timeout_ms, max_disjunctions=max_disjunctions)
                 data = metrics(result, ice_input)
                 comparison.append(Run(
                     name, expected, k, mode, result.status, result.reason, result.elapsed_ms,
                     candidates=data["candidates"], syntax_added=result.candidate_counts.get("syntax", 0),
                     disjunctions_added=result.candidate_counts.get("disjunctive", 0),
                     rounds=result.rounds, queries=data["queries"], invariant=data["invariant"],
+                    selection_ms=data["selection_ms"], **(result.adaptive or {}),
                 ))
             spacer = check_safety(loop, timeout_ms)
             comparison.append(Run(name, expected, k, "spacer", spacer.status, spacer.reason,
@@ -173,14 +208,19 @@ def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int
                     or "VIOLATED" in statuses and expected == "valid"):
                 raise ValueError(f"{name}, k={k}: conflicting safety results {comparison}")
             runs.extend(comparison)
+        family = {r.status for r in runs if r.case == name}
+        if {"PROVED", "VIOLATED"} <= family:
+            raise ValueError(f"{name}: conflicting safety results across equivalent inputs")
 
+    output.mkdir(parents=True, exist_ok=True)
     with (output / "results.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=[field.name for field in fields(Run)])
         writer.writeheader()
         writer.writerows(dict(asdict(run), elapsed_ms=f"{run.elapsed_ms:.3f}") for run in runs)
     (output / "equivalence.json").write_text(
         json.dumps(equivalence, indent=2) + "\n", encoding="utf-8")
-    summary = summarize(runs, max_rounds, timeout_ms, independent_constants=independent_constants)
+    summary = summarize(runs, max_rounds, timeout_ms, independent_constants=independent_constants,
+                        max_disjunctions=max_disjunctions)
     (output / "summary.md").write_text(summary, encoding="utf-8")
 
 
@@ -192,10 +232,12 @@ def main() -> None:
     parser.add_argument("--timeout-ms", type=int, default=10000)
     parser.add_argument("--independent-constants", action="store_true",
                         help="use only constants from the current input for each ICE run")
+    parser.add_argument("--max-disjunctions", type=int, default=3)
     args = parser.parse_args()
     try:
         run_benchmark(args.manifest, args.output_dir, args.max_rounds, args.timeout_ms,
-                      independent_constants=args.independent_constants)
+                      independent_constants=args.independent_constants,
+                      max_disjunctions=args.max_disjunctions)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"error: {error}\n")
     print(args.output_dir / "summary.md")

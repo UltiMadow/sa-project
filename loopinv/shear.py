@@ -56,7 +56,9 @@ def rewrite_spec(spec: dict, names: tuple[str, ...], shear: Shear) -> dict:
         return substitute.visit(parser.parse(text, "loop expression"))
 
     result = dict(spec, variables=list(new_names))
-    for field in ("pre", "guard", "post"):
+    for field in ("pre", "guard", "post", "exit"):
+        if field == "exit" and field not in spec:
+            continue
         result[field] = ast.unparse(rewrite(spec[field]))
 
     branches = []
@@ -94,7 +96,10 @@ def verify_equivalence(original: Loop, variant: Loop, shear: Shear,
     substitutions = tuple(zip(original.state + original.next_state,
                               inverse(variant.state) + inverse(variant.next_state)))
     answers = {}
-    for field in FORMULAS:
+    fields = FORMULAS
+    if original.explicit_exit is not None or variant.explicit_exit is not None:
+        fields += ("exit_condition",)
+    for field in fields:
         mapped = z3.substitute(getattr(original, field), *substitutions)
         solver = z3.Solver()
         solver.set(timeout=timeout_ms)

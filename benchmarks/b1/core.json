@@ -1,0 +1,351 @@
+{
+  "split": "core",
+  "revision": "336a7063ae0d6313a6993dfb897766d01d5ba41a",
+  "coefficients": [
+    -3,
+    -1,
+    1,
+    3
+  ],
+  "cases": [
+    {
+      "name": "code2inv_1",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "((y <= 0) and (y >= 0) and (x <= 1) and (x >= 1))",
+        "guard": "(y) < (100000)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + y",
+              "y": "y + 1"
+            }
+          }
+        ],
+        "post": "(not ((not (x >= y)) and (100000 <= y)))"
+      },
+      "target": "y",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_2",
+      "expected": "unclassified",
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "((y <= 0) and (y >= 0) and (x <= 1) and (x >= 1))",
+        "guard": "(y) < (1000)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + y",
+              "y": "y + 1"
+            }
+          }
+        ],
+        "post": "(not ((not (x >= y)) and (1000 <= y)))"
+      },
+      "target": "y",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_3",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "(x) < (5)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "z"
+            },
+            "when": "((z) <= (y))"
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "(not ((z) <= (y)))"
+          }
+        ],
+        "post": "(not ((not (z >= y)) and (5 <= x)))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_4",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "(x) < (500)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "z"
+            },
+            "when": "((z) <= (y))"
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "(not ((z) <= (y)))"
+          }
+        ],
+        "post": "(not ((not (z >= y)) and (500 <= x)))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_5",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "size",
+          "x",
+          "y",
+          "z"
+        ],
+        "pre": "((x <= 0) and (x >= 0))",
+        "guard": "(x) < (size)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "z"
+            },
+            "when": "((z) <= (y))"
+          },
+          {
+            "updates": {
+              "x": "x + 1"
+            },
+            "when": "(not ((z) <= (y)))"
+          }
+        ],
+        "post": "(not ((not (z >= y)) and (size <= x) and (not (size <= 0))))"
+      },
+      "target": "x",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_23",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "j"
+        ],
+        "pre": "((j <= 20) and (j >= 20) and (i <= 1) and (i >= 1))",
+        "guard": "(j) >= (i)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 2",
+              "j": "j - 1"
+            }
+          }
+        ],
+        "post": "(not ((not (j == 13)) and (not (j >= i))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_24",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "j"
+        ],
+        "pre": "((j <= 10) and (j >= 10) and (i <= 1) and (i >= 1))",
+        "guard": "(j) >= (i)",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 2",
+              "j": "j - 1"
+            }
+          }
+        ],
+        "post": "(not ((not (j == 6)) and (not (j >= i))))"
+      },
+      "target": "i",
+      "source": "j",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_26",
+      "expected": "invalid",
+      "spec": {
+        "variables": [
+          "n",
+          "x"
+        ],
+        "pre": "(((x + (-1 * n)) <= 0) and ((n + (-1 * x)) <= 0))",
+        "guard": "(x) > (1)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 1"
+            }
+          }
+        ],
+        "post": "(not ((0 <= n) and (x <= 1) and (not (x == 1))))"
+      },
+      "target": "x",
+      "source": "n",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_27",
+      "expected": "invalid",
+      "spec": {
+        "variables": [
+          "n",
+          "x"
+        ],
+        "pre": "(((x + (-1 * n)) <= 0) and ((n + (-1 * x)) <= 0))",
+        "guard": "(x) > (1)",
+        "branches": [
+          {
+            "updates": {
+              "x": "x - 1"
+            }
+          }
+        ],
+        "post": "(not ((not (x == 1)) and (x <= 1) and (n >= 0)))"
+      },
+      "target": "x",
+      "source": "n",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_106",
+      "expected": "invalid",
+      "spec": {
+        "variables": [
+          "a",
+          "j",
+          "k",
+          "m"
+        ],
+        "pre": "((k <= 0) and (k >= 0) and (a <= m) and (j <= 0))",
+        "guard": "(k) < (1)",
+        "branches": [
+          {
+            "updates": {
+              "k": "k + 1",
+              "m": "a"
+            },
+            "when": "((m) < (a))"
+          },
+          {
+            "updates": {
+              "k": "k + 1"
+            },
+            "when": "(not ((m) < (a)))"
+          }
+        ],
+        "post": "(not ((not (a >= m)) and (1 <= k)))"
+      },
+      "target": "k",
+      "source": "m",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_107",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "a",
+          "j",
+          "k",
+          "m"
+        ],
+        "pre": "((k <= 0) and (k >= 0) and (j <= 0) and (j >= 0))",
+        "guard": "(k) < (1)",
+        "branches": [
+          {
+            "updates": {
+              "k": "k + 1",
+              "m": "a"
+            },
+            "when": "((m) < (a))"
+          },
+          {
+            "updates": {
+              "k": "k + 1"
+            },
+            "when": "(not ((m) < (a)))"
+          }
+        ],
+        "post": "(not ((not (a <= m)) and (1 <= k)))"
+      },
+      "target": "k",
+      "source": "m",
+      "new_name": "shear"
+    },
+    {
+      "name": "code2inv_108",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "a",
+          "c",
+          "j",
+          "k",
+          "m"
+        ],
+        "pre": "((k <= 0) and (k >= 0) and (a <= m) and (j <= 0) and (j >= 0))",
+        "guard": "(k) < (c)",
+        "branches": [
+          {
+            "updates": {
+              "k": "k + 1",
+              "m": "a"
+            },
+            "when": "((m) < (a))"
+          },
+          {
+            "updates": {
+              "k": "k + 1"
+            },
+            "when": "(not ((m) < (a)))"
+          }
+        ],
+        "post": "(not ((not (a <= m)) and (c <= k)))"
+      },
+      "target": "k",
+      "source": "m",
+      "new_name": "shear"
+    }
+  ]
+}

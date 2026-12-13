@@ -65,6 +65,11 @@ class Loop:
     deltas: tuple[tuple[int, ...], ...] | None
     constants: tuple[int, ...]
     syntax: LoopSyntax | None = None
+    explicit_exit: z3.BoolRef | None = None
+
+    @property
+    def exit_condition(self) -> z3.BoolRef:
+        return self.explicit_exit if self.explicit_exit is not None else z3.Not(self.guard)
 
 
 class ExpressionParser:
@@ -203,6 +208,11 @@ def parse_loop(data: dict) -> Loop:
         raise ValueError("branches must be a nonempty list")
 
     conditions = [guard_expression]
+    explicit_exit = None
+    if "exit" in data:
+        exit_guard = expression("exit")
+        explicit_exit = parser.boolean(exit_guard, state)
+        conditions.append(exit_guard)
     transitions = []
     all_deltas = []
     for number, branch in enumerate(branches, start=1):
@@ -229,4 +239,4 @@ def parse_loop(data: dict) -> Loop:
                 postcondition, parser.bounds(guard_expression),
                 tuple(all_deltas) if len(all_deltas) == len(branches) else None,
                 tuple(sorted(parser.constants)),
-                LoopSyntax(entry_expression, exit_expression, tuple(conditions)))
+                LoopSyntax(entry_expression, exit_expression, tuple(conditions)), explicit_exit)

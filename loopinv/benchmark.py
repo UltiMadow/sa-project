@@ -40,10 +40,15 @@ def metrics(result: Result, loop: Loop) -> dict:
         **{f"{phase}_queries": count for phase, count in result.queries.items()},
         "queries": sum(result.queries.values()),
         "elapsed_ms": round(result.elapsed_ms, 2),
+        "selection_ms": round(result.selection_ms, 3),
+        "expansions": (result.adaptive or {}).get("expansions"),
+        "selectors": (result.adaptive or {}).get("selectors"),
+        "replayed_examples": (result.adaptive or {}).get("replayed_examples"),
     }
 
 
-def summarize(results: list[PairResult], max_rounds: int, timeout_ms: int) -> str:
+def summarize(results: list[PairResult], max_rounds: int, timeout_ms: int,
+              max_disjunctions: int = 3) -> str:
     evaluated = [pair for pair in results if pair.expected != "invalid"]
     counts = Counter(pair.expected for pair in results if pair.mode == MODES[0])
     lines = [
@@ -51,6 +56,7 @@ def summarize(results: list[PairResult], max_rounds: int, timeout_ms: int) -> st
         "",
         f"环境为 Python {platform.python_version()} 和 Z3 {z3.get_full_version()}。"
         f"各模式使用 ICE，每次合成最多 {max_rounds} 轮、{timeout_ms} 毫秒。",
+        f"自适应模式最多使用 {max_disjunctions} 个符号析取子句。",
         f"共核验 {sum(counts.values())} 对程序，其中 {counts['valid']} 对为已知正确断言，"
         f"{counts['invalid']} 对为错误断言对照，{counts['unclassified']} 对参考判定未定。"
         "每对的四项等价性反例查询均为 `unsat`。",
@@ -155,8 +161,8 @@ def read_manifest(manifest: Path) -> tuple[list[int], list[dict]]:
 def verified_variants(manifest: Path, case: dict, coefficients: list[int], output: Path,
                       timeout_ms: int) -> Iterator[tuple[int, VerifiedVariant, dict]]:
     name = case["name"]
-    source = manifest.parent / case["input"]
-    spec = read_spec(source)
+    source = manifest.parent / case.get("input", manifest.name)
+    spec = case["spec"] if "spec" in case else read_spec(source)
     variants = output / "variants"
     variants.mkdir(parents=True, exist_ok=True)
     for k in coefficients:
@@ -168,19 +174,24 @@ def verified_variants(manifest: Path, case: dict, coefficients: list[int], outpu
         if variant_path.exists() and variant_path.samefile(source):
             raise ValueError(f"{name}: variant and input refer to the same file")
         variant_path.write_text(json.dumps(checked.spec, indent=2) + "\n", encoding="utf-8")
-        record = {"case": name, "coefficient": k, "input": case["input"],
+        record = {"case": name, "coefficient": k, "input": case.get("input", manifest.name + "#" + name),
                   "variant": variant_path.relative_to(output).as_posix(), "queries": checked.checks}
         yield k, checked, record
 
 
-def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int) -> None:
+def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int,
+                  max_disjunctions: int = 3) -> None:
     if max_rounds <= 0 or timeout_ms <= 0:
         raise ValueError("max_rounds and timeout_ms must be positive")
+    if max_disjunctions < 0:
+        raise ValueError("max_disjunctions must be nonnegative")
     coefficients, cases = read_manifest(manifest)
     pair_results = []
     equivalence = []
     rows = []
     for case in cases:
+        if "original_only" in case:
+            continue
         name, expected = case["name"], case["expected"]
         for k, checked, record in verified_variants(manifest, case, coefficients, output, timeout_ms):
             equivalence.append(record)
@@ -188,8 +199,10 @@ def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int
             original = replace(checked.original, constants=common)
             variant = replace(checked.variant, constants=common)
             for mode in MODES:
-                before = synthesize(original, mode=mode, max_rounds=max_rounds, timeout_ms=timeout_ms)
-                after = synthesize(variant, mode=mode, max_rounds=max_rounds, timeout_ms=timeout_ms)
+                before = synthesize(original, mode=mode, max_rounds=max_rounds, timeout_ms=timeout_ms,
+                                    max_disjunctions=max_disjunctions)
+                after = synthesize(variant, mode=mode, max_rounds=max_rounds, timeout_ms=timeout_ms,
+                                    max_disjunctions=max_disjunctions)
                 if expected == "invalid" and "PROVED" in (before.status, after.status):
                     raise ValueError(f"{name}, k={k}, {mode}: proved a known false assertion")
                 pair_results.append(PairResult(name, expected, k, mode, before, after))
@@ -199,13 +212,16 @@ def run_benchmark(manifest: Path, output: Path, max_rounds: int, timeout_ms: int
                     row.update({f"{prefix}_{key}": value for key, value in metrics(result, loop).items()})
                 rows.append(row)
 
+    if not rows:
+        raise ValueError("no shear pairs, use loopinv.spacer_benchmark for original-only inputs")
     with (output / "results.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
     (output / "equivalence.json").write_text(
         json.dumps(equivalence, indent=2) + "\n", encoding="utf-8")
-    (output / "summary.md").write_text(summarize(pair_results, max_rounds, timeout_ms), encoding="utf-8")
+    summary = summarize(pair_results, max_rounds, timeout_ms, max_disjunctions)
+    (output / "summary.md").write_text(summary, encoding="utf-8")
 
 
 def main() -> None:
@@ -214,9 +230,11 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=Path("build/benchmark"))
     parser.add_argument("--max-rounds", type=int, default=128)
     parser.add_argument("--timeout-ms", type=int, default=10000)
+    parser.add_argument("--max-disjunctions", type=int, default=3)
     args = parser.parse_args()
     try:
-        run_benchmark(args.manifest, args.output_dir, args.max_rounds, args.timeout_ms)
+        run_benchmark(args.manifest, args.output_dir, args.max_rounds, args.timeout_ms,
+                      args.max_disjunctions)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"error: {error}\n")
     print(args.output_dir / "summary.md")

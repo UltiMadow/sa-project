@@ -1,0 +1,785 @@
+{
+  "split": "challenge",
+  "coefficients": [
+    -3,
+    -1,
+    1,
+    3
+  ],
+  "cases": [
+    {
+      "name": "linear_1",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 1"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 2"
+            }
+          }
+        ],
+        "post": "y >= 1*n"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "linear_2",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 2"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 3"
+            }
+          }
+        ],
+        "post": "y >= 2*n"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "linear_3",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 3"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 5"
+            }
+          }
+        ],
+        "post": "y >= 3*n"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "linear_4",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 4"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 7"
+            }
+          }
+        ],
+        "post": "y >= 4*n"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "linear_7",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 7"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 9"
+            }
+          }
+        ],
+        "post": "y >= 7*n"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "linear_bug",
+      "expected": "invalid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 1"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 3"
+            }
+          }
+        ],
+        "post": "y >= 2*n"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "multi_1",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "x",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and x == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 2",
+              "y": "y + 0"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 0",
+              "y": "y + 2"
+            }
+          }
+        ],
+        "post": "x + y == 2*n"
+      },
+      "target": "i",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "multi_2",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "x",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and x == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 1",
+              "y": "y + 3"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 2",
+              "y": "y + 2"
+            }
+          }
+        ],
+        "post": "x + y == 4*n"
+      },
+      "target": "i",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "multi_3",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "x",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and x == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 1",
+              "y": "y + 3"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 2",
+              "y": "y + 1"
+            }
+          }
+        ],
+        "post": "2*x + y == 5*n"
+      },
+      "target": "i",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "multi_4",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "x",
+          "y",
+          "z"
+        ],
+        "pre": "n >= 0 and i == 0 and x == 0 and y == 0 and z == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 1",
+              "y": "y + 2",
+              "z": "z + 3"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 2",
+              "y": "y + 3",
+              "z": "z + 1"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 3",
+              "y": "y + 1",
+              "z": "z + 2"
+            }
+          }
+        ],
+        "post": "x + y + z == 6*n"
+      },
+      "target": "i",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "multi_5",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "x",
+          "y",
+          "z"
+        ],
+        "pre": "n >= 0 and i == 0 and x == 0 and y == 0 and z == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 2",
+              "y": "y + 1",
+              "z": "z + 3"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 3",
+              "y": "y + 1",
+              "z": "z + 1"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 1",
+              "y": "y + 0",
+              "z": "z + 2"
+            }
+          }
+        ],
+        "post": "2*x - 3*y + z == 4*n"
+      },
+      "target": "i",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "multi_bug",
+      "expected": "invalid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "x",
+          "y"
+        ],
+        "pre": "n >= 0 and i == 0 and x == 0 and y == 0",
+        "guard": "i < n",
+        "branches": [
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 1",
+              "y": "y + 3"
+            }
+          },
+          {
+            "updates": {
+              "i": "i + 1",
+              "x": "x + 2",
+              "y": "y + 2"
+            }
+          }
+        ],
+        "post": "2*x + y == 5*n"
+      },
+      "target": "i",
+      "source": "x",
+      "new_name": "shear"
+    },
+    {
+      "name": "disj_0",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "x",
+          "y0"
+        ],
+        "pre": "x == 0 and y0 <= 0",
+        "guard": "x < 2",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y0": "0"
+            }
+          }
+        ],
+        "post": "y0 <= 0"
+      },
+      "target": "x",
+      "source": "y0",
+      "new_name": "shear"
+    },
+    {
+      "name": "disj_1",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "x",
+          "y0"
+        ],
+        "pre": "x == 0",
+        "guard": "x < 2",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y0": "0"
+            }
+          }
+        ],
+        "post": "y0 <= 0"
+      },
+      "target": "x",
+      "source": "y0",
+      "new_name": "shear"
+    },
+    {
+      "name": "disj_2",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "x",
+          "y0",
+          "y1"
+        ],
+        "pre": "x == 0",
+        "guard": "x < 2",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y0": "0",
+              "y1": "0"
+            }
+          }
+        ],
+        "post": "y0 <= 0 and y1 <= 0"
+      },
+      "target": "x",
+      "source": "y0",
+      "new_name": "shear"
+    },
+    {
+      "name": "disj_3",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "x",
+          "y0",
+          "y1",
+          "y2"
+        ],
+        "pre": "x == 0",
+        "guard": "x < 2",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y0": "0",
+              "y1": "0",
+              "y2": "0"
+            }
+          }
+        ],
+        "post": "y0 <= 0 and y1 <= 0 and y2 <= 0"
+      },
+      "target": "x",
+      "source": "y0",
+      "new_name": "shear"
+    },
+    {
+      "name": "disj_4",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "x",
+          "y0",
+          "y1",
+          "y2",
+          "y3"
+        ],
+        "pre": "x == 0",
+        "guard": "x < 2",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y0": "0",
+              "y1": "0",
+              "y2": "0",
+              "y3": "0"
+            }
+          }
+        ],
+        "post": "y0 <= 0 and y1 <= 0 and y2 <= 0 and y3 <= 0"
+      },
+      "target": "x",
+      "source": "y0",
+      "new_name": "shear"
+    },
+    {
+      "name": "disj_bug",
+      "expected": "invalid",
+      "spec": {
+        "variables": [
+          "x",
+          "y0",
+          "y1"
+        ],
+        "pre": "x == 0",
+        "guard": "x < 2",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 1",
+              "y0": "0",
+              "y1": "1"
+            }
+          }
+        ],
+        "post": "y0 <= 0 and y1 <= 0"
+      },
+      "target": "x",
+      "source": "y0",
+      "new_name": "shear"
+    },
+    {
+      "name": "mixed_1_2",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y",
+          "mode"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0 and (mode == 0 or mode == 1)",
+        "guard": "i < n",
+        "branches": [
+          {
+            "when": "mode == 0",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 1"
+            }
+          },
+          {
+            "when": "mode == 1",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 2"
+            }
+          }
+        ],
+        "post": "(mode == 0 and y == 1*n) or (mode == 1 and y == 2*n)"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "mixed_2_3",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y",
+          "mode"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0 and (mode == 0 or mode == 1)",
+        "guard": "i < n",
+        "branches": [
+          {
+            "when": "mode == 0",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 2"
+            }
+          },
+          {
+            "when": "mode == 1",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 3"
+            }
+          }
+        ],
+        "post": "(mode == 0 and y == 2*n) or (mode == 1 and y == 3*n)"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "mixed_2_5",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y",
+          "mode"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0 and (mode == 0 or mode == 1)",
+        "guard": "i < n",
+        "branches": [
+          {
+            "when": "mode == 0",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 2"
+            }
+          },
+          {
+            "when": "mode == 1",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 5"
+            }
+          }
+        ],
+        "post": "(mode == 0 and y == 2*n) or (mode == 1 and y == 5*n)"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "mixed_3_4",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y",
+          "mode"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0 and (mode == 0 or mode == 1)",
+        "guard": "i < n",
+        "branches": [
+          {
+            "when": "mode == 0",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 3"
+            }
+          },
+          {
+            "when": "mode == 1",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 4"
+            }
+          }
+        ],
+        "post": "(mode == 0 and y == 3*n) or (mode == 1 and y == 4*n)"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "mixed_4_7",
+      "expected": "valid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y",
+          "mode"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0 and (mode == 0 or mode == 1)",
+        "guard": "i < n",
+        "branches": [
+          {
+            "when": "mode == 0",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 4"
+            }
+          },
+          {
+            "when": "mode == 1",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 7"
+            }
+          }
+        ],
+        "post": "(mode == 0 and y == 4*n) or (mode == 1 and y == 7*n)"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    },
+    {
+      "name": "mixed_bug",
+      "expected": "invalid",
+      "spec": {
+        "variables": [
+          "i",
+          "n",
+          "y",
+          "mode"
+        ],
+        "pre": "n >= 0 and i == 0 and y == 0 and (mode == 0 or mode == 1)",
+        "guard": "i < n",
+        "branches": [
+          {
+            "when": "mode == 0",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 2"
+            }
+          },
+          {
+            "when": "mode == 1",
+            "updates": {
+              "i": "i + 1",
+              "y": "y + 4"
+            }
+          }
+        ],
+        "post": "(mode == 0 and y == 2*n) or (mode == 1 and y == 3*n)"
+      },
+      "target": "i",
+      "source": "y",
+      "new_name": "shear"
+    }
+  ]
+}
