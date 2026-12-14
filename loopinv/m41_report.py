@@ -70,7 +70,7 @@ def audit(results: Path) -> tuple[dict, dict]:
 
 
 def audit_profiles(results: Path, config: dict, expected: dict, validate, *,
-                   selected=None, **metadata) -> tuple[dict, dict]:
+                   selected=None, inputs=None, **metadata) -> tuple[dict, dict]:
     path = results / "results.csv"
     if (any(config[k] != v for k, v in expected.items()) or config["workers"] < 1
             or config["csv_sha256"] != digest(path)):
@@ -82,7 +82,7 @@ def audit_profiles(results: Path, config: dict, expected: dict, validate, *,
         raise ValueError("duplicate rows")
     paired = {}
     counts, proofs = Counter(), Counter()
-    for item in development_inputs():
+    for item in development_inputs() if inputs is None else inputs:
         key = item.split, item.name, item.coefficient
         if selected is not None and key not in selected:
             continue

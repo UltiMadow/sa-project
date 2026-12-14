@@ -1,0 +1,17 @@
+{
+  "inputs": 90,
+  "equivalence_queries": 0,
+  "replay_checks": 936,
+  "runs": 540,
+  "proof_queries": 1026,
+  "proofs": {
+    "A": 57,
+    "AB": 57,
+    "AC": 57,
+    "ABC": 57,
+    "A+offset": 57,
+    "ABC+offset": 57
+  },
+  "workers": 8,
+  "csv_sha256": "92b679943387971f2efc34cf2adb1c24e79f27fa08755bdfeb622b40f4214d54"
+}

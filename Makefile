@@ -10,6 +10,8 @@ M41_OUT ?= build/m41
 M41_FINAL_MS ?= 8000
 M42_OUT ?= build/m42
 M42_PROGRESS ?= build/m42/progress
+M42BC_OUT ?= build/m42bc
+M43_OUT ?= build/m43
 
 .PHONY: test bench-core bench-extended bench-challenge bench-dev bench-final bench-scale bench-audit bench-b2 bench-b2-audit
 
@@ -83,3 +85,37 @@ bench-m42-repeat-audit:
 bench-m42-progress:
 	$(PYTHON) -m loopinv.m42 --workers $(WORKERS) --followup --output-dir "$(M42_PROGRESS)"
 	$(PYTHON) -m loopinv.m42_report --results "$(M42_PROGRESS)" --output-dir "$(M42_PROGRESS)"
+
+.PHONY: bench-m42bc bench-m42bc-scale bench-m42bc-repeat bench-m42bc-audit
+
+bench-m42bc:
+	$(PYTHON) -m loopinv.m42bc --workers $(WORKERS) --output-dir "$(M42BC_OUT)"
+	$(PYTHON) -m loopinv.m42bc_report --results "$(M42BC_OUT)" --output-dir "$(M42BC_OUT)"
+
+bench-m42bc-scale:
+	$(PYTHON) -m loopinv.m42bc --scale --workers $(WORKERS) --output-dir "$(M42BC_OUT)"
+	$(PYTHON) -m loopinv.m42bc_report --scale --results "$(M42BC_OUT)" --output-dir "$(M42BC_OUT)"
+
+bench-m42bc-repeat:
+	$(PYTHON) -m loopinv.m42bc_repeat --results "$(M42BC_OUT)"
+
+bench-m42bc-audit:
+	$(PYTHON) -m loopinv.m42bc_report --results "$(M42BC_OUT)" --output-dir build/m42bc/recheck
+	$(PYTHON) -m loopinv.m42bc_report --scale --results "$(M42BC_OUT)" --output-dir build/m42bc/recheck
+	$(if $(wildcard $(M42BC_OUT)/serial/config.json),$(PYTHON) -m loopinv.m42bc_repeat --results "$(M42BC_OUT)" --audit-only)
+
+.PHONY: bench-m43 bench-m43-scale bench-m43-repeat bench-m43-scale-repeat bench-m43-audit
+
+bench-m43: SUITE = dev
+bench-m43-scale: SUITE = scale
+bench-m43-repeat: SUITE = serial
+bench-m43-scale-repeat: SUITE = scale-serial
+bench-m43 bench-m43-scale bench-m43-repeat bench-m43-scale-repeat:
+	$(PYTHON) -m loopinv.m43 --suite $(SUITE) --workers $(WORKERS) --output-dir "$(M43_OUT)"
+	$(PYTHON) -m loopinv.m43_report --suite $(SUITE) --results "$(M43_OUT)" --output-dir "$(M43_OUT)"
+
+bench-m43-audit:
+	$(PYTHON) -m loopinv.m43_report --suite dev --results "$(M43_OUT)" --output-dir build/m43/recheck
+	$(PYTHON) -m loopinv.m43_report --suite scale --results "$(M43_OUT)" --output-dir build/m43/recheck
+	$(if $(wildcard $(M43_OUT)/serial/config.json),$(PYTHON) -m loopinv.m43_report --suite serial --results "$(M43_OUT)" --output-dir build/m43/recheck)
+	$(if $(wildcard $(M43_OUT)/scale-serial/config.json),$(PYTHON) -m loopinv.m43_report --suite scale-serial --results "$(M43_OUT)" --output-dir build/m43/recheck)

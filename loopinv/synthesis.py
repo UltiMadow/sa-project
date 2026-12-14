@@ -11,11 +11,14 @@ from typing import Iterable, Iterator
 import z3
 
 from .adaptive import AdaptiveIceSearch
+from .algebra import nullspace
 from .ice import Budget, Candidate, Counterexample, Disjunction, IceSearch, Predicate, SearchStopped, dot
-from .linear import DEFAULT_BOUND, DEFAULT_SLOTS, LinearIceSearch, nullspace
+from .linear import DEFAULT_BOUND, DEFAULT_SLOTS, LinearIceSearch
 from .model import ExpressionParser, Linear, Loop
+from .routing import POLICIES, StageRouter
 from .stages import LinearBudget
 from .strengthen import StrengtheningSearch
+from .templates import MODES as TEMPLATE_MODES, TemplateGuide
 
 
 # Both disjunction strategies start from the same syntax-based pool.
@@ -198,7 +201,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                max_disjunctions: int = 3, max_linear: int = DEFAULT_SLOTS,
                coefficient_bound: int = DEFAULT_BOUND,
                linear_limits_ms: tuple[int, ...] | None = None, strengthen: bool = False,
-               progress_per_fit: bool = False) -> Result:
+               progress_per_fit: bool = False, linear_templates: str = "plain",
+               derived_offsets: bool = False, stage_policy: str = "sequential") -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -215,6 +219,12 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         raise ValueError("linear limits require adaptive-linear")
     if strengthen and mode != "adaptive-linear":
         raise ValueError("strengthening requires adaptive-linear")
+    if linear_templates not in TEMPLATE_MODES or (linear_templates != "plain" and mode != "adaptive-linear"):
+        raise ValueError("linear templates require adaptive-linear and a valid strategy")
+    if derived_offsets and mode != "adaptive-linear":
+        raise ValueError("derived offsets require adaptive-linear")
+    if stage_policy not in POLICIES or (stage_policy != "sequential" and mode != "adaptive-linear"):
+        raise ValueError("stage routing requires adaptive-linear and a valid policy")
     if progress_per_fit and not (strengthen and linear_limits_ms and len(linear_limits_ms) == 3):
         raise ValueError("progress per fit requires strengthening and a staged linear budget")
     budget = (Budget(timeout_ms) if linear_limits_ms is None
@@ -272,7 +282,11 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         items = list(pool)
         if mode == "adaptive-linear":
             learner = StrengtheningSearch if strengthen else LinearIceSearch
-            ice = learner(items, entry, exit_atoms, max_disjunctions, loop, max_linear, coefficient_bound)
+            guide = (TemplateGuide(linear_templates, derived_offsets)
+                     if derived_offsets or linear_templates != "plain" else None)
+            router = StageRouter(stage_policy) if stage_policy != "sequential" else None
+            ice = learner(items, entry, exit_atoms, max_disjunctions, loop, max_linear,
+                          coefficient_bound, guide, router)
         elif mode == "adaptive":
             ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions)
         elif search == "ice":

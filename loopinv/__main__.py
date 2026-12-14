@@ -8,8 +8,10 @@ import z3
 
 from .model import load_loop
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS
+from .routing import POLICIES
 from .synthesis import MODES, SEARCHES, synthesize
 from .stages import PROFILES
+from .templates import MODES as TEMPLATE_MODES
 
 
 def main() -> None:
@@ -29,6 +31,12 @@ def main() -> None:
                         help="strengthen inductive adaptive-linear candidates with pool predicates")
     parser.add_argument("--progress-per-fit", action="store_true",
                         help="credit staged progress once per fit, including all its strengthenings")
+    parser.add_argument("--linear-templates", choices=TEMPLATE_MODES, default="plain",
+                        help="M4.2-B sparse support, M4.2-C sampled directions, or both")
+    parser.add_argument("--derived-offsets", action="store_true",
+                        help="also allow branch equation intercepts derived from sample origins")
+    parser.add_argument("--stage-policy", choices=POLICIES, default="sequential",
+                        help="M4.3 compact probes and/or certified skips before linear fitting")
     limits = parser.add_mutually_exclusive_group()
     limits.add_argument("--linear-budget", choices=PROFILES, default="full",
                         help="adaptive-linear profile: full (M3.3), fixed or staged (M4.1)")
@@ -44,6 +52,8 @@ def main() -> None:
                             max_disjunctions=args.max_disjunctions, max_linear=args.max_linear,
                             coefficient_bound=args.coefficient_bound,
                             strengthen=args.strengthen, progress_per_fit=args.progress_per_fit,
+                            linear_templates=args.linear_templates, derived_offsets=args.derived_offsets,
+                            stage_policy=args.stage_policy,
                             linear_limits_ms=(tuple(args.linear_limits_ms) if args.linear_limits_ms
                                               else PROFILES[args.linear_budget]))
         proof_files = {}

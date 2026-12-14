@@ -1,0 +1,57 @@
+{
+  "timeout_ms": 10000,
+  "max_rounds": 128,
+  "max_disjunctions": 3,
+  "max_linear": 2,
+  "coefficient_bound": 32,
+  "profiles": {
+    "A": {
+      "templates": "plain",
+      "derived_offsets": false
+    },
+    "AB": {
+      "templates": "sparse",
+      "derived_offsets": false
+    },
+    "AC": {
+      "templates": "directions",
+      "derived_offsets": false
+    },
+    "ABC": {
+      "templates": "both",
+      "derived_offsets": false
+    },
+    "A+offset": {
+      "templates": "plain",
+      "derived_offsets": true
+    },
+    "ABC+offset": {
+      "templates": "both",
+      "derived_offsets": true
+    }
+  },
+  "min_feedback": 8,
+  "manifests": {
+    "core": "deeacd670efc7b6599798853e20eb3b7dff5381b520d17c70e3b0fd97c95f795",
+    "extended-dev": "84dabd6e103904b0ec0ff5397d347ad4eb523404537440ebfe025e9554d64a10",
+    "challenge": "5da43563ecb7bc861320d0dddab374913bfb1e5e8d3088bfeb8241c7ca109609",
+    "b2-dev": "44bd71cb24ea81c35794d06eb5e50734b94cca25edf57af3c82fd41f10b6070c"
+  },
+  "max_per_attempt": 8,
+  "max_extra_rounds": 16,
+  "limits_ms": [
+    1000,
+    3000,
+    10000
+  ],
+  "progress_per_fit": true,
+  "strengthen": true,
+  "template_trials": 6,
+  "trial_ms": 100,
+  "max_variables": 12,
+  "scaling": false,
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 8,
+  "csv_sha256": "34e796417e87c5dc964dda871e097a5f411c7cfcd6504d1ab4597dbcc6997c9e"
+}

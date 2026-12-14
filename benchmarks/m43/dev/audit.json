@@ -1,0 +1,16 @@
+{
+  "inputs": 828,
+  "equivalence_queries": 2844,
+  "runs": 3312,
+  "proof_queries": 9021,
+  "base_queries": 744,
+  "strengthened_proofs": 248,
+  "proofs": {
+    "sequential": 751,
+    "compact": 752,
+    "skip": 752,
+    "adaptive": 752
+  },
+  "workers": 8,
+  "csv_sha256": "a3d027d70949b200db93d3d057afb5f98fd74d9ebf4c931f8e6415f1eda1055a"
+}

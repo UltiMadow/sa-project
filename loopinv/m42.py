@@ -47,7 +47,10 @@ def evaluate(task: tuple[m41.Input, str]) -> dict:
 
 def experiment(changes_from: Path | None = None, followup: bool = False) -> tuple[dict, set | None]:
     """For a serial sensitivity check, keep every input on which any profiles disagreed."""
-    config = settings(followup)
+    return select_changes(settings(followup), changes_from)
+
+
+def select_changes(config: dict, changes_from: Path | None) -> tuple[dict, set | None]:
     if changes_from is None:
         return config, None
     source = json.loads((changes_from / "config.json").read_text(encoding="utf-8"))

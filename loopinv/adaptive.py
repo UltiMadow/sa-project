@@ -90,9 +90,12 @@ class AdaptiveIceSearch(IceSearch):
                     pending.append(after)
         return False
 
+    def select_once(self, budget: Budget) -> tuple[Candidate, ...] | None:
+        return super().select(budget)
+
     def select(self, budget: Budget) -> tuple[Candidate, ...] | None:
         while True:
-            candidate = super().select(budget)
+            candidate = self.select_once(budget)
             if candidate is not None:
                 return candidate
             if self.conflicting_examples():

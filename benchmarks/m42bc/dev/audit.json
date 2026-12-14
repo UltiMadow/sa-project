@@ -1,0 +1,18 @@
+{
+  "inputs": 828,
+  "equivalence_queries": 2844,
+  "runs": 4968,
+  "proof_queries": 13257,
+  "base_queries": 831,
+  "strengthened_proofs": 277,
+  "proofs": {
+    "A": 729,
+    "AB": 729,
+    "AC": 729,
+    "ABC": 732,
+    "A+offset": 749,
+    "ABC+offset": 751
+  },
+  "workers": 8,
+  "csv_sha256": "34e796417e87c5dc964dda871e097a5f411c7cfcd6504d1ab4597dbcc6997c9e"
+}

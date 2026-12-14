@@ -1,0 +1,15 @@
+{
+  "inputs": 90,
+  "equivalence_queries": 0,
+  "replay_checks": 624,
+  "runs": 360,
+  "proof_queries": 702,
+  "proofs": {
+    "sequential": 57,
+    "compact": 60,
+    "skip": 57,
+    "adaptive": 60
+  },
+  "workers": 8,
+  "csv_sha256": "711b623360d3309191def01f1731f133af0fd92fe2c079c5e69b5283200f7d06"
+}

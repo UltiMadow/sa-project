@@ -2,52 +2,20 @@
 
 from __future__ import annotations
 
-import math
-from fractions import Fraction
 from time import monotonic
 
 import z3
 
 from .adaptive import AdaptiveIceSearch
+from .algebra import nullspace
 from .ice import Budget, Candidate, Counterexample, Disjunction, Predicate, SearchStopped
 from .model import ExpressionParser, Loop
+from .routing import StageRouter
 from .stages import LinearBudget
+from .templates import Evidence, TemplateGuide, branch_origins, term
 
 DEFAULT_BOUND = 32
 DEFAULT_SLOTS = 2
-
-
-def nullspace(rows: list[tuple[int, ...]], width: int) -> list[tuple[int, ...]]:
-    """Integer-scaled basis for the rational nullspace of the supplied rows."""
-    matrix = [[Fraction(value) for value in row] for row in rows if any(row)]
-    pivots = []
-    for column in range(width):
-        rank = len(pivots)
-        pivot = next((index for index in range(rank, len(matrix)) if matrix[index][column]), None)
-        if pivot is None:
-            continue
-        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]
-        leading = matrix[rank][column]
-        matrix[rank] = [value / leading for value in matrix[rank]]
-        for index, row in enumerate(matrix):
-            if index != rank and row[column]:
-                matrix[index] = [a - row[column] * b for a, b in zip(row, matrix[rank])]
-        pivots.append(column)
-
-    basis = []
-    for free in range(width):
-        if free in pivots:
-            continue
-        vector = [Fraction(0)] * width
-        vector[free] = Fraction(1)
-        for index, pivot in enumerate(pivots):
-            vector[pivot] = -matrix[index][free]
-        multiplier = math.lcm(*(value.denominator for value in vector))
-        integral = tuple(int(multiplier * value) for value in vector)
-        if next(value for value in integral if value) < 0:
-            integral = tuple(-value for value in integral)
-        basis.append(integral)
-    return basis
 
 
 def branch_arms(loop: Loop) -> tuple[Predicate, ...]:
@@ -76,9 +44,14 @@ class LinearAtom:
         self.arm = z3.Int(f"{prefix}_arm")
         self.arms = arms
 
-    def constrain(self, solver: z3.Optimize, bound: int) -> None:
-        for value in (*self.a, self.b):
+    def constrain(self, solver: z3.Optimize, bound: int, origin=None) -> None:
+        for value in self.a:
             solver.add(value >= -bound, value <= bound)
+        if origin is None:
+            solver.add(self.b >= -bound, self.b <= bound)
+        else:
+            solver.add(z3.Or(z3.And(self.b >= -bound, self.b <= bound),
+                             z3.And(self.arm == 1, self.equality, self.b == term(self.a, origin))))
         solver.add(z3.Or(*(a != 0 for a in self.a)))
         solver.add(self.arm >= 0, self.arm <= len(self.arms))
 
@@ -96,15 +69,18 @@ class LinearAtom:
 
 
 class LinearIceSearch(AdaptiveIceSearch):
-    """Exhaust the original adaptive search before enlarging the hypothesis space."""
+    """Grow the candidate language, optionally routing via concrete ICE evidence."""
 
     def __init__(self, pool: list[Candidate], entry: tuple[Predicate, ...],
                  exit_atoms: tuple[Predicate, ...], max_disjunctions: int, loop: Loop,
-                 max_linear: int, coefficient_bound: int):
+                 max_linear: int, coefficient_bound: int, guide: TemplateGuide | None = None,
+                 router: StageRouter | None = None):
         super().__init__(pool, entry, exit_atoms, max_disjunctions)
         self.loop = loop
         self.max_linear = max_linear
         self.bound = coefficient_bound
+        self.guide = guide
+        self.router = router
         self.atoms: list[LinearAtom] = []
         self.started: float | None = None
         self.initial_queries = 0
@@ -141,9 +117,19 @@ class LinearIceSearch(AdaptiveIceSearch):
                                          *zip(loop.state + loop.next_state, states[-1] + after)))
                 states.append(after)
 
+    def select(self, budget: Budget) -> tuple[Candidate, ...] | None:
+        if self.router and self.started is None:
+            candidate = self.router.probe(self, budget)
+            if candidate is not None:
+                return candidate
+        return super().select(budget)
+
     def grow(self, budget: Budget) -> bool:
-        if not self.max_linear or (self.started is None and len(self.clauses) < min(self.available, self.limit)):
+        if not self.max_linear:
             return super().grow(budget)
+        if self.started is None and len(self.clauses) < min(self.available, self.limit):
+            if not self.router or not self.router.skip_remaining(self, budget):
+                return super().grow(budget)
         budget.remaining_ms()
         if self.started is None:
             self.started = monotonic()
@@ -180,12 +166,23 @@ class LinearIceSearch(AdaptiveIceSearch):
             raise SearchStopped("bounded linear candidate space exhausted")
         return True
 
+    def select_once(self, budget: Budget) -> tuple[Candidate, ...] | None:
+        if self.guide and self.atoms:
+            candidate = self.guide.try_fit(self, budget)
+            if candidate is not None:
+                return candidate
+        return super().select_once(budget)
+
     def constrain(self) -> None:
         super().constrain()
         if not self.atoms:
             return
-        for atom in self.atoms:
-            atom.constrain(self.optimizer, self.bound)
+        origins = [None] * len(self.atoms)
+        if self.guide and self.guide.derived_offsets and self.by_branch:
+            origins = branch_origins(Evidence.collect(self.history), self.arms)
+            self.guide.offsets = sum(p is not None for p in origins)
+        for atom, origin in zip(self.atoms, origins):
+            atom.constrain(self.optimizer, self.bound, origin)
             if self.by_branch:
                 self.optimizer.add(atom.arm == 1, atom.equality)
             # Entry is invariant under every shift t*d along its nullspace.
@@ -215,6 +212,8 @@ class LinearIceSearch(AdaptiveIceSearch):
     def linear_statistics(self, budget: Budget) -> dict:
         active = self.started is not None
         return {
+            **(self.guide.statistics() if self.guide else {}),
+            **({"routing": self.router.statistics()} if self.router else {}),
             "linear_slots": len(self.atoms),
             "linear_rounds": self.linear_rounds,
             "linear_queries": sum(budget.queries.values()) - self.initial_queries if active else 0,

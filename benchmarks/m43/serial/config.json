@@ -1,0 +1,59 @@
+{
+  "timeout_ms": 10000,
+  "max_rounds": 128,
+  "max_disjunctions": 3,
+  "max_linear": 2,
+  "coefficient_bound": 32,
+  "profiles": {
+    "sequential": {
+      "templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "sequential"
+    },
+    "compact": {
+      "templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "compact"
+    },
+    "skip": {
+      "templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "skip"
+    },
+    "adaptive": {
+      "templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "adaptive"
+    }
+  },
+  "min_feedback": 8,
+  "manifests": {
+    "core": "deeacd670efc7b6599798853e20eb3b7dff5381b520d17c70e3b0fd97c95f795",
+    "extended-dev": "84dabd6e103904b0ec0ff5397d347ad4eb523404537440ebfe025e9554d64a10",
+    "challenge": "5da43563ecb7bc861320d0dddab374913bfb1e5e8d3088bfeb8241c7ca109609",
+    "b2-dev": "44bd71cb24ea81c35794d06eb5e50734b94cca25edf57af3c82fd41f10b6070c"
+  },
+  "max_per_attempt": 8,
+  "max_extra_rounds": 16,
+  "limits_ms": [
+    1000,
+    3000,
+    10000
+  ],
+  "progress_per_fit": true,
+  "strengthen": true,
+  "template_trials": 6,
+  "trial_ms": 100,
+  "max_variables": 12,
+  "scaling": false,
+  "window": 8,
+  "trigger": 6,
+  "probe_rounds": 8,
+  "probe_pairs": 128,
+  "mask_pairs": 65536,
+  "changes_from_sha256": "a3d027d70949b200db93d3d057afb5f98fd74d9ebf4c931f8e6415f1eda1055a",
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 1,
+  "csv_sha256": "8a286bfb3c92b864f3ec938a5e81a3e6ba82a3de262e21fe5e521ce667ae5ac5"
+}

@@ -324,6 +324,81 @@ make bench-m42-audit M42_OUT=benchmarks/m42/progress
 
 [M4.2-A 实验分析](benchmarks/m42/RESULTS.md) · [四组对照](benchmarks/m42/results/comparison.md) · [逐输入记录](benchmarks/m42/results/results.csv) · [串行复测](benchmarks/m42/serial/comparison.md) · [进展计数对照](benchmarks/m42/progress/comparison.md)
 
+### M4.2-B 和 M4.2-C 线性模板选择
+
+`--mode adaptive-linear` 下可通过 `--linear-templates` 选择策略。默认 `plain` 保留原搜索，以下示例都启用 M4.2-A 补强和按拟合计进展的分阶段预算。
+
+| 参数值 | 优先尝试的模板 |
+| --- | --- |
+| `sparse`（B） | 用 ICE 蕴含边传播正负样本，根据样本区分能力和变量变化选择至多 2 个变量，再尝试至多 3 个变量。 |
+| `directions`（C） | 在全局或分支内提取转移差分。等式优先保持表达式不变，不等式优先保持表达式不增。 |
+| `both`（B+C） | 在同一次系数求解中同时施加上述两类偏好。 |
+
+每个输入最多尝试 6 次带偏好的拟合，每次最多 100 毫秒，计入原有总预算。局部约束在查询结束时撤销。所有新反例进入同一份历史，正式证明始终需要通过三个验证条件。
+
+可另外开启 `--derived-offsets`。在每个分支各有一个等式的阶段，允许把分支内正样本或预测的分支交界点代入线性表达式，得到超出原常数界的截距。系数界不变，预测点仅用于生成候选。该选项会扩大模板范围，实验将它与 B、C 分开对照。
+
+```bash
+build/venv/bin/python -m loopinv examples/linear_counter.json --mode adaptive-linear --strengthen --progress-per-fit --linear-limits-ms 1000 3000 10000 --linear-templates both
+build/venv/bin/python -m loopinv examples/phase_counter.json --mode adaptive-linear --strengthen --progress-per-fit --linear-limits-ms 1000 3000 10000 --linear-templates both --derived-offsets
+```
+
+JSON 的 `linear` 字段给出模板尝试、成功拟合、局部超时次数以及最近一次分析的变量和方向。拟合成功只表示符合现有反例，证明以顶层 `status` 和 `invariant` 为准。
+
+```bash
+make test
+make bench-m42bc
+make bench-m42bc-scale
+make bench-m42bc-repeat
+```
+
+前两项评测默认各用 8 个进程，可用 `WORKERS` 调整。开发集覆盖 828 个输入。Scalability 包含原 30 组固定样本重放和完整求解，以及 30 个变量数扩展样例。最后一条命令从本轮开发结果选出在同一常数策略内判定不一致的输入，串行复测。结果写入 `build/m42bc/{dev,scale,serial}`。
+
+仅复核已归档的数据和证明，使用以下命令。
+
+```bash
+make bench-m42bc-audit M42BC_OUT=benchmarks/m42bc
+```
+
+[实验分析](benchmarks/m42bc/RESULTS.md) · [开发集对照](benchmarks/m42bc/dev/comparison.md) · [Scalability](benchmarks/m42bc/scale/comparison.md) · [差异输入复测](benchmarks/m42bc/serial/comparison.md)
+
+### M4.3 根据反例切换搜索阶段
+
+用下面的命令在 M4.2-B/C 的 `ABC+offset` 上同时开启两项策略。
+
+```bash
+build/venv/bin/python -m loopinv examples/linear_counter.json \
+  --mode adaptive-linear --strengthen --progress-per-fit \
+  --linear-limits-ms 1000 3000 10000 --linear-templates both \
+  --derived-offsets --stage-policy adaptive
+```
+
+`--stage-policy` 控制进入线性合成前的搜索。默认的 `sequential` 保持原有行为。其余选项需要 `--mode adaptive-linear`。
+
+| 策略 | 行为 |
+| --- | --- |
+| `sequential` | 依次尝试合取、逐个增加析取槽、线性合成。 |
+| `compact` | 最近 8 轮有至少 6 次同类反例时，短暂尝试由紧边界构成的小候选池。失败后带着全部反例返回原搜索。 |
+| `skip` | 当前选解无解后，检查允许任意多个入口与出口析取时能否满足历史样本。仍无解才提前进入线性合成。 |
+| `adaptive` | 同时开启上述两项策略。 |
+
+开启策略后，JSON 的 `linear.routing` 记录触发原因、试探候选数、回退原因、跳过的析取层数及事件序列。所有候选共享总时限和轮数，只有三个验证条件全部通过才输出 `PROVED`。
+
+```bash
+make bench-m43
+make bench-m43-scale
+make bench-m43-repeat
+make bench-m43-scale-repeat
+```
+
+前两条命令分别跑开发集与 Scalability，默认 `WORKERS=8`。后两条命令分别选取前两组实验中四个策略判定不一致的输入，用单进程复测。结果写入 `build/m43/`。要独立核验归档的换元、不变量及统计并重新生成表格，运行以下命令。
+
+```bash
+make bench-m43-audit M43_OUT=benchmarks/m43
+```
+
+[M4.3 实验分析](benchmarks/m43/RESULTS.md) · [开发集](benchmarks/m43/dev/comparison.md) · [Scalability](benchmarks/m43/scale/comparison.md) · [开发集复测](benchmarks/m43/serial/comparison.md) · [Scalability 复测](benchmarks/m43/scale-serial/comparison.md)
+
 ## 添加输入
 
 可以从 [sheared_counter.json](examples/sheared_counter.json) 或 [多分支样例](examples/branching_counter.json) 复制一份 JSON 并修改。

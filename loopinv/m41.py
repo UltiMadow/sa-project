@@ -78,10 +78,14 @@ def evaluate(task: tuple[Input, str], *, final_ms: int = PROFILES["staged"][-1])
 
 
 def measure(item: Input, profile: str, limits: tuple[int, ...] | None, *,
-            strengthen: bool = False, progress_per_fit: bool = False) -> tuple[dict, Result]:
+            strengthen: bool = False, progress_per_fit: bool = False,
+            linear_templates: str = "plain", derived_offsets: bool = False,
+            max_disjunctions: int = CLAUSES, stage_policy: str = "sequential") -> tuple[dict, Result]:
     loop = parse_loop(item.spec)
     r = synthesize(loop, mode="adaptive-linear", timeout_ms=TIMEOUT_MS, max_rounds=MAX_ROUNDS,
-                   max_disjunctions=CLAUSES, max_linear=DEFAULT_SLOTS, coefficient_bound=DEFAULT_BOUND,
+                   max_disjunctions=max_disjunctions, max_linear=DEFAULT_SLOTS, coefficient_bound=DEFAULT_BOUND,
+                   linear_templates=linear_templates, derived_offsets=derived_offsets,
+                   stage_policy=stage_policy,
                    linear_limits_ms=limits, strengthen=strengthen, progress_per_fit=progress_per_fit)
     formula = "" if r.invariant is None else (" and ".join(c.display(loop.names) for c in r.invariant)
                                               or "True")
@@ -102,11 +106,11 @@ def run(output: Path, workers: int, final_ms: int = PROFILES["staged"][-1]) -> N
     run_profiles(output, workers, settings(final_ms), partial(evaluate, final_ms=final_ms))
 
 
-def run_profiles(output: Path, workers: int, config: dict, worker, *, selected=None) -> None:
+def run_profiles(output: Path, workers: int, config: dict, worker, *, selected=None, inputs=None) -> None:
     if workers < 1:
         raise ValueError("workers must be positive")
     profiles = list(config["profiles"])
-    items = [i for i in development_inputs()
+    items = [i for i in (development_inputs() if inputs is None else inputs)
              if selected is None or (i.split, i.name, i.coefficient) in selected]
     if not items or (selected is not None and len(items) != len(selected)):
         raise ValueError("empty or invalid development selection")

@@ -1,0 +1,14 @@
+{
+  "inputs": 1,
+  "equivalence_queries": 5,
+  "runs": 4,
+  "proof_queries": 12,
+  "proofs": {
+    "sequential": 1,
+    "compact": 1,
+    "skip": 1,
+    "adaptive": 1
+  },
+  "workers": 1,
+  "csv_sha256": "8a286bfb3c92b864f3ec938a5e81a3e6ba82a3de262e21fe5e521ce667ae5ac5"
+}
