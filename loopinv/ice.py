@@ -9,6 +9,7 @@ from typing import Sequence
 
 import z3
 
+from .congruence import Congruence
 from .model import Linear
 
 
@@ -42,7 +43,7 @@ class Predicate:
 @dataclass(frozen=True)
 class Disjunction:
     left: Predicate
-    right: Predicate
+    right: Predicate | Congruence
 
     def encode(self, state: Sequence[z3.ArithRef]) -> z3.BoolRef:
         return z3.Or(self.left.encode(state), self.right.encode(state))
@@ -54,7 +55,7 @@ class Disjunction:
         return f"({self.left.display(names)} or {self.right.display(names)})"
 
 
-Candidate = Predicate | Disjunction
+Candidate = Predicate | Disjunction | Congruence
 
 
 class SearchStopped(Exception):

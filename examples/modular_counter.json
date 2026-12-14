@@ -1,0 +1,25 @@
+{
+  "variables": [
+    "i",
+    "b"
+  ],
+  "pre": "i == 0 and b == 4",
+  "guard": "i < 35",
+  "branches": [
+    {
+      "when": "b == 4",
+      "updates": {
+        "b": "0",
+        "i": "i+1"
+      }
+    },
+    {
+      "when": "b != 4",
+      "updates": {
+        "b": "b+1",
+        "i": "i+1"
+      }
+    }
+  ],
+  "post": "b == 4"
+}

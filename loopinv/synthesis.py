@@ -15,6 +15,7 @@ from .algebra import nullspace
 from .ice import Budget, Candidate, Counterexample, Disjunction, IceSearch, Predicate, SearchStopped, dot
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS, LinearIceSearch
 from .model import ExpressionParser, Linear, Loop
+from .modular import MODES as MODULAR_MODES, ModularGuide
 from .properties import MODES as PROPERTY_MODES, PropertyCandidate, PropertyGuide
 from .routing import POLICIES, StageRouter
 from .stages import LinearBudget
@@ -208,7 +209,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                linear_limits_ms: tuple[int, ...] | None = None, strengthen: bool = False,
                progress_per_fit: bool = False, linear_templates: str = "plain",
                derived_offsets: bool = False, stage_policy: str = "sequential",
-               property_candidates: str = "off") -> Result:
+               property_candidates: str = "off", modular: str = "off") -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -233,6 +234,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         raise ValueError("stage routing requires adaptive-linear and a valid policy")
     if property_candidates not in PROPERTY_MODES:
         raise ValueError("unknown property candidate mode")
+    if modular not in MODULAR_MODES or (modular != "off" and mode != "adaptive-linear"):
+        raise ValueError("modular candidates require adaptive-linear and a valid strategy")
     if property_candidates != "off" and (search != "ice" or loop.syntax is None):
         raise ValueError("property candidates require ICE and loop syntax")
     if progress_per_fit and not (strengthen and linear_limits_ms and len(linear_limits_ms) == 3):
@@ -251,6 +254,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         linear = None
         if isinstance(ice, LinearIceSearch):
             linear = ice.linear_statistics(budget)
+            if ice.modular:
+                counts["modular"] = len(ice.modular.stats["atoms"])
+            if ice.phase:
+                counts["conditional"] = len(ice.phase.stats["atoms"])
             linear["learned"] = (" and ".join(c.display(loop.names) for c in ice.fitted)
                                  if invariant is not None else "")
             if isinstance(ice, StrengtheningSearch):
@@ -309,7 +316,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                      if derived_offsets or linear_templates != "plain" else None)
             router = StageRouter(stage_policy) if stage_policy != "sequential" else None
             ice = learner(items, entry, exit_atoms, max_disjunctions, loop, max_linear,
-                          coefficient_bound, guide, router)
+                          coefficient_bound, guide, router, ModularGuide(modular) if modular != "off" else None)
         elif mode == "adaptive":
             ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions)
         elif search == "ice":

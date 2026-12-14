@@ -12,14 +12,15 @@ import z3
 from .m41 import MANIFESTS, TIMEOUT_MS
 from .m41_report import audit_profiles, total, validate_row
 from .m42 import FOLLOWUP, OUTPUT, PER_FIT, PROFILES, experiment
-from .model import ExpressionParser, Loop
+from .congruence import InvariantParser
+from .model import Loop
 from .strengthen import MAX_EXTRA_ROUNDS, MAX_PER_ATTEMPT
 from .suites import dump, suite_label
 
 
 def verify_base(loop: Loop, base: str) -> None:
     """Check the saved conjunction is inductive and still admits an unsafe exit."""
-    parser = ExpressionParser(loop.names)
+    parser = InvariantParser(loop.names)
     expr = parser.parse(base, "strengthened_from")
     now, later = (parser.boolean(expr, state) for state in (loop.state, loop.next_state))
     checks = [z3.And(loop.precondition, z3.Not(now)),

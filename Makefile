@@ -13,6 +13,9 @@ M42_PROGRESS ?= build/m42/progress
 M42BC_OUT ?= build/m42bc
 M43_OUT ?= build/m43
 M44_OUT ?= build/m44
+M5_OUT ?= build/m5
+M5_FLAGS ?=
+M5_SUBDIR = $(if $(filter --phase,$(M5_FLAGS)),/phase,$(if $(filter --followup,$(M5_FLAGS)),/followup))
 M44_FLAGS ?=
 M44_SUBDIR = $(if $(findstring --followup,$(M44_FLAGS)),/followup)
 
@@ -138,3 +141,23 @@ bench-m44-audit:
 	$(PYTHON) -m loopinv.m44_report --suite scale $(M44_FLAGS) --results "$(M44_OUT)" --output-dir build/m44/recheck
 	$(if $(wildcard $(M44_OUT)$(M44_SUBDIR)/serial/config.json),$(PYTHON) -m loopinv.m44_report --suite serial $(M44_FLAGS) --results "$(M44_OUT)" --output-dir build/m44/recheck)
 	$(if $(wildcard $(M44_OUT)$(M44_SUBDIR)/scale-serial/config.json),$(PYTHON) -m loopinv.m44_report --suite scale-serial $(M44_FLAGS) --results "$(M44_OUT)" --output-dir build/m44/recheck)
+
+.PHONY: modular-manifest bench-m5 bench-m5-modular bench-m5-repeat bench-m5-modular-repeat bench-m5-audit
+
+modular-manifest:
+	$(PYTHON) -m loopinv.synthetic_modular --output build/m5/synthetic-modular.json
+	cmp benchmarks/m5/synthetic-modular.json build/m5/synthetic-modular.json
+
+bench-m5: SUITE = dev
+bench-m5-modular: SUITE = modular
+bench-m5-repeat: SUITE = serial
+bench-m5-modular-repeat: SUITE = modular-serial
+bench-m5 bench-m5-modular bench-m5-repeat bench-m5-modular-repeat:
+	$(PYTHON) -m loopinv.m5 --suite $(SUITE) $(M5_FLAGS) --workers $(WORKERS) --output-dir "$(M5_OUT)"
+	$(PYTHON) -m loopinv.m5_report --suite $(SUITE) $(M5_FLAGS) --results "$(M5_OUT)" --output-dir "$(M5_OUT)"
+
+bench-m5-audit: modular-manifest
+	$(PYTHON) -m loopinv.m5_report --suite dev $(M5_FLAGS) --results "$(M5_OUT)" --output-dir build/m5/recheck
+	$(PYTHON) -m loopinv.m5_report --suite modular $(M5_FLAGS) --results "$(M5_OUT)" --output-dir build/m5/recheck
+	$(if $(wildcard $(M5_OUT)$(M5_SUBDIR)/serial/config.json),$(PYTHON) -m loopinv.m5_report --suite serial $(M5_FLAGS) --results "$(M5_OUT)" --output-dir build/m5/recheck)
+	$(if $(wildcard $(M5_OUT)$(M5_SUBDIR)/modular-serial/config.json),$(PYTHON) -m loopinv.m5_report --suite modular-serial $(M5_FLAGS) --results "$(M5_OUT)" --output-dir build/m5/recheck)

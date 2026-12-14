@@ -441,6 +441,76 @@ make bench-m44-audit M44_OUT=benchmarks/m44 M44_FLAGS=--followup
 
 [M4.4 实验分析](benchmarks/m44/RESULTS.md) · [开发集](benchmarks/m44/dev/comparison.md) · [Scalability](benchmarks/m44/scale/comparison.md) · [差异复测](benchmarks/m44/serial/comparison.md) · [选择性复用](benchmarks/m44/followup/dev/comparison.md)
 
+### M5.1 和 M5.2-A 同余不变量
+
+在 M4.4 `both-fresh` 配置上增加 `--modular gcd`，复现 [周期计数器](examples/modular_counter.json) 的证明。
+
+```bash
+build/venv/bin/python -m loopinv examples/modular_counter.json \
+  --mode adaptive-linear --strengthen --progress-per-fit \
+  --linear-limits-ms 1000 3000 10000 --linear-templates both \
+  --derived-offsets --stage-policy adaptive --property-candidates both-fresh \
+  --timeout-ms 10000 --max-rounds 128 --modular gcd \
+  --proof-dir build/m5/proof
+```
+
+本例得到 `b <= 4 and i - b <= 35 and (i - b) % 5 == 1`。其中模数 5 和余数 1 由算法推断。与线性证明一样，导出的三个 SMT-LIB 查询均须为 `unsat`。取模只扩展生成的不变量和证明读取器，输入 JSON 的语法保持不变。
+
+| `--modular` | 行为 |
+| --- | --- |
+| `off` | 默认关闭，保留原有搜索 |
+| `parity` | M5.1 的固定模数对照，只尝试模 2 |
+| `gcd` | M5.2-A，从正例差分和更新量的最大公约数中发现模数，保留合数 |
+| `gcd-screened` | 补充实验，进一步检查常量步长和入口条件以减少候选 |
+
+后三项适用于 `adaptive-linear`。普通合取无法满足已有 ICE 样本时，至多扩充一次，最多检查 128 个方向，模数为 2 到 32，最多加入 32 个全局同余谓词。扩充后重放已有样本。输出中的 `linear.modular` 记录正例数、方向、两个 GCD、模数、余数及发现开销，`candidate_counts.modular` 记录加入的数量。若前置性质验证已成功则跳过学习器。
+
+以下命令核验 Synthetic-Modular 的 30 个原版，运行开发集和专项集，并对判定有差异的输入做单进程复测。主实验比较 `both-fresh`、`parity` 和 `gcd`。补充实验用 `gcd-screened` 替换 `parity`，重新运行另外两组。
+
+```bash
+make modular-manifest
+make bench-m5 bench-m5-modular
+make bench-m5-repeat bench-m5-modular-repeat
+make bench-m5 bench-m5-modular M5_FLAGS=--followup
+make bench-m5-repeat bench-m5-modular-repeat M5_FLAGS=--followup
+```
+
+每个输入和方法限 10 秒、128 轮。结果写入 `build/m5/` 和 `build/m5/followup/`。只复核仓库中的归档并重建表格时运行下面两条命令，输出位于 `build/m5/recheck/`。
+
+```bash
+make bench-m5-audit M5_OUT=benchmarks/m5
+make bench-m5-audit M5_OUT=benchmarks/m5 M5_FLAGS=--followup
+```
+
+[M5 实验分析](benchmarks/m5/RESULTS.md) · [开发集](benchmarks/m5/dev/comparison.md) · [Synthetic-Modular](benchmarks/m5/modular/comparison.md) · [开发集复测](benchmarks/m5/serial/comparison.md) · [专项复测](benchmarks/m5/modular-serial/comparison.md) · [候选筛选实验](benchmarks/m5/followup/dev/comparison.md)
+
+### M5.3 条件同余不变量
+
+在 M4.4 `both-fresh` 的同一配置下，使用 `--modular gcd-phase`。仅当全局 GCD 谓词仍不能拟合 ICE 样本时，才尝试一次条件同余扩充。
+
+```bash
+build/venv/bin/python -m loopinv examples/phase_modular_counter.json \
+  --mode adaptive-linear --strengthen --progress-per-fit \
+  --linear-limits-ms 1000 3000 10000 --linear-templates both \
+  --derived-offsets --stage-policy adaptive --property-candidates both-fresh \
+  --timeout-ms 10000 --max-rounds 128 --modular gcd-phase \
+  --proof-dir build/m5/phase/proof
+```
+
+[样例](examples/phase_modular_counter.json)在 x 小于 17 时每轮加 1，之后每轮加 5。证明为 `x <= 132 and (x <= 16 or (x) % 5 == 2)`。第二阶段内部的转移给出模数 5，跨界转移的目标值 17 给出余数 2。跨界猜测不作为已知正例。每个条件谓词先通过初始化与全分支保持性检查，最终合取仍须通过三个验证条件。
+
+实现从分支比较及其否定中最多取 8 个区域，提议至多 16 个条件谓词。固定不变的模式标志和无法覆盖已有 ICE 样本的候选集合会被跳过。选中的条件同余与线性析取共用 `--max-disjunctions` 限额。输出的 `linear.modular.phase` 记录区域数、样本筛选、推断依据和生成开销。
+
+```bash
+make bench-m5-modular bench-m5 M5_FLAGS=--phase
+make bench-m5-modular-repeat bench-m5-repeat M5_FLAGS=--phase
+make bench-m5-audit M5_OUT=benchmarks/m5 M5_FLAGS=--phase
+```
+
+前两条命令同轮比较 `both-fresh`、`gcd` 和 `gcd-phase`，并对判定差异串行复测，结果写入 `build/m5/phase/`。最后一条独立复查仓库归档，重建表格至 `build/m5/recheck/phase/`。
+
+[M5.3 实验分析](benchmarks/m5/phase/RESULTS.md) · [开发集](benchmarks/m5/phase/dev/comparison.md) · [Synthetic-Modular](benchmarks/m5/phase/modular/comparison.md) · [开发集复测](benchmarks/m5/phase/serial/comparison.md) · [专项复测](benchmarks/m5/phase/modular-serial/comparison.md)
+
 ## 添加输入
 
 可以从 [sheared_counter.json](examples/sheared_counter.json) 或 [多分支样例](examples/branching_counter.json) 复制一份 JSON 并修改。

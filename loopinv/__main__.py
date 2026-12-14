@@ -8,6 +8,7 @@ import z3
 
 from .model import load_loop
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS
+from .modular import MODES as MODULAR_MODES
 from .properties import MODES as PROPERTY_MODES
 from .routing import POLICIES
 from .synthesis import MODES, SEARCHES, synthesize
@@ -40,6 +41,8 @@ def main() -> None:
                         help="M4.3 compact probes and/or certified skips before linear fitting")
     parser.add_argument("--property-candidates", choices=PROPERTY_MODES, default="off",
                         help="try Q or Q then (P or Q) before ICE, with full, fresh or selective feedback")
+    parser.add_argument("--modular", choices=MODULAR_MODES, default="off",
+                        help="add parity, global GCD or branch-conditional GCD predicates to adaptive-linear ICE")
     limits = parser.add_mutually_exclusive_group()
     limits.add_argument("--linear-budget", choices=PROFILES, default="full",
                         help="adaptive-linear profile: full (M3.3), fixed or staged (M4.1)")
@@ -58,6 +61,7 @@ def main() -> None:
                             linear_templates=args.linear_templates, derived_offsets=args.derived_offsets,
                             stage_policy=args.stage_policy,
                             property_candidates=args.property_candidates,
+                            modular=args.modular,
                             linear_limits_ms=(tuple(args.linear_limits_ms) if args.linear_limits_ms
                                               else PROFILES[args.linear_budget]))
         proof_files = {}

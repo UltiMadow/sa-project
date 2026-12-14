@@ -1,0 +1,882 @@
+{
+  "name": "Synthetic-Modular",
+  "version": 1,
+  "cases": [
+    {
+      "name": "stride_2",
+      "family": "stride",
+      "period": 2,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -1",
+        "guard": "x < 61",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 2"
+            }
+          }
+        ],
+        "post": "x == 61"
+      },
+      "expected": "valid",
+      "reference": "x <= 61 and x % 2 == 1",
+      "steps": 31
+    },
+    {
+      "name": "stride_3",
+      "family": "stride",
+      "period": 3,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -2",
+        "guard": "x < 91",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 3"
+            }
+          }
+        ],
+        "post": "x == 91"
+      },
+      "expected": "valid",
+      "reference": "x <= 91 and x % 3 == 1",
+      "steps": 31
+    },
+    {
+      "name": "stride_4",
+      "family": "stride",
+      "period": 4,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -3",
+        "guard": "x < 121",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 4"
+            }
+          }
+        ],
+        "post": "x == 121"
+      },
+      "expected": "valid",
+      "reference": "x <= 121 and x % 4 == 1",
+      "steps": 31
+    },
+    {
+      "name": "stride_5",
+      "family": "stride",
+      "period": 5,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -4",
+        "guard": "x < 151",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 5"
+            }
+          }
+        ],
+        "post": "x == 151"
+      },
+      "expected": "valid",
+      "reference": "x <= 151 and x % 5 == 1",
+      "steps": 31
+    },
+    {
+      "name": "stride_7",
+      "family": "stride",
+      "period": 7,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -6",
+        "guard": "x < 211",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 7"
+            }
+          }
+        ],
+        "post": "x == 211"
+      },
+      "expected": "valid",
+      "reference": "x <= 211 and x % 7 == 1",
+      "steps": 31
+    },
+    {
+      "name": "stride_8",
+      "family": "stride",
+      "period": 8,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -7",
+        "guard": "x < 241",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 8"
+            }
+          }
+        ],
+        "post": "x == 241"
+      },
+      "expected": "valid",
+      "reference": "x <= 241 and x % 8 == 1",
+      "steps": 31
+    },
+    {
+      "name": "relation_2",
+      "family": "relation",
+      "period": 2,
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "x - y == -1",
+        "guard": "x - y < 45",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 3",
+              "y": "y + 1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x + 1",
+              "y": "y + -1"
+            }
+          }
+        ],
+        "post": "x - y == 45"
+      },
+      "expected": "valid",
+      "reference": "x - y <= 45 and (x - y) % 2 == 1",
+      "steps": 23
+    },
+    {
+      "name": "relation_3",
+      "family": "relation",
+      "period": 3,
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "x + y == -2",
+        "guard": "x + y < 67",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 2",
+              "y": "y + 1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x + 4",
+              "y": "y + -1"
+            }
+          }
+        ],
+        "post": "x + y == 67"
+      },
+      "expected": "valid",
+      "reference": "x + y <= 67 and (x + y) % 3 == 1",
+      "steps": 23
+    },
+    {
+      "name": "relation_4",
+      "family": "relation",
+      "period": 4,
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "x - y == -3",
+        "guard": "x - y < 89",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 5",
+              "y": "y + 1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x + 3",
+              "y": "y + -1"
+            }
+          }
+        ],
+        "post": "x - y == 89"
+      },
+      "expected": "valid",
+      "reference": "x - y <= 89 and (x - y) % 4 == 1",
+      "steps": 23
+    },
+    {
+      "name": "relation_5",
+      "family": "relation",
+      "period": 5,
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "x + y == -4",
+        "guard": "x + y < 111",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 4",
+              "y": "y + 1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x + 6",
+              "y": "y + -1"
+            }
+          }
+        ],
+        "post": "x + y == 111"
+      },
+      "expected": "valid",
+      "reference": "x + y <= 111 and (x + y) % 5 == 1",
+      "steps": 23
+    },
+    {
+      "name": "relation_7",
+      "family": "relation",
+      "period": 7,
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "x + y == -6",
+        "guard": "x + y < 155",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 6",
+              "y": "y + 1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x + 8",
+              "y": "y + -1"
+            }
+          }
+        ],
+        "post": "x + y == 155"
+      },
+      "expected": "valid",
+      "reference": "x + y <= 155 and (x + y) % 7 == 1",
+      "steps": 23
+    },
+    {
+      "name": "relation_8",
+      "family": "relation",
+      "period": 8,
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "x - y == -7",
+        "guard": "x - y < 177",
+        "branches": [
+          {
+            "updates": {
+              "x": "x + 9",
+              "y": "y + 1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x + 7",
+              "y": "y + -1"
+            }
+          }
+        ],
+        "post": "x - y == 177"
+      },
+      "expected": "valid",
+      "reference": "x - y <= 177 and (x - y) % 8 == 1",
+      "steps": 23
+    },
+    {
+      "name": "cycle_2",
+      "family": "cycle",
+      "period": 2,
+      "spec": {
+        "variables": [
+          "i",
+          "b"
+        ],
+        "pre": "i == 0 and b == 1",
+        "guard": "i < 14",
+        "branches": [
+          {
+            "when": "b == 1",
+            "updates": {
+              "b": "0",
+              "i": "i+1"
+            }
+          },
+          {
+            "when": "b != 1",
+            "updates": {
+              "b": "b+1",
+              "i": "i+1"
+            }
+          }
+        ],
+        "post": "b == 1"
+      },
+      "expected": "valid",
+      "reference": "i <= 14 and 0 <= b and b <= 1 and (i - b) % 2 == 1",
+      "steps": 14
+    },
+    {
+      "name": "cycle_3",
+      "family": "cycle",
+      "period": 3,
+      "spec": {
+        "variables": [
+          "i",
+          "b"
+        ],
+        "pre": "i == 0 and b == 2",
+        "guard": "i < 21",
+        "branches": [
+          {
+            "when": "b == 2",
+            "updates": {
+              "b": "0",
+              "i": "i+1"
+            }
+          },
+          {
+            "when": "b != 2",
+            "updates": {
+              "b": "b+1",
+              "i": "i+1"
+            }
+          }
+        ],
+        "post": "b == 2"
+      },
+      "expected": "valid",
+      "reference": "i <= 21 and 0 <= b and b <= 2 and (i - b) % 3 == 1",
+      "steps": 21
+    },
+    {
+      "name": "cycle_4",
+      "family": "cycle",
+      "period": 4,
+      "spec": {
+        "variables": [
+          "i",
+          "b"
+        ],
+        "pre": "i == 0 and b == 3",
+        "guard": "i < 28",
+        "branches": [
+          {
+            "when": "b == 3",
+            "updates": {
+              "b": "0",
+              "i": "i+1"
+            }
+          },
+          {
+            "when": "b != 3",
+            "updates": {
+              "b": "b+1",
+              "i": "i+1"
+            }
+          }
+        ],
+        "post": "b == 3"
+      },
+      "expected": "valid",
+      "reference": "i <= 28 and 0 <= b and b <= 3 and (i - b) % 4 == 1",
+      "steps": 28
+    },
+    {
+      "name": "cycle_5",
+      "family": "cycle",
+      "period": 5,
+      "spec": {
+        "variables": [
+          "i",
+          "b"
+        ],
+        "pre": "i == 0 and b == 4",
+        "guard": "i < 35",
+        "branches": [
+          {
+            "when": "b == 4",
+            "updates": {
+              "b": "0",
+              "i": "i+1"
+            }
+          },
+          {
+            "when": "b != 4",
+            "updates": {
+              "b": "b+1",
+              "i": "i+1"
+            }
+          }
+        ],
+        "post": "b == 4"
+      },
+      "expected": "valid",
+      "reference": "i <= 35 and 0 <= b and b <= 4 and (i - b) % 5 == 1",
+      "steps": 35
+    },
+    {
+      "name": "cycle_7",
+      "family": "cycle",
+      "period": 7,
+      "spec": {
+        "variables": [
+          "i",
+          "b"
+        ],
+        "pre": "i == 0 and b == 6",
+        "guard": "i < 49",
+        "branches": [
+          {
+            "when": "b == 6",
+            "updates": {
+              "b": "0",
+              "i": "i+1"
+            }
+          },
+          {
+            "when": "b != 6",
+            "updates": {
+              "b": "b+1",
+              "i": "i+1"
+            }
+          }
+        ],
+        "post": "b == 6"
+      },
+      "expected": "valid",
+      "reference": "i <= 49 and 0 <= b and b <= 6 and (i - b) % 7 == 1",
+      "steps": 49
+    },
+    {
+      "name": "cycle_8",
+      "family": "cycle",
+      "period": 8,
+      "spec": {
+        "variables": [
+          "i",
+          "b"
+        ],
+        "pre": "i == 0 and b == 7",
+        "guard": "i < 56",
+        "branches": [
+          {
+            "when": "b == 7",
+            "updates": {
+              "b": "0",
+              "i": "i+1"
+            }
+          },
+          {
+            "when": "b != 7",
+            "updates": {
+              "b": "b+1",
+              "i": "i+1"
+            }
+          }
+        ],
+        "post": "b == 7"
+      },
+      "expected": "valid",
+      "reference": "i <= 56 and 0 <= b and b <= 7 and (i - b) % 8 == 1",
+      "steps": 56
+    },
+    {
+      "name": "phase_2",
+      "family": "phase",
+      "period": 2,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -1",
+        "guard": "x < 63",
+        "branches": [
+          {
+            "when": "x < 17",
+            "updates": {
+              "x": "x+1"
+            }
+          },
+          {
+            "when": "x >= 17",
+            "updates": {
+              "x": "x+2"
+            }
+          }
+        ],
+        "post": "x == 63"
+      },
+      "expected": "valid",
+      "reference": "x <= 63 and (x < 17 or x % 2 == 1)",
+      "steps": 41
+    },
+    {
+      "name": "phase_3",
+      "family": "phase",
+      "period": 3,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -2",
+        "guard": "x < 86",
+        "branches": [
+          {
+            "when": "x < 17",
+            "updates": {
+              "x": "x+1"
+            }
+          },
+          {
+            "when": "x >= 17",
+            "updates": {
+              "x": "x+3"
+            }
+          }
+        ],
+        "post": "x == 86"
+      },
+      "expected": "valid",
+      "reference": "x <= 86 and (x < 17 or x % 3 == 2)",
+      "steps": 42
+    },
+    {
+      "name": "phase_4",
+      "family": "phase",
+      "period": 4,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -3",
+        "guard": "x < 109",
+        "branches": [
+          {
+            "when": "x < 17",
+            "updates": {
+              "x": "x+1"
+            }
+          },
+          {
+            "when": "x >= 17",
+            "updates": {
+              "x": "x+4"
+            }
+          }
+        ],
+        "post": "x == 109"
+      },
+      "expected": "valid",
+      "reference": "x <= 109 and (x < 17 or x % 4 == 1)",
+      "steps": 43
+    },
+    {
+      "name": "phase_5",
+      "family": "phase",
+      "period": 5,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -4",
+        "guard": "x < 132",
+        "branches": [
+          {
+            "when": "x < 17",
+            "updates": {
+              "x": "x+1"
+            }
+          },
+          {
+            "when": "x >= 17",
+            "updates": {
+              "x": "x+5"
+            }
+          }
+        ],
+        "post": "x == 132"
+      },
+      "expected": "valid",
+      "reference": "x <= 132 and (x < 17 or x % 5 == 2)",
+      "steps": 44
+    },
+    {
+      "name": "phase_7",
+      "family": "phase",
+      "period": 7,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -6",
+        "guard": "x < 178",
+        "branches": [
+          {
+            "when": "x < 17",
+            "updates": {
+              "x": "x+1"
+            }
+          },
+          {
+            "when": "x >= 17",
+            "updates": {
+              "x": "x+7"
+            }
+          }
+        ],
+        "post": "x == 178"
+      },
+      "expected": "valid",
+      "reference": "x <= 178 and (x < 17 or x % 7 == 3)",
+      "steps": 46
+    },
+    {
+      "name": "phase_8",
+      "family": "phase",
+      "period": 8,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == -7",
+        "guard": "x < 201",
+        "branches": [
+          {
+            "when": "x < 17",
+            "updates": {
+              "x": "x+1"
+            }
+          },
+          {
+            "when": "x >= 17",
+            "updates": {
+              "x": "x+8"
+            }
+          }
+        ],
+        "post": "x == 201"
+      },
+      "expected": "valid",
+      "reference": "x <= 201 and (x < 17 or x % 8 == 1)",
+      "steps": 47
+    },
+    {
+      "name": "bug_2",
+      "family": "bug",
+      "period": 2,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == 0",
+        "guard": "x < 3",
+        "branches": [
+          {
+            "updates": {
+              "x": "x+2"
+            }
+          }
+        ],
+        "post": "x == 3"
+      },
+      "expected": "invalid",
+      "reference": null,
+      "steps": 2
+    },
+    {
+      "name": "bug_3",
+      "family": "bug",
+      "period": 3,
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "x == y",
+        "guard": "x-y < 6",
+        "branches": [
+          {
+            "updates": {
+              "x": "x+4",
+              "y": "y+1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x+5",
+              "y": "y+1"
+            }
+          }
+        ],
+        "post": "x-y == 6"
+      },
+      "expected": "invalid",
+      "reference": null,
+      "steps": 2
+    },
+    {
+      "name": "bug_4",
+      "family": "bug",
+      "period": 4,
+      "spec": {
+        "variables": [
+          "i",
+          "b"
+        ],
+        "pre": "i == 0 and b == 3",
+        "guard": "i < 2",
+        "branches": [
+          {
+            "when": "b == 3",
+            "updates": {
+              "b": "0",
+              "i": "i+1"
+            }
+          },
+          {
+            "when": "b != 3",
+            "updates": {
+              "b": "b+1",
+              "i": "i+1"
+            }
+          }
+        ],
+        "post": "b == 0"
+      },
+      "expected": "invalid",
+      "reference": null,
+      "steps": 2
+    },
+    {
+      "name": "bug_5",
+      "family": "bug",
+      "period": 5,
+      "spec": {
+        "variables": [
+          "x"
+        ],
+        "pre": "x == 0",
+        "guard": "x < 9",
+        "branches": [
+          {
+            "updates": {
+              "x": "x+5"
+            }
+          }
+        ],
+        "post": "x == 9"
+      },
+      "expected": "invalid",
+      "reference": null,
+      "steps": 2
+    },
+    {
+      "name": "bug_7",
+      "family": "bug",
+      "period": 7,
+      "spec": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "pre": "x == y",
+        "guard": "x-y < 14",
+        "branches": [
+          {
+            "updates": {
+              "x": "x+8",
+              "y": "y+1"
+            }
+          },
+          {
+            "updates": {
+              "x": "x+9",
+              "y": "y+1"
+            }
+          }
+        ],
+        "post": "x-y == 14"
+      },
+      "expected": "invalid",
+      "reference": null,
+      "steps": 2
+    },
+    {
+      "name": "bug_8",
+      "family": "bug",
+      "period": 8,
+      "spec": {
+        "variables": [
+          "i",
+          "b"
+        ],
+        "pre": "i == 0 and b == 7",
+        "guard": "i < 2",
+        "branches": [
+          {
+            "when": "b == 7",
+            "updates": {
+              "b": "0",
+              "i": "i+1"
+            }
+          },
+          {
+            "when": "b != 7",
+            "updates": {
+              "b": "b+1",
+              "i": "i+1"
+            }
+          }
+        ],
+        "post": "b == 0"
+      },
+      "expected": "invalid",
+      "reference": null,
+      "steps": 2
+    }
+  ]
+}

@@ -7,14 +7,15 @@ from pathlib import Path
 
 import z3
 
-from .model import ExpressionParser, Loop, parse_loop
+from .congruence import InvariantParser
+from .model import Loop, parse_loop
 from .suites import COEFFICIENTS, case_for, dump
 
 
 def verify_proof(loop: Loop, text: str | z3.BoolRef) -> dict[str, str]:
     """Recheck serialized ICE predicates or a parsed SMT-LIB loop invariant."""
     if isinstance(text, str):
-        parser = ExpressionParser(loop.names)
+        parser = InvariantParser(loop.names)
         expr = parser.parse(text, "invariant")
         now, later = (parser.boolean(expr, state) for state in (loop.state, loop.next_state))
     else:

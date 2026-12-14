@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .ice import Budget, Candidate, Counterexample
+from .ice import Budget, Candidate, Counterexample, Disjunction
 from .linear import LinearIceSearch
 from .masks import choose_helpers
 
@@ -56,7 +56,10 @@ class StrengtheningSearch(LinearIceSearch):
         mask = choose_helpers((1 << len(self.pool)) - 1, positives, negatives, implications, budget)
         if not mask:
             return None
-        return self.base + tuple(p for i, p in enumerate(self.pool) if mask & (1 << i))
+        extended = self.base + tuple(p for i, p in enumerate(self.pool) if mask & (1 << i))
+        if self.phase_choices and sum(isinstance(p, Disjunction) for p in extended) > self.limit:
+            return None
+        return extended
 
     def select(self, budget: Budget) -> tuple[Candidate, ...] | None:
         if self.base:

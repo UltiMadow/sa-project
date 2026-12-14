@@ -1,0 +1,21 @@
+{
+  "inputs": 8,
+  "equivalence_queries": 26,
+  "property_witnesses": 48,
+  "screened": 0,
+  "seeded_examples": 0,
+  "runs": 24,
+  "base_queries": 27,
+  "strengthened_proofs": 9,
+  "modular_atoms": 38,
+  "proofs_using_congruence": 9,
+  "without_modular_sat": 9,
+  "proof_queries": 39,
+  "proofs": {
+    "gcd": 7,
+    "gcd-screened": 4,
+    "both-fresh": 2
+  },
+  "workers": 1,
+  "csv_sha256": "965653529f7b9a3bd5ee4fa6acf83f9efd6b8aafeae607d741654a08ab3a0998"
+}

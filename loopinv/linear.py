@@ -10,6 +10,8 @@ from .adaptive import AdaptiveIceSearch
 from .algebra import nullspace
 from .ice import Budget, Candidate, Counterexample, Disjunction, Predicate, SearchStopped
 from .model import ExpressionParser, Loop
+from .modular import ModularGuide
+from .phase import PhaseGuide
 from .routing import StageRouter
 from .stages import LinearBudget
 from .templates import Evidence, TemplateGuide, branch_origins, term
@@ -74,13 +76,18 @@ class LinearIceSearch(AdaptiveIceSearch):
     def __init__(self, pool: list[Candidate], entry: tuple[Predicate, ...],
                  exit_atoms: tuple[Predicate, ...], max_disjunctions: int, loop: Loop,
                  max_linear: int, coefficient_bound: int, guide: TemplateGuide | None = None,
-                 router: StageRouter | None = None):
+                 router: StageRouter | None = None, modular: ModularGuide | None = None):
         super().__init__(pool, entry, exit_atoms, max_disjunctions)
         self.loop = loop
         self.max_linear = max_linear
         self.bound = coefficient_bound
         self.guide = guide
         self.router = router
+        self.modular = modular
+        self.phase = PhaseGuide() if modular and modular.mode == "gcd-phase" and self.limit else None
+        self.phase_choices: list[z3.BoolRef] = []
+        if self.phase:
+            self.modular.stats["phase"] = self.phase.stats
         self.atoms: list[LinearAtom] = []
         self.started: float | None = None
         self.initial_queries = 0
@@ -125,6 +132,20 @@ class LinearIceSearch(AdaptiveIceSearch):
         return super().select(budget)
 
     def grow(self, budget: Budget) -> bool:
+        added = []
+        if self.modular and not self.modular.tried:
+            added = self.modular.discover(self, budget)
+        # Only try conditional atoms when the global pool cannot fit the history.
+        if not added and self.phase and not self.phase.tried:
+            added = self.phase.discover(self, branch_arms(self.loop), budget)
+        if added:
+            start = len(self.pool)
+            self.pool.extend(added)
+            self.choices.extend(z3.Bool(f"select_{i}") for i in range(start, len(self.pool)))
+            if self.phase and self.phase.tried:
+                self.phase_choices = self.choices[start:]
+            self.rebuild(budget)
+            return True
         if not self.max_linear:
             return super().grow(budget)
         if self.started is None and len(self.clauses) < min(self.available, self.limit):
@@ -175,6 +196,11 @@ class LinearIceSearch(AdaptiveIceSearch):
 
     def constrain(self) -> None:
         super().constrain()
+        used = len(self.clauses)
+        if self.phase_choices:
+            used += z3.Sum([z3.If(choice, 1, 0) for choice in self.phase_choices])
+            if not self.atoms:
+                self.optimizer.add(used <= self.limit)
         if not self.atoms:
             return
         origins = [None] * len(self.atoms)
@@ -191,7 +217,7 @@ class LinearIceSearch(AdaptiveIceSearch):
                 product = z3.Sum([a * d for a, d in zip(atom.a, direction) if d])
                 self.optimizer.add(z3.Implies(atom.arm == 0, product == 0))
         gated = z3.Sum([z3.If(atom.arm != 0, 1, 0) for atom in self.atoms])
-        self.optimizer.add(gated + len(self.clauses) <= self.limit)
+        self.optimizer.add(gated + used <= self.limit)
         self.optimizer.minimize(z3.Sum([z3.Abs(v) for atom in self.atoms
                                         for v in (*atom.a, atom.b)]) + gated)
 
@@ -214,6 +240,7 @@ class LinearIceSearch(AdaptiveIceSearch):
         return {
             **(self.guide.statistics() if self.guide else {}),
             **({"routing": self.router.statistics()} if self.router else {}),
+            **({"modular": self.modular.stats} if self.modular else {}),
             "linear_slots": len(self.atoms),
             "linear_rounds": self.linear_rounds,
             "linear_queries": sum(budget.queries.values()) - self.initial_queries if active else 0,

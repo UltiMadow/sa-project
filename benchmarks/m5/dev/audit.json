@@ -1,0 +1,24 @@
+{
+  "inputs": 828,
+  "equivalence_queries": 2844,
+  "property_witnesses": 3252,
+  "screened": 0,
+  "seeded_examples": 0,
+  "runs": 2484,
+  "proof_queries": 6924,
+  "modular_atoms": 1083,
+  "proofs_using_congruence": 25,
+  "direct_Q": 828,
+  "direct_P_or_Q": 60,
+  "base_queries": 579,
+  "strengthened_proofs": 193,
+  "without_modular_unsat": 9,
+  "without_modular_sat": 16,
+  "proofs": {
+    "both-fresh": 767,
+    "parity": 769,
+    "gcd": 772
+  },
+  "workers": 8,
+  "csv_sha256": "2e73f60c3679463a7849ce2a226bcc382f8f0ba4458b358506ccb6e4db909ff5"
+}
