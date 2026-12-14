@@ -1,0 +1,20 @@
+{
+  "inputs": 828,
+  "equivalence_queries": 2844,
+  "runs": 2484,
+  "proof_queries": 6855,
+  "property_witnesses": 1741,
+  "screened": 427,
+  "seeded_examples": 159,
+  "direct_Q": 552,
+  "direct_P_or_Q": 40,
+  "base_queries": 570,
+  "strengthened_proofs": 190,
+  "proofs": {
+    "M4.3": 752,
+    "both-fresh": 768,
+    "selective": 765
+  },
+  "workers": 8,
+  "csv_sha256": "6eb4a1d9f9643b4c27aae17c4cc5991fc4f812030c9395ef174558e189979db7"
+}

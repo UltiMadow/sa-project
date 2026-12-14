@@ -12,6 +12,9 @@ M42_OUT ?= build/m42
 M42_PROGRESS ?= build/m42/progress
 M42BC_OUT ?= build/m42bc
 M43_OUT ?= build/m43
+M44_OUT ?= build/m44
+M44_FLAGS ?=
+M44_SUBDIR = $(if $(findstring --followup,$(M44_FLAGS)),/followup)
 
 .PHONY: test bench-core bench-extended bench-challenge bench-dev bench-final bench-scale bench-audit bench-b2 bench-b2-audit
 
@@ -119,3 +122,19 @@ bench-m43-audit:
 	$(PYTHON) -m loopinv.m43_report --suite scale --results "$(M43_OUT)" --output-dir build/m43/recheck
 	$(if $(wildcard $(M43_OUT)/serial/config.json),$(PYTHON) -m loopinv.m43_report --suite serial --results "$(M43_OUT)" --output-dir build/m43/recheck)
 	$(if $(wildcard $(M43_OUT)/scale-serial/config.json),$(PYTHON) -m loopinv.m43_report --suite scale-serial --results "$(M43_OUT)" --output-dir build/m43/recheck)
+
+.PHONY: bench-m44 bench-m44-scale bench-m44-repeat bench-m44-scale-repeat bench-m44-audit
+
+bench-m44: SUITE = dev
+bench-m44-scale: SUITE = scale
+bench-m44-repeat: SUITE = serial
+bench-m44-scale-repeat: SUITE = scale-serial
+bench-m44 bench-m44-scale bench-m44-repeat bench-m44-scale-repeat:
+	$(PYTHON) -m loopinv.m44 --suite $(SUITE) $(M44_FLAGS) --workers $(WORKERS) --output-dir "$(M44_OUT)"
+	$(PYTHON) -m loopinv.m44_report --suite $(SUITE) $(M44_FLAGS) --results "$(M44_OUT)" --output-dir "$(M44_OUT)"
+
+bench-m44-audit:
+	$(PYTHON) -m loopinv.m44_report --suite dev $(M44_FLAGS) --results "$(M44_OUT)" --output-dir build/m44/recheck
+	$(PYTHON) -m loopinv.m44_report --suite scale $(M44_FLAGS) --results "$(M44_OUT)" --output-dir build/m44/recheck
+	$(if $(wildcard $(M44_OUT)$(M44_SUBDIR)/serial/config.json),$(PYTHON) -m loopinv.m44_report --suite serial $(M44_FLAGS) --results "$(M44_OUT)" --output-dir build/m44/recheck)
+	$(if $(wildcard $(M44_OUT)$(M44_SUBDIR)/scale-serial/config.json),$(PYTHON) -m loopinv.m44_report --suite scale-serial $(M44_FLAGS) --results "$(M44_OUT)" --output-dir build/m44/recheck)

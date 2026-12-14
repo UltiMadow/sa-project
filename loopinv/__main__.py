@@ -8,6 +8,7 @@ import z3
 
 from .model import load_loop
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS
+from .properties import MODES as PROPERTY_MODES
 from .routing import POLICIES
 from .synthesis import MODES, SEARCHES, synthesize
 from .stages import PROFILES
@@ -37,6 +38,8 @@ def main() -> None:
                         help="also allow branch equation intercepts derived from sample origins")
     parser.add_argument("--stage-policy", choices=POLICIES, default="sequential",
                         help="M4.3 compact probes and/or certified skips before linear fitting")
+    parser.add_argument("--property-candidates", choices=PROPERTY_MODES, default="off",
+                        help="try Q or Q then (P or Q) before ICE, with full, fresh or selective feedback")
     limits = parser.add_mutually_exclusive_group()
     limits.add_argument("--linear-budget", choices=PROFILES, default="full",
                         help="adaptive-linear profile: full (M3.3), fixed or staged (M4.1)")
@@ -54,6 +57,7 @@ def main() -> None:
                             strengthen=args.strengthen, progress_per_fit=args.progress_per_fit,
                             linear_templates=args.linear_templates, derived_offsets=args.derived_offsets,
                             stage_policy=args.stage_policy,
+                            property_candidates=args.property_candidates,
                             linear_limits_ms=(tuple(args.linear_limits_ms) if args.linear_limits_ms
                                               else PROFILES[args.linear_budget]))
         proof_files = {}
@@ -83,6 +87,7 @@ def main() -> None:
         **({"adaptive": result.adaptive} if result.adaptive is not None else {}),
         **({"linear": result.linear} if result.linear is not None else {}),
         **({"schedule": result.schedule} if result.schedule is not None else {}),
+        **({"properties": result.properties} if result.properties is not None else {}),
         "proof_files": proof_files,
     }, ensure_ascii=False))
 

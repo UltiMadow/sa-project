@@ -15,6 +15,7 @@ from .algebra import nullspace
 from .ice import Budget, Candidate, Counterexample, Disjunction, IceSearch, Predicate, SearchStopped, dot
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS, LinearIceSearch
 from .model import ExpressionParser, Linear, Loop
+from .properties import MODES as PROPERTY_MODES, PropertyCandidate, PropertyGuide
 from .routing import POLICIES, StageRouter
 from .stages import LinearBudget
 from .strengthen import StrengtheningSearch
@@ -158,7 +159,10 @@ def restricted_disjunctions(entry: tuple[Predicate, ...], exit_atoms: tuple[Pred
                 yield Disjunction(*sorted((left, right)))
 
 
-def obligations(loop: Loop, candidate: tuple[Candidate, ...]) -> dict[str, z3.BoolRef]:
+Hypothesis = tuple[Candidate | PropertyCandidate, ...]
+
+
+def obligations(loop: Loop, candidate: Hypothesis) -> dict[str, z3.BoolRef]:
     now = z3.And(*(item.encode(loop.state) for item in candidate))
     later = z3.And(*(item.encode(loop.next_state) for item in candidate))
     return {
@@ -184,7 +188,7 @@ def verify(loop: Loop, checks: dict[str, z3.BoolRef], budget: Budget) -> Counter
 class Result:
     status: str
     reason: str
-    invariant: tuple[Candidate, ...] | None
+    invariant: Hypothesis | None
     checks: dict[str, z3.BoolRef]
     candidate_counts: dict[str, int]
     rounds: int
@@ -194,6 +198,7 @@ class Result:
     adaptive: dict[str, int] | None = None
     linear: dict | None = None
     schedule: dict | None = None
+    properties: dict | None = None
 
 
 def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
@@ -202,7 +207,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                coefficient_bound: int = DEFAULT_BOUND,
                linear_limits_ms: tuple[int, ...] | None = None, strengthen: bool = False,
                progress_per_fit: bool = False, linear_templates: str = "plain",
-               derived_offsets: bool = False, stage_policy: str = "sequential") -> Result:
+               derived_offsets: bool = False, stage_policy: str = "sequential",
+               property_candidates: str = "off") -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -225,6 +231,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         raise ValueError("derived offsets require adaptive-linear")
     if stage_policy not in POLICIES or (stage_policy != "sequential" and mode != "adaptive-linear"):
         raise ValueError("stage routing requires adaptive-linear and a valid policy")
+    if property_candidates not in PROPERTY_MODES:
+        raise ValueError("unknown property candidate mode")
+    if property_candidates != "off" and (search != "ice" or loop.syntax is None):
+        raise ValueError("property candidates require ICE and loop syntax")
     if progress_per_fit and not (strengthen and linear_limits_ms and len(linear_limits_ms) == 3):
         raise ValueError("progress per fit requires strengthening and a staged linear budget")
     budget = (Budget(timeout_ms) if linear_limits_ms is None
@@ -234,8 +244,9 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     rounds = 0
     selection_ms = 0.0
     ice = None
+    properties = PropertyGuide(loop, property_candidates) if property_candidates != "off" else None
 
-    def result(reason: str, invariant: tuple[Candidate, ...] | None = None,
+    def result(reason: str, invariant: Hypothesis | None = None,
                checks: dict[str, z3.BoolRef] | None = None) -> Result:
         linear = None
         if isinstance(ice, LinearIceSearch):
@@ -250,7 +261,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                       invariant, {} if checks is None else checks, counts, rounds,
                       budget.queries, (monotonic() - budget.started) * 1000, selection_ms,
                       ice.statistics() if isinstance(ice, AdaptiveIceSearch) else None, linear,
-                      schedule.statistics() if schedule else None)
+                      schedule.statistics() if schedule else None,
+                      properties.stats if properties else None)
 
     pool: dict[Candidate, None] = {}
 
@@ -261,6 +273,17 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         counts[stage] = len(pool) - previous
 
     try:
+        if properties:
+            for kind in PROPERTY_MODES[property_candidates]:
+                budget.remaining_ms()
+                rounds += 1
+                proof = properties.try_candidate(kind, budget, obligations, verify)
+                if proof is not None:
+                    return result("all three verification conditions are unsatisfiable", *proof)
+                if rounds >= max_rounds:
+                    return result("candidate round budget exhausted")
+                if properties.screened:
+                    break
         active = ATOM_MODES[:ATOM_MODES.index(mode) + 1] if mode in ATOM_MODES else ATOM_MODES
         entry = exit_atoms = ()
         add_candidates("fixed", fixed_predicates(loop, budget))
@@ -291,6 +314,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions)
         elif search == "ice":
             ice = IceSearch(items)
+        if properties:
+            properties.seed(ice, budget)
         enumeration = (candidate for size in range(len(items) + 1)
                        for candidate in combinations(items, size))
         while rounds < max_rounds:

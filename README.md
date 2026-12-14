@@ -399,6 +399,48 @@ make bench-m43-audit M43_OUT=benchmarks/m43
 
 [M4.3 实验分析](benchmarks/m43/RESULTS.md) · [开发集](benchmarks/m43/dev/comparison.md) · [Scalability](benchmarks/m43/scale/comparison.md) · [开发集复测](benchmarks/m43/serial/comparison.md) · [Scalability 复测](benchmarks/m43/scale-serial/comparison.md)
 
+### M4.4 性质引导的候选生成
+
+设 `P` 是 JSON 的 `pre`，`Q` 是 `post`。`exit` 只控制何时退出。M4.4 在构造普通谓词池前直接验证完整的布尔公式，保留原式中的合取、析取与否定。每个公式占一轮，和后续 ICE 共用总时限。只有初始化、归纳保持、退出安全性全部通过才返回 `PROVED`。常规析取槽上限只约束后续 ICE 的符号搜索。
+
+**从 M5 起，主要对照为 M4.4 的 `both-fresh`。** 先验证 Q 和 P ∨ Q。若两者都失败，ICE 从空样本开始，随后正常学习验证器返回的反例。对照和新方法共享每个输入的 10 秒、128 轮预算，各自在同轮重跑。基础配置沿用 M4.3 的 `adaptive` 与 M4.2 的 `ABC+offset`。以下命令可在仓库根目录复现该配置。
+
+```bash
+build/venv/bin/python -m loopinv examples/linear_counter.json \
+  --mode adaptive-linear --strengthen --progress-per-fit \
+  --linear-limits-ms 1000 3000 10000 --linear-templates both \
+  --derived-offsets --stage-policy adaptive --property-candidates both-fresh \
+  --timeout-ms 10000 --max-rounds 128
+```
+
+| `--property-candidates` | 启动时验证 | 回退到 ICE 时的行为 |
+| --- | --- | --- |
+| `off` | 跳过 | 默认选项，保留原来的搜索 |
+| `post` | Q | 加入失败样本 |
+| `both-fresh` | Q，随后 P ∨ Q | 从空样本开始，隔离候选公式本身的收益 |
+| `both` | Q，随后 P ∨ Q | 去重后加入全部失败样本 |
+| `selective` | Q，随后仅在已有反例无法排除时尝试 P ∨ Q | 加入正例、负例和前态满足 P 的蕴含边 |
+
+启用后，输出的 `properties` 包含尝试顺序、失败状态、直接命中的公式、加入 ICE 的样本数、耗时与查询数。直接命中时不创建线性学习器，仍可通过 `--proof-dir` 导出三个 SMT-LIB 查询。
+
+```bash
+make bench-m44 bench-m44-scale
+make bench-m44-repeat bench-m44-scale-repeat
+make bench-m44 bench-m44-scale M44_FLAGS=--followup
+make bench-m44-repeat bench-m44-scale-repeat M44_FLAGS=--followup
+```
+
+M4.4 历史实验以 M4.3 为基线，对比 `post`、`both-fresh` 和 `both`。归档表格中标为“M4.4”的一列对应全量复用 `both`，后续主要对照请取 `both-fresh` 列。补充实验重新运行 M4.3、`both-fresh` 和 `selective`。默认使用 8 个进程，差异复测逐项串行执行。没有判定分歧时自动跳过复测。结果分别位于 `build/m44/` 和 `build/m44/followup/`。
+
+仅核验归档数据并重建表格，可运行以下命令。
+
+```bash
+make bench-m44-audit M44_OUT=benchmarks/m44
+make bench-m44-audit M44_OUT=benchmarks/m44 M44_FLAGS=--followup
+```
+
+[M4.4 实验分析](benchmarks/m44/RESULTS.md) · [开发集](benchmarks/m44/dev/comparison.md) · [Scalability](benchmarks/m44/scale/comparison.md) · [差异复测](benchmarks/m44/serial/comparison.md) · [选择性复用](benchmarks/m44/followup/dev/comparison.md)
+
 ## 添加输入
 
 可以从 [sheared_counter.json](examples/sheared_counter.json) 或 [多分支样例](examples/branching_counter.json) 复制一份 JSON 并修改。
