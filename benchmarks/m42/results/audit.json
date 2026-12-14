@@ -1,0 +1,16 @@
+{
+  "inputs": 828,
+  "equivalence_queries": 2844,
+  "runs": 3312,
+  "proof_queries": 8706,
+  "base_queries": 201,
+  "strengthened_proofs": 67,
+  "proofs": {
+    "full": 725,
+    "staged": 722,
+    "full+A": 729,
+    "staged+A": 726
+  },
+  "workers": 8,
+  "csv_sha256": "166f69630ca89a1cb94b4a53642a52bb3991811954ddd2c0e88e993d40a3de54"
+}

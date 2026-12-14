@@ -71,7 +71,7 @@ class B2Tests(unittest.TestCase):
             self.assertGreater(report["ice_proofs"], 0)
             self.assertEqual(report["proof_queries"], 3 * report["ice_proofs"])
             comparison = summarize(root, "B2")
-            self.assertIn("| B2 | adaptive-linear |", comparison)
+            self.assertIn("| LaM4Inv（开发子集） | adaptive-linear |", comparison)
             self.assertIn("| 全部 | 3 | 0 | 0 | 0 |", comparison)
             lines = csv_path.read_text(encoding="utf-8").splitlines()
             csv_path.write_text("\n".join(lines[:-1]), encoding="utf-8")

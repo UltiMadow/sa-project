@@ -25,6 +25,10 @@ def main() -> None:
                         help="maximum number of fitted atoms for adaptive-linear")
     parser.add_argument("--coefficient-bound", type=int, default=DEFAULT_BOUND,
                         help="absolute bound on fitted coefficients and intercepts")
+    parser.add_argument("--strengthen", action="store_true",
+                        help="strengthen inductive adaptive-linear candidates with pool predicates")
+    parser.add_argument("--progress-per-fit", action="store_true",
+                        help="credit staged progress once per fit, including all its strengthenings")
     limits = parser.add_mutually_exclusive_group()
     limits.add_argument("--linear-budget", choices=PROFILES, default="full",
                         help="adaptive-linear profile: full (M3.3), fixed or staged (M4.1)")
@@ -39,6 +43,7 @@ def main() -> None:
                             max_rounds=args.max_rounds, timeout_ms=args.timeout_ms,
                             max_disjunctions=args.max_disjunctions, max_linear=args.max_linear,
                             coefficient_bound=args.coefficient_bound,
+                            strengthen=args.strengthen, progress_per_fit=args.progress_per_fit,
                             linear_limits_ms=(tuple(args.linear_limits_ms) if args.linear_limits_ms
                                               else PROFILES[args.linear_budget]))
         proof_files = {}

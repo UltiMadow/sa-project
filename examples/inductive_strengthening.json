@@ -1,0 +1,10 @@
+{
+  "variables": ["a", "j", "m", "tmp"],
+  "pre": "a <= 0 and a >= 0 and j <= 1 and j >= 1 and m >= 1",
+  "guard": "j <= m",
+  "branches": [
+    {"updates": {"a": "a + 1", "j": "j + 1"}},
+    {"updates": {"a": "a - 1", "j": "j + 1"}}
+  ],
+  "post": "not (m - j <= -1 and a + m <= -1)"
+}

@@ -203,7 +203,9 @@ build/venv/bin/python -m loopinv.b1_audit --results benchmarks/m33/results --out
 
 前两条命令运行开发集并复核结果，第三条生成跨组对照表，最后一条直接复核归档。每组的 `summary.md` 按同一原版编号和换元系数配对，给出相对 M3.2 的新增证明、丢失证明、耗时差和查询差。[M3.3 对照报告](benchmarks/m33/RESULTS.md) · [自动生成的逐例对照](benchmarks/m33/results/comparison.md)
 
-### B2 公开开发集
+### LaM4Inv 线性基准开发子集
+
+[LaM4Inv 论文](https://chentaolue.github.io/pub-papers/ASE24.pdf#page=10)收录 316 个程序。项目从[上游线性基准](https://github.com/SoftWiser-group/LaM4Inv/tree/a8898c609aed06da139d1a0797cc52c2d2f00d6d/Benchmarks/Linear)的 SyGuS 和 SV-COMP 两组中分别选取 55 和 52 个原版，再生成 408 个等价改写，共 515 个评测输入。表格统一标作 **LaM4Inv（开发子集）**。为兼容历史归档，清单和 CSV 沿用内部标识 `b2-dev`。
 
 可直接从仓库中的[冻结输入](benchmarks/b2/b2-dev.json)运行。评测和复核均无需下载上游仓库或配置模型 API。
 
@@ -228,7 +230,7 @@ diff benchmarks/b2/selection.json build/b2/suites/selection.json
 diff benchmarks/b2/b2-dev.json build/b2/suites/b2-dev.json
 ```
 
-[B2 的筛选规则与对照结果](benchmarks/b2/RESULTS.md) · [按方法对照](benchmarks/b2/results/comparison.md) · [逐程序结果](benchmarks/b2/results/summary.md)
+[LaM4Inv 开发子集的筛选规则与对照结果](benchmarks/b2/RESULTS.md) · [按方法对照](benchmarks/b2/results/comparison.md) · [逐程序结果](benchmarks/b2/results/summary.md)
 
 ### B2.2 与 Golem、ICE-DT 对照
 
@@ -239,7 +241,7 @@ make bench-b22
 make bench-b22-time
 ```
 
-第一条命令从头运行 B2 的九种方法、Golem 和 ICE-DT，使用同一批 515 个输入和每项 10 秒预算。第二条命令可选，单独取消 ICE-DT 的 128 轮限制，并将结果追加到对照报告的补充表。两个命令使用相同的 `WORKERS` 设置，默认 8。结果写入 `build/b22/`，也可指定 `B22_OUT`。每个方法的累计秒数是各输入耗时之和。
+第一条命令在 LaM4Inv 开发子集上运行原有九种方法、Golem 和 ICE-DT，使用同一批 515 个输入和每项 10 秒预算。第二条命令可选，单独取消 ICE-DT 的 128 轮限制，并将结果追加到对照报告的补充表。两个命令使用相同的 `WORKERS` 设置，默认 8。结果写入 `build/b22/`，也可指定 `B22_OUT`。每个方法的累计秒数是各输入耗时之和。
 
 只复核归档时无需安装 Golem、下载上游基准或重新求解。以下命令检查输入覆盖、预算记录、改写等价性、判定冲突及全部已导出的证明，并在 `build/b22/audit/` 重新生成表格。
 
@@ -269,7 +271,7 @@ make bench-m41
 
 分阶段策略只统计本次线性合成中已完成的失败验证。若候选通过初始化和归纳保持，随后在退出条件上失败，记为一次归纳候选。第一次检查至少需要一次，第二次至少需要两次。反馈不足 8 次时所需次数各减一。阶段切换保留求解器与反例。提前停止只返回 `UNKNOWN`，不会输出证明。单次运行的 `schedule` 字段记录实际检查时刻、反馈和停机原因。
 
-评测覆盖 B1 的 Core、Extended-Dev、Challenge 和 B2-Dev，每个输入和策略都在新进程内运行。默认最多 8 个进程，可用 `WORKERS=4` 调整。结果默认写入 `build/m41/`。补充实验仍在 1 秒和 3 秒检查进展，之后只受 10 秒总预算约束，可用以下命令重跑。
+评测覆盖 B1 的 Core、Extended-Dev、Challenge 和 LaM4Inv 开发子集，每个输入和策略都在新进程内运行。默认最多 8 个进程，可用 `WORKERS=4` 调整。结果默认写入 `build/m41/`。补充实验仍在 1 秒和 3 秒检查进展，之后只受 10 秒总预算约束，可用以下命令重跑。
 
 ```bash
 build/venv/bin/python -m loopinv examples/linear_counter.json --mode adaptive-linear --linear-limits-ms 1000 3000 10000
@@ -285,6 +287,42 @@ diff benchmarks/m41/results/comparison.md build/m41/recheck/comparison.md
 ```
 
 [M4.1 实验分析](benchmarks/m41/RESULTS.md) · [配对对照及证明变化](benchmarks/m41/results/comparison.md) · [逐输入结果](benchmarks/m41/results/results.csv) · [放宽上限的补充实验](benchmarks/m41/extended/comparison.md)
+
+### M4.2-A 复用归纳不变量
+
+在 `adaptive-linear` 下加 `--strengthen` 开启。可单独使用，也可配合 M4.1 的时间检查点。默认关闭，原有模式和预算不变。
+
+```bash
+build/venv/bin/python -m loopinv examples/inductive_strengthening.json --mode adaptive-linear --strengthen --linear-limits-ms 1000 3000 10000
+```
+
+示例来自 LaM4Inv 的 157 号原版。当线性候选通过入口和保持性检查但在出口失败时，保留整个合取。用 ICE 历史筛选已有谓词，优先补上能排除出口反例的条件。每次最多验证 8 个补强候选，每个输入总计最多 16 个，均计入原来的轮数和时间预算。无法补强或达到局部上限后，原线性求解器带着全部新反例继续搜索。只有完整通过三项验证才能输出 `PROVED`。
+
+JSON 中 `linear.attempts` 是进入补强的次数，`extra_rounds` 是送去验证的补强候选数，`exhausted` 和 `capped` 分别记录池内无解与轮数达限的回退次数。只有最终证明由补强产生时，`strengthened_from` 才会给出最后一次补强前的归纳不变量。`invariant` 保存完整证明。
+
+以下命令在 828 个开发输入上交叉比较完整预算、M4.1 放宽上限策略与补强开关。每次求解限时 10 秒、最多 128 轮，默认使用 8 个进程。第二条命令只串行复测本轮四组判定存在差异的输入。
+
+```bash
+make bench-m42
+make bench-m42-repeat
+```
+
+在分阶段预算下，可加 `--progress-per-fit`，使每次线性拟合和由它产生的一系列补强最多贡献一次归纳进展。所有失败验证仍计入 `feedback`，反例也全部交回 ICE。以下命令分别运行单例和三组同预算对照。
+
+```bash
+build/venv/bin/python -m loopinv examples/inductive_strengthening.json --mode adaptive-linear --strengthen --progress-per-fit --linear-limits-ms 1000 3000 10000
+make bench-m42-progress
+```
+
+复核已归档的结果可运行以下命令。复核过程会重新生成并验证等价改写，检查每份证明的三个验证条件，并核验补强前的合取确实已满足归纳性且仍有出口反例。
+
+```bash
+make bench-m42-audit M42_OUT=benchmarks/m42/results
+make bench-m42-repeat-audit M42_OUT=benchmarks/m42/results M42_REPEAT=benchmarks/m42/serial
+make bench-m42-audit M42_OUT=benchmarks/m42/progress
+```
+
+[M4.2-A 实验分析](benchmarks/m42/RESULTS.md) · [四组对照](benchmarks/m42/results/comparison.md) · [逐输入记录](benchmarks/m42/results/results.csv) · [串行复测](benchmarks/m42/serial/comparison.md) · [进展计数对照](benchmarks/m42/progress/comparison.md)
 
 ## 添加输入
 

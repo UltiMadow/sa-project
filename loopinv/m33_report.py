@@ -8,7 +8,7 @@ from statistics import median
 
 from .b1_audit import load_rows
 from .spacer_benchmark import METHODS
-from .suites import DEV
+from .suites import DEV, suite_label
 
 
 def overlap(rows: dict) -> list[str]:
@@ -32,6 +32,8 @@ def overlap(rows: dict) -> list[str]:
 
 
 def summarize(results: Path, single: str | None = None) -> str:
+    if single:
+        single = suite_label(single)
     splits = ({single: load_rows(results / "results.csv")} if single else
               {s: load_rows(results / s / "results.csv") for s in DEV})
     combined = {}
@@ -94,7 +96,7 @@ def summarize(results: Path, single: str | None = None) -> str:
                           f"{median(times):.1f} | {p90:.1f} | {queries} |")
     scope = "原版及改写的分母包含全部输入。" if single else "原版及改写的分母包含错误程序。"
     return "\n".join([
-        f"# {single or 'M3.3'} 开发集逐项对照", "",
+        f"# {single} 逐项对照" if single else "# M3.3 开发集逐项对照", "",
         scope + "保留率仅统计该方法已证明原版的可用改写。"
         "每种方法每输入运行一次，耗时含全部状态，P90 按上取整秩计算。总计仅反映这批输入的工作量。", "",
         "| 组 | 方法 | 原版 | 改写 | 保留 | 获证 | 报错 | 未定 | 总秒数 | 中位 ms | P90 ms | ICE 查询 |",

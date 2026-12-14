@@ -18,7 +18,7 @@ from .benchmark import read_manifest
 from .challenge import verify_proof
 from .shear import FORMULAS
 from .spacer_benchmark import METHODS, Run, rate
-from .suites import dump
+from .suites import LAM4INV_DEV, dump
 
 ALL = (*METHODS, *ADDED)
 LABEL = {"ice-dt": "ICE-DT-penalty（复现）", "golem": "Golem", "spacer": "Z3 Spacer"}
@@ -150,7 +150,7 @@ def summarize(rows: dict, workers: int) -> str:
     proved = {m: {(n, k) for (n, k, method), r in rows.items()
                   if method == m and r["status"] == "PROVED"} for m in ALL}
     lines = [
-        "# B2.2 同预算对照", "",
+        f"# B2.2 {LAM4INV_DEV} 同预算对照", "",
         f"{len(originals)} 个原版、{len(variants)} 个等价改写。每项每方法限时 {TIMEOUT_MS} ms，"
         f"ICE 至多 {MAX_ROUNDS} 轮，最多并行 {workers} 个原版组。每次运行独立计时。",
         "所有输入均计入分母。保留率只统计本方法已证明原版的可用改写。"

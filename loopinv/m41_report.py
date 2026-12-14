@@ -14,7 +14,7 @@ from .challenge import verify_proof
 from .m41 import MANIFESTS, MAX_ROUNDS, OUTPUT, TIMEOUT_MS, development_inputs, digest, settings
 from .model import parse_loop
 from .stages import MIN_FEEDBACK, PROFILES
-from .suites import dump
+from .suites import dump, suite_label
 
 
 def validate_row(row: dict, final_ms: int = PROFILES["staged"][-1]) -> None:
@@ -61,11 +61,20 @@ def validate_row(row: dict, final_ms: int = PROFILES["staged"][-1]) -> None:
 
 def audit(results: Path) -> tuple[dict, dict]:
     config = json.loads((results / "config.json").read_text(encoding="utf-8"))
-    path = results / "results.csv"
     final_ms = config["profiles"]["staged"][-1]
-    if (any(config[k] != v for k, v in settings(final_ms).items()) or config["workers"] < 1
+
+    def validate(loop, row, counts):
+        validate_row(row, final_ms)
+
+    return audit_profiles(results, config, settings(final_ms), validate, final_ms=final_ms)
+
+
+def audit_profiles(results: Path, config: dict, expected: dict, validate, *,
+                   selected=None, **metadata) -> tuple[dict, dict]:
+    path = results / "results.csv"
+    if (any(config[k] != v for k, v in expected.items()) or config["workers"] < 1
             or config["csv_sha256"] != digest(path)):
-        raise ValueError("M4.1 configuration or data mismatch")
+        raise ValueError("configuration or data mismatch")
     with path.open(encoding="utf-8", newline="") as file:
         raw = list(csv.DictReader(file))
     rows = {(r["split"], r["case"], r["coefficient"], r["profile"]): r for r in raw}
@@ -75,15 +84,17 @@ def audit(results: Path) -> tuple[dict, dict]:
     counts, proofs = Counter(), Counter()
     for item in development_inputs():
         key = item.split, item.name, item.coefficient
+        if selected is not None and key not in selected:
+            continue
         loop = parse_loop(item.spec)
         counts["inputs"] += 1
         counts["equivalence_queries"] += item.equivalence_checks
         paired[key] = {}
-        for profile in PROFILES:
+        for profile in expected["profiles"]:
             row = rows.pop((*key, profile), None)
             if not row or row["expected"] != item.expected:
                 raise ValueError(f"missing or mislabeled result for {key}, {profile}")
-            validate_row(row, final_ms)
+            validate(loop, row, counts)
             counts["runs"] += 1
             if row["status"] == "PROVED":
                 counts["proof_queries"] += len(verify_proof(loop, row["invariant"]))
@@ -91,8 +102,10 @@ def audit(results: Path) -> tuple[dict, dict]:
             paired[key][profile] = row
     if rows:
         raise ValueError("unexpected inputs")
-    return paired, dict(counts, proofs=dict(proofs), workers=config["workers"], final_ms=final_ms,
-                        csv_sha256=config["csv_sha256"])
+    if selected is not None and set(paired) != selected:
+        raise ValueError("unexpected selection")
+    return paired, dict(counts, proofs=dict(proofs), workers=config["workers"],
+                        **metadata, csv_sha256=config["csv_sha256"])
 
 
 def total(group: list, field: str = "elapsed_ms") -> float:
@@ -122,7 +135,7 @@ def summarize(paired: dict, workers: int, final_ms: int = PROFILES["staged"][-1]
             no = sum(not k[2] for k in group)
             po = sum(not k[2] for k in p)
             times = sorted(float(r["elapsed_ms"]) for r in rows)
-            lines.append(f"| {split} | {profile} | {po}/{no} | {len(p)-po}/{len(rows)-no} | "
+            lines.append(f"| {suite_label(split)} | {profile} | {po}/{no} | {len(p)-po}/{len(rows)-no} | "
                          f"{len(p)}/{len(rows)} | {total(rows):.2f} | {total(rows,'linear_ms'):.2f} | "
                          f"{median(times):.1f} | {times[(9*len(times)-1)//10]:.1f} | "
                          f"{sum(int(r['queries']) for r in rows)} |")
@@ -131,7 +144,7 @@ def summarize(paired: dict, workers: int, final_ms: int = PROFILES["staged"][-1]
                 entered = sum(int(r["linear_queries"]) > 0 for r in rows)
                 reached = Counter(e["checkpoint_ms"] for r in rows for e in json.loads(r["decisions"]))
                 a, b, _ = PROFILES[profile]
-                decisions.append(f"| {split} | {entered} | {reached[a]} | {stops['gate-1']} | "
+                decisions.append(f"| {suite_label(split)} | {entered} | {reached[a]} | {stops['gate-1']} | "
                                  f"{reached[b]} | {stops['gate-2']} | {stops['linear-limit']} | "
                                  f"{stops['global-limit']} |")
         for source, target in (("full", "fixed"), ("full", "staged"), ("fixed", "staged")):
@@ -139,13 +152,13 @@ def summarize(paired: dict, workers: int, final_ms: int = PROFILES["staged"][-1]
             after = total([g[target] for g in group.values()])
             gain, loss = proved[target] - proved[source], proved[source] - proved[target]
             fraction = f"{(before-after)/before:.1%}" if before else "—"
-            deltas.append(f"| {split} | {source} → {target} | {len(gain)} | {len(loss)} | "
+            deltas.append(f"| {suite_label(split)} | {source} → {target} | {len(gain)} | {len(loss)} | "
                           f"{before-after:+.2f} | {fraction} |")
     for (split, name, k), group in paired.items():
         if len({r["status"] for r in group.values()}) == 1:
             continue
         cells = [f"{r['stop'] or r['status']} · {float(r['linear_ms']):.0f}" for r in group.values()]
-        changed.append(f"| {split} | {name} | {k or '原版'} | " + " | ".join(cells) + " |")
+        changed.append(f"| {suite_label(split)} | {name} | {k or '原版'} | " + " | ".join(cells) + " |")
     return "\n".join([
         *lines, "", "## 证明变化与时间节省", "",
         "| 数据集 | 对照方向 | 新增 | 丢失 | 节省秒数 | 节省比例 |",

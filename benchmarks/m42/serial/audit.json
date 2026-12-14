@@ -1,0 +1,16 @@
+{
+  "inputs": 7,
+  "equivalence_queries": 17,
+  "runs": 28,
+  "proof_queries": 66,
+  "base_queries": 30,
+  "strengthened_proofs": 10,
+  "proofs": {
+    "full": 4,
+    "staged": 4,
+    "full+A": 7,
+    "staged+A": 7
+  },
+  "workers": 1,
+  "csv_sha256": "a1d14040bfa9e1eb3779ddc0ae62632223ddd8934e96e8a4c74ba4e406accda1"
+}

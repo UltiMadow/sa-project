@@ -36,6 +36,12 @@ DEV = ("core", "extended-dev", "challenge")
 FINAL = ("extended-test", "holdout")
 REVISION = "336a7063ae0d6313a6993dfb897766d01d5ba41a"
 COEFFICIENTS = [-3, -1, 1, 3]
+LAM4INV_DEV = "LaM4Inv（开发子集）"
+
+
+def suite_label(split: str) -> str:
+    """Keep archived manifest keys and the original --single B2 CLI compatible."""
+    return LAM4INV_DEV if split in ("B2", "b2-dev") else split
 
 
 def dump(path: Path, obj) -> None:

@@ -13,9 +13,9 @@
 | challenge | full | 19/24 | 76/96 | 95/120 | 31.10 | 9.44 | 140.0 | 681.6 | 5921 |
 | challenge | fixed | 19/24 | 76/96 | 95/120 | 31.15 | 9.47 | 139.5 | 674.2 | 5921 |
 | challenge | staged | 19/24 | 76/96 | 95/120 | 31.13 | 9.31 | 140.6 | 676.6 | 5921 |
-| b2-dev | full | 96/107 | 362/408 | 458/515 | 581.67 | 440.98 | 75.7 | 3576.6 | 30912 |
-| b2-dev | fixed | 93/107 | 360/408 | 453/515 | 315.41 | 175.42 | 76.3 | 3060.6 | 28133 |
-| b2-dev | staged | 95/107 | 362/408 | 457/515 | 338.48 | 197.96 | 75.1 | 1730.9 | 27873 |
+| LaM4Inv（开发子集） | full | 96/107 | 362/408 | 458/515 | 581.67 | 440.98 | 75.7 | 3576.6 | 30912 |
+| LaM4Inv（开发子集） | fixed | 93/107 | 360/408 | 453/515 | 315.41 | 175.42 | 76.3 | 3060.6 | 28133 |
+| LaM4Inv（开发子集） | staged | 95/107 | 362/408 | 457/515 | 338.48 | 197.96 | 75.1 | 1730.9 | 27873 |
 | 全部 | full | 152/172 | 574/656 | 726/828 | 620.20 | 450.44 | 65.1 | 1322.7 | 40687 |
 | 全部 | fixed | 149/172 | 572/656 | 721/828 | 353.98 | 184.90 | 63.7 | 1291.7 | 37908 |
 | 全部 | staged | 151/172 | 574/656 | 725/828 | 376.99 | 207.28 | 64.8 | 1209.6 | 37648 |
@@ -33,9 +33,9 @@
 | challenge | full → fixed | 0 | 0 | -0.05 | -0.2% |
 | challenge | full → staged | 0 | 0 | -0.03 | -0.1% |
 | challenge | fixed → staged | 0 | 0 | +0.02 | 0.1% |
-| b2-dev | full → fixed | 0 | 5 | +266.26 | 45.8% |
-| b2-dev | full → staged | 0 | 1 | +243.19 | 41.8% |
-| b2-dev | fixed → staged | 4 | 0 | -23.07 | -7.3% |
+| LaM4Inv（开发子集） | full → fixed | 0 | 5 | +266.26 | 45.8% |
+| LaM4Inv（开发子集） | full → staged | 0 | 1 | +243.19 | 41.8% |
+| LaM4Inv（开发子集） | fixed → staged | 4 | 0 | -23.07 | -7.3% |
 | 全部 | full → fixed | 0 | 5 | +266.22 | 42.9% |
 | 全部 | full → staged | 0 | 1 | +243.21 | 39.2% |
 | 全部 | fixed → staged | 4 | 0 | -23.00 | -6.5% |
@@ -47,7 +47,7 @@
 | core | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | extended-dev | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | challenge | 66 | 0 | 0 | 0 | 0 | 0 | 0 |
-| b2-dev | 91 | 56 | 15 | 30 | 19 | 8 | 1 |
+| LaM4Inv（开发子集） | 91 | 56 | 15 | 30 | 19 | 8 | 1 |
 | 全部 | 162 | 56 | 15 | 30 | 19 | 8 | 1 |
 
 ## 至少两种策略判定不同的输入
@@ -56,8 +56,8 @@
 
 | 数据集 | 程序 | 系数 | full | fixed | staged |
 | --- | --- | ---: | --- | --- | --- |
-| b2-dev | lam4inv_157 | 原版 | PROVED · 8510 | linear-limit · 3001 | linear-limit · 8001 |
-| b2-dev | lam4inv_159 | 原版 | PROVED · 4674 | linear-limit · 3001 | PROVED · 4548 |
-| b2-dev | lam4inv_159 | -1 | PROVED · 4156 | linear-limit · 3001 | PROVED · 4265 |
-| b2-dev | lam4inv_245 | 原版 | PROVED · 4245 | linear-limit · 3001 | PROVED · 4342 |
-| b2-dev | lam4inv_245 | 1 | PROVED · 3348 | linear-limit · 3001 | PROVED · 3362 |
+| LaM4Inv（开发子集） | lam4inv_157 | 原版 | PROVED · 8510 | linear-limit · 3001 | linear-limit · 8001 |
+| LaM4Inv（开发子集） | lam4inv_159 | 原版 | PROVED · 4674 | linear-limit · 3001 | PROVED · 4548 |
+| LaM4Inv（开发子集） | lam4inv_159 | -1 | PROVED · 4156 | linear-limit · 3001 | PROVED · 4265 |
+| LaM4Inv（开发子集） | lam4inv_245 | 原版 | PROVED · 4245 | linear-limit · 3001 | PROVED · 4342 |
+| LaM4Inv（开发子集） | lam4inv_245 | 1 | PROVED · 3348 | linear-limit · 3001 | PROVED · 3362 |

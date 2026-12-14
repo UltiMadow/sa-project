@@ -8,6 +8,8 @@ B2_MANIFEST := benchmarks/b2/b2-dev.json
 B22_OUT ?= build/b22
 M41_OUT ?= build/m41
 M41_FINAL_MS ?= 8000
+M42_OUT ?= build/m42
+M42_PROGRESS ?= build/m42/progress
 
 .PHONY: test bench-core bench-extended bench-challenge bench-dev bench-final bench-scale bench-audit bench-b2 bench-b2-audit
 
@@ -57,3 +59,27 @@ bench-m41:
 
 bench-m41-audit:
 	$(PYTHON) -m loopinv.m41_report --results "$(M41_OUT)" --output-dir build/m41/recheck
+
+.PHONY: bench-m42 bench-m42-audit bench-m42-repeat bench-m42-repeat-audit
+
+bench-m42:
+	$(PYTHON) -m loopinv.m42 --workers $(WORKERS) --output-dir "$(M42_OUT)"
+	$(PYTHON) -m loopinv.m42_report --results "$(M42_OUT)" --output-dir "$(M42_OUT)"
+
+bench-m42-audit:
+	$(PYTHON) -m loopinv.m42_report --results "$(M42_OUT)" --output-dir build/m42/recheck
+
+M42_REPEAT ?= build/m42/serial
+
+bench-m42-repeat:
+	$(PYTHON) -m loopinv.m42 --workers 1 --changes-from "$(M42_OUT)" --output-dir "$(M42_REPEAT)"
+	$(PYTHON) -m loopinv.m42_report --changes-from "$(M42_OUT)" --results "$(M42_REPEAT)" --output-dir "$(M42_REPEAT)"
+
+bench-m42-repeat-audit:
+	$(PYTHON) -m loopinv.m42_report --changes-from "$(M42_OUT)" --results "$(M42_REPEAT)" --output-dir build/m42/recheck-serial
+
+.PHONY: bench-m42-progress
+
+bench-m42-progress:
+	$(PYTHON) -m loopinv.m42 --workers $(WORKERS) --followup --output-dir "$(M42_PROGRESS)"
+	$(PYTHON) -m loopinv.m42_report --results "$(M42_PROGRESS)" --output-dir "$(M42_PROGRESS)"

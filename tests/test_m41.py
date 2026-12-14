@@ -162,7 +162,10 @@ class IntegrationTests(unittest.TestCase):
             dump(root / "config.json", dict(**m41.settings(), workers=1, csv_sha256=m41.digest(path)))
             groups, counts = audit(root)
             self.assertEqual(counts["proof_queries"], 9)
-            self.assertIn("full → staged", summarize(groups, 1))
+            report = summarize(groups, 1)
+            self.assertIn("full → staged", report)
+            self.assertIn("| LaM4Inv（开发子集） | full |", report)
+            self.assertNotIn("| b2-dev |", report)
             path.write_text("bad", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "mismatch"):
                 audit(root)

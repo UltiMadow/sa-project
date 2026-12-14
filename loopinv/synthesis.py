@@ -15,6 +15,7 @@ from .ice import Budget, Candidate, Counterexample, Disjunction, IceSearch, Pred
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS, LinearIceSearch, nullspace
 from .model import ExpressionParser, Linear, Loop
 from .stages import LinearBudget
+from .strengthen import StrengtheningSearch
 
 
 # Both disjunction strategies start from the same syntax-based pool.
@@ -196,7 +197,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                max_rounds: int = 128, timeout_ms: int = 10000,
                max_disjunctions: int = 3, max_linear: int = DEFAULT_SLOTS,
                coefficient_bound: int = DEFAULT_BOUND,
-               linear_limits_ms: tuple[int, ...] | None = None) -> Result:
+               linear_limits_ms: tuple[int, ...] | None = None, strengthen: bool = False,
+               progress_per_fit: bool = False) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -211,6 +213,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
 
     if linear_limits_ms is not None and mode != "adaptive-linear":
         raise ValueError("linear limits require adaptive-linear")
+    if strengthen and mode != "adaptive-linear":
+        raise ValueError("strengthening requires adaptive-linear")
+    if progress_per_fit and not (strengthen and linear_limits_ms and len(linear_limits_ms) == 3):
+        raise ValueError("progress per fit requires strengthening and a staged linear budget")
     budget = (Budget(timeout_ms) if linear_limits_ms is None
               else LinearBudget(timeout_ms, linear_limits_ms))
     schedule = budget if isinstance(budget, LinearBudget) else None
@@ -226,6 +232,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             linear = ice.linear_statistics(budget)
             linear["learned"] = (" and ".join(c.display(loop.names) for c in ice.fitted)
                                  if invariant is not None else "")
+            if isinstance(ice, StrengtheningSearch):
+                linear["progress_per_fit"] = progress_per_fit
+                linear["strengthened_from"] = (" and ".join(c.display(loop.names) for c in ice.base)
+                                               if invariant is not None else "")
         return Result("PROVED" if invariant is not None else "UNKNOWN", reason,
                       invariant, {} if checks is None else checks, counts, rounds,
                       budget.queries, (monotonic() - budget.started) * 1000, selection_ms,
@@ -261,8 +271,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
 
         items = list(pool)
         if mode == "adaptive-linear":
-            ice = LinearIceSearch(items, entry, exit_atoms, max_disjunctions, loop,
-                                  max_linear, coefficient_bound)
+            learner = StrengtheningSearch if strengthen else LinearIceSearch
+            ice = learner(items, entry, exit_atoms, max_disjunctions, loop, max_linear, coefficient_bound)
         elif mode == "adaptive":
             ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions)
         elif search == "ice":
@@ -290,7 +300,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             if example is None:
                 return result("all three verification conditions are unsatisfiable", candidate, checks)
             if schedule:
-                schedule.observe(example)
+                continued = progress_per_fit and isinstance(ice, StrengtheningSearch) and bool(ice.base)
+                schedule.observe(example, continued=continued)
             if ice is not None:
                 ice.refine(example)
         return result("candidate round budget exhausted")

@@ -21,7 +21,7 @@ from .model import parse_loop
 from .shear import Shear, generate_verified
 from .stages import MIN_FEEDBACK, PROFILES
 from .suites import DEV, ROOT, dump
-from .synthesis import synthesize
+from .synthesis import Result, synthesize
 
 OUTPUT = Path("build/m41")
 MANIFESTS = {s: ROOT / f"{s}.json" for s in DEV} | {"b2-dev": B2 / "b2-dev.json"}
@@ -73,15 +73,21 @@ def settings(final_ms: int = PROFILES["staged"][-1]) -> dict:
 
 def evaluate(task: tuple[Input, str], *, final_ms: int = PROFILES["staged"][-1]) -> dict:
     item, profile = task
+    row, _ = measure(item, profile, policies(final_ms)[profile])
+    return row
+
+
+def measure(item: Input, profile: str, limits: tuple[int, ...] | None, *,
+            strengthen: bool = False, progress_per_fit: bool = False) -> tuple[dict, Result]:
     loop = parse_loop(item.spec)
     r = synthesize(loop, mode="adaptive-linear", timeout_ms=TIMEOUT_MS, max_rounds=MAX_ROUNDS,
                    max_disjunctions=CLAUSES, max_linear=DEFAULT_SLOTS, coefficient_bound=DEFAULT_BOUND,
-                   linear_limits_ms=policies(final_ms)[profile])
+                   linear_limits_ms=limits, strengthen=strengthen, progress_per_fit=progress_per_fit)
     formula = "" if r.invariant is None else (" and ".join(c.display(loop.names) for c in r.invariant)
                                               or "True")
     linear = r.linear or {}
     schedule = r.schedule or {}
-    return dict(split=item.split, case=item.name, coefficient=item.coefficient, expected=item.expected,
+    row = dict(split=item.split, case=item.name, coefficient=item.coefficient, expected=item.expected,
                 profile=profile, status=r.status, reason=r.reason, elapsed_ms=round(r.elapsed_ms, 3),
                 rounds=r.rounds, queries=sum(r.queries.values()), selection_ms=round(r.selection_ms, 3),
                 linear_queries=linear.get("linear_queries", 0), linear_ms=linear.get("linear_ms", 0),
@@ -89,13 +95,21 @@ def evaluate(task: tuple[Input, str], *, final_ms: int = PROFILES["staged"][-1])
                 learned=linear.get("learned", ""), invariant=formula, stop=schedule.get("stop", ""),
                 feedback=schedule.get("feedback"), inductive=schedule.get("inductive"),
                 decisions=json.dumps(schedule.get("decisions", []), separators=(",", ":")))
+    return row, r
 
 
 def run(output: Path, workers: int, final_ms: int = PROFILES["staged"][-1]) -> None:
+    run_profiles(output, workers, settings(final_ms), partial(evaluate, final_ms=final_ms))
+
+
+def run_profiles(output: Path, workers: int, config: dict, worker, *, selected=None) -> None:
     if workers < 1:
         raise ValueError("workers must be positive")
-    profiles = list(policies(final_ms))
-    items = list(development_inputs())
+    profiles = list(config["profiles"])
+    items = [i for i in development_inputs()
+             if selected is None or (i.split, i.name, i.coefficient) in selected]
+    if not items or (selected is not None and len(items) != len(selected)):
+        raise ValueError("empty or invalid development selection")
     # Rotate dispatch order to avoid always running the same profile first.
     tasks = [(item, profiles[(i+j) % len(profiles)]) for i, item in enumerate(items)
              for j in range(len(profiles))]
@@ -104,7 +118,6 @@ def run(output: Path, workers: int, final_ms: int = PROFILES["staged"][-1]) -> N
     # Each measurement starts with a fresh solver context, including each shear.
     with temporary.open("w", encoding="utf-8", newline="") as file:
         with get_context("spawn").Pool(workers, maxtasksperchild=1) as pool:
-            worker = partial(evaluate, final_ms=final_ms)
             for i, row in enumerate(pool.imap(worker, tasks), 1):
                 if i == 1:
                     writer = csv.DictWriter(file, fieldnames=list(row), lineterminator="\n")
@@ -114,7 +127,7 @@ def run(output: Path, workers: int, final_ms: int = PROFILES["staged"][-1]) -> N
                     file.flush()
                     print(f"{i}/{len(tasks)} {row['split']} {row['case']}", flush=True)
     temporary.replace(output / "results.csv")
-    dump(output / "config.json", dict(**settings(final_ms), python=platform.python_version(),
+    dump(output / "config.json", dict(**config, python=platform.python_version(),
                                       z3=z3.get_version_string(), workers=workers,
                                       csv_sha256=digest(output / "results.csv")))
 

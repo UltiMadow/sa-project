@@ -1,0 +1,47 @@
+{
+  "timeout_ms": 10000,
+  "max_rounds": 128,
+  "max_disjunctions": 3,
+  "max_linear": 2,
+  "coefficient_bound": 32,
+  "profiles": {
+    "full": {
+      "limits": null,
+      "strengthen": false
+    },
+    "staged": {
+      "limits": [
+        1000,
+        3000,
+        10000
+      ],
+      "strengthen": false
+    },
+    "full+A": {
+      "limits": null,
+      "strengthen": true
+    },
+    "staged+A": {
+      "limits": [
+        1000,
+        3000,
+        10000
+      ],
+      "strengthen": true
+    }
+  },
+  "min_feedback": 8,
+  "manifests": {
+    "core": "deeacd670efc7b6599798853e20eb3b7dff5381b520d17c70e3b0fd97c95f795",
+    "extended-dev": "84dabd6e103904b0ec0ff5397d347ad4eb523404537440ebfe025e9554d64a10",
+    "challenge": "5da43563ecb7bc861320d0dddab374913bfb1e5e8d3088bfeb8241c7ca109609",
+    "b2-dev": "44bd71cb24ea81c35794d06eb5e50734b94cca25edf57af3c82fd41f10b6070c"
+  },
+  "max_per_attempt": 8,
+  "max_extra_rounds": 16,
+  "changes_from_sha256": "166f69630ca89a1cb94b4a53642a52bb3991811954ddd2c0e88e993d40a3de54",
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 1,
+  "csv_sha256": "a1d14040bfa9e1eb3779ddc0ae62632223ddd8934e96e8a4c74ba4e406accda1"
+}

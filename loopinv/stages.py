@@ -33,12 +33,14 @@ class LinearBudget(Budget):
         self.linear_start = start
         self.deadline = min(self.global_deadline, start + self.limits[-1] / 1000)
 
-    def observe(self, example: Counterexample) -> None:
+    def observe(self, example: Counterexample, *, continued: bool = False) -> None:
         # verify() checks entry, preservation, exit in that order. An exit
         # example therefore certifies inductiveness, but not safety.
         if self.linear_start is not None:
             self.feedback += 1
-            self.inductive += int(example.phase == "exit")
+            # Optional M4.2-A policy: the fitted base already earned progress.
+            # Keep every failed check in the feedback count and in ICE history.
+            self.inductive += int(example.phase == "exit" and not continued)
 
     def before_selection(self) -> None:
         """Soft gates apply only between rounds, never partway through a proof."""
