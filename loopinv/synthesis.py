@@ -14,6 +14,7 @@ from .adaptive import AdaptiveIceSearch
 from .ice import Budget, Candidate, Counterexample, Disjunction, IceSearch, Predicate, SearchStopped, dot
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS, LinearIceSearch, nullspace
 from .model import ExpressionParser, Linear, Loop
+from .stages import LinearBudget
 
 
 # Both disjunction strategies start from the same syntax-based pool.
@@ -188,12 +189,14 @@ class Result:
     selection_ms: float = 0.0
     adaptive: dict[str, int] | None = None
     linear: dict | None = None
+    schedule: dict | None = None
 
 
 def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                max_rounds: int = 128, timeout_ms: int = 10000,
                max_disjunctions: int = 3, max_linear: int = DEFAULT_SLOTS,
-               coefficient_bound: int = DEFAULT_BOUND) -> Result:
+               coefficient_bound: int = DEFAULT_BOUND,
+               linear_limits_ms: tuple[int, ...] | None = None) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -206,7 +209,11 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     if max_disjunctions < 0:
         raise ValueError("max_disjunctions must be nonnegative")
 
-    budget = Budget(timeout_ms)
+    if linear_limits_ms is not None and mode != "adaptive-linear":
+        raise ValueError("linear limits require adaptive-linear")
+    budget = (Budget(timeout_ms) if linear_limits_ms is None
+              else LinearBudget(timeout_ms, linear_limits_ms))
+    schedule = budget if isinstance(budget, LinearBudget) else None
     counts = {"fixed": 0, "updates": 0, "guard": 0}
     rounds = 0
     selection_ms = 0.0
@@ -222,7 +229,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         return Result("PROVED" if invariant is not None else "UNKNOWN", reason,
                       invariant, {} if checks is None else checks, counts, rounds,
                       budget.queries, (monotonic() - budget.started) * 1000, selection_ms,
-                      ice.statistics() if isinstance(ice, AdaptiveIceSearch) else None, linear)
+                      ice.statistics() if isinstance(ice, AdaptiveIceSearch) else None, linear,
+                      schedule.statistics() if schedule else None)
 
     pool: dict[Candidate, None] = {}
 
@@ -265,6 +273,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             if ice is None:
                 candidate = next(enumeration, None)
             else:
+                if schedule:
+                    schedule.before_selection()
                 started = monotonic()
                 try:
                     candidate = ice.select(budget)
@@ -275,10 +285,14 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             rounds += 1
             checks = obligations(loop, candidate)
             example = verify(loop, checks, budget)
+            if schedule:
+                schedule.remaining_ms()
             if example is None:
                 return result("all three verification conditions are unsatisfiable", candidate, checks)
+            if schedule:
+                schedule.observe(example)
             if ice is not None:
                 ice.refine(example)
         return result("candidate round budget exhausted")
     except SearchStopped as stop:
-        return result(str(stop))
+        return result(schedule.stopped_reason(str(stop)) if schedule else str(stop))

@@ -11,6 +11,7 @@ import z3
 from .adaptive import AdaptiveIceSearch
 from .ice import Budget, Candidate, Counterexample, Disjunction, Predicate, SearchStopped
 from .model import ExpressionParser, Loop
+from .stages import LinearBudget
 
 DEFAULT_BOUND = 32
 DEFAULT_SLOTS = 2
@@ -146,6 +147,8 @@ class LinearIceSearch(AdaptiveIceSearch):
         budget.remaining_ms()
         if self.started is None:
             self.started = monotonic()
+            if isinstance(budget, LinearBudget):
+                budget.begin(self.started)
             self.initial_queries = sum(budget.queries.values())
             self.initial_expansions = len(self.clauses)
             self.check_short_traces(budget)

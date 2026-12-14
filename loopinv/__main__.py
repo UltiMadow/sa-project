@@ -9,6 +9,7 @@ import z3
 from .model import load_loop
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS
 from .synthesis import MODES, SEARCHES, synthesize
+from .stages import PROFILES
 
 
 def main() -> None:
@@ -24,6 +25,11 @@ def main() -> None:
                         help="maximum number of fitted atoms for adaptive-linear")
     parser.add_argument("--coefficient-bound", type=int, default=DEFAULT_BOUND,
                         help="absolute bound on fitted coefficients and intercepts")
+    limits = parser.add_mutually_exclusive_group()
+    limits.add_argument("--linear-budget", choices=PROFILES, default="full",
+                        help="adaptive-linear profile: full (M3.3), fixed or staged (M4.1)")
+    limits.add_argument("--linear-limits-ms", type=int, nargs="+",
+                        help="one hard cap, or two checkpoints and a hard cap, in cumulative ms")
     parser.add_argument("--proof-dir", type=Path, help="export three SMT-LIB queries for a proof")
     args = parser.parse_args()
 
@@ -32,7 +38,9 @@ def main() -> None:
         result = synthesize(loop, mode=args.mode, search=args.search,
                             max_rounds=args.max_rounds, timeout_ms=args.timeout_ms,
                             max_disjunctions=args.max_disjunctions, max_linear=args.max_linear,
-                            coefficient_bound=args.coefficient_bound)
+                            coefficient_bound=args.coefficient_bound,
+                            linear_limits_ms=(tuple(args.linear_limits_ms) if args.linear_limits_ms
+                                              else PROFILES[args.linear_budget]))
         proof_files = {}
         if args.proof_dir is not None and result.checks:
             args.proof_dir.mkdir(parents=True, exist_ok=True)
@@ -59,6 +67,7 @@ def main() -> None:
         "selection_ms": round(result.selection_ms, 2),
         **({"adaptive": result.adaptive} if result.adaptive is not None else {}),
         **({"linear": result.linear} if result.linear is not None else {}),
+        **({"schedule": result.schedule} if result.schedule is not None else {}),
         "proof_files": proof_files,
     }, ensure_ascii=False))
 

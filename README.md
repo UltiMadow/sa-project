@@ -251,6 +251,41 @@ diff benchmarks/b22/results/comparison.md build/b22/audit/comparison.md
 
 [B2.2 实验分析和方法说明](benchmarks/b22/RESULTS.md) · [十一种方法及补充实验](benchmarks/b22/results/comparison.md) · [证明复核](benchmarks/b22/results/audit.json)
 
+### M4.1 分阶段线性合成预算
+
+`adaptive-linear` 默认仍使用 M3.3 的完整预算。通过 `--linear-budget` 选择策略，或用 `--linear-limits-ms` 指定一个硬上限或三个递增的毫秒数。线性阶段的时间从短路径检查前开始计算，所有策略共用 `--timeout-ms` 设定的全局时限。
+
+```bash
+build/venv/bin/python -m loopinv examples/linear_counter.json --mode adaptive-linear --linear-budget staged
+build/venv/bin/python -m loopinv examples/linear_counter.json --mode adaptive-linear --linear-limits-ms 1000 3000 8000
+make bench-m41
+```
+
+| 策略 | 线性阶段 |
+| --- | --- |
+| `full` | 沿用全局剩余时间。 |
+| `fixed` | 额外限制为 3 秒。 |
+| `staged` | 第 1、3 秒后分别在下一轮选择前检查进展，线性阶段最多 8 秒。 |
+
+分阶段策略只统计本次线性合成中已完成的失败验证。若候选通过初始化和归纳保持，随后在退出条件上失败，记为一次归纳候选。第一次检查至少需要一次，第二次至少需要两次。反馈不足 8 次时所需次数各减一。阶段切换保留求解器与反例。提前停止只返回 `UNKNOWN`，不会输出证明。单次运行的 `schedule` 字段记录实际检查时刻、反馈和停机原因。
+
+评测覆盖 B1 的 Core、Extended-Dev、Challenge 和 B2-Dev，每个输入和策略都在新进程内运行。默认最多 8 个进程，可用 `WORKERS=4` 调整。结果默认写入 `build/m41/`。补充实验仍在 1 秒和 3 秒检查进展，之后只受 10 秒总预算约束，可用以下命令重跑。
+
+```bash
+build/venv/bin/python -m loopinv examples/linear_counter.json --mode adaptive-linear --linear-limits-ms 1000 3000 10000
+make bench-m41 M41_FINAL_MS=10000 M41_OUT=build/m41-open
+```
+
+只复核归档可以运行以下命令。将下面的 `benchmarks/m41/results` 换为 `benchmarks/m41/extended` 即可复核补充实验。
+
+```bash
+make bench-m41-audit M41_OUT=benchmarks/m41/results
+diff benchmarks/m41/results/audit.json build/m41/recheck/audit.json
+diff benchmarks/m41/results/comparison.md build/m41/recheck/comparison.md
+```
+
+[M4.1 实验分析](benchmarks/m41/RESULTS.md) · [配对对照及证明变化](benchmarks/m41/results/comparison.md) · [逐输入结果](benchmarks/m41/results/results.csv) · [放宽上限的补充实验](benchmarks/m41/extended/comparison.md)
+
 ## 添加输入
 
 可以从 [sheared_counter.json](examples/sheared_counter.json) 或 [多分支样例](examples/branching_counter.json) 复制一份 JSON 并修改。

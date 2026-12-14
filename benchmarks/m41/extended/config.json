@@ -1,0 +1,29 @@
+{
+  "timeout_ms": 10000,
+  "max_rounds": 128,
+  "max_disjunctions": 3,
+  "max_linear": 2,
+  "coefficient_bound": 32,
+  "profiles": {
+    "full": null,
+    "fixed": [
+      3000
+    ],
+    "staged": [
+      1000,
+      3000,
+      10000
+    ]
+  },
+  "min_feedback": 8,
+  "manifests": {
+    "core": "deeacd670efc7b6599798853e20eb3b7dff5381b520d17c70e3b0fd97c95f795",
+    "extended-dev": "84dabd6e103904b0ec0ff5397d347ad4eb523404537440ebfe025e9554d64a10",
+    "challenge": "5da43563ecb7bc861320d0dddab374913bfb1e5e8d3088bfeb8241c7ca109609",
+    "b2-dev": "44bd71cb24ea81c35794d06eb5e50734b94cca25edf57af3c82fd41f10b6070c"
+  },
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 8,
+  "csv_sha256": "57eb1080b09f6ca31e69da0d75178609ad6827220a6d56488dcf70d126acd89e"
+}

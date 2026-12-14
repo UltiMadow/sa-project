@@ -6,6 +6,8 @@ B2_OUT ?= build/b2/results
 WORKERS ?= 8
 B2_MANIFEST := benchmarks/b2/b2-dev.json
 B22_OUT ?= build/b22
+M41_OUT ?= build/m41
+M41_FINAL_MS ?= 8000
 
 .PHONY: test bench-core bench-extended bench-challenge bench-dev bench-final bench-scale bench-audit bench-b2 bench-b2-audit
 
@@ -46,3 +48,12 @@ bench-b22-time:
 
 bench-b22-audit:
 	$(PYTHON) -m loopinv.b22_report --results "$(B22_OUT)" --output-dir build/b22/audit $(if $(wildcard $(B22_OUT)/ice-dt-time/config.json),--with-time-only)
+
+.PHONY: bench-m41 bench-m41-audit
+
+bench-m41:
+	$(PYTHON) -m loopinv.m41 --workers $(WORKERS) --output-dir "$(M41_OUT)" --final-ms $(M41_FINAL_MS)
+	$(PYTHON) -m loopinv.m41_report --results "$(M41_OUT)" --output-dir "$(M41_OUT)"
+
+bench-m41-audit:
+	$(PYTHON) -m loopinv.m41_report --results "$(M41_OUT)" --output-dir build/m41/recheck
