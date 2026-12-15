@@ -22,6 +22,7 @@ from .routing import POLICIES, StageRouter
 from .stages import LinearBudget
 from .strengthen import StrengtheningSearch
 from .templates import MODES as TEMPLATE_MODES, TemplateGuide
+from .trace import TraceFound, certify
 
 
 # Both disjunction strategies start from the same syntax-based pool.
@@ -201,6 +202,8 @@ class Result:
     linear: dict | None = None
     schedule: dict | None = None
     properties: dict | None = None
+    trace: dict | None = None
+    replay_ms: float = 0.0
 
 
 def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
@@ -211,7 +214,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                progress_per_fit: bool = False, linear_templates: str = "plain",
                derived_offsets: bool = False, stage_policy: str = "sequential",
                property_candidates: str = "off", modular: str = "off", affine: str = "off",
-               phase_equalities: bool = False) -> Result:
+               phase_equalities: bool = False, recover_traces: bool = False) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -219,6 +222,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
 
     if mode in ("adaptive", "adaptive-linear") and search != "ice":
         raise ValueError(f"{mode} mode requires --search ice")
+    if recover_traces and mode not in ("adaptive", "adaptive-linear"):
+        raise ValueError("trace recovery requires adaptive or adaptive-linear ICE")
     if max_linear < 0 or coefficient_bound < 1:
         raise ValueError("max_linear must be nonnegative and coefficient_bound must be positive")
     if max_disjunctions < 0:
@@ -256,7 +261,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     properties = PropertyGuide(loop, property_candidates) if property_candidates != "off" else None
 
     def result(reason: str, invariant: Hypothesis | None = None,
-               checks: dict[str, z3.BoolRef] | None = None) -> Result:
+               checks: dict[str, z3.BoolRef] | None = None, *,
+               trace: dict | None = None, replay_ms: float = 0.0) -> Result:
         linear = None
         if isinstance(ice, LinearIceSearch):
             linear = ice.linear_statistics(budget)
@@ -274,12 +280,13 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                 linear["progress_per_fit"] = progress_per_fit
                 linear["strengthened_from"] = (" and ".join(c.display(loop.names) for c in ice.base)
                                                if invariant is not None else "")
-        return Result("PROVED" if invariant is not None else "UNKNOWN", reason,
+        status = "PROVED" if invariant is not None else "VIOLATED" if trace is not None else "UNKNOWN"
+        return Result(status, reason,
                       invariant, {} if checks is None else checks, counts, rounds,
                       budget.queries, (monotonic() - budget.started) * 1000, selection_ms,
                       ice.statistics() if isinstance(ice, AdaptiveIceSearch) else None, linear,
                       schedule.statistics() if schedule else None,
-                      properties.stats if properties else None)
+                      properties.stats if properties else None, trace, replay_ms)
 
     pool: dict[Candidate, None] = {}
 
@@ -363,4 +370,11 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                 ice.refine(example)
         return result("candidate round budget exhausted")
     except SearchStopped as stop:
+        if recover_traces and isinstance(stop, TraceFound):
+            started = monotonic()
+            try:
+                trace = certify(loop, stop.states, stop.source, budget)
+            except (SearchStopped, ValueError) as error:
+                return result(f"trace replay failed: {error}", replay_ms=(monotonic() - started) * 1000)
+            return result("verified error trace", trace=trace, replay_ms=(monotonic() - started) * 1000)
         return result(schedule.stopped_reason(str(stop)) if schedule else str(stop))

@@ -1,0 +1,17 @@
+{
+  "name": "Synthetic-Deep-Reachability",
+  "version": 1,
+  "depths": [
+    100,
+    500,
+    1000,
+    5000,
+    10000,
+    100000
+  ],
+  "generator_sha256": "1980fd8df93d09250e40915217b38ad2a8d77086826c638eb1c222e79edbd556",
+  "sha256": {
+    "dev.json": "5326d64bb45af10d10d6bccebafd62619b773475e943da5b9188aaf0ecf4f19d",
+    "references.json": "086a93b62ffe171f412157245db4c2f483f16a0f791874dd95cee05c6e93195b"
+  }
+}

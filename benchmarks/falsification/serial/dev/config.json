@@ -1,0 +1,54 @@
+{
+  "suite": "dev",
+  "timeout_ms": 10000,
+  "profiles": {
+    "LoopInv": {
+      "mode": "adaptive-linear",
+      "strengthen": true,
+      "progress_per_fit": true,
+      "max_rounds": 128,
+      "linear_limits_ms": [
+        1000,
+        3000,
+        10000
+      ],
+      "linear_templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "adaptive",
+      "property_candidates": "both-fresh",
+      "modular": "gcd-phase",
+      "affine": "both",
+      "phase_equalities": true,
+      "commit": "154acbc1c3f061f353bbf397bea3af8a0bde287b",
+      "source_sha256": "d2be1c5b921d56965a9b1dde58ebe8cea042ca944d2bd8395b521ffc4e9eb750"
+    },
+    "LoopInv (Trace Recovery)": {
+      "mode": "adaptive-linear",
+      "strengthen": true,
+      "progress_per_fit": true,
+      "max_rounds": 128,
+      "linear_limits_ms": [
+        1000,
+        3000,
+        10000
+      ],
+      "linear_templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "adaptive",
+      "property_candidates": "both-fresh",
+      "modular": "gcd-phase",
+      "affine": "both",
+      "phase_equalities": true,
+      "recover_traces": true
+    },
+    "Incremental BMC": {
+      "max_depth": 100
+    }
+  },
+  "source_sha256": "465058617def323694812b4716a89fc43f2486bc9014ea21880d8e62c049730a",
+  "equivalence_queries": 0,
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 1,
+  "csv_sha256": "806a4a5e89dcaf1b70ebe27c6a918ecb46514b30f18aad6d355d71fbc024f02d"
+}

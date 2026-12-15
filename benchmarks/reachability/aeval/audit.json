@@ -1,0 +1,198 @@
+{
+  "inputs": 72,
+  "runs": 432,
+  "csv_sha256": "902dffd42a79ad24d2839a83d9cae9905d15dd0b785c115743f459100420387f",
+  "verified_proofs": 27,
+  "replayed_traces": 29,
+  "time_bmc_added": [
+    "split_01_b",
+    "split_02_b",
+    "split_09_b",
+    "split_10_b",
+    "split_29_b",
+    "split_36_b",
+    "split_39_b",
+    "split_40_b",
+    "split_41_b",
+    "split_44_b",
+    "split_46_b",
+    "split_48_b",
+    "split_51_b",
+    "split_52_b"
+  ],
+  "time_bmc_lost": [],
+  "time_bmc_missed": [
+    "split_04_b",
+    "split_07_b",
+    "split_08_b",
+    "split_11_b",
+    "split_12_b",
+    "split_17_b",
+    "split_22_b",
+    "split_24_b",
+    "split_31_b",
+    "split_38_b",
+    "split_42_b",
+    "split_43_b",
+    "split_45_b",
+    "split_47_b",
+    "split_49_b",
+    "split_54_b"
+  ],
+  "unsolved": [
+    "split_03_a",
+    "split_04_a",
+    "split_04_b",
+    "split_07_a",
+    "split_07_b",
+    "split_08_a",
+    "split_08_b",
+    "split_09_a",
+    "split_10_a",
+    "split_11_a",
+    "split_11_b",
+    "split_12_b",
+    "split_22_a",
+    "split_22_b",
+    "split_24_a",
+    "split_24_b",
+    "split_29_a",
+    "split_31_b",
+    "split_32_a",
+    "split_35_a",
+    "split_36_a",
+    "split_38_b",
+    "split_41_a",
+    "split_42_b",
+    "split_43_a",
+    "split_43_b",
+    "split_44_a",
+    "split_45_a",
+    "split_45_b",
+    "split_47_a",
+    "split_47_b",
+    "split_48_a",
+    "split_49_a",
+    "split_49_b",
+    "split_51_a",
+    "split_54_b"
+  ],
+  "unsolved_safe": 21,
+  "retained_proofs": 10,
+  "errors": [
+    {
+      "case": "split_32_a",
+      "profile": "LoopInv (Trace Recovery)",
+      "reason": "process exit -11: "
+    }
+  ],
+  "methods": {
+    "LoopInv": {
+      "proved": 10,
+      "violated": 0,
+      "unknown": 62,
+      "errors": 0,
+      "both": 0,
+      "timed_out": 3,
+      "seconds": 146.133,
+      "median_ms": 1234.206,
+      "p95_ms": 5924.607,
+      "stops": {
+        "linear checkpoint 1: insufficient inductive candidates": 33,
+        "linear checkpoint 2: insufficient inductive candidates": 14,
+        "conflicting ICE examples": 3,
+        "time budget exhausted": 3,
+        "bounded linear candidate space exhausted": 7,
+        "candidate round budget exhausted": 2
+      },
+      "queries": 10346,
+      "max_trace": null
+    },
+    "LoopInv (Trace Recovery)": {
+      "proved": 10,
+      "violated": 3,
+      "unknown": 58,
+      "errors": 1,
+      "both": 0,
+      "timed_out": 3,
+      "seconds": 146.329,
+      "median_ms": 1214.806,
+      "p95_ms": 5962.599,
+      "stops": {
+        "linear checkpoint 1: insufficient inductive candidates": 32,
+        "linear checkpoint 2: insufficient inductive candidates": 14,
+        "time budget exhausted": 3,
+        "bounded linear candidate space exhausted": 7,
+        "candidate round budget exhausted": 2
+      },
+      "queries": 10317,
+      "max_trace": 0
+    },
+    "Incremental BMC": {
+      "proved": 0,
+      "violated": 6,
+      "unknown": 66,
+      "errors": 0,
+      "both": 0,
+      "timed_out": 3,
+      "seconds": 47.707,
+      "median_ms": 31.701,
+      "p95_ms": 7692.476,
+      "stops": {
+        "depth bound exhausted": 63,
+        "verification: Z3 returned unknown (canceled)": 3
+      },
+      "queries": 6648,
+      "max_trace": 10
+    },
+    "Incremental BMC (Time Budget)": {
+      "proved": 0,
+      "violated": 20,
+      "unknown": 52,
+      "errors": 0,
+      "both": 0,
+      "timed_out": 52,
+      "seconds": 561.151,
+      "median_ms": 10000.341,
+      "p95_ms": 10007.722,
+      "stops": {
+        "time budget exhausted": 42,
+        "verification: Z3 returned unknown (canceled)": 10
+      },
+      "queries": 990629,
+      "max_trace": 10000
+    },
+    "Z3 Spacer": {
+      "proved": 4,
+      "violated": 9,
+      "unknown": 59,
+      "errors": 0,
+      "both": 3,
+      "timed_out": 59,
+      "seconds": 599.496,
+      "median_ms": 10001.403,
+      "p95_ms": 10003.128,
+      "stops": {
+        "Spacer query timed out": 59
+      },
+      "queries": null,
+      "max_trace": null
+    },
+    "Golem": {
+      "proved": 7,
+      "violated": 10,
+      "unknown": 55,
+      "errors": 0,
+      "both": 5,
+      "timed_out": 55,
+      "seconds": 568.871,
+      "median_ms": 10012.551,
+      "p95_ms": 10016.087,
+      "stops": {
+        "Golem timed out": 55
+      },
+      "queries": null,
+      "max_trace": null
+    }
+  }
+}

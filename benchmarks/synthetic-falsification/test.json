@@ -1,0 +1,636 @@
+[
+  {
+    "name": "test_06",
+    "family": "deep",
+    "template": "fast-lane",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 30",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+3"
+          }
+        }
+      ],
+      "post": "x != 30"
+    }
+  },
+  {
+    "name": "test_04",
+    "family": "shallow",
+    "template": "doubling",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 5",
+      "guard": "x < 20",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "2*x"
+          }
+        }
+      ],
+      "post": "x != 20"
+    }
+  },
+  {
+    "name": "test_12",
+    "family": "deep",
+    "template": "fast-lane",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 240",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+3"
+          }
+        }
+      ],
+      "post": "x != 240"
+    }
+  },
+  {
+    "name": "test_24",
+    "family": "unreachable",
+    "template": "reflection",
+    "spec": {
+      "variables": [
+        "i",
+        "x"
+      ],
+      "pre": "i == 0 and x == 2",
+      "guard": "i < 12",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "x": "-x"
+          }
+        }
+      ],
+      "post": "x >= -2"
+    }
+  },
+  {
+    "name": "test_05",
+    "family": "deep",
+    "template": "fast-lane",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 15",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+3"
+          }
+        }
+      ],
+      "post": "x != 15"
+    }
+  },
+  {
+    "name": "test_10",
+    "family": "deep",
+    "template": "fast-lane",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 45",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+3"
+          }
+        }
+      ],
+      "post": "x != 45"
+    }
+  },
+  {
+    "name": "test_03",
+    "family": "shallow",
+    "template": "doubling",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 4",
+      "guard": "x < 16",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "2*x"
+          }
+        }
+      ],
+      "post": "x != 16"
+    }
+  },
+  {
+    "name": "test_19",
+    "family": "arithmetic",
+    "template": "triangle",
+    "spec": {
+      "variables": [
+        "i",
+        "x"
+      ],
+      "pre": "i == 0 and x == 0",
+      "guard": "i < 5",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "x": "x+i"
+          }
+        }
+      ],
+      "post": "x >= 11"
+    }
+  },
+  {
+    "name": "test_14",
+    "family": "branching",
+    "template": "one-cut",
+    "spec": {
+      "variables": [
+        "i",
+        "y"
+      ],
+      "pre": "i == 0 and y == 6",
+      "guard": "i < 6",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "y+2"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "1"
+          }
+        }
+      ],
+      "post": "y != 11"
+    }
+  },
+  {
+    "name": "test_13",
+    "family": "branching",
+    "template": "one-cut",
+    "spec": {
+      "variables": [
+        "i",
+        "y"
+      ],
+      "pre": "i == 0 and y == 4",
+      "guard": "i < 4",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "y+2"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "1"
+          }
+        }
+      ],
+      "post": "y != 7"
+    }
+  },
+  {
+    "name": "test_22",
+    "family": "arithmetic",
+    "template": "triangle",
+    "spec": {
+      "variables": [
+        "i",
+        "x"
+      ],
+      "pre": "i == 0 and x == 0",
+      "guard": "i < 8",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "x": "x+i"
+          }
+        }
+      ],
+      "post": "x >= 29"
+    }
+  },
+  {
+    "name": "test_08",
+    "family": "deep",
+    "template": "fast-lane",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 150",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+3"
+          }
+        }
+      ],
+      "post": "x != 150"
+    }
+  },
+  {
+    "name": "test_25",
+    "family": "unreachable",
+    "template": "reflection",
+    "spec": {
+      "variables": [
+        "i",
+        "x"
+      ],
+      "pre": "i == 0 and x == 3",
+      "guard": "i < 12",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "x": "-x"
+          }
+        }
+      ],
+      "post": "x >= -3"
+    }
+  },
+  {
+    "name": "test_16",
+    "family": "branching",
+    "template": "one-cut",
+    "spec": {
+      "variables": [
+        "i",
+        "y"
+      ],
+      "pre": "i == 0 and y == 14",
+      "guard": "i < 14",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "y+2"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "1"
+          }
+        }
+      ],
+      "post": "y != 27"
+    }
+  },
+  {
+    "name": "test_11",
+    "family": "deep",
+    "template": "fast-lane",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 120",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+3"
+          }
+        }
+      ],
+      "post": "x != 120"
+    }
+  },
+  {
+    "name": "test_07",
+    "family": "deep",
+    "template": "fast-lane",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 75",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+3"
+          }
+        }
+      ],
+      "post": "x != 75"
+    }
+  },
+  {
+    "name": "test_23",
+    "family": "unreachable",
+    "template": "reflection",
+    "spec": {
+      "variables": [
+        "i",
+        "x"
+      ],
+      "pre": "i == 0 and x == 1",
+      "guard": "i < 12",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "x": "-x"
+          }
+        }
+      ],
+      "post": "x >= -1"
+    }
+  },
+  {
+    "name": "test_17",
+    "family": "branching",
+    "template": "one-cut",
+    "spec": {
+      "variables": [
+        "i",
+        "y"
+      ],
+      "pre": "i == 0 and y == 24",
+      "guard": "i < 24",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "y+2"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "1"
+          }
+        }
+      ],
+      "post": "y != 47"
+    }
+  },
+  {
+    "name": "test_02",
+    "family": "shallow",
+    "template": "doubling",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 3",
+      "guard": "x < 6",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "2*x"
+          }
+        }
+      ],
+      "post": "x != 6"
+    }
+  },
+  {
+    "name": "test_01",
+    "family": "shallow",
+    "template": "doubling",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 2",
+      "guard": "x < 2",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "2*x"
+          }
+        }
+      ],
+      "post": "x != 2"
+    }
+  },
+  {
+    "name": "test_20",
+    "family": "arithmetic",
+    "template": "triangle",
+    "spec": {
+      "variables": [
+        "i",
+        "x"
+      ],
+      "pre": "i == 0 and x == 0",
+      "guard": "i < 6",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "x": "x+i"
+          }
+        }
+      ],
+      "post": "x >= 16"
+    }
+  },
+  {
+    "name": "test_18",
+    "family": "arithmetic",
+    "template": "triangle",
+    "spec": {
+      "variables": [
+        "i",
+        "x"
+      ],
+      "pre": "i == 0 and x == 0",
+      "guard": "i < 4",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "x": "x+i"
+          }
+        }
+      ],
+      "post": "x >= 7"
+    }
+  },
+  {
+    "name": "test_21",
+    "family": "arithmetic",
+    "template": "triangle",
+    "spec": {
+      "variables": [
+        "i",
+        "x"
+      ],
+      "pre": "i == 0 and x == 0",
+      "guard": "i < 7",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "x": "x+i"
+          }
+        }
+      ],
+      "post": "x >= 22"
+    }
+  },
+  {
+    "name": "test_15",
+    "family": "branching",
+    "template": "one-cut",
+    "spec": {
+      "variables": [
+        "i",
+        "y"
+      ],
+      "pre": "i == 0 and y == 9",
+      "guard": "i < 9",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "y+2"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "i": "i+1",
+            "y": "1"
+          }
+        }
+      ],
+      "post": "y != 17"
+    }
+  },
+  {
+    "name": "test_09",
+    "family": "deep",
+    "template": "fast-lane",
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 300",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+3"
+          }
+        }
+      ],
+      "post": "x != 300"
+    }
+  }
+]

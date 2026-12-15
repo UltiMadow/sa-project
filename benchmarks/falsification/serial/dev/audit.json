@@ -1,0 +1,91 @@
+{
+  "methods": {
+    "LoopInv": {
+      "inputs": 45,
+      "proved": 7,
+      "violated": 0,
+      "unknown": 38,
+      "queries": 3999,
+      "seconds": 21.5804,
+      "median_ms": 305.073,
+      "p95_ms": 1175.741,
+      "replay_ms": 0.0,
+      "sources": {},
+      "depth_histogram": {},
+      "unknown_reasons": {
+        "linear checkpoint 1: insufficient inductive candidates": 13,
+        "bounded linear candidate space exhausted": 6,
+        "conflicting ICE examples": 19
+      },
+      "changed": []
+    },
+    "LoopInv (Trace Recovery)": {
+      "inputs": 45,
+      "proved": 7,
+      "violated": 19,
+      "unknown": 19,
+      "queries": 4002,
+      "seconds": 21.5803,
+      "median_ms": 303.927,
+      "p95_ms": 1150.124,
+      "replay_ms": 22.917,
+      "sources": {
+        "ice-graph": 19
+      },
+      "depth_histogram": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 5,
+        "6": 1,
+        "7": 1,
+        "10": 2,
+        "25": 1
+      },
+      "unknown_reasons": {
+        "linear checkpoint 1: insufficient inductive candidates": 13,
+        "bounded linear candidate space exhausted": 6
+      },
+      "changed": []
+    },
+    "Incremental BMC": {
+      "inputs": 45,
+      "proved": 0,
+      "violated": 38,
+      "unknown": 7,
+      "queries": 1437,
+      "seconds": 0.673,
+      "median_ms": 5.74,
+      "p95_ms": 75.855,
+      "replay_ms": 95.956,
+      "sources": {
+        "bmc": 38
+      },
+      "depth_histogram": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 6,
+        "6": 2,
+        "7": 2,
+        "8": 4,
+        "10": 2,
+        "12": 2,
+        "20": 2,
+        "25": 2,
+        "50": 2,
+        "75": 2,
+        "100": 2
+      },
+      "unknown_reasons": {
+        "depth bound exhausted": 7
+      },
+      "changed": []
+    }
+  },
+  "csv_sha256": "806a4a5e89dcaf1b70ebe27c6a918ecb46514b30f18aad6d355d71fbc024f02d"
+}

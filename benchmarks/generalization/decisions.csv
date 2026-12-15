@@ -1,0 +1,1051 @@
+dataset,case,coefficient,method,protocol,status,reference,elapsed_ms,rounds,queries,reason
+Code2Inv-Extended-Test,code2inv_15,,LoopInv,main,PROVED,safe,58.686,9,27,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_15,,Z3 Spacer,main,PROVED,safe,17.834,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_15,,Golem,main,PROVED,safe,7.8,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_15,,ICE-DT,main,PROVED,safe,35.375,9,52,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_15,,ICE-DT,time-only,PROVED,safe,32.691,9,52,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_15,-3,LoopInv,main,PROVED,safe,239.03,18,51,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_15,-3,Z3 Spacer,main,PROVED,safe,11.585,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_15,-3,Golem,main,PROVED,safe,5.418,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_15,-3,ICE-DT,main,PROVED,safe,35.843,10,49,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_15,-3,ICE-DT,time-only,PROVED,safe,32.636,10,49,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_15,-1,LoopInv,main,PROVED,safe,119.891,18,49,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_15,-1,Z3 Spacer,main,PROVED,safe,13.162,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_15,-1,Golem,main,PROVED,safe,5.613,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_15,-1,ICE-DT,main,PROVED,safe,34.05,9,48,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_15,-1,ICE-DT,time-only,PROVED,safe,31.277,9,48,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_15,1,LoopInv,main,PROVED,safe,141.936,16,46,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_15,1,Z3 Spacer,main,PROVED,safe,10.062,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_15,1,Golem,main,PROVED,safe,5.413,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_15,1,ICE-DT,main,PROVED,safe,34.687,8,41,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_15,1,ICE-DT,time-only,PROVED,safe,25.077,8,41,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_15,3,LoopInv,main,PROVED,safe,273.699,20,56,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_15,3,Z3 Spacer,main,PROVED,safe,11.341,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_15,3,Golem,main,PROVED,safe,5.585,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_15,3,ICE-DT,main,PROVED,safe,33.457,8,42,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_15,3,ICE-DT,time-only,PROVED,safe,27.507,8,42,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_16,,LoopInv,main,PROVED,safe,50.247,10,28,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_16,,Z3 Spacer,main,PROVED,safe,15.323,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_16,,Golem,main,PROVED,safe,7.5,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_16,,ICE-DT,main,UNKNOWN,safe,2372.088,128,1094,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_16,,ICE-DT,time-only,UNKNOWN,safe,10000.088,263,1829,time budget exhausted
+Code2Inv-Extended-Test,code2inv_16,-3,LoopInv,main,PROVED,safe,216.016,23,62,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_16,-3,Z3 Spacer,main,PROVED,safe,13.18,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_16,-3,Golem,main,PROVED,safe,7.885,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_16,-3,ICE-DT,main,UNKNOWN,safe,2463.285,128,1168,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_16,-3,ICE-DT,time-only,UNKNOWN,safe,10000.108,273,2298,time budget exhausted
+Code2Inv-Extended-Test,code2inv_16,-1,LoopInv,main,PROVED,safe,83.004,14,38,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_16,-1,Z3 Spacer,main,PROVED,safe,12.937,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_16,-1,Golem,main,PROVED,safe,6.378,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_16,-1,ICE-DT,main,UNKNOWN,safe,2471.713,128,1150,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_16,-1,ICE-DT,time-only,UNKNOWN,safe,10000.071,280,2730,time budget exhausted
+Code2Inv-Extended-Test,code2inv_16,1,LoopInv,main,PROVED,safe,65.2,11,29,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_16,1,Z3 Spacer,main,PROVED,safe,13.642,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_16,1,Golem,main,PROVED,safe,7.252,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_16,1,ICE-DT,main,UNKNOWN,safe,2553.04,128,1081,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_16,1,ICE-DT,time-only,UNKNOWN,safe,10004.698,256,1998,time budget exhausted
+Code2Inv-Extended-Test,code2inv_16,3,LoopInv,main,PROVED,safe,142.596,15,40,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_16,3,Z3 Spacer,main,PROVED,safe,9.119,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_16,3,Golem,main,PROVED,safe,6.825,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_16,3,ICE-DT,main,UNKNOWN,safe,2468.0,128,686,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_16,3,ICE-DT,time-only,UNKNOWN,safe,10000.055,253,1469,time budget exhausted
+Code2Inv-Extended-Test,code2inv_17,,LoopInv,main,PROVED,safe,81.974,14,40,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_17,,Z3 Spacer,main,PROVED,safe,11.585,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_17,,Golem,main,PROVED,safe,6.878,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_17,,ICE-DT,main,PROVED,safe,43.026,11,65,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_17,,ICE-DT,time-only,PROVED,safe,34.545,11,65,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_17,-3,LoopInv,main,PROVED,safe,150.793,20,50,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_17,-3,Z3 Spacer,main,PROVED,safe,6.154,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_17,-3,Golem,main,PROVED,safe,6.272,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_17,-3,ICE-DT,main,PROVED,safe,24.785,7,36,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_17,-3,ICE-DT,time-only,PROVED,safe,21.947,7,36,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_17,-1,LoopInv,main,PROVED,safe,66.006,15,40,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_17,-1,Z3 Spacer,main,PROVED,safe,9.647,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_17,-1,Golem,main,PROVED,safe,4.473,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_17,-1,ICE-DT,main,PROVED,safe,31.29,10,52,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_17,-1,ICE-DT,time-only,PROVED,safe,29.368,10,52,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_17,1,LoopInv,main,PROVED,safe,101.406,18,48,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_17,1,Z3 Spacer,main,PROVED,safe,8.128,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_17,1,Golem,main,PROVED,safe,5.584,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_17,1,ICE-DT,main,PROVED,safe,44.941,12,80,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_17,1,ICE-DT,time-only,PROVED,safe,43.18,12,80,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_17,3,LoopInv,main,PROVED,safe,204.62,19,54,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_17,3,Z3 Spacer,main,PROVED,safe,7.822,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_17,3,Golem,main,PROVED,safe,5.894,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_17,3,ICE-DT,main,PROVED,safe,23.45,6,36,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_17,3,ICE-DT,time-only,PROVED,safe,22.572,6,36,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_18,,LoopInv,main,PROVED,safe,49.887,12,34,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_18,,Z3 Spacer,main,PROVED,safe,8.381,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_18,,Golem,main,PROVED,safe,5.94,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_18,,ICE-DT,main,UNKNOWN,safe,2078.805,128,928,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_18,,ICE-DT,time-only,UNKNOWN,safe,10000.035,263,1796,time budget exhausted
+Code2Inv-Extended-Test,code2inv_18,-3,LoopInv,main,PROVED,safe,111.392,15,41,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_18,-3,Z3 Spacer,main,PROVED,safe,10.685,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_18,-3,Golem,main,PROVED,safe,7.758,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_18,-3,ICE-DT,main,UNKNOWN,safe,2064.298,128,908,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_18,-3,ICE-DT,time-only,UNKNOWN,safe,10000.076,297,1926,time budget exhausted
+Code2Inv-Extended-Test,code2inv_18,-1,LoopInv,main,PROVED,safe,48.44,11,30,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_18,-1,Z3 Spacer,main,PROVED,safe,8.708,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_18,-1,Golem,main,PROVED,safe,5.482,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_18,-1,ICE-DT,main,UNKNOWN,safe,2307.891,128,1146,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_18,-1,ICE-DT,time-only,UNKNOWN,safe,10000.116,274,2278,time budget exhausted
+Code2Inv-Extended-Test,code2inv_18,1,LoopInv,main,PROVED,safe,66.114,11,30,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_18,1,Z3 Spacer,main,PROVED,safe,8.735,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_18,1,Golem,main,PROVED,safe,6.526,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_18,1,ICE-DT,main,UNKNOWN,safe,2138.332,128,867,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_18,1,ICE-DT,time-only,UNKNOWN,safe,10016.875,284,1821,time budget exhausted
+Code2Inv-Extended-Test,code2inv_18,3,LoopInv,main,PROVED,safe,70.1,9,26,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_18,3,Z3 Spacer,main,PROVED,safe,11.106,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_18,3,Golem,main,PROVED,safe,6.658,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_18,3,ICE-DT,main,UNKNOWN,safe,2294.384,128,936,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_18,3,ICE-DT,time-only,UNKNOWN,safe,10000.109,255,1607,time budget exhausted
+Code2Inv-Extended-Test,code2inv_71,,LoopInv,main,PROVED,safe,4.683,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_71,,Z3 Spacer,main,PROVED,safe,4.885,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_71,,Golem,main,PROVED,safe,4.768,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_71,,ICE-DT,main,UNKNOWN,safe,528.283,128,1000,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_71,,ICE-DT,time-only,PROVED,safe,564.319,130,1020,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_71,-3,LoopInv,main,PROVED,safe,5.469,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_71,-3,Z3 Spacer,main,PROVED,safe,6.278,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_71,-3,Golem,main,PROVED,safe,4.637,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_71,-3,ICE-DT,main,UNKNOWN,safe,513.849,128,1000,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_71,-3,ICE-DT,time-only,PROVED,safe,549.809,131,1028,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_71,-1,LoopInv,main,PROVED,safe,6.019,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_71,-1,Z3 Spacer,main,PROVED,safe,6.92,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_71,-1,Golem,main,PROVED,safe,4.402,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_71,-1,ICE-DT,main,UNKNOWN,safe,537.98,128,1000,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_71,-1,ICE-DT,time-only,PROVED,safe,556.568,131,1028,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_71,1,LoopInv,main,PROVED,safe,4.101,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_71,1,Z3 Spacer,main,PROVED,safe,5.044,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_71,1,Golem,main,PROVED,safe,4.732,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_71,1,ICE-DT,main,PROVED,safe,133.367,37,276,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_71,1,ICE-DT,time-only,PROVED,safe,137.152,37,276,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_71,3,LoopInv,main,PROVED,safe,5.362,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_71,3,Z3 Spacer,main,PROVED,safe,5.065,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_71,3,Golem,main,PROVED,safe,3.968,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_71,3,ICE-DT,main,PROVED,safe,130.84,35,260,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_71,3,ICE-DT,time-only,PROVED,safe,127.391,35,260,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_72,,LoopInv,main,UNKNOWN,unsafe,440.208,34,100,conflicting ICE examples on a short trace
+Code2Inv-Extended-Test,code2inv_72,,Z3 Spacer,main,VIOLATED,unsafe,3.988,,,bad exit is reachable
+Code2Inv-Extended-Test,code2inv_72,,Golem,main,VIOLATED,unsafe,3.311,,,validated CHC refutation
+Code2Inv-Extended-Test,code2inv_72,,ICE-DT,main,UNKNOWN,unsafe,525.288,128,1020,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_72,,ICE-DT,time-only,UNKNOWN,unsafe,566.998,133,1044,inconsistent ICE sample
+Code2Inv-Extended-Test,code2inv_72,-3,LoopInv,main,UNKNOWN,unsafe,286.447,19,54,conflicting ICE examples on a short trace
+Code2Inv-Extended-Test,code2inv_72,-3,Z3 Spacer,main,VIOLATED,unsafe,5.068,,,bad exit is reachable
+Code2Inv-Extended-Test,code2inv_72,-3,Golem,main,VIOLATED,unsafe,4.332,,,validated CHC refutation
+Code2Inv-Extended-Test,code2inv_72,-3,ICE-DT,main,UNKNOWN,unsafe,557.964,128,1016,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_72,-3,ICE-DT,time-only,UNKNOWN,unsafe,583.364,136,1068,inconsistent ICE sample
+Code2Inv-Extended-Test,code2inv_72,-1,LoopInv,main,UNKNOWN,unsafe,465.135,30,91,conflicting ICE examples on a short trace
+Code2Inv-Extended-Test,code2inv_72,-1,Z3 Spacer,main,VIOLATED,unsafe,4.762,,,bad exit is reachable
+Code2Inv-Extended-Test,code2inv_72,-1,Golem,main,VIOLATED,unsafe,4.035,,,validated CHC refutation
+Code2Inv-Extended-Test,code2inv_72,-1,ICE-DT,main,UNKNOWN,unsafe,540.185,128,1016,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_72,-1,ICE-DT,time-only,UNKNOWN,unsafe,582.166,136,1068,inconsistent ICE sample
+Code2Inv-Extended-Test,code2inv_72,1,LoopInv,main,UNKNOWN,unsafe,934.565,50,145,conflicting ICE examples on a short trace
+Code2Inv-Extended-Test,code2inv_72,1,Z3 Spacer,main,VIOLATED,unsafe,4.097,,,bad exit is reachable
+Code2Inv-Extended-Test,code2inv_72,1,Golem,main,VIOLATED,unsafe,3.499,,,validated CHC refutation
+Code2Inv-Extended-Test,code2inv_72,1,ICE-DT,main,UNKNOWN,unsafe,576.397,128,1020,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_72,1,ICE-DT,time-only,UNKNOWN,unsafe,10000.295,1033,8252,time budget exhausted
+Code2Inv-Extended-Test,code2inv_72,3,LoopInv,main,UNKNOWN,unsafe,363.362,21,60,conflicting ICE examples on a short trace
+Code2Inv-Extended-Test,code2inv_72,3,Z3 Spacer,main,VIOLATED,unsafe,5.039,,,bad exit is reachable
+Code2Inv-Extended-Test,code2inv_72,3,Golem,main,VIOLATED,unsafe,3.584,,,validated CHC refutation
+Code2Inv-Extended-Test,code2inv_72,3,ICE-DT,main,UNKNOWN,unsafe,555.848,128,1020,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_72,3,ICE-DT,time-only,UNKNOWN,unsafe,10000.115,1031,8236,time budget exhausted
+Code2Inv-Extended-Test,code2inv_73,,LoopInv,main,PROVED,safe,4.263,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_73,,Z3 Spacer,main,PROVED,safe,4.25,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_73,,Golem,main,PROVED,safe,4.952,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_73,,ICE-DT,main,PROVED,safe,7.375,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_73,,ICE-DT,time-only,PROVED,safe,6.422,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_73,-3,LoopInv,main,PROVED,safe,4.638,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_73,-3,Z3 Spacer,main,PROVED,safe,4.596,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_73,-3,Golem,main,PROVED,safe,3.609,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_73,-3,ICE-DT,main,PROVED,safe,7.176,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_73,-3,ICE-DT,time-only,PROVED,safe,5.772,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_73,-1,LoopInv,main,PROVED,safe,5.532,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_73,-1,Z3 Spacer,main,PROVED,safe,3.91,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_73,-1,Golem,main,PROVED,safe,3.629,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_73,-1,ICE-DT,main,PROVED,safe,5.929,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_73,-1,ICE-DT,time-only,PROVED,safe,5.831,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_73,1,LoopInv,main,PROVED,safe,4.727,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_73,1,Z3 Spacer,main,PROVED,safe,4.044,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_73,1,Golem,main,PROVED,safe,3.395,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_73,1,ICE-DT,main,PROVED,safe,6.784,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_73,1,ICE-DT,time-only,PROVED,safe,5.136,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_73,3,LoopInv,main,PROVED,safe,5.114,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_73,3,Z3 Spacer,main,PROVED,safe,4.204,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_73,3,Golem,main,PROVED,safe,4.302,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_73,3,ICE-DT,main,PROVED,safe,6.567,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_73,3,ICE-DT,time-only,PROVED,safe,7.168,1,12,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_87,,LoopInv,main,PROVED,safe,3.658,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_87,,Z3 Spacer,main,PROVED,safe,7.951,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_87,,Golem,main,PROVED,safe,6.743,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_87,,ICE-DT,main,UNKNOWN,safe,2856.525,128,694,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_87,,ICE-DT,time-only,UNKNOWN,safe,10000.231,200,1118,time budget exhausted
+Code2Inv-Extended-Test,code2inv_87,-3,LoopInv,main,PROVED,safe,4.6,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_87,-3,Z3 Spacer,main,PROVED,safe,8.491,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_87,-3,Golem,main,PROVED,safe,4.94,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_87,-3,ICE-DT,main,UNKNOWN,safe,1364.691,128,647,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_87,-3,ICE-DT,time-only,UNKNOWN,safe,10000.083,358,1989,time budget exhausted
+Code2Inv-Extended-Test,code2inv_87,-1,LoopInv,main,PROVED,safe,4.009,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_87,-1,Z3 Spacer,main,PROVED,safe,8.045,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_87,-1,Golem,main,PROVED,safe,5.533,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_87,-1,ICE-DT,main,PROVED,safe,23.366,7,34,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_87,-1,ICE-DT,time-only,PROVED,safe,23.676,7,34,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_87,1,LoopInv,main,PROVED,safe,4.916,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_87,1,Z3 Spacer,main,PROVED,safe,9.023,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_87,1,Golem,main,PROVED,safe,5.285,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_87,1,ICE-DT,main,UNKNOWN,safe,1969.997,128,528,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_87,1,ICE-DT,time-only,UNKNOWN,safe,10000.528,240,1136,time budget exhausted
+Code2Inv-Extended-Test,code2inv_87,3,LoopInv,main,PROVED,safe,4.434,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_87,3,Z3 Spacer,main,PROVED,safe,9.719,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_87,3,Golem,main,PROVED,safe,4.836,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_87,3,ICE-DT,main,UNKNOWN,safe,1352.714,128,600,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_87,3,ICE-DT,time-only,UNKNOWN,safe,10000.041,359,1812,time budget exhausted
+Code2Inv-Extended-Test,code2inv_88,,LoopInv,main,PROVED,safe,3.52,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_88,,Z3 Spacer,main,PROVED,safe,6.475,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_88,,Golem,main,PROVED,safe,4.628,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_88,,ICE-DT,main,UNKNOWN,safe,6210.402,128,721,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_88,,ICE-DT,time-only,UNKNOWN,safe,10000.09,147,829,time budget exhausted
+Code2Inv-Extended-Test,code2inv_88,-3,LoopInv,main,PROVED,safe,3.775,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_88,-3,Z3 Spacer,main,PROVED,safe,6.918,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_88,-3,Golem,main,PROVED,safe,5.2,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_88,-3,ICE-DT,main,UNKNOWN,safe,1330.374,128,624,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_88,-3,ICE-DT,time-only,UNKNOWN,safe,10000.087,318,1708,time budget exhausted
+Code2Inv-Extended-Test,code2inv_88,-1,LoopInv,main,PROVED,safe,4.388,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_88,-1,Z3 Spacer,main,PROVED,safe,9.98,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_88,-1,Golem,main,PROVED,safe,5.531,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_88,-1,ICE-DT,main,PROVED,safe,23.433,7,34,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_88,-1,ICE-DT,time-only,PROVED,safe,20.871,7,34,all three verification conditions valid
+Code2Inv-Extended-Test,code2inv_88,1,LoopInv,main,PROVED,safe,5.796,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_88,1,Z3 Spacer,main,PROVED,safe,8.867,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_88,1,Golem,main,PROVED,safe,5.837,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_88,1,ICE-DT,main,UNKNOWN,safe,6063.858,128,699,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_88,1,ICE-DT,time-only,UNKNOWN,safe,10006.303,148,815,time budget exhausted
+Code2Inv-Extended-Test,code2inv_88,3,LoopInv,main,PROVED,safe,4.621,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Extended-Test,code2inv_88,3,Z3 Spacer,main,PROVED,safe,7.563,,,bad exit is unreachable
+Code2Inv-Extended-Test,code2inv_88,3,Golem,main,PROVED,safe,4.627,,,validated CHC model
+Code2Inv-Extended-Test,code2inv_88,3,ICE-DT,main,UNKNOWN,safe,1867.365,128,724,candidate round budget exhausted
+Code2Inv-Extended-Test,code2inv_88,3,ICE-DT,time-only,UNKNOWN,safe,10009.284,311,1681,time budget exhausted
+Code2Inv-Holdout,code2inv_28,,LoopInv,main,PROVED,safe,3.86,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_28,,Z3 Spacer,main,PROVED,safe,7.601,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_28,,Golem,main,PROVED,safe,4.634,,,validated CHC model
+Code2Inv-Holdout,code2inv_28,,ICE-DT,main,PROVED,safe,11.529,5,28,all three verification conditions valid
+Code2Inv-Holdout,code2inv_28,,ICE-DT,time-only,PROVED,safe,10.553,5,28,all three verification conditions valid
+Code2Inv-Holdout,code2inv_28,-3,LoopInv,main,PROVED,safe,3.895,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_28,-3,Z3 Spacer,main,PROVED,safe,5.431,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_28,-3,Golem,main,PROVED,safe,4.69,,,validated CHC model
+Code2Inv-Holdout,code2inv_28,-3,ICE-DT,main,UNKNOWN,safe,714.868,128,790,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_28,-3,ICE-DT,time-only,UNKNOWN,safe,10000.318,780,4934,time budget exhausted
+Code2Inv-Holdout,code2inv_28,-1,LoopInv,main,PROVED,safe,3.873,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_28,-1,Z3 Spacer,main,PROVED,safe,5.34,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_28,-1,Golem,main,PROVED,safe,4.478,,,validated CHC model
+Code2Inv-Holdout,code2inv_28,-1,ICE-DT,main,PROVED,safe,12.58,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_28,-1,ICE-DT,time-only,PROVED,safe,12.746,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_28,1,LoopInv,main,PROVED,safe,3.906,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_28,1,Z3 Spacer,main,PROVED,safe,6.026,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_28,1,Golem,main,PROVED,safe,4.547,,,validated CHC model
+Code2Inv-Holdout,code2inv_28,1,ICE-DT,main,PROVED,safe,11.765,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_28,1,ICE-DT,time-only,PROVED,safe,10.365,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_28,3,LoopInv,main,PROVED,safe,3.798,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_28,3,Z3 Spacer,main,PROVED,safe,7.193,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_28,3,Golem,main,PROVED,safe,4.496,,,validated CHC model
+Code2Inv-Holdout,code2inv_28,3,ICE-DT,main,UNKNOWN,safe,873.246,128,738,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_28,3,ICE-DT,time-only,UNKNOWN,safe,10007.2,635,3666,time budget exhausted
+Code2Inv-Holdout,code2inv_29,,LoopInv,main,PROVED,safe,4.013,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_29,,Z3 Spacer,main,PROVED,safe,7.09,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_29,,Golem,main,PROVED,safe,4.338,,,validated CHC model
+Code2Inv-Holdout,code2inv_29,,ICE-DT,main,PROVED,safe,11.925,5,28,all three verification conditions valid
+Code2Inv-Holdout,code2inv_29,,ICE-DT,time-only,PROVED,safe,12.354,5,28,all three verification conditions valid
+Code2Inv-Holdout,code2inv_29,-3,LoopInv,main,PROVED,safe,4.037,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_29,-3,Z3 Spacer,main,PROVED,safe,5.991,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_29,-3,Golem,main,PROVED,safe,5.029,,,validated CHC model
+Code2Inv-Holdout,code2inv_29,-3,ICE-DT,main,UNKNOWN,safe,681.117,128,790,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_29,-3,ICE-DT,time-only,UNKNOWN,safe,10000.213,785,4966,time budget exhausted
+Code2Inv-Holdout,code2inv_29,-1,LoopInv,main,PROVED,safe,3.5,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_29,-1,Z3 Spacer,main,PROVED,safe,6.391,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_29,-1,Golem,main,PROVED,safe,4.463,,,validated CHC model
+Code2Inv-Holdout,code2inv_29,-1,ICE-DT,main,PROVED,safe,12.727,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_29,-1,ICE-DT,time-only,PROVED,safe,14.714,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_29,1,LoopInv,main,PROVED,safe,3.845,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_29,1,Z3 Spacer,main,PROVED,safe,5.517,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_29,1,Golem,main,PROVED,safe,3.696,,,validated CHC model
+Code2Inv-Holdout,code2inv_29,1,ICE-DT,main,PROVED,safe,9.662,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_29,1,ICE-DT,time-only,PROVED,safe,11.919,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_29,3,LoopInv,main,PROVED,safe,3.867,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_29,3,Z3 Spacer,main,PROVED,safe,5.888,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_29,3,Golem,main,PROVED,safe,3.909,,,validated CHC model
+Code2Inv-Holdout,code2inv_29,3,ICE-DT,main,UNKNOWN,safe,847.216,128,742,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_29,3,ICE-DT,time-only,UNKNOWN,safe,10000.281,644,3722,time budget exhausted
+Code2Inv-Holdout,code2inv_63,,LoopInv,main,PROVED,safe,4.152,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_63,,Z3 Spacer,main,PROVED,safe,6.421,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_63,,Golem,main,PROVED,safe,4.112,,,validated CHC model
+Code2Inv-Holdout,code2inv_63,,ICE-DT,main,PROVED,safe,69.469,23,156,all three verification conditions valid
+Code2Inv-Holdout,code2inv_63,,ICE-DT,time-only,PROVED,safe,69.286,23,156,all three verification conditions valid
+Code2Inv-Holdout,code2inv_63,-3,LoopInv,main,PROVED,safe,3.997,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_63,-3,Z3 Spacer,main,PROVED,safe,6.858,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_63,-3,Golem,main,PROVED,safe,4.427,,,validated CHC model
+Code2Inv-Holdout,code2inv_63,-3,ICE-DT,main,UNKNOWN,safe,911.574,128,733,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_63,-3,ICE-DT,time-only,UNKNOWN,safe,10000.104,341,1957,time budget exhausted
+Code2Inv-Holdout,code2inv_63,-1,LoopInv,main,PROVED,safe,3.986,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_63,-1,Z3 Spacer,main,PROVED,safe,6.15,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_63,-1,Golem,main,PROVED,safe,4.86,,,validated CHC model
+Code2Inv-Holdout,code2inv_63,-1,ICE-DT,main,PROVED,safe,66.099,25,167,all three verification conditions valid
+Code2Inv-Holdout,code2inv_63,-1,ICE-DT,time-only,PROVED,safe,69.507,25,167,all three verification conditions valid
+Code2Inv-Holdout,code2inv_63,1,LoopInv,main,PROVED,safe,4.426,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_63,1,Z3 Spacer,main,PROVED,safe,5.846,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_63,1,Golem,main,PROVED,safe,5.375,,,validated CHC model
+Code2Inv-Holdout,code2inv_63,1,ICE-DT,main,UNKNOWN,safe,996.39,128,790,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_63,1,ICE-DT,time-only,UNKNOWN,safe,10000.183,332,2010,time budget exhausted
+Code2Inv-Holdout,code2inv_63,3,LoopInv,main,PROVED,safe,3.903,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_63,3,Z3 Spacer,main,PROVED,safe,6.565,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_63,3,Golem,main,PROVED,safe,4.242,,,validated CHC model
+Code2Inv-Holdout,code2inv_63,3,ICE-DT,main,UNKNOWN,safe,973.939,128,756,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_63,3,ICE-DT,time-only,UNKNOWN,safe,10000.062,342,2032,time budget exhausted
+Code2Inv-Holdout,code2inv_64,,LoopInv,main,PROVED,safe,4.148,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_64,,Z3 Spacer,main,PROVED,safe,10.399,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_64,,Golem,main,PROVED,safe,3.484,,,validated CHC model
+Code2Inv-Holdout,code2inv_64,,ICE-DT,main,PROVED,safe,69.698,24,175,all three verification conditions valid
+Code2Inv-Holdout,code2inv_64,,ICE-DT,time-only,PROVED,safe,72.734,24,175,all three verification conditions valid
+Code2Inv-Holdout,code2inv_64,-3,LoopInv,main,PROVED,safe,3.937,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_64,-3,Z3 Spacer,main,PROVED,safe,5.454,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_64,-3,Golem,main,PROVED,safe,5.005,,,validated CHC model
+Code2Inv-Holdout,code2inv_64,-3,ICE-DT,main,UNKNOWN,safe,787.472,128,729,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_64,-3,ICE-DT,time-only,UNKNOWN,safe,10000.11,370,2193,time budget exhausted
+Code2Inv-Holdout,code2inv_64,-1,LoopInv,main,PROVED,safe,4.916,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_64,-1,Z3 Spacer,main,PROVED,safe,5.265,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_64,-1,Golem,main,PROVED,safe,3.599,,,validated CHC model
+Code2Inv-Holdout,code2inv_64,-1,ICE-DT,main,PROVED,safe,64.797,24,159,all three verification conditions valid
+Code2Inv-Holdout,code2inv_64,-1,ICE-DT,time-only,PROVED,safe,70.727,24,159,all three verification conditions valid
+Code2Inv-Holdout,code2inv_64,1,LoopInv,main,PROVED,safe,4.836,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_64,1,Z3 Spacer,main,PROVED,safe,6.459,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_64,1,Golem,main,PROVED,safe,4.585,,,validated CHC model
+Code2Inv-Holdout,code2inv_64,1,ICE-DT,main,PROVED,safe,107.78,43,287,all three verification conditions valid
+Code2Inv-Holdout,code2inv_64,1,ICE-DT,time-only,PROVED,safe,111.335,43,287,all three verification conditions valid
+Code2Inv-Holdout,code2inv_64,3,LoopInv,main,PROVED,safe,5.094,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_64,3,Z3 Spacer,main,PROVED,safe,5.634,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_64,3,Golem,main,PROVED,safe,5.418,,,validated CHC model
+Code2Inv-Holdout,code2inv_64,3,ICE-DT,main,UNKNOWN,safe,709.2,128,765,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_64,3,ICE-DT,time-only,UNKNOWN,safe,10000.029,382,2329,time budget exhausted
+Code2Inv-Holdout,code2inv_65,,LoopInv,main,PROVED,safe,4.449,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_65,,Z3 Spacer,main,PROVED,safe,6.745,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_65,,Golem,main,PROVED,safe,4.18,,,validated CHC model
+Code2Inv-Holdout,code2inv_65,,ICE-DT,main,UNKNOWN,safe,511.802,128,1296,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_65,,ICE-DT,time-only,PROVED,safe,775.459,203,1604,all three verification conditions valid
+Code2Inv-Holdout,code2inv_65,-3,LoopInv,main,PROVED,safe,3.588,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_65,-3,Z3 Spacer,main,PROVED,safe,8.557,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_65,-3,Golem,main,PROVED,safe,4.763,,,validated CHC model
+Code2Inv-Holdout,code2inv_65,-3,ICE-DT,main,UNKNOWN,safe,315.964,128,713,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_65,-3,ICE-DT,time-only,UNKNOWN,safe,10000.306,772,4493,time budget exhausted
+Code2Inv-Holdout,code2inv_65,-1,LoopInv,main,PROVED,safe,3.757,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_65,-1,Z3 Spacer,main,PROVED,safe,9.034,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_65,-1,Golem,main,PROVED,safe,4.225,,,validated CHC model
+Code2Inv-Holdout,code2inv_65,-1,ICE-DT,main,UNKNOWN,safe,296.907,128,699,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_65,-1,ICE-DT,time-only,PROVED,safe,764.466,205,1619,all three verification conditions valid
+Code2Inv-Holdout,code2inv_65,1,LoopInv,main,PROVED,safe,3.672,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_65,1,Z3 Spacer,main,PROVED,safe,5.845,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_65,1,Golem,main,PROVED,safe,4.921,,,validated CHC model
+Code2Inv-Holdout,code2inv_65,1,ICE-DT,main,UNKNOWN,safe,542.263,128,1320,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_65,1,ICE-DT,time-only,UNKNOWN,safe,10000.142,437,3174,time budget exhausted
+Code2Inv-Holdout,code2inv_65,3,LoopInv,main,PROVED,safe,4.139,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_65,3,Z3 Spacer,main,PROVED,safe,7.067,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_65,3,Golem,main,PROVED,safe,3.997,,,validated CHC model
+Code2Inv-Holdout,code2inv_65,3,ICE-DT,main,UNKNOWN,safe,544.15,128,776,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_65,3,ICE-DT,time-only,UNKNOWN,safe,10000.054,425,2580,time budget exhausted
+Code2Inv-Holdout,code2inv_66,,LoopInv,main,PROVED,safe,5.069,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_66,,Z3 Spacer,main,PROVED,safe,75.029,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_66,,Golem,main,PROVED,safe,4.796,,,validated CHC model
+Code2Inv-Holdout,code2inv_66,,ICE-DT,main,UNKNOWN,safe,513.396,128,1313,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_66,,ICE-DT,time-only,PROVED,safe,776.937,204,1625,all three verification conditions valid
+Code2Inv-Holdout,code2inv_66,-3,LoopInv,main,PROVED,safe,5.689,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_66,-3,Z3 Spacer,main,PROVED,safe,5.775,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_66,-3,Golem,main,PROVED,safe,4.251,,,validated CHC model
+Code2Inv-Holdout,code2inv_66,-3,ICE-DT,main,UNKNOWN,safe,240.645,128,503,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_66,-3,ICE-DT,time-only,UNKNOWN,safe,10000.273,833,4655,time budget exhausted
+Code2Inv-Holdout,code2inv_66,-1,LoopInv,main,PROVED,safe,4.774,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_66,-1,Z3 Spacer,main,PROVED,safe,4.974,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_66,-1,Golem,main,PROVED,safe,4.658,,,validated CHC model
+Code2Inv-Holdout,code2inv_66,-1,ICE-DT,main,UNKNOWN,safe,303.511,128,704,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_66,-1,ICE-DT,time-only,PROVED,safe,762.691,204,1612,all three verification conditions valid
+Code2Inv-Holdout,code2inv_66,1,LoopInv,main,PROVED,safe,5.503,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_66,1,Z3 Spacer,main,PROVED,safe,5.947,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_66,1,Golem,main,PROVED,safe,4.298,,,validated CHC model
+Code2Inv-Holdout,code2inv_66,1,ICE-DT,main,UNKNOWN,safe,229.319,128,499,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_66,1,ICE-DT,time-only,PROVED,safe,1543.613,403,2807,all three verification conditions valid
+Code2Inv-Holdout,code2inv_66,3,LoopInv,main,PROVED,safe,4.139,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_66,3,Z3 Spacer,main,PROVED,safe,6.67,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_66,3,Golem,main,PROVED,safe,3.963,,,validated CHC model
+Code2Inv-Holdout,code2inv_66,3,ICE-DT,main,UNKNOWN,safe,239.994,128,509,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_66,3,ICE-DT,time-only,UNKNOWN,safe,10000.473,879,5193,time budget exhausted
+Code2Inv-Holdout,code2inv_67,,LoopInv,main,PROVED,safe,4.13,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_67,,Z3 Spacer,main,PROVED,safe,7.155,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_67,,Golem,main,PROVED,safe,4.755,,,validated CHC model
+Code2Inv-Holdout,code2inv_67,,ICE-DT,main,PROVED,safe,22.393,10,42,all three verification conditions valid
+Code2Inv-Holdout,code2inv_67,,ICE-DT,time-only,PROVED,safe,22.908,10,42,all three verification conditions valid
+Code2Inv-Holdout,code2inv_67,-3,LoopInv,main,PROVED,safe,5.189,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_67,-3,Z3 Spacer,main,PROVED,safe,8.174,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_67,-3,Golem,main,PROVED,safe,4.464,,,validated CHC model
+Code2Inv-Holdout,code2inv_67,-3,ICE-DT,main,UNKNOWN,safe,3872.141,128,730,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_67,-3,ICE-DT,time-only,UNKNOWN,safe,10010.472,173,994,time budget exhausted
+Code2Inv-Holdout,code2inv_67,-1,LoopInv,main,PROVED,safe,4.557,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_67,-1,Z3 Spacer,main,PROVED,safe,8.165,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_67,-1,Golem,main,PROVED,safe,4.491,,,validated CHC model
+Code2Inv-Holdout,code2inv_67,-1,ICE-DT,main,PROVED,safe,32.067,13,63,all three verification conditions valid
+Code2Inv-Holdout,code2inv_67,-1,ICE-DT,time-only,PROVED,safe,44.024,13,63,all three verification conditions valid
+Code2Inv-Holdout,code2inv_67,1,LoopInv,main,PROVED,safe,3.786,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_67,1,Z3 Spacer,main,PROVED,safe,6.883,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_67,1,Golem,main,PROVED,safe,5.34,,,validated CHC model
+Code2Inv-Holdout,code2inv_67,1,ICE-DT,main,PROVED,safe,121.946,31,135,all three verification conditions valid
+Code2Inv-Holdout,code2inv_67,1,ICE-DT,time-only,PROVED,safe,143.716,31,135,all three verification conditions valid
+Code2Inv-Holdout,code2inv_67,3,LoopInv,main,PROVED,safe,4.466,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_67,3,Z3 Spacer,main,PROVED,safe,7.975,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_67,3,Golem,main,PROVED,safe,4.835,,,validated CHC model
+Code2Inv-Holdout,code2inv_67,3,ICE-DT,main,UNKNOWN,safe,1249.304,128,710,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_67,3,ICE-DT,time-only,UNKNOWN,safe,10000.044,384,2113,time budget exhausted
+Code2Inv-Holdout,code2inv_68,,LoopInv,main,PROVED,safe,4.346,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_68,,Z3 Spacer,main,PROVED,safe,6.841,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_68,,Golem,main,PROVED,safe,5.05,,,validated CHC model
+Code2Inv-Holdout,code2inv_68,,ICE-DT,main,PROVED,safe,50.362,17,68,all three verification conditions valid
+Code2Inv-Holdout,code2inv_68,,ICE-DT,time-only,PROVED,safe,46.572,17,68,all three verification conditions valid
+Code2Inv-Holdout,code2inv_68,-3,LoopInv,main,PROVED,safe,6.671,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_68,-3,Z3 Spacer,main,PROVED,safe,6.199,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_68,-3,Golem,main,PROVED,safe,5.352,,,validated CHC model
+Code2Inv-Holdout,code2inv_68,-3,ICE-DT,main,UNKNOWN,safe,1154.671,128,707,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_68,-3,ICE-DT,time-only,UNKNOWN,safe,10012.672,408,2219,time budget exhausted
+Code2Inv-Holdout,code2inv_68,-1,LoopInv,main,PROVED,safe,6.058,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_68,-1,Z3 Spacer,main,PROVED,safe,8.605,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_68,-1,Golem,main,PROVED,safe,4.896,,,validated CHC model
+Code2Inv-Holdout,code2inv_68,-1,ICE-DT,main,PROVED,safe,39.087,15,64,all three verification conditions valid
+Code2Inv-Holdout,code2inv_68,-1,ICE-DT,time-only,PROVED,safe,42.615,15,64,all three verification conditions valid
+Code2Inv-Holdout,code2inv_68,1,LoopInv,main,PROVED,safe,4.556,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_68,1,Z3 Spacer,main,PROVED,safe,6.553,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_68,1,Golem,main,PROVED,safe,4.527,,,validated CHC model
+Code2Inv-Holdout,code2inv_68,1,ICE-DT,main,PROVED,safe,48.976,18,78,all three verification conditions valid
+Code2Inv-Holdout,code2inv_68,1,ICE-DT,time-only,PROVED,safe,50.719,18,78,all three verification conditions valid
+Code2Inv-Holdout,code2inv_68,3,LoopInv,main,PROVED,safe,4.797,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_68,3,Z3 Spacer,main,PROVED,safe,6.465,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_68,3,Golem,main,PROVED,safe,4.292,,,validated CHC model
+Code2Inv-Holdout,code2inv_68,3,ICE-DT,main,UNKNOWN,safe,1302.262,128,763,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_68,3,ICE-DT,time-only,UNKNOWN,safe,10000.045,319,2059,time budget exhausted
+Code2Inv-Holdout,code2inv_70,,LoopInv,main,PROVED,safe,3.182,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_70,,Z3 Spacer,main,PROVED,safe,5.832,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_70,,Golem,main,PROVED,safe,4.611,,,validated CHC model
+Code2Inv-Holdout,code2inv_70,,ICE-DT,main,PROVED,safe,60.492,20,86,all three verification conditions valid
+Code2Inv-Holdout,code2inv_70,,ICE-DT,time-only,PROVED,safe,59.67,20,86,all three verification conditions valid
+Code2Inv-Holdout,code2inv_70,-3,LoopInv,main,PROVED,safe,4.722,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_70,-3,Z3 Spacer,main,PROVED,safe,6.521,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_70,-3,Golem,main,PROVED,safe,4.664,,,validated CHC model
+Code2Inv-Holdout,code2inv_70,-3,ICE-DT,main,UNKNOWN,safe,1166.446,128,678,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_70,-3,ICE-DT,time-only,UNKNOWN,safe,10002.447,410,2234,time budget exhausted
+Code2Inv-Holdout,code2inv_70,-1,LoopInv,main,PROVED,safe,4.487,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_70,-1,Z3 Spacer,main,PROVED,safe,5.416,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_70,-1,Golem,main,PROVED,safe,4.762,,,validated CHC model
+Code2Inv-Holdout,code2inv_70,-1,ICE-DT,main,PROVED,safe,87.618,15,56,all three verification conditions valid
+Code2Inv-Holdout,code2inv_70,-1,ICE-DT,time-only,PROVED,safe,44.105,15,56,all three verification conditions valid
+Code2Inv-Holdout,code2inv_70,1,LoopInv,main,PROVED,safe,5.74,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_70,1,Z3 Spacer,main,PROVED,safe,7.856,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_70,1,Golem,main,PROVED,safe,6.558,,,validated CHC model
+Code2Inv-Holdout,code2inv_70,1,ICE-DT,main,PROVED,safe,42.033,16,65,all three verification conditions valid
+Code2Inv-Holdout,code2inv_70,1,ICE-DT,time-only,PROVED,safe,48.504,16,65,all three verification conditions valid
+Code2Inv-Holdout,code2inv_70,3,LoopInv,main,PROVED,safe,4.012,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_70,3,Z3 Spacer,main,PROVED,safe,7.164,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_70,3,Golem,main,PROVED,safe,5.179,,,validated CHC model
+Code2Inv-Holdout,code2inv_70,3,ICE-DT,main,UNKNOWN,safe,1517.975,128,769,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_70,3,ICE-DT,time-only,UNKNOWN,safe,10011.515,385,2073,time budget exhausted
+Code2Inv-Holdout,code2inv_83,,LoopInv,main,PROVED,safe,4.405,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_83,,Z3 Spacer,main,PROVED,safe,5.998,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_83,,Golem,main,PROVED,safe,4.689,,,validated CHC model
+Code2Inv-Holdout,code2inv_83,,ICE-DT,main,UNKNOWN,safe,597.801,128,1521,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_83,,ICE-DT,time-only,UNKNOWN,safe,10001.674,1096,13125,time budget exhausted
+Code2Inv-Holdout,code2inv_83,-3,LoopInv,main,PROVED,safe,5.656,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_83,-3,Z3 Spacer,main,PROVED,safe,5.771,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_83,-3,Golem,main,PROVED,safe,4.971,,,validated CHC model
+Code2Inv-Holdout,code2inv_83,-3,ICE-DT,main,UNKNOWN,safe,239.813,128,513,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_83,-3,ICE-DT,time-only,UNKNOWN,safe,10000.218,1657,6625,time budget exhausted
+Code2Inv-Holdout,code2inv_83,-1,LoopInv,main,PROVED,safe,5.211,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_83,-1,Z3 Spacer,main,PROVED,safe,5.912,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_83,-1,Golem,main,PROVED,safe,4.37,,,validated CHC model
+Code2Inv-Holdout,code2inv_83,-1,ICE-DT,main,UNKNOWN,safe,245.664,128,513,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_83,-1,ICE-DT,time-only,UNKNOWN,safe,10000.481,1723,6889,time budget exhausted
+Code2Inv-Holdout,code2inv_83,1,LoopInv,main,PROVED,safe,8.286,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_83,1,Z3 Spacer,main,PROVED,safe,7.097,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_83,1,Golem,main,PROVED,safe,4.733,,,validated CHC model
+Code2Inv-Holdout,code2inv_83,1,ICE-DT,main,PROVED,safe,53.37,20,124,all three verification conditions valid
+Code2Inv-Holdout,code2inv_83,1,ICE-DT,time-only,PROVED,safe,50.987,20,124,all three verification conditions valid
+Code2Inv-Holdout,code2inv_83,3,LoopInv,main,PROVED,safe,6.009,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_83,3,Z3 Spacer,main,PROVED,safe,7.51,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_83,3,Golem,main,PROVED,safe,4.681,,,validated CHC model
+Code2Inv-Holdout,code2inv_83,3,ICE-DT,main,UNKNOWN,safe,251.613,128,513,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_83,3,ICE-DT,time-only,UNKNOWN,safe,10000.159,1095,4913,time budget exhausted
+Code2Inv-Holdout,code2inv_84,,LoopInv,main,PROVED,safe,4.709,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_84,,Z3 Spacer,main,PROVED,safe,5.168,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_84,,Golem,main,PROVED,safe,4.393,,,validated CHC model
+Code2Inv-Holdout,code2inv_84,,ICE-DT,main,PROVED,safe,344.746,104,808,all three verification conditions valid
+Code2Inv-Holdout,code2inv_84,,ICE-DT,time-only,PROVED,safe,380.506,104,808,all three verification conditions valid
+Code2Inv-Holdout,code2inv_84,-3,LoopInv,main,PROVED,safe,4.433,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_84,-3,Z3 Spacer,main,PROVED,safe,5.777,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_84,-3,Golem,main,PROVED,safe,4.886,,,validated CHC model
+Code2Inv-Holdout,code2inv_84,-3,ICE-DT,main,UNKNOWN,safe,431.712,128,676,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_84,-3,ICE-DT,time-only,UNKNOWN,safe,10000.111,593,3452,time budget exhausted
+Code2Inv-Holdout,code2inv_84,-1,LoopInv,main,PROVED,safe,5.98,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_84,-1,Z3 Spacer,main,PROVED,safe,6.227,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_84,-1,Golem,main,PROVED,safe,6.245,,,validated CHC model
+Code2Inv-Holdout,code2inv_84,-1,ICE-DT,main,PROVED,safe,335.407,104,815,all three verification conditions valid
+Code2Inv-Holdout,code2inv_84,-1,ICE-DT,time-only,PROVED,safe,352.201,104,815,all three verification conditions valid
+Code2Inv-Holdout,code2inv_84,1,LoopInv,main,PROVED,safe,4.855,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_84,1,Z3 Spacer,main,PROVED,safe,5.207,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_84,1,Golem,main,PROVED,safe,4.939,,,validated CHC model
+Code2Inv-Holdout,code2inv_84,1,ICE-DT,main,PROVED,safe,46.562,20,124,all three verification conditions valid
+Code2Inv-Holdout,code2inv_84,1,ICE-DT,time-only,PROVED,safe,49.588,20,124,all three verification conditions valid
+Code2Inv-Holdout,code2inv_84,3,LoopInv,main,PROVED,safe,4.098,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_84,3,Z3 Spacer,main,PROVED,safe,5.542,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_84,3,Golem,main,PROVED,safe,4.235,,,validated CHC model
+Code2Inv-Holdout,code2inv_84,3,ICE-DT,main,UNKNOWN,safe,966.341,128,749,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_84,3,ICE-DT,time-only,UNKNOWN,safe,10000.331,333,1989,time budget exhausted
+Code2Inv-Holdout,code2inv_85,,LoopInv,main,PROVED,safe,4.538,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_85,,Z3 Spacer,main,PROVED,safe,5.576,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_85,,Golem,main,PROVED,safe,4.432,,,validated CHC model
+Code2Inv-Holdout,code2inv_85,,ICE-DT,main,UNKNOWN,safe,610.445,128,1521,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_85,,ICE-DT,time-only,UNKNOWN,safe,10000.795,1093,13097,time budget exhausted
+Code2Inv-Holdout,code2inv_85,-3,LoopInv,main,PROVED,safe,4.9,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_85,-3,Z3 Spacer,main,PROVED,safe,5.465,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_85,-3,Golem,main,PROVED,safe,4.081,,,validated CHC model
+Code2Inv-Holdout,code2inv_85,-3,ICE-DT,main,UNKNOWN,safe,251.29,128,513,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_85,-3,ICE-DT,time-only,UNKNOWN,safe,10001.517,1652,6605,time budget exhausted
+Code2Inv-Holdout,code2inv_85,-1,LoopInv,main,PROVED,safe,5.414,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_85,-1,Z3 Spacer,main,PROVED,safe,5.935,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_85,-1,Golem,main,PROVED,safe,4.251,,,validated CHC model
+Code2Inv-Holdout,code2inv_85,-1,ICE-DT,main,UNKNOWN,safe,241.378,128,513,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_85,-1,ICE-DT,time-only,UNKNOWN,safe,10001.45,1772,7085,time budget exhausted
+Code2Inv-Holdout,code2inv_85,1,LoopInv,main,PROVED,safe,5.543,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_85,1,Z3 Spacer,main,PROVED,safe,5.942,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_85,1,Golem,main,PROVED,safe,4.545,,,validated CHC model
+Code2Inv-Holdout,code2inv_85,1,ICE-DT,main,PROVED,safe,49.711,20,124,all three verification conditions valid
+Code2Inv-Holdout,code2inv_85,1,ICE-DT,time-only,PROVED,safe,54.229,20,124,all three verification conditions valid
+Code2Inv-Holdout,code2inv_85,3,LoopInv,main,PROVED,safe,4.764,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_85,3,Z3 Spacer,main,PROVED,safe,6.144,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_85,3,Golem,main,PROVED,safe,5.371,,,validated CHC model
+Code2Inv-Holdout,code2inv_85,3,ICE-DT,main,UNKNOWN,safe,264.135,128,513,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_85,3,ICE-DT,time-only,UNKNOWN,safe,10000.805,1710,6837,time budget exhausted
+Code2Inv-Holdout,code2inv_91,,LoopInv,main,PROVED,safe,21.597,7,22,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_91,,Z3 Spacer,main,PROVED,safe,7.43,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_91,,Golem,main,PROVED,safe,4.042,,,validated CHC model
+Code2Inv-Holdout,code2inv_91,,ICE-DT,main,PROVED,safe,19.188,7,46,all three verification conditions valid
+Code2Inv-Holdout,code2inv_91,,ICE-DT,time-only,PROVED,safe,18.714,7,46,all three verification conditions valid
+Code2Inv-Holdout,code2inv_91,-3,LoopInv,main,PROVED,safe,35.963,8,25,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_91,-3,Z3 Spacer,main,PROVED,safe,7.928,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_91,-3,Golem,main,PROVED,safe,3.816,,,validated CHC model
+Code2Inv-Holdout,code2inv_91,-3,ICE-DT,main,PROVED,safe,8.576,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_91,-3,ICE-DT,time-only,PROVED,safe,12.316,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_91,-1,LoopInv,main,PROVED,safe,33.459,8,25,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_91,-1,Z3 Spacer,main,PROVED,safe,9.117,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_91,-1,Golem,main,PROVED,safe,3.497,,,validated CHC model
+Code2Inv-Holdout,code2inv_91,-1,ICE-DT,main,PROVED,safe,12.394,5,32,all three verification conditions valid
+Code2Inv-Holdout,code2inv_91,-1,ICE-DT,time-only,PROVED,safe,13.585,5,32,all three verification conditions valid
+Code2Inv-Holdout,code2inv_91,1,LoopInv,main,PROVED,safe,32.216,8,25,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_91,1,Z3 Spacer,main,PROVED,safe,7.48,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_91,1,Golem,main,PROVED,safe,4.006,,,validated CHC model
+Code2Inv-Holdout,code2inv_91,1,ICE-DT,main,PROVED,safe,20.883,8,55,all three verification conditions valid
+Code2Inv-Holdout,code2inv_91,1,ICE-DT,time-only,PROVED,safe,22.385,8,55,all three verification conditions valid
+Code2Inv-Holdout,code2inv_91,3,LoopInv,main,PROVED,safe,47.139,10,31,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_91,3,Z3 Spacer,main,PROVED,safe,7.146,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_91,3,Golem,main,PROVED,safe,4.011,,,validated CHC model
+Code2Inv-Holdout,code2inv_91,3,ICE-DT,main,PROVED,safe,24.346,8,56,all three verification conditions valid
+Code2Inv-Holdout,code2inv_91,3,ICE-DT,time-only,PROVED,safe,26.87,8,56,all three verification conditions valid
+Code2Inv-Holdout,code2inv_94,,LoopInv,main,PROVED,safe,149.673,23,69,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_94,,Z3 Spacer,main,UNKNOWN,safe,10011.367,,,Spacer query timed out
+Code2Inv-Holdout,code2inv_94,,Golem,main,UNKNOWN,safe,10015.456,,,Golem timed out
+Code2Inv-Holdout,code2inv_94,,ICE-DT,main,UNKNOWN,safe,2310.077,128,918,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_94,,ICE-DT,time-only,UNKNOWN,safe,10000.242,256,2114,time budget exhausted
+Code2Inv-Holdout,code2inv_94,-3,LoopInv,main,UNKNOWN,safe,1421.538,41,120,linear checkpoint 1: insufficient inductive candidates
+Code2Inv-Holdout,code2inv_94,-3,Z3 Spacer,main,UNKNOWN,safe,10002.005,,,Spacer query timed out
+Code2Inv-Holdout,code2inv_94,-3,Golem,main,UNKNOWN,safe,10014.485,,,Golem timed out
+Code2Inv-Holdout,code2inv_94,-3,ICE-DT,main,UNKNOWN,safe,2238.033,128,892,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_94,-3,ICE-DT,time-only,UNKNOWN,safe,10000.039,255,1783,time budget exhausted
+Code2Inv-Holdout,code2inv_94,-1,LoopInv,main,PROVED,safe,83.565,13,38,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_94,-1,Z3 Spacer,main,UNKNOWN,safe,10002.125,,,Spacer query timed out
+Code2Inv-Holdout,code2inv_94,-1,Golem,main,UNKNOWN,safe,10011.359,,,Golem timed out
+Code2Inv-Holdout,code2inv_94,-1,ICE-DT,main,UNKNOWN,safe,2202.335,128,893,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_94,-1,ICE-DT,time-only,UNKNOWN,safe,10000.06,273,2234,time budget exhausted
+Code2Inv-Holdout,code2inv_94,1,LoopInv,main,UNKNOWN,safe,1345.001,44,134,linear checkpoint 1: insufficient inductive candidates
+Code2Inv-Holdout,code2inv_94,1,Z3 Spacer,main,UNKNOWN,safe,10002.164,,,Spacer query timed out
+Code2Inv-Holdout,code2inv_94,1,Golem,main,UNKNOWN,safe,10012.89,,,Golem timed out
+Code2Inv-Holdout,code2inv_94,1,ICE-DT,main,UNKNOWN,safe,2482.64,128,774,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_94,1,ICE-DT,time-only,UNKNOWN,safe,10000.129,268,1969,time budget exhausted
+Code2Inv-Holdout,code2inv_94,3,LoopInv,main,UNKNOWN,safe,1290.783,38,111,linear checkpoint 1: insufficient inductive candidates
+Code2Inv-Holdout,code2inv_94,3,Z3 Spacer,main,UNKNOWN,safe,10001.671,,,Spacer query timed out
+Code2Inv-Holdout,code2inv_94,3,Golem,main,UNKNOWN,safe,10010.939,,,Golem timed out
+Code2Inv-Holdout,code2inv_94,3,ICE-DT,main,UNKNOWN,safe,2611.712,128,865,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_94,3,ICE-DT,time-only,UNKNOWN,safe,10000.084,247,1854,time budget exhausted
+Code2Inv-Holdout,code2inv_95,,LoopInv,main,PROVED,safe,82.456,14,41,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_95,,Z3 Spacer,main,PROVED,safe,11.851,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_95,,Golem,main,PROVED,safe,550.988,,,validated CHC model
+Code2Inv-Holdout,code2inv_95,,ICE-DT,main,UNKNOWN,safe,3454.326,128,728,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_95,,ICE-DT,time-only,UNKNOWN,safe,10000.076,196,1132,time budget exhausted
+Code2Inv-Holdout,code2inv_95,-3,LoopInv,main,PROVED,safe,143.64,19,55,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_95,-3,Z3 Spacer,main,PROVED,safe,11.769,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_95,-3,Golem,main,UNKNOWN,safe,10012.861,,,Golem timed out
+Code2Inv-Holdout,code2inv_95,-3,ICE-DT,main,UNKNOWN,safe,3231.426,128,716,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_95,-3,ICE-DT,time-only,UNKNOWN,safe,10000.093,199,1136,time budget exhausted
+Code2Inv-Holdout,code2inv_95,-1,LoopInv,main,PROVED,safe,124.211,20,59,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_95,-1,Z3 Spacer,main,PROVED,safe,11.972,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_95,-1,Golem,main,PROVED,safe,9.121,,,validated CHC model
+Code2Inv-Holdout,code2inv_95,-1,ICE-DT,main,PROVED,safe,47.947,9,64,all three verification conditions valid
+Code2Inv-Holdout,code2inv_95,-1,ICE-DT,time-only,PROVED,safe,39.972,9,64,all three verification conditions valid
+Code2Inv-Holdout,code2inv_95,1,LoopInv,main,PROVED,safe,73.784,14,42,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_95,1,Z3 Spacer,main,PROVED,safe,11.194,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_95,1,Golem,main,UNKNOWN,safe,10011.268,,,Golem timed out
+Code2Inv-Holdout,code2inv_95,1,ICE-DT,main,UNKNOWN,safe,3352.87,128,729,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_95,1,ICE-DT,time-only,UNKNOWN,safe,10000.069,195,1125,time budget exhausted
+Code2Inv-Holdout,code2inv_95,3,LoopInv,main,PROVED,safe,124.006,16,48,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_95,3,Z3 Spacer,main,PROVED,safe,13.031,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_95,3,Golem,main,UNKNOWN,safe,10011.004,,,Golem timed out
+Code2Inv-Holdout,code2inv_95,3,ICE-DT,main,UNKNOWN,safe,2178.03,128,759,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_95,3,ICE-DT,time-only,UNKNOWN,safe,10000.069,355,2417,time budget exhausted
+Code2Inv-Holdout,code2inv_96,,LoopInv,main,PROVED,safe,94.389,16,47,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_96,,Z3 Spacer,main,PROVED,safe,11.435,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_96,,Golem,main,PROVED,safe,554.36,,,validated CHC model
+Code2Inv-Holdout,code2inv_96,,ICE-DT,main,UNKNOWN,safe,3303.794,128,728,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_96,,ICE-DT,time-only,UNKNOWN,safe,10010.175,197,1136,time budget exhausted
+Code2Inv-Holdout,code2inv_96,-3,LoopInv,main,PROVED,safe,143.329,19,53,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_96,-3,Z3 Spacer,main,PROVED,safe,9.621,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_96,-3,Golem,main,UNKNOWN,safe,10011.166,,,Golem timed out
+Code2Inv-Holdout,code2inv_96,-3,ICE-DT,main,UNKNOWN,safe,3157.018,128,726,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_96,-3,ICE-DT,time-only,UNKNOWN,safe,10028.468,202,1166,time budget exhausted
+Code2Inv-Holdout,code2inv_96,-1,LoopInv,main,PROVED,safe,119.599,18,53,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_96,-1,Z3 Spacer,main,PROVED,safe,14.686,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_96,-1,Golem,main,PROVED,safe,11.175,,,validated CHC model
+Code2Inv-Holdout,code2inv_96,-1,ICE-DT,main,PROVED,safe,45.534,9,64,all three verification conditions valid
+Code2Inv-Holdout,code2inv_96,-1,ICE-DT,time-only,PROVED,safe,39.991,9,64,all three verification conditions valid
+Code2Inv-Holdout,code2inv_96,1,LoopInv,main,PROVED,safe,76.476,12,37,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_96,1,Z3 Spacer,main,PROVED,safe,17.092,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_96,1,Golem,main,UNKNOWN,safe,10012.284,,,Golem timed out
+Code2Inv-Holdout,code2inv_96,1,ICE-DT,main,UNKNOWN,safe,3182.568,128,722,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_96,1,ICE-DT,time-only,UNKNOWN,safe,10000.089,200,1146,time budget exhausted
+Code2Inv-Holdout,code2inv_96,3,LoopInv,main,PROVED,safe,116.831,15,45,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_96,3,Z3 Spacer,main,PROVED,safe,15.264,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_96,3,Golem,main,UNKNOWN,safe,10014.107,,,Golem timed out
+Code2Inv-Holdout,code2inv_96,3,ICE-DT,main,UNKNOWN,safe,2266.127,128,786,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_96,3,ICE-DT,time-only,UNKNOWN,safe,10000.044,230,1498,time budget exhausted
+Code2Inv-Holdout,code2inv_97,,LoopInv,main,PROVED,safe,30.267,5,15,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_97,,Z3 Spacer,main,PROVED,safe,6.898,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_97,,Golem,main,PROVED,safe,5.716,,,validated CHC model
+Code2Inv-Holdout,code2inv_97,,ICE-DT,main,PROVED,safe,14.365,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_97,,ICE-DT,time-only,PROVED,safe,12.907,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_97,-3,LoopInv,main,PROVED,safe,58.868,8,24,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_97,-3,Z3 Spacer,main,PROVED,safe,5.48,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_97,-3,Golem,main,PROVED,safe,4.238,,,validated CHC model
+Code2Inv-Holdout,code2inv_97,-3,ICE-DT,main,PROVED,safe,12.669,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_97,-3,ICE-DT,time-only,PROVED,safe,12.023,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_97,-1,LoopInv,main,PROVED,safe,34.206,6,17,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_97,-1,Z3 Spacer,main,PROVED,safe,7.147,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_97,-1,Golem,main,PROVED,safe,4.538,,,validated CHC model
+Code2Inv-Holdout,code2inv_97,-1,ICE-DT,main,PROVED,safe,11.604,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_97,-1,ICE-DT,time-only,PROVED,safe,11.908,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_97,1,LoopInv,main,PROVED,safe,37.979,7,20,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_97,1,Z3 Spacer,main,PROVED,safe,7.681,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_97,1,Golem,main,PROVED,safe,4.987,,,validated CHC model
+Code2Inv-Holdout,code2inv_97,1,ICE-DT,main,PROVED,safe,18.798,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_97,1,ICE-DT,time-only,PROVED,safe,13.561,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_97,3,LoopInv,main,PROVED,safe,56.793,8,23,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_97,3,Z3 Spacer,main,PROVED,safe,7.309,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_97,3,Golem,main,PROVED,safe,5.282,,,validated CHC model
+Code2Inv-Holdout,code2inv_97,3,ICE-DT,main,PROVED,safe,15.291,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_97,3,ICE-DT,time-only,PROVED,safe,13.608,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,,LoopInv,main,PROVED,safe,30.63,5,15,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_98,,Z3 Spacer,main,PROVED,safe,7.051,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_98,,Golem,main,PROVED,safe,4.491,,,validated CHC model
+Code2Inv-Holdout,code2inv_98,,ICE-DT,main,PROVED,safe,15.166,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,,ICE-DT,time-only,PROVED,safe,12.684,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,-3,LoopInv,main,PROVED,safe,61.251,8,24,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_98,-3,Z3 Spacer,main,PROVED,safe,6.845,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_98,-3,Golem,main,PROVED,safe,4.405,,,validated CHC model
+Code2Inv-Holdout,code2inv_98,-3,ICE-DT,main,PROVED,safe,13.511,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,-3,ICE-DT,time-only,PROVED,safe,12.103,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,-1,LoopInv,main,PROVED,safe,32.77,6,17,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_98,-1,Z3 Spacer,main,PROVED,safe,5.942,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_98,-1,Golem,main,PROVED,safe,4.489,,,validated CHC model
+Code2Inv-Holdout,code2inv_98,-1,ICE-DT,main,PROVED,safe,13.187,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,-1,ICE-DT,time-only,PROVED,safe,13.723,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,1,LoopInv,main,PROVED,safe,39.234,6,18,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_98,1,Z3 Spacer,main,PROVED,safe,5.851,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_98,1,Golem,main,PROVED,safe,4.123,,,validated CHC model
+Code2Inv-Holdout,code2inv_98,1,ICE-DT,main,PROVED,safe,16.303,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,1,ICE-DT,time-only,PROVED,safe,14.974,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,3,LoopInv,main,PROVED,safe,55.236,8,23,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_98,3,Z3 Spacer,main,PROVED,safe,6.91,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_98,3,Golem,main,PROVED,safe,5.049,,,validated CHC model
+Code2Inv-Holdout,code2inv_98,3,ICE-DT,main,PROVED,safe,14.479,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_98,3,ICE-DT,time-only,PROVED,safe,13.728,5,24,all three verification conditions valid
+Code2Inv-Holdout,code2inv_99,,LoopInv,main,PROVED,safe,34.874,7,25,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_99,,Z3 Spacer,main,PROVED,safe,9.874,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_99,,Golem,main,PROVED,safe,3.578,,,validated CHC model
+Code2Inv-Holdout,code2inv_99,,ICE-DT,main,UNKNOWN,safe,1520.995,128,1045,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_99,,ICE-DT,time-only,UNKNOWN,safe,10000.165,397,3686,time budget exhausted
+Code2Inv-Holdout,code2inv_99,-3,LoopInv,main,PROVED,safe,40.092,7,24,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_99,-3,Z3 Spacer,main,PROVED,safe,8.649,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_99,-3,Golem,main,PROVED,safe,5.751,,,validated CHC model
+Code2Inv-Holdout,code2inv_99,-3,ICE-DT,main,UNKNOWN,safe,2592.699,128,1024,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_99,-3,ICE-DT,time-only,UNKNOWN,safe,10000.047,257,2331,time budget exhausted
+Code2Inv-Holdout,code2inv_99,-1,LoopInv,main,PROVED,safe,46.351,7,24,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_99,-1,Z3 Spacer,main,PROVED,safe,6.923,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_99,-1,Golem,main,PROVED,safe,5.13,,,validated CHC model
+Code2Inv-Holdout,code2inv_99,-1,ICE-DT,main,UNKNOWN,safe,2466.702,128,1026,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_99,-1,ICE-DT,time-only,UNKNOWN,safe,10027.078,265,2350,time budget exhausted
+Code2Inv-Holdout,code2inv_99,1,LoopInv,main,PROVED,safe,36.393,7,24,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_99,1,Z3 Spacer,main,PROVED,safe,6.404,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_99,1,Golem,main,PROVED,safe,3.878,,,validated CHC model
+Code2Inv-Holdout,code2inv_99,1,ICE-DT,main,PROVED,safe,16.973,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_99,1,ICE-DT,time-only,PROVED,safe,15.72,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_99,3,LoopInv,main,PROVED,safe,68.937,7,24,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_99,3,Z3 Spacer,main,PROVED,safe,6.101,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_99,3,Golem,main,PROVED,safe,4.979,,,validated CHC model
+Code2Inv-Holdout,code2inv_99,3,ICE-DT,main,UNKNOWN,safe,2175.321,128,1003,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_99,3,ICE-DT,time-only,UNKNOWN,safe,10014.053,305,2479,time budget exhausted
+Code2Inv-Holdout,code2inv_100,,LoopInv,main,PROVED,safe,50.354,9,32,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_100,,Z3 Spacer,main,PROVED,safe,8.708,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_100,,Golem,main,PROVED,safe,5.998,,,validated CHC model
+Code2Inv-Holdout,code2inv_100,,ICE-DT,main,UNKNOWN,safe,1554.284,128,1017,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_100,,ICE-DT,time-only,UNKNOWN,safe,10006.711,393,3561,time budget exhausted
+Code2Inv-Holdout,code2inv_100,-3,LoopInv,main,PROVED,safe,49.718,8,28,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_100,-3,Z3 Spacer,main,PROVED,safe,9.866,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_100,-3,Golem,main,PROVED,safe,6.133,,,validated CHC model
+Code2Inv-Holdout,code2inv_100,-3,ICE-DT,main,UNKNOWN,safe,2289.356,128,1005,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_100,-3,ICE-DT,time-only,UNKNOWN,safe,10031.987,270,2415,time budget exhausted
+Code2Inv-Holdout,code2inv_100,-1,LoopInv,main,PROVED,safe,54.323,8,28,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_100,-1,Z3 Spacer,main,PROVED,safe,8.107,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_100,-1,Golem,main,PROVED,safe,5.211,,,validated CHC model
+Code2Inv-Holdout,code2inv_100,-1,ICE-DT,main,UNKNOWN,safe,2343.312,128,1033,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_100,-1,ICE-DT,time-only,UNKNOWN,safe,10000.074,257,2246,time budget exhausted
+Code2Inv-Holdout,code2inv_100,1,LoopInv,main,PROVED,safe,66.581,11,38,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_100,1,Z3 Spacer,main,PROVED,safe,8.489,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_100,1,Golem,main,PROVED,safe,7.089,,,validated CHC model
+Code2Inv-Holdout,code2inv_100,1,ICE-DT,main,PROVED,safe,34.829,10,53,all three verification conditions valid
+Code2Inv-Holdout,code2inv_100,1,ICE-DT,time-only,PROVED,safe,37.951,10,53,all three verification conditions valid
+Code2Inv-Holdout,code2inv_100,3,LoopInv,main,PROVED,safe,84.526,10,35,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_100,3,Z3 Spacer,main,PROVED,safe,12.292,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_100,3,Golem,main,PROVED,safe,5.794,,,validated CHC model
+Code2Inv-Holdout,code2inv_100,3,ICE-DT,main,UNKNOWN,safe,2183.819,128,1010,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_100,3,ICE-DT,time-only,UNKNOWN,safe,10000.179,303,2555,time budget exhausted
+Code2Inv-Holdout,code2inv_101,,LoopInv,main,PROVED,safe,6.083,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_101,,Z3 Spacer,main,PROVED,safe,8.188,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_101,,Golem,main,PROVED,safe,4.348,,,validated CHC model
+Code2Inv-Holdout,code2inv_101,,ICE-DT,main,PROVED,safe,14.67,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_101,,ICE-DT,time-only,PROVED,safe,14.451,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_101,-3,LoopInv,main,PROVED,safe,4.98,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_101,-3,Z3 Spacer,main,PROVED,safe,8.757,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_101,-3,Golem,main,PROVED,safe,4.956,,,validated CHC model
+Code2Inv-Holdout,code2inv_101,-3,ICE-DT,main,UNKNOWN,safe,807.363,128,707,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_101,-3,ICE-DT,time-only,UNKNOWN,safe,10000.129,767,4299,time budget exhausted
+Code2Inv-Holdout,code2inv_101,-1,LoopInv,main,PROVED,safe,4.816,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_101,-1,Z3 Spacer,main,PROVED,safe,11.16,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_101,-1,Golem,main,PROVED,safe,5.208,,,validated CHC model
+Code2Inv-Holdout,code2inv_101,-1,ICE-DT,main,PROVED,safe,12.756,5,28,all three verification conditions valid
+Code2Inv-Holdout,code2inv_101,-1,ICE-DT,time-only,PROVED,safe,12.377,5,28,all three verification conditions valid
+Code2Inv-Holdout,code2inv_101,1,LoopInv,main,PROVED,safe,5.48,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_101,1,Z3 Spacer,main,PROVED,safe,8.91,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_101,1,Golem,main,PROVED,safe,4.261,,,validated CHC model
+Code2Inv-Holdout,code2inv_101,1,ICE-DT,main,UNKNOWN,safe,1054.867,128,1020,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_101,1,ICE-DT,time-only,UNKNOWN,safe,10000.221,646,5155,time budget exhausted
+Code2Inv-Holdout,code2inv_101,3,LoopInv,main,PROVED,safe,4.662,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_101,3,Z3 Spacer,main,PROVED,safe,6.114,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_101,3,Golem,main,PROVED,safe,4.848,,,validated CHC model
+Code2Inv-Holdout,code2inv_101,3,ICE-DT,main,UNKNOWN,safe,940.421,128,771,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_101,3,ICE-DT,time-only,UNKNOWN,safe,10000.742,634,3907,time budget exhausted
+Code2Inv-Holdout,code2inv_102,,LoopInv,main,PROVED,safe,4.274,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_102,,Z3 Spacer,main,PROVED,safe,8.931,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_102,,Golem,main,PROVED,safe,4.272,,,validated CHC model
+Code2Inv-Holdout,code2inv_102,,ICE-DT,main,PROVED,safe,18.272,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_102,,ICE-DT,time-only,PROVED,safe,15.963,6,29,all three verification conditions valid
+Code2Inv-Holdout,code2inv_102,-3,LoopInv,main,PROVED,safe,6.474,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_102,-3,Z3 Spacer,main,PROVED,safe,7.507,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_102,-3,Golem,main,PROVED,safe,4.287,,,validated CHC model
+Code2Inv-Holdout,code2inv_102,-3,ICE-DT,main,UNKNOWN,safe,722.717,128,707,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_102,-3,ICE-DT,time-only,UNKNOWN,safe,10000.113,774,4339,time budget exhausted
+Code2Inv-Holdout,code2inv_102,-1,LoopInv,main,PROVED,safe,4.475,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_102,-1,Z3 Spacer,main,PROVED,safe,6.337,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_102,-1,Golem,main,PROVED,safe,4.313,,,validated CHC model
+Code2Inv-Holdout,code2inv_102,-1,ICE-DT,main,PROVED,safe,12.265,5,28,all three verification conditions valid
+Code2Inv-Holdout,code2inv_102,-1,ICE-DT,time-only,PROVED,safe,12.864,5,28,all three verification conditions valid
+Code2Inv-Holdout,code2inv_102,1,LoopInv,main,PROVED,safe,6.667,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_102,1,Z3 Spacer,main,PROVED,safe,5.976,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_102,1,Golem,main,PROVED,safe,5.666,,,validated CHC model
+Code2Inv-Holdout,code2inv_102,1,ICE-DT,main,UNKNOWN,safe,1037.825,128,1020,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_102,1,ICE-DT,time-only,UNKNOWN,safe,10000.106,645,5151,time budget exhausted
+Code2Inv-Holdout,code2inv_102,3,LoopInv,main,PROVED,safe,6.184,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_102,3,Z3 Spacer,main,PROVED,safe,6.61,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_102,3,Golem,main,PROVED,safe,4.685,,,validated CHC model
+Code2Inv-Holdout,code2inv_102,3,ICE-DT,main,UNKNOWN,safe,950.098,128,771,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_102,3,ICE-DT,time-only,UNKNOWN,safe,10000.607,634,3907,time budget exhausted
+Code2Inv-Holdout,code2inv_109,,LoopInv,main,PROVED,safe,4.292,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_109,,Z3 Spacer,main,PROVED,safe,8.17,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_109,,Golem,main,PROVED,safe,4.896,,,validated CHC model
+Code2Inv-Holdout,code2inv_109,,ICE-DT,main,UNKNOWN,safe,2122.765,128,532,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_109,,ICE-DT,time-only,UNKNOWN,safe,10000.112,260,1165,time budget exhausted
+Code2Inv-Holdout,code2inv_109,-3,LoopInv,main,PROVED,safe,4.607,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_109,-3,Z3 Spacer,main,PROVED,safe,9.587,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_109,-3,Golem,main,PROVED,safe,5.268,,,validated CHC model
+Code2Inv-Holdout,code2inv_109,-3,ICE-DT,main,UNKNOWN,safe,1338.222,128,428,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_109,-3,ICE-DT,time-only,UNKNOWN,safe,10000.085,349,1544,time budget exhausted
+Code2Inv-Holdout,code2inv_109,-1,LoopInv,main,PROVED,safe,4.647,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_109,-1,Z3 Spacer,main,PROVED,safe,9.342,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_109,-1,Golem,main,PROVED,safe,6.993,,,validated CHC model
+Code2Inv-Holdout,code2inv_109,-1,ICE-DT,main,UNKNOWN,safe,2327.283,128,441,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_109,-1,ICE-DT,time-only,UNKNOWN,safe,10000.029,242,977,time budget exhausted
+Code2Inv-Holdout,code2inv_109,1,LoopInv,main,PROVED,safe,5.137,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_109,1,Z3 Spacer,main,PROVED,safe,7.351,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_109,1,Golem,main,PROVED,safe,5.317,,,validated CHC model
+Code2Inv-Holdout,code2inv_109,1,ICE-DT,main,UNKNOWN,safe,3126.333,128,445,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_109,1,ICE-DT,time-only,UNKNOWN,safe,10000.087,200,824,time budget exhausted
+Code2Inv-Holdout,code2inv_109,3,LoopInv,main,PROVED,safe,5.799,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_109,3,Z3 Spacer,main,PROVED,safe,7.798,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_109,3,Golem,main,PROVED,safe,7.595,,,validated CHC model
+Code2Inv-Holdout,code2inv_109,3,ICE-DT,main,UNKNOWN,safe,1858.968,128,598,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_109,3,ICE-DT,time-only,UNKNOWN,safe,10000.058,317,1641,time budget exhausted
+Code2Inv-Holdout,code2inv_110,,LoopInv,main,PROVED,safe,104.142,16,55,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_110,,Z3 Spacer,main,PROVED,safe,11.195,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_110,,Golem,main,PROVED,safe,7.877,,,validated CHC model
+Code2Inv-Holdout,code2inv_110,,ICE-DT,main,PROVED,safe,75.825,19,100,all three verification conditions valid
+Code2Inv-Holdout,code2inv_110,,ICE-DT,time-only,PROVED,safe,60.808,19,100,all three verification conditions valid
+Code2Inv-Holdout,code2inv_110,-3,LoopInv,main,PROVED,safe,181.265,18,60,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_110,-3,Z3 Spacer,main,PROVED,safe,12.344,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_110,-3,Golem,main,PROVED,safe,9.306,,,validated CHC model
+Code2Inv-Holdout,code2inv_110,-3,ICE-DT,main,UNKNOWN,safe,2550.407,128,729,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_110,-3,ICE-DT,time-only,UNKNOWN,safe,10000.051,222,1289,time budget exhausted
+Code2Inv-Holdout,code2inv_110,-1,LoopInv,main,PROVED,safe,79.962,13,45,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_110,-1,Z3 Spacer,main,PROVED,safe,14.722,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_110,-1,Golem,main,PROVED,safe,9.085,,,validated CHC model
+Code2Inv-Holdout,code2inv_110,-1,ICE-DT,main,PROVED,safe,52.529,14,65,all three verification conditions valid
+Code2Inv-Holdout,code2inv_110,-1,ICE-DT,time-only,PROVED,safe,44.469,14,65,all three verification conditions valid
+Code2Inv-Holdout,code2inv_110,1,LoopInv,main,PROVED,safe,167.075,18,59,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_110,1,Z3 Spacer,main,PROVED,safe,13.293,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_110,1,Golem,main,PROVED,safe,10.627,,,validated CHC model
+Code2Inv-Holdout,code2inv_110,1,ICE-DT,main,UNKNOWN,safe,1905.913,128,777,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_110,1,ICE-DT,time-only,UNKNOWN,safe,10000.177,290,2273,time budget exhausted
+Code2Inv-Holdout,code2inv_110,3,LoopInv,main,PROVED,safe,190.648,17,56,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_110,3,Z3 Spacer,main,PROVED,safe,17.903,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_110,3,Golem,main,PROVED,safe,9.337,,,validated CHC model
+Code2Inv-Holdout,code2inv_110,3,ICE-DT,main,UNKNOWN,safe,2053.246,128,859,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_110,3,ICE-DT,time-only,UNKNOWN,safe,10000.421,291,2257,time budget exhausted
+Code2Inv-Holdout,code2inv_111,,LoopInv,main,PROVED,safe,93.346,14,51,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_111,,Z3 Spacer,main,PROVED,safe,12.979,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_111,,Golem,main,PROVED,safe,9.882,,,validated CHC model
+Code2Inv-Holdout,code2inv_111,,ICE-DT,main,PROVED,safe,82.581,21,103,all three verification conditions valid
+Code2Inv-Holdout,code2inv_111,,ICE-DT,time-only,PROVED,safe,76.223,21,103,all three verification conditions valid
+Code2Inv-Holdout,code2inv_111,-3,LoopInv,main,PROVED,safe,173.864,17,57,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_111,-3,Z3 Spacer,main,PROVED,safe,12.39,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_111,-3,Golem,main,PROVED,safe,10.506,,,validated CHC model
+Code2Inv-Holdout,code2inv_111,-3,ICE-DT,main,UNKNOWN,safe,2459.165,128,718,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_111,-3,ICE-DT,time-only,UNKNOWN,safe,10000.294,222,1274,time budget exhausted
+Code2Inv-Holdout,code2inv_111,-1,LoopInv,main,PROVED,safe,83.507,13,45,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_111,-1,Z3 Spacer,main,PROVED,safe,13.158,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_111,-1,Golem,main,PROVED,safe,8.379,,,validated CHC model
+Code2Inv-Holdout,code2inv_111,-1,ICE-DT,main,PROVED,safe,66.959,17,84,all three verification conditions valid
+Code2Inv-Holdout,code2inv_111,-1,ICE-DT,time-only,PROVED,safe,61.218,17,84,all three verification conditions valid
+Code2Inv-Holdout,code2inv_111,1,LoopInv,main,PROVED,safe,155.36,19,62,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_111,1,Z3 Spacer,main,PROVED,safe,10.566,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_111,1,Golem,main,PROVED,safe,9.71,,,validated CHC model
+Code2Inv-Holdout,code2inv_111,1,ICE-DT,main,UNKNOWN,safe,1835.356,128,770,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_111,1,ICE-DT,time-only,UNKNOWN,safe,10000.074,279,2177,time budget exhausted
+Code2Inv-Holdout,code2inv_111,3,LoopInv,main,PROVED,safe,220.296,21,68,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_111,3,Z3 Spacer,main,PROVED,safe,10.243,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_111,3,Golem,main,PROVED,safe,10.286,,,validated CHC model
+Code2Inv-Holdout,code2inv_111,3,ICE-DT,main,UNKNOWN,safe,1964.59,128,922,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_111,3,ICE-DT,time-only,UNKNOWN,safe,10000.208,301,2565,time budget exhausted
+Code2Inv-Holdout,code2inv_118,,LoopInv,main,PROVED,safe,101.194,15,52,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_118,,Z3 Spacer,main,PROVED,safe,12.764,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_118,,Golem,main,PROVED,safe,9.793,,,validated CHC model
+Code2Inv-Holdout,code2inv_118,,ICE-DT,main,PROVED,safe,65.175,19,100,all three verification conditions valid
+Code2Inv-Holdout,code2inv_118,,ICE-DT,time-only,PROVED,safe,75.172,19,100,all three verification conditions valid
+Code2Inv-Holdout,code2inv_118,-3,LoopInv,main,PROVED,safe,177.838,18,60,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_118,-3,Z3 Spacer,main,PROVED,safe,14.312,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_118,-3,Golem,main,PROVED,safe,9.581,,,validated CHC model
+Code2Inv-Holdout,code2inv_118,-3,ICE-DT,main,UNKNOWN,safe,2305.333,128,717,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_118,-3,ICE-DT,time-only,UNKNOWN,safe,10000.084,224,1289,time budget exhausted
+Code2Inv-Holdout,code2inv_118,-1,LoopInv,main,PROVED,safe,97.589,13,45,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_118,-1,Z3 Spacer,main,PROVED,safe,13.439,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_118,-1,Golem,main,PROVED,safe,9.089,,,validated CHC model
+Code2Inv-Holdout,code2inv_118,-1,ICE-DT,main,PROVED,safe,46.542,14,65,all three verification conditions valid
+Code2Inv-Holdout,code2inv_118,-1,ICE-DT,time-only,PROVED,safe,46.364,14,65,all three verification conditions valid
+Code2Inv-Holdout,code2inv_118,1,LoopInv,main,PROVED,safe,160.152,18,59,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_118,1,Z3 Spacer,main,PROVED,safe,13.298,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_118,1,Golem,main,PROVED,safe,9.421,,,validated CHC model
+Code2Inv-Holdout,code2inv_118,1,ICE-DT,main,UNKNOWN,safe,1888.708,128,764,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_118,1,ICE-DT,time-only,UNKNOWN,safe,10006.324,270,1941,time budget exhausted
+Code2Inv-Holdout,code2inv_118,3,LoopInv,main,PROVED,safe,178.84,17,56,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_118,3,Z3 Spacer,main,PROVED,safe,11.158,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_118,3,Golem,main,PROVED,safe,9.866,,,validated CHC model
+Code2Inv-Holdout,code2inv_118,3,ICE-DT,main,UNKNOWN,safe,2212.006,128,880,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_118,3,ICE-DT,time-only,UNKNOWN,safe,10000.055,275,2292,time budget exhausted
+Code2Inv-Holdout,code2inv_119,,LoopInv,main,PROVED,safe,94.933,14,51,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_119,,Z3 Spacer,main,PROVED,safe,11.548,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_119,,Golem,main,PROVED,safe,8.257,,,validated CHC model
+Code2Inv-Holdout,code2inv_119,,ICE-DT,main,PROVED,safe,74.984,21,103,all three verification conditions valid
+Code2Inv-Holdout,code2inv_119,,ICE-DT,time-only,PROVED,safe,73.189,21,103,all three verification conditions valid
+Code2Inv-Holdout,code2inv_119,-3,LoopInv,main,PROVED,safe,169.895,17,57,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_119,-3,Z3 Spacer,main,PROVED,safe,12.594,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_119,-3,Golem,main,PROVED,safe,9.552,,,validated CHC model
+Code2Inv-Holdout,code2inv_119,-3,ICE-DT,main,UNKNOWN,safe,2336.443,128,718,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_119,-3,ICE-DT,time-only,UNKNOWN,safe,10041.538,222,1274,time budget exhausted
+Code2Inv-Holdout,code2inv_119,-1,LoopInv,main,PROVED,safe,82.276,13,45,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_119,-1,Z3 Spacer,main,PROVED,safe,12.142,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_119,-1,Golem,main,PROVED,safe,9.526,,,validated CHC model
+Code2Inv-Holdout,code2inv_119,-1,ICE-DT,main,PROVED,safe,57.57,17,84,all three verification conditions valid
+Code2Inv-Holdout,code2inv_119,-1,ICE-DT,time-only,PROVED,safe,60.635,17,84,all three verification conditions valid
+Code2Inv-Holdout,code2inv_119,1,LoopInv,main,PROVED,safe,147.253,19,62,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_119,1,Z3 Spacer,main,PROVED,safe,13.213,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_119,1,Golem,main,PROVED,safe,8.373,,,validated CHC model
+Code2Inv-Holdout,code2inv_119,1,ICE-DT,main,UNKNOWN,safe,1856.513,128,843,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_119,1,ICE-DT,time-only,UNKNOWN,safe,10000.281,280,2283,time budget exhausted
+Code2Inv-Holdout,code2inv_119,3,LoopInv,main,PROVED,safe,202.224,21,68,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_119,3,Z3 Spacer,main,PROVED,safe,12.385,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_119,3,Golem,main,PROVED,safe,10.556,,,validated CHC model
+Code2Inv-Holdout,code2inv_119,3,ICE-DT,main,UNKNOWN,safe,2155.873,128,899,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_119,3,ICE-DT,time-only,UNKNOWN,safe,10003.492,287,2332,time budget exhausted
+Code2Inv-Holdout,code2inv_120,,LoopInv,main,PROVED,safe,82.824,15,51,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_120,,Z3 Spacer,main,PROVED,safe,51.696,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_120,,Golem,main,PROVED,safe,31.726,,,validated CHC model
+Code2Inv-Holdout,code2inv_120,,ICE-DT,main,PROVED,safe,85.541,21,202,all three verification conditions valid
+Code2Inv-Holdout,code2inv_120,,ICE-DT,time-only,PROVED,safe,81.468,21,202,all three verification conditions valid
+Code2Inv-Holdout,code2inv_120,-3,LoopInv,main,PROVED,safe,126.936,18,59,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_120,-3,Z3 Spacer,main,PROVED,safe,56.876,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_120,-3,Golem,main,PROVED,safe,39.717,,,validated CHC model
+Code2Inv-Holdout,code2inv_120,-3,ICE-DT,main,UNKNOWN,safe,2925.212,128,1312,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_120,-3,ICE-DT,time-only,UNKNOWN,safe,10000.17,230,2471,time budget exhausted
+Code2Inv-Holdout,code2inv_120,-1,LoopInv,main,PROVED,safe,97.962,17,57,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_120,-1,Z3 Spacer,main,PROVED,safe,62.095,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_120,-1,Golem,main,PROVED,safe,37.334,,,validated CHC model
+Code2Inv-Holdout,code2inv_120,-1,ICE-DT,main,PROVED,safe,113.8,27,254,all three verification conditions valid
+Code2Inv-Holdout,code2inv_120,-1,ICE-DT,time-only,PROVED,safe,111.269,27,254,all three verification conditions valid
+Code2Inv-Holdout,code2inv_120,1,LoopInv,main,PROVED,safe,104.425,17,56,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_120,1,Z3 Spacer,main,PROVED,safe,61.634,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_120,1,Golem,main,PROVED,safe,35.226,,,validated CHC model
+Code2Inv-Holdout,code2inv_120,1,ICE-DT,main,UNKNOWN,safe,2037.621,128,1331,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_120,1,ICE-DT,time-only,UNKNOWN,safe,10052.669,243,2632,time budget exhausted
+Code2Inv-Holdout,code2inv_120,3,LoopInv,main,PROVED,safe,77.057,14,47,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_120,3,Z3 Spacer,main,PROVED,safe,67.397,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_120,3,Golem,main,PROVED,safe,35.005,,,validated CHC model
+Code2Inv-Holdout,code2inv_120,3,ICE-DT,main,UNKNOWN,safe,2491.059,128,1322,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_120,3,ICE-DT,time-only,UNKNOWN,safe,10000.122,218,2289,time budget exhausted
+Code2Inv-Holdout,code2inv_121,,LoopInv,main,PROVED,safe,82.41,16,51,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_121,,Z3 Spacer,main,PROVED,safe,52.379,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_121,,Golem,main,PROVED,safe,30.76,,,validated CHC model
+Code2Inv-Holdout,code2inv_121,,ICE-DT,main,PROVED,safe,95.127,22,209,all three verification conditions valid
+Code2Inv-Holdout,code2inv_121,,ICE-DT,time-only,PROVED,safe,91.083,22,209,all three verification conditions valid
+Code2Inv-Holdout,code2inv_121,-3,LoopInv,main,PROVED,safe,84.34,14,47,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_121,-3,Z3 Spacer,main,PROVED,safe,52.914,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_121,-3,Golem,main,PROVED,safe,34.431,,,validated CHC model
+Code2Inv-Holdout,code2inv_121,-3,ICE-DT,main,UNKNOWN,safe,3058.887,128,1316,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_121,-3,ICE-DT,time-only,UNKNOWN,safe,10001.428,215,2321,verification: Z3 returned unknown (canceled)
+Code2Inv-Holdout,code2inv_121,-1,LoopInv,main,PROVED,safe,86.076,17,55,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_121,-1,Z3 Spacer,main,PROVED,safe,52.692,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_121,-1,Golem,main,PROVED,safe,36.447,,,validated CHC model
+Code2Inv-Holdout,code2inv_121,-1,ICE-DT,main,PROVED,safe,102.494,27,254,all three verification conditions valid
+Code2Inv-Holdout,code2inv_121,-1,ICE-DT,time-only,PROVED,safe,126.785,27,254,all three verification conditions valid
+Code2Inv-Holdout,code2inv_121,1,LoopInv,main,PROVED,safe,78.226,14,46,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_121,1,Z3 Spacer,main,PROVED,safe,54.006,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_121,1,Golem,main,PROVED,safe,34.858,,,validated CHC model
+Code2Inv-Holdout,code2inv_121,1,ICE-DT,main,UNKNOWN,safe,2212.61,128,1350,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_121,1,ICE-DT,time-only,UNKNOWN,safe,10034.148,236,2574,time budget exhausted
+Code2Inv-Holdout,code2inv_121,3,LoopInv,main,PROVED,safe,80.357,14,47,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_121,3,Z3 Spacer,main,PROVED,safe,66.093,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_121,3,Golem,main,PROVED,safe,35.013,,,validated CHC model
+Code2Inv-Holdout,code2inv_121,3,ICE-DT,main,UNKNOWN,safe,2665.496,128,1344,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_121,3,ICE-DT,time-only,UNKNOWN,safe,10041.101,224,2343,time budget exhausted
+Code2Inv-Holdout,code2inv_128,,LoopInv,main,PROVED,safe,3.899,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_128,,Z3 Spacer,main,PROVED,safe,5.322,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_128,,Golem,main,PROVED,safe,4.367,,,validated CHC model
+Code2Inv-Holdout,code2inv_128,,ICE-DT,main,PROVED,safe,7.749,3,18,all three verification conditions valid
+Code2Inv-Holdout,code2inv_128,,ICE-DT,time-only,PROVED,safe,7.492,3,18,all three verification conditions valid
+Code2Inv-Holdout,code2inv_128,-3,LoopInv,main,PROVED,safe,4.371,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_128,-3,Z3 Spacer,main,PROVED,safe,7.524,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_128,-3,Golem,main,PROVED,safe,4.167,,,validated CHC model
+Code2Inv-Holdout,code2inv_128,-3,ICE-DT,main,UNKNOWN,safe,2158.601,128,845,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_128,-3,ICE-DT,time-only,UNKNOWN,safe,10000.097,243,1613,time budget exhausted
+Code2Inv-Holdout,code2inv_128,-1,LoopInv,main,PROVED,safe,5.546,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_128,-1,Z3 Spacer,main,PROVED,safe,5.413,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_128,-1,Golem,main,PROVED,safe,4.965,,,validated CHC model
+Code2Inv-Holdout,code2inv_128,-1,ICE-DT,main,PROVED,safe,8.413,4,19,all three verification conditions valid
+Code2Inv-Holdout,code2inv_128,-1,ICE-DT,time-only,PROVED,safe,8.333,4,19,all three verification conditions valid
+Code2Inv-Holdout,code2inv_128,1,LoopInv,main,PROVED,safe,4.345,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_128,1,Z3 Spacer,main,PROVED,safe,6.033,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_128,1,Golem,main,PROVED,safe,3.564,,,validated CHC model
+Code2Inv-Holdout,code2inv_128,1,ICE-DT,main,PROVED,safe,8.596,4,19,all three verification conditions valid
+Code2Inv-Holdout,code2inv_128,1,ICE-DT,time-only,PROVED,safe,11.345,4,19,all three verification conditions valid
+Code2Inv-Holdout,code2inv_128,3,LoopInv,main,PROVED,safe,4.043,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_128,3,Z3 Spacer,main,PROVED,safe,6.905,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_128,3,Golem,main,PROVED,safe,3.607,,,validated CHC model
+Code2Inv-Holdout,code2inv_128,3,ICE-DT,main,UNKNOWN,safe,2558.114,128,831,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_128,3,ICE-DT,time-only,UNKNOWN,safe,10040.535,223,1455,time budget exhausted
+Code2Inv-Holdout,code2inv_130,,LoopInv,main,PROVED,safe,196.63,23,71,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_130,,Z3 Spacer,main,PROVED,safe,9.521,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_130,,Golem,main,PROVED,safe,8.26,,,validated CHC model
+Code2Inv-Holdout,code2inv_130,,ICE-DT,main,PROVED,safe,175.382,36,183,all three verification conditions valid
+Code2Inv-Holdout,code2inv_130,,ICE-DT,time-only,PROVED,safe,194.12,36,183,all three verification conditions valid
+Code2Inv-Holdout,code2inv_130,-3,LoopInv,main,PROVED,safe,499.704,30,92,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_130,-3,Z3 Spacer,main,PROVED,safe,9.1,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_130,-3,Golem,main,PROVED,safe,9.408,,,validated CHC model
+Code2Inv-Holdout,code2inv_130,-3,ICE-DT,main,UNKNOWN,safe,1542.615,128,816,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_130,-3,ICE-DT,time-only,UNKNOWN,safe,10000.1,243,1600,time budget exhausted
+Code2Inv-Holdout,code2inv_130,-1,LoopInv,main,PROVED,safe,260.823,24,75,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_130,-1,Z3 Spacer,main,PROVED,safe,9.76,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_130,-1,Golem,main,PROVED,safe,8.432,,,validated CHC model
+Code2Inv-Holdout,code2inv_130,-1,ICE-DT,main,PROVED,safe,204.345,37,189,all three verification conditions valid
+Code2Inv-Holdout,code2inv_130,-1,ICE-DT,time-only,PROVED,safe,177.628,37,189,all three verification conditions valid
+Code2Inv-Holdout,code2inv_130,1,LoopInv,main,PROVED,safe,289.605,28,81,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_130,1,Z3 Spacer,main,PROVED,safe,12.014,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_130,1,Golem,main,PROVED,safe,7.659,,,validated CHC model
+Code2Inv-Holdout,code2inv_130,1,ICE-DT,main,PROVED,safe,198.375,34,175,all three verification conditions valid
+Code2Inv-Holdout,code2inv_130,1,ICE-DT,time-only,PROVED,safe,180.518,34,175,all three verification conditions valid
+Code2Inv-Holdout,code2inv_130,3,LoopInv,main,PROVED,safe,460.883,28,85,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_130,3,Z3 Spacer,main,PROVED,safe,9.865,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_130,3,Golem,main,PROVED,safe,8.671,,,validated CHC model
+Code2Inv-Holdout,code2inv_130,3,ICE-DT,main,UNKNOWN,safe,1474.581,128,849,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_130,3,ICE-DT,time-only,UNKNOWN,safe,10000.079,272,1877,time budget exhausted
+Code2Inv-Holdout,code2inv_131,,LoopInv,main,PROVED,safe,179.208,21,66,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_131,,Z3 Spacer,main,PROVED,safe,7.781,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_131,,Golem,main,PROVED,safe,7.556,,,validated CHC model
+Code2Inv-Holdout,code2inv_131,,ICE-DT,main,PROVED,safe,345.599,55,296,all three verification conditions valid
+Code2Inv-Holdout,code2inv_131,,ICE-DT,time-only,PROVED,safe,325.879,55,296,all three verification conditions valid
+Code2Inv-Holdout,code2inv_131,-3,LoopInv,main,PROVED,safe,465.79,30,89,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_131,-3,Z3 Spacer,main,PROVED,safe,9.741,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_131,-3,Golem,main,PROVED,safe,7.744,,,validated CHC model
+Code2Inv-Holdout,code2inv_131,-3,ICE-DT,main,UNKNOWN,safe,2074.013,128,631,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_131,-3,ICE-DT,time-only,UNKNOWN,safe,10000.056,280,1476,time budget exhausted
+Code2Inv-Holdout,code2inv_131,-1,LoopInv,main,PROVED,safe,312.04,29,85,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_131,-1,Z3 Spacer,main,PROVED,safe,10.378,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_131,-1,Golem,main,PROVED,safe,7.764,,,validated CHC model
+Code2Inv-Holdout,code2inv_131,-1,ICE-DT,main,PROVED,safe,258.676,43,214,all three verification conditions valid
+Code2Inv-Holdout,code2inv_131,-1,ICE-DT,time-only,PROVED,safe,247.977,43,214,all three verification conditions valid
+Code2Inv-Holdout,code2inv_131,1,LoopInv,main,PROVED,safe,251.213,26,74,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_131,1,Z3 Spacer,main,PROVED,safe,10.321,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_131,1,Golem,main,PROVED,safe,8.566,,,validated CHC model
+Code2Inv-Holdout,code2inv_131,1,ICE-DT,main,PROVED,safe,178.944,32,163,all three verification conditions valid
+Code2Inv-Holdout,code2inv_131,1,ICE-DT,time-only,PROVED,safe,150.585,32,163,all three verification conditions valid
+Code2Inv-Holdout,code2inv_131,3,LoopInv,main,PROVED,safe,423.194,26,81,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_131,3,Z3 Spacer,main,PROVED,safe,10.323,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_131,3,Golem,main,PROVED,safe,6.652,,,validated CHC model
+Code2Inv-Holdout,code2inv_131,3,ICE-DT,main,UNKNOWN,safe,1816.089,128,606,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_131,3,ICE-DT,time-only,UNKNOWN,safe,10000.065,266,1458,time budget exhausted
+Code2Inv-Holdout,code2inv_133,,LoopInv,main,PROVED,safe,4.227,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_133,,Z3 Spacer,main,PROVED,safe,5.412,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_133,,Golem,main,PROVED,safe,4.374,,,validated CHC model
+Code2Inv-Holdout,code2inv_133,,ICE-DT,main,PROVED,safe,10.015,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_133,,ICE-DT,time-only,PROVED,safe,9.009,4,23,all three verification conditions valid
+Code2Inv-Holdout,code2inv_133,-3,LoopInv,main,PROVED,safe,5.602,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_133,-3,Z3 Spacer,main,PROVED,safe,7.599,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_133,-3,Golem,main,PROVED,safe,6.558,,,validated CHC model
+Code2Inv-Holdout,code2inv_133,-3,ICE-DT,main,UNKNOWN,safe,708.694,128,709,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_133,-3,ICE-DT,time-only,UNKNOWN,safe,10000.558,830,4661,time budget exhausted
+Code2Inv-Holdout,code2inv_133,-1,LoopInv,main,PROVED,safe,4.219,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_133,-1,Z3 Spacer,main,PROVED,safe,5.665,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_133,-1,Golem,main,PROVED,safe,3.818,,,validated CHC model
+Code2Inv-Holdout,code2inv_133,-1,ICE-DT,main,PROVED,safe,6.985,3,18,all three verification conditions valid
+Code2Inv-Holdout,code2inv_133,-1,ICE-DT,time-only,PROVED,safe,8.862,3,18,all three verification conditions valid
+Code2Inv-Holdout,code2inv_133,1,LoopInv,main,PROVED,safe,4.546,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_133,1,Z3 Spacer,main,PROVED,safe,5.454,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_133,1,Golem,main,PROVED,safe,4.241,,,validated CHC model
+Code2Inv-Holdout,code2inv_133,1,ICE-DT,main,UNKNOWN,safe,1072.688,128,1017,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_133,1,ICE-DT,time-only,UNKNOWN,safe,10005.035,589,5261,time budget exhausted
+Code2Inv-Holdout,code2inv_133,3,LoopInv,main,PROVED,safe,5.855,1,3,all three verification conditions are unsatisfiable
+Code2Inv-Holdout,code2inv_133,3,Z3 Spacer,main,PROVED,safe,5.482,,,bad exit is unreachable
+Code2Inv-Holdout,code2inv_133,3,Golem,main,PROVED,safe,3.59,,,validated CHC model
+Code2Inv-Holdout,code2inv_133,3,ICE-DT,main,UNKNOWN,safe,841.006,128,769,candidate round budget exhausted
+Code2Inv-Holdout,code2inv_133,3,ICE-DT,time-only,UNKNOWN,safe,10000.031,656,4045,time budget exhausted

@@ -9,6 +9,7 @@ import z3
 from .adaptive import AdaptiveIceSearch
 from .affine import AffineGuide
 from .algebra import nullspace
+from .bmc import Unrolling
 from .ice import Budget, Candidate, Counterexample, Disjunction, Predicate, SearchStopped
 from .model import ExpressionParser, Loop
 from .modular import ModularGuide
@@ -17,6 +18,7 @@ from .phase_equalities import PhaseEqualities
 from .routing import StageRouter
 from .stages import LinearBudget
 from .templates import Evidence, TemplateGuide, branch_origins, term
+from .trace import TraceFound
 
 DEFAULT_BOUND = 32
 DEFAULT_SLOTS = 2
@@ -105,29 +107,13 @@ class LinearIceSearch(AdaptiveIceSearch):
 
     def check_short_traces(self, budget: Budget) -> None:
         """Add a conflicting ICE chain if an error is reachable in at most two steps."""
-        loop = self.loop
-        states = [loop.state]
-        solver = z3.Solver()
-        solver.add(loop.precondition)
-        for depth in range(3):
-            solver.push()
-            bad = z3.And(loop.exit_condition, z3.Not(loop.postcondition))
-            solver.add(z3.substitute(bad, *zip(loop.state, states[-1])))
-            if budget.check(solver, "generation") == z3.sat:
-                model = solver.model()
-                points = [tuple(model.eval(x, model_completion=True).as_long() for x in state)
-                          for state in states]
-                self.history.append(Counterexample("initialization", points[0]))
-                for before, after in zip(points, points[1:]):
-                    self.history.append(Counterexample("preservation", before, after))
-                self.history.append(Counterexample("exit", points[-1]))
-                raise SearchStopped("conflicting ICE examples on a short trace")
-            solver.pop()
-            if depth < 2:
-                after = tuple(z3.FreshInt("trace") for _ in loop.names)
-                solver.add(z3.substitute(z3.And(loop.guard, loop.transition),
-                                         *zip(loop.state + loop.next_state, states[-1] + after)))
-                states.append(after)
+        points = Unrolling(self.loop).search(2, budget, "generation")
+        if points is not None:
+            self.history.append(Counterexample("initialization", points[0]))
+            for before, after in zip(points, points[1:]):
+                self.history.append(Counterexample("preservation", before, after))
+            self.history.append(Counterexample("exit", points[-1]))
+            raise TraceFound(points, "short-trace")
 
     def select(self, budget: Budget) -> tuple[Candidate, ...] | None:
         if self.regional and self.regional.active:

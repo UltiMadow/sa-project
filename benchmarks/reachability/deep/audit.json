@@ -1,0 +1,144 @@
+{
+  "inputs": 48,
+  "runs": 288,
+  "csv_sha256": "7b46d5213b61906ae74156cde0504725304e7446447d7e94735f1b2c8ae404d5",
+  "verified_proofs": 57,
+  "replayed_traces": 21,
+  "time_bmc_added": [
+    "linear_500_b",
+    "phases_500_b",
+    "reset_500_b",
+    "stride_500_b",
+    "linear_1000_b",
+    "phases_1000_b",
+    "stride_1000_b",
+    "linear_5000_b",
+    "phases_5000_b",
+    "stride_5000_b",
+    "linear_10000_b",
+    "phases_10000_b",
+    "stride_10000_b"
+  ],
+  "time_bmc_lost": [],
+  "time_bmc_missed": [
+    "reset_1000_b",
+    "reset_5000_b",
+    "reset_10000_b",
+    "linear_100000_b",
+    "phases_100000_b",
+    "reset_100000_b",
+    "stride_100000_b"
+  ],
+  "unsolved": [
+    "reset_5000_b",
+    "reset_10000_b",
+    "linear_100000_b",
+    "phases_100000_b",
+    "reset_100000_b",
+    "stride_100000_b"
+  ],
+  "unsolved_safe": 0,
+  "retained_proofs": 24,
+  "errors": [],
+  "methods": {
+    "LoopInv": {
+      "proved": 24,
+      "violated": 0,
+      "unknown": 24,
+      "errors": 0,
+      "both": 0,
+      "timed_out": 0,
+      "seconds": 21.187,
+      "median_ms": 291.161,
+      "p95_ms": 1173.319,
+      "stops": {
+        "bounded linear candidate space exhausted": 12,
+        "linear checkpoint 1: insufficient inductive candidates": 12
+      },
+      "queries": 3927,
+      "max_trace": null
+    },
+    "LoopInv (Trace Recovery)": {
+      "proved": 24,
+      "violated": 0,
+      "unknown": 24,
+      "errors": 0,
+      "both": 0,
+      "timed_out": 0,
+      "seconds": 21.173,
+      "median_ms": 291.454,
+      "p95_ms": 1188.279,
+      "stops": {
+        "bounded linear candidate space exhausted": 12,
+        "linear checkpoint 1: insufficient inductive candidates": 12
+      },
+      "queries": 3924,
+      "max_trace": null
+    },
+    "Incremental BMC": {
+      "proved": 0,
+      "violated": 4,
+      "unknown": 44,
+      "errors": 0,
+      "both": 0,
+      "timed_out": 0,
+      "seconds": 1.382,
+      "median_ms": 25.154,
+      "p95_ms": 43.532,
+      "stops": {
+        "depth bound exhausted": 44
+      },
+      "queries": 4848,
+      "max_trace": 100
+    },
+    "Incremental BMC (Time Budget)": {
+      "proved": 0,
+      "violated": 17,
+      "unknown": 31,
+      "errors": 0,
+      "both": 0,
+      "timed_out": 31,
+      "seconds": 330.49,
+      "median_ms": 10000.123,
+      "p95_ms": 10006.259,
+      "stops": {
+        "time budget exhausted": 27,
+        "verification: Z3 returned unknown (canceled)": 4
+      },
+      "queries": 1112126,
+      "max_trace": 10000
+    },
+    "Z3 Spacer": {
+      "proved": 4,
+      "violated": 5,
+      "unknown": 39,
+      "errors": 0,
+      "both": 3,
+      "timed_out": 39,
+      "seconds": 416.425,
+      "median_ms": 10001.345,
+      "p95_ms": 10002.389,
+      "stops": {
+        "Spacer query timed out": 39
+      },
+      "queries": null,
+      "max_trace": null
+    },
+    "Golem": {
+      "proved": 9,
+      "violated": 11,
+      "unknown": 28,
+      "errors": 0,
+      "both": 7,
+      "timed_out": 28,
+      "seconds": 300.714,
+      "median_ms": 10010.994,
+      "p95_ms": 10016.407,
+      "stops": {
+        "Golem timed out": 28
+      },
+      "queries": null,
+      "max_trace": null
+    }
+  }
+}

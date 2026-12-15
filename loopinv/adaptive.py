@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from collections import Counter, defaultdict
+from collections import Counter
 
 import z3
 
 from .ice import Budget, Candidate, Counterexample, Disjunction, IceSearch, Predicate, SearchStopped
+from .trace import TraceFound, find_path
 
 
 class SymbolicClause:
@@ -68,27 +69,7 @@ class AdaptiveIceSearch(IceSearch):
 
     def conflicting_examples(self) -> bool:
         """A positive leading to a negative via observed steps rules out any classifier."""
-        successors = defaultdict(list)
-        positive = set()
-        negative = set()
-        for example in self.history:
-            if example.phase == "initialization":
-                positive.add(example.state)
-            elif example.next_state is not None:
-                successors[example.state].append(example.next_state)
-            else:
-                negative.add(example.state)
-
-        pending = list(positive)
-        while pending:
-            state = pending.pop()
-            if state in negative:
-                return True
-            for after in successors.get(state, ()):
-                if after not in positive:
-                    positive.add(after)
-                    pending.append(after)
-        return False
+        return find_path(self.history) is not None
 
     def select_once(self, budget: Budget) -> tuple[Candidate, ...] | None:
         return super().select(budget)
@@ -98,8 +79,9 @@ class AdaptiveIceSearch(IceSearch):
             candidate = self.select_once(budget)
             if candidate is not None:
                 return candidate
-            if self.conflicting_examples():
-                raise SearchStopped("conflicting ICE examples")
+            path = find_path(self.history)
+            if path is not None:
+                raise TraceFound(path, "ice-graph")
             if not self.grow(budget):
                 return None
 

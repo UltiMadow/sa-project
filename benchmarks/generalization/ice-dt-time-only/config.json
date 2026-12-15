@@ -1,0 +1,72 @@
+{
+  "timeout_ms": 10000,
+  "max_disjunctions": 3,
+  "max_linear": 2,
+  "coefficient_bound": 32,
+  "profiles": {
+    "ice-dt": {
+      "algorithm": "ICE-DT-penalty",
+      "max_rounds": null,
+      "teacher_bounds": [
+        2,
+        5,
+        10,
+        null
+      ]
+    }
+  },
+  "min_feedback": 8,
+  "manifests": {
+    "extended-test": "11429b0f5fdba1bde166559858b9080b51f9c2c04d0b04c95e7524f6797d4428",
+    "holdout": "dd2c5f95762c4c598cfc4a63e5071465e148c90086d302f79f75b928f090ee33"
+  },
+  "max_per_attempt": 8,
+  "max_extra_rounds": 16,
+  "limits_ms": [
+    1000,
+    3000,
+    10000
+  ],
+  "progress_per_fit": true,
+  "strengthen": true,
+  "template_trials": 6,
+  "trial_ms": 100,
+  "max_variables": 12,
+  "scaling": false,
+  "window": 8,
+  "trigger": 6,
+  "probe_rounds": 8,
+  "probe_pairs": 128,
+  "mask_pairs": 65536,
+  "max_regions": 8,
+  "max_conditional": 16,
+  "require_phase_motion": true,
+  "check_phase_history": true,
+  "max_modulus": 32,
+  "max_directions": 128,
+  "max_modular_atoms": 32,
+  "suite": "ice-dt-time-only",
+  "affine_window": 12,
+  "min_steps": 3,
+  "max_affine_rounds": 16,
+  "max_supports": 256,
+  "max_branches": 8,
+  "max_atoms": 96,
+  "regional_arms": 12,
+  "regional_directions": 16,
+  "regional_rounds": 12,
+  "commit": "154acbc1c3f061f353bbf397bea3af8a0bde287b",
+  "source_sha256": "d2be1c5b921d56965a9b1dde58ebe8cea042ca944d2bd8395b521ffc4e9eb750",
+  "revision": "336a7063ae0d6313a6993dfb897766d01d5ba41a",
+  "coefficients": [
+    -3,
+    -1,
+    1,
+    3
+  ],
+  "equivalence_sha256": "6d744d3f1edda3ccb28c04ee76ec5a837b5f6ab4679195ae593eb6ecb566ade7",
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 8,
+  "csv_sha256": "d1a4dcc1da175564ba2546b59360603235cf16fc002bf1ec877b052e4290d90c"
+}

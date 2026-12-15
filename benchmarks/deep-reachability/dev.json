@@ -1,0 +1,1226 @@
+[
+  {
+    "name": "linear_100_a",
+    "family": "linear",
+    "scale": 100,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 100",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x == 100"
+    }
+  },
+  {
+    "name": "linear_100_b",
+    "family": "linear",
+    "scale": 100,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 100",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x < 100"
+    }
+  },
+  {
+    "name": "phases_100_a",
+    "family": "phases",
+    "scale": 100,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 100",
+      "branches": [
+        {
+          "when": "x < 50",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 50",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y == 0"
+    }
+  },
+  {
+    "name": "phases_100_b",
+    "family": "phases",
+    "scale": 100,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 100",
+      "branches": [
+        {
+          "when": "x < 50",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 50",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y != 0"
+    }
+  },
+  {
+    "name": "reset_100_a",
+    "family": "reset",
+    "scale": 100,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 100",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y <= 100"
+    }
+  },
+  {
+    "name": "reset_100_b",
+    "family": "reset",
+    "scale": 100,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 100",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y < 100"
+    }
+  },
+  {
+    "name": "stride_100_a",
+    "family": "stride",
+    "scale": 100,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 599",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 599"
+    }
+  },
+  {
+    "name": "stride_100_b",
+    "family": "stride",
+    "scale": 100,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 600",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 600"
+    }
+  },
+  {
+    "name": "linear_500_a",
+    "family": "linear",
+    "scale": 500,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 500",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x == 500"
+    }
+  },
+  {
+    "name": "linear_500_b",
+    "family": "linear",
+    "scale": 500,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 500",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x < 500"
+    }
+  },
+  {
+    "name": "phases_500_a",
+    "family": "phases",
+    "scale": 500,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 500",
+      "branches": [
+        {
+          "when": "x < 250",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 250",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y == 0"
+    }
+  },
+  {
+    "name": "phases_500_b",
+    "family": "phases",
+    "scale": 500,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 500",
+      "branches": [
+        {
+          "when": "x < 250",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 250",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y != 0"
+    }
+  },
+  {
+    "name": "reset_500_a",
+    "family": "reset",
+    "scale": 500,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 500",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y <= 500"
+    }
+  },
+  {
+    "name": "reset_500_b",
+    "family": "reset",
+    "scale": 500,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 500",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y < 500"
+    }
+  },
+  {
+    "name": "stride_500_a",
+    "family": "stride",
+    "scale": 500,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 2999",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 2999"
+    }
+  },
+  {
+    "name": "stride_500_b",
+    "family": "stride",
+    "scale": 500,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 3000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 3000"
+    }
+  },
+  {
+    "name": "linear_1000_a",
+    "family": "linear",
+    "scale": 1000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 1000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x == 1000"
+    }
+  },
+  {
+    "name": "linear_1000_b",
+    "family": "linear",
+    "scale": 1000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 1000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x < 1000"
+    }
+  },
+  {
+    "name": "phases_1000_a",
+    "family": "phases",
+    "scale": 1000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 1000",
+      "branches": [
+        {
+          "when": "x < 500",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 500",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y == 0"
+    }
+  },
+  {
+    "name": "phases_1000_b",
+    "family": "phases",
+    "scale": 1000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 1000",
+      "branches": [
+        {
+          "when": "x < 500",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 500",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y != 0"
+    }
+  },
+  {
+    "name": "reset_1000_a",
+    "family": "reset",
+    "scale": 1000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 1000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y <= 1000"
+    }
+  },
+  {
+    "name": "reset_1000_b",
+    "family": "reset",
+    "scale": 1000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 1000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y < 1000"
+    }
+  },
+  {
+    "name": "stride_1000_a",
+    "family": "stride",
+    "scale": 1000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 5999",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 5999"
+    }
+  },
+  {
+    "name": "stride_1000_b",
+    "family": "stride",
+    "scale": 1000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 6000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 6000"
+    }
+  },
+  {
+    "name": "linear_5000_a",
+    "family": "linear",
+    "scale": 5000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 5000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x == 5000"
+    }
+  },
+  {
+    "name": "linear_5000_b",
+    "family": "linear",
+    "scale": 5000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 5000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x < 5000"
+    }
+  },
+  {
+    "name": "phases_5000_a",
+    "family": "phases",
+    "scale": 5000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 5000",
+      "branches": [
+        {
+          "when": "x < 2500",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 2500",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y == 0"
+    }
+  },
+  {
+    "name": "phases_5000_b",
+    "family": "phases",
+    "scale": 5000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 5000",
+      "branches": [
+        {
+          "when": "x < 2500",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 2500",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y != 0"
+    }
+  },
+  {
+    "name": "reset_5000_a",
+    "family": "reset",
+    "scale": 5000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 5000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y <= 5000"
+    }
+  },
+  {
+    "name": "reset_5000_b",
+    "family": "reset",
+    "scale": 5000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 5000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y < 5000"
+    }
+  },
+  {
+    "name": "stride_5000_a",
+    "family": "stride",
+    "scale": 5000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 29999",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 29999"
+    }
+  },
+  {
+    "name": "stride_5000_b",
+    "family": "stride",
+    "scale": 5000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 30000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 30000"
+    }
+  },
+  {
+    "name": "linear_10000_a",
+    "family": "linear",
+    "scale": 10000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 10000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x == 10000"
+    }
+  },
+  {
+    "name": "linear_10000_b",
+    "family": "linear",
+    "scale": 10000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 10000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x < 10000"
+    }
+  },
+  {
+    "name": "phases_10000_a",
+    "family": "phases",
+    "scale": 10000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 10000",
+      "branches": [
+        {
+          "when": "x < 5000",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 5000",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y == 0"
+    }
+  },
+  {
+    "name": "phases_10000_b",
+    "family": "phases",
+    "scale": 10000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 10000",
+      "branches": [
+        {
+          "when": "x < 5000",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 5000",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y != 0"
+    }
+  },
+  {
+    "name": "reset_10000_a",
+    "family": "reset",
+    "scale": 10000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 10000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y <= 10000"
+    }
+  },
+  {
+    "name": "reset_10000_b",
+    "family": "reset",
+    "scale": 10000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 10000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y < 10000"
+    }
+  },
+  {
+    "name": "stride_10000_a",
+    "family": "stride",
+    "scale": 10000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 59999",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 59999"
+    }
+  },
+  {
+    "name": "stride_10000_b",
+    "family": "stride",
+    "scale": 10000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 60000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 60000"
+    }
+  },
+  {
+    "name": "linear_100000_a",
+    "family": "linear",
+    "scale": 100000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 100000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x == 100000"
+    }
+  },
+  {
+    "name": "linear_100000_b",
+    "family": "linear",
+    "scale": 100000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 100000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1"
+          }
+        }
+      ],
+      "post": "x < 100000"
+    }
+  },
+  {
+    "name": "phases_100000_a",
+    "family": "phases",
+    "scale": 100000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 100000",
+      "branches": [
+        {
+          "when": "x < 50000",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 50000",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y == 0"
+    }
+  },
+  {
+    "name": "phases_100000_b",
+    "family": "phases",
+    "scale": 100000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 100000",
+      "branches": [
+        {
+          "when": "x < 50000",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        },
+        {
+          "when": "x >= 50000",
+          "updates": {
+            "x": "x+1",
+            "y": "y-1"
+          }
+        }
+      ],
+      "post": "y != 0"
+    }
+  },
+  {
+    "name": "reset_100000_a",
+    "family": "reset",
+    "scale": 100000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 100000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y <= 100000"
+    }
+  },
+  {
+    "name": "reset_100000_b",
+    "family": "reset",
+    "scale": 100000,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "x == 0 and y == 0",
+      "guard": "x < 100000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "0"
+          }
+        },
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+1",
+            "y": "y+1"
+          }
+        }
+      ],
+      "post": "y < 100000"
+    }
+  },
+  {
+    "name": "stride_100000_a",
+    "family": "stride",
+    "scale": 100000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 599999",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 599999"
+    }
+  },
+  {
+    "name": "stride_100000_b",
+    "family": "stride",
+    "scale": 100000,
+    "spec": {
+      "variables": [
+        "x"
+      ],
+      "pre": "x == 0",
+      "guard": "x < 600000",
+      "branches": [
+        {
+          "when": "True",
+          "updates": {
+            "x": "x+6"
+          }
+        }
+      ],
+      "post": "x != 600000"
+    }
+  }
+]

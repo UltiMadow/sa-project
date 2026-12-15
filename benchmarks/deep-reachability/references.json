@@ -1,0 +1,422 @@
+{
+  "linear_100_a": {
+    "invariant": "x <= 100"
+  },
+  "linear_100_b": {
+    "depth": 100,
+    "segments": [
+      [
+        100,
+        1,
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  "phases_100_a": {
+    "invariant": "x <= 100 and ((x <= 50 and x == y) or (x >= 50 and x+y == 100))"
+  },
+  "phases_100_b": {
+    "depth": 100,
+    "segments": [
+      [
+        50,
+        1,
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        50,
+        2,
+        [
+          1,
+          -1
+        ]
+      ]
+    ]
+  },
+  "reset_100_a": {
+    "invariant": "x >= 0 and y <= x and x <= 100"
+  },
+  "reset_100_b": {
+    "depth": 100,
+    "segments": [
+      [
+        100,
+        2,
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "stride_100_a": {
+    "invariant": "x % 6 == 0"
+  },
+  "stride_100_b": {
+    "depth": 100,
+    "segments": [
+      [
+        100,
+        1,
+        [
+          6
+        ]
+      ]
+    ]
+  },
+  "linear_500_a": {
+    "invariant": "x <= 500"
+  },
+  "linear_500_b": {
+    "depth": 500,
+    "segments": [
+      [
+        500,
+        1,
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  "phases_500_a": {
+    "invariant": "x <= 500 and ((x <= 250 and x == y) or (x >= 250 and x+y == 500))"
+  },
+  "phases_500_b": {
+    "depth": 500,
+    "segments": [
+      [
+        250,
+        1,
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        250,
+        2,
+        [
+          1,
+          -1
+        ]
+      ]
+    ]
+  },
+  "reset_500_a": {
+    "invariant": "x >= 0 and y <= x and x <= 500"
+  },
+  "reset_500_b": {
+    "depth": 500,
+    "segments": [
+      [
+        500,
+        2,
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "stride_500_a": {
+    "invariant": "x % 6 == 0"
+  },
+  "stride_500_b": {
+    "depth": 500,
+    "segments": [
+      [
+        500,
+        1,
+        [
+          6
+        ]
+      ]
+    ]
+  },
+  "linear_1000_a": {
+    "invariant": "x <= 1000"
+  },
+  "linear_1000_b": {
+    "depth": 1000,
+    "segments": [
+      [
+        1000,
+        1,
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  "phases_1000_a": {
+    "invariant": "x <= 1000 and ((x <= 500 and x == y) or (x >= 500 and x+y == 1000))"
+  },
+  "phases_1000_b": {
+    "depth": 1000,
+    "segments": [
+      [
+        500,
+        1,
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        500,
+        2,
+        [
+          1,
+          -1
+        ]
+      ]
+    ]
+  },
+  "reset_1000_a": {
+    "invariant": "x >= 0 and y <= x and x <= 1000"
+  },
+  "reset_1000_b": {
+    "depth": 1000,
+    "segments": [
+      [
+        1000,
+        2,
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "stride_1000_a": {
+    "invariant": "x % 6 == 0"
+  },
+  "stride_1000_b": {
+    "depth": 1000,
+    "segments": [
+      [
+        1000,
+        1,
+        [
+          6
+        ]
+      ]
+    ]
+  },
+  "linear_5000_a": {
+    "invariant": "x <= 5000"
+  },
+  "linear_5000_b": {
+    "depth": 5000,
+    "segments": [
+      [
+        5000,
+        1,
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  "phases_5000_a": {
+    "invariant": "x <= 5000 and ((x <= 2500 and x == y) or (x >= 2500 and x+y == 5000))"
+  },
+  "phases_5000_b": {
+    "depth": 5000,
+    "segments": [
+      [
+        2500,
+        1,
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        2500,
+        2,
+        [
+          1,
+          -1
+        ]
+      ]
+    ]
+  },
+  "reset_5000_a": {
+    "invariant": "x >= 0 and y <= x and x <= 5000"
+  },
+  "reset_5000_b": {
+    "depth": 5000,
+    "segments": [
+      [
+        5000,
+        2,
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "stride_5000_a": {
+    "invariant": "x % 6 == 0"
+  },
+  "stride_5000_b": {
+    "depth": 5000,
+    "segments": [
+      [
+        5000,
+        1,
+        [
+          6
+        ]
+      ]
+    ]
+  },
+  "linear_10000_a": {
+    "invariant": "x <= 10000"
+  },
+  "linear_10000_b": {
+    "depth": 10000,
+    "segments": [
+      [
+        10000,
+        1,
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  "phases_10000_a": {
+    "invariant": "x <= 10000 and ((x <= 5000 and x == y) or (x >= 5000 and x+y == 10000))"
+  },
+  "phases_10000_b": {
+    "depth": 10000,
+    "segments": [
+      [
+        5000,
+        1,
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        5000,
+        2,
+        [
+          1,
+          -1
+        ]
+      ]
+    ]
+  },
+  "reset_10000_a": {
+    "invariant": "x >= 0 and y <= x and x <= 10000"
+  },
+  "reset_10000_b": {
+    "depth": 10000,
+    "segments": [
+      [
+        10000,
+        2,
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "stride_10000_a": {
+    "invariant": "x % 6 == 0"
+  },
+  "stride_10000_b": {
+    "depth": 10000,
+    "segments": [
+      [
+        10000,
+        1,
+        [
+          6
+        ]
+      ]
+    ]
+  },
+  "linear_100000_a": {
+    "invariant": "x <= 100000"
+  },
+  "linear_100000_b": {
+    "depth": 100000,
+    "segments": [
+      [
+        100000,
+        1,
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  "phases_100000_a": {
+    "invariant": "x <= 100000 and ((x <= 50000 and x == y) or (x >= 50000 and x+y == 100000))"
+  },
+  "phases_100000_b": {
+    "depth": 100000,
+    "segments": [
+      [
+        50000,
+        1,
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        50000,
+        2,
+        [
+          1,
+          -1
+        ]
+      ]
+    ]
+  },
+  "reset_100000_a": {
+    "invariant": "x >= 0 and y <= x and x <= 100000"
+  },
+  "reset_100000_b": {
+    "depth": 100000,
+    "segments": [
+      [
+        100000,
+        2,
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "stride_100000_a": {
+    "invariant": "x % 6 == 0"
+  },
+  "stride_100000_b": {
+    "depth": 100000,
+    "segments": [
+      [
+        100000,
+        1,
+        [
+          6
+        ]
+      ]
+    ]
+  }
+}

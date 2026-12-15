@@ -16,6 +16,9 @@ M44_OUT ?= build/m44
 M5_OUT ?= build/m5
 M6_OUT ?= build/m6
 M63_OUT ?= build/m63
+GENERALIZATION_OUT ?= build/generalization
+FALSIFICATION_OUT ?= build/falsification
+REACHABILITY_OUT ?= build/reachability
 M5_FLAGS ?=
 M5_SUBDIR = $(if $(filter --phase,$(M5_FLAGS)),/phase,$(if $(filter --followup,$(M5_FLAGS)),/followup))
 M44_FLAGS ?=
@@ -42,6 +45,56 @@ bench-b2:
 
 bench-b2-audit:
 	$(PYTHON) -m loopinv.b1_audit --manifest $(B2_MANIFEST) --results "$(B2_OUT)" --output build/b2/audit.json
+
+.PHONY: reachability-manifests bench-reachability bench-reachability-audit
+reachability-manifests:
+	$(PYTHON) -m evaluation.aeval --output-dir build/recheck-inputs/aeval
+	$(PYTHON) -m evaluation.deep --output-dir build/recheck-inputs/deep-reachability
+	@set -e; for file in benchmarks/aeval/*.json benchmarks/deep-reachability/*.json; do \
+		cmp "$$file" "build/recheck-inputs/$${file#benchmarks/}"; \
+	done
+
+bench-reachability: golem-setup
+	$(PYTHON) -m evaluation.reachability aeval --workers $(WORKERS) --output-dir "$(REACHABILITY_OUT)"
+	$(PYTHON) -m evaluation.reachability deep --workers $(WORKERS) --output-dir "$(REACHABILITY_OUT)"
+	$(PYTHON) -m evaluation.reachability_report --results "$(REACHABILITY_OUT)"
+
+bench-reachability-audit:
+	$(PYTHON) -m evaluation.reachability_report --results benchmarks/reachability --output-dir build/reachability/recheck
+	@set -e; for file in RESULTS.md aeval/audit.json deep/audit.json aeval/decisions.csv deep/decisions.csv; do \
+		cmp "benchmarks/reachability/$$file" "build/reachability/recheck/$$file"; \
+	done
+
+.PHONY: bench-falsification bench-falsification-audit falsification-manifest
+falsification-manifest:
+	$(PYTHON) -m evaluation.synthetic --output-dir build/synthetic-falsification
+	@set -e; for file in manifest.json dev.json dev-references.json test.json test-references.json; do \
+		cmp "benchmarks/synthetic-falsification/$$file" "build/synthetic-falsification/$$file"; \
+	done
+
+bench-falsification: falsification-manifest
+	$(PYTHON) -m evaluation.falsification regression --output-dir "$(FALSIFICATION_OUT)" --workers $(WORKERS)
+	$(PYTHON) -m evaluation.falsification dev --output-dir "$(FALSIFICATION_OUT)" --workers $(WORKERS)
+	$(PYTHON) -m evaluation.falsification dev --output-dir "$(FALSIFICATION_OUT)/serial" --workers 1
+	$(PYTHON) -m evaluation.falsification_report --results "$(FALSIFICATION_OUT)"
+
+bench-falsification-audit: falsification-manifest
+	$(PYTHON) -m evaluation.falsification_report --results benchmarks/falsification --output-dir build/falsification/recheck
+	@set -e; for file in RESULTS.md regression/audit.json dev/audit.json serial/dev/audit.json; do \
+		cmp "benchmarks/falsification/$$file" "build/falsification/recheck/$$file"; \
+	done
+
+.PHONY: bench-generalization bench-generalization-audit
+bench-generalization: golem-setup
+	$(PYTHON) -m evaluation.replay --output-dir "$(GENERALIZATION_OUT)" --workers $(WORKERS)
+	$(PYTHON) -m evaluation.replay --output-dir "$(GENERALIZATION_OUT)" --workers $(WORKERS) --time-only
+	$(PYTHON) -m evaluation.report --results "$(GENERALIZATION_OUT)" --include-time-only --output-dir "$(GENERALIZATION_OUT)"
+
+bench-generalization-audit:
+	$(PYTHON) -m evaluation.report --results benchmarks/generalization --include-time-only --output-dir build/generalization/recheck
+	@set -e; for file in comparison.md ABLATION.md decisions.csv variants.json audit.json; do \
+		cmp "benchmarks/generalization/$$file" "build/generalization/recheck/$$file"; \
+	done
 
 .PHONY: golem-setup bench-b22 bench-b22-time bench-b22-audit
 

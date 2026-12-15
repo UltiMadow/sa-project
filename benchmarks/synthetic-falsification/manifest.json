@@ -1,0 +1,12 @@
+{
+  "name": "Synthetic-Falsification",
+  "version": 1,
+  "seed": 70102,
+  "sha256": {
+    "dev.json": "83c903f256da8693a43c523b1c900db185c8b56426d2ca383ed0b9cdfa7e2b54",
+    "dev-references.json": "e4142c3cef7ffd08e4eee8b7a9e3f2e91ceb01b1c01c4aaed30f4466ef53f8de",
+    "test.json": "5f7279564e14ce4ffe3c8bc44dc6b84c48e5bfef9cba16d70356781645c42e50",
+    "test-references.json": "86530eab59a44d1b8a393d7fc2a340b5bfd5d4bf3b3b74a5f1dec1afa03c9016"
+  },
+  "generator_sha256": "4e80e3dfd4b5422c69767c18764ff0e352a8f12ce46fff2bdf7d6052f6cc3c80"
+}

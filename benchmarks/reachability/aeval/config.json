@@ -1,0 +1,69 @@
+{
+  "suite": "aeval",
+  "profiles": {
+    "LoopInv": {
+      "mode": "adaptive-linear",
+      "strengthen": true,
+      "progress_per_fit": true,
+      "max_rounds": 128,
+      "linear_limits_ms": [
+        1000,
+        3000,
+        10000
+      ],
+      "linear_templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "adaptive",
+      "property_candidates": "both-fresh",
+      "modular": "gcd-phase",
+      "affine": "both",
+      "phase_equalities": true,
+      "commit": "154acbc1c3f061f353bbf397bea3af8a0bde287b",
+      "sha256": "d2be1c5b921d56965a9b1dde58ebe8cea042ca944d2bd8395b521ffc4e9eb750"
+    },
+    "LoopInv (Trace Recovery)": {
+      "mode": "adaptive-linear",
+      "strengthen": true,
+      "progress_per_fit": true,
+      "max_rounds": 128,
+      "linear_limits_ms": [
+        1000,
+        3000,
+        10000
+      ],
+      "linear_templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "adaptive",
+      "property_candidates": "both-fresh",
+      "modular": "gcd-phase",
+      "affine": "both",
+      "phase_equalities": true,
+      "recover_traces": true
+    },
+    "Incremental BMC": {
+      "max_depth": 100
+    },
+    "Incremental BMC (Time Budget)": {
+      "max_depth": null
+    },
+    "Z3 Spacer": {
+      "engine": "spacer"
+    },
+    "Golem": {
+      "version": "0.10.0",
+      "engine": "spacer",
+      "validate": true,
+      "sha256": "594b6df14e92a47f342b6aede9d0e38bad2b32de207fb0d520f70195a7665d24"
+    }
+  },
+  "timeout_ms": 10000,
+  "inputs_sha256": "0d9f45cdde68d72d94d8ada60b2f870b87854c6bf968d5c095cefb244143ec22",
+  "source_sha256": "465058617def323694812b4716a89fc43f2486bc9014ea21880d8e62c049730a",
+  "runner_sha256": "f7edeb34b50f8dedd723132450429b959feb28e0f158d52cf0740a1ad4b6788b",
+  "isolation_sha256": "7a7b8c8fb9d0593d200bb601f346320af3c8e2e9fdba31b8f89c5759a9104427",
+  "importer_sha256": "70292bb39b10d10aec3d3fbd2a7e309bd917e1b2d663119ed179240a70ddf657",
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 8,
+  "csv_sha256": "902dffd42a79ad24d2839a83d9cae9905d15dd0b785c115743f459100420387f"
+}

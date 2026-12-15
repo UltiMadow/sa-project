@@ -1,0 +1,48 @@
+{
+  "inputs": 858,
+  "safe": 812,
+  "unsafe": 46,
+  "gained": 0,
+  "lost": 0,
+  "methods": {
+    "LoopInv": {
+      "inputs": 858,
+      "proved": 812,
+      "violated": 0,
+      "unknown": 46,
+      "queries": 25819,
+      "seconds": 96.984,
+      "median_ms": 52.18,
+      "p95_ms": 421.846,
+      "replay_ms": 0.0,
+      "sources": {},
+      "depth_histogram": {},
+      "unknown_reasons": {
+        "conflicting ICE examples": 27,
+        "conflicting ICE examples on a short trace": 19
+      }
+    },
+    "LoopInv (Trace Recovery)": {
+      "inputs": 858,
+      "proved": 812,
+      "violated": 46,
+      "unknown": 0,
+      "queries": 25821,
+      "seconds": 96.8652,
+      "median_ms": 50.954,
+      "p95_ms": 428.264,
+      "replay_ms": 58.425,
+      "sources": {
+        "ice-graph": 27,
+        "short-trace": 19
+      },
+      "depth_histogram": {
+        "0": 10,
+        "1": 25,
+        "2": 11
+      },
+      "unknown_reasons": {}
+    }
+  },
+  "csv_sha256": "e48dd843659a110f699b8f1f3edcefdd25a21ae78957cad4cc28a5684730631a"
+}

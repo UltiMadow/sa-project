@@ -1,0 +1,93 @@
+{
+  "inputs": 45,
+  "safe": 7,
+  "unsafe": 38,
+  "gained": 0,
+  "lost": 0,
+  "methods": {
+    "LoopInv": {
+      "inputs": 45,
+      "proved": 7,
+      "violated": 0,
+      "unknown": 38,
+      "queries": 3975,
+      "seconds": 22.3257,
+      "median_ms": 319.077,
+      "p95_ms": 1188.767,
+      "replay_ms": 0.0,
+      "sources": {},
+      "depth_histogram": {},
+      "unknown_reasons": {
+        "linear checkpoint 1: insufficient inductive candidates": 13,
+        "bounded linear candidate space exhausted": 6,
+        "conflicting ICE examples": 19
+      }
+    },
+    "LoopInv (Trace Recovery)": {
+      "inputs": 45,
+      "proved": 7,
+      "violated": 19,
+      "unknown": 19,
+      "queries": 3966,
+      "seconds": 22.3178,
+      "median_ms": 332.151,
+      "p95_ms": 1184.349,
+      "replay_ms": 21.828,
+      "sources": {
+        "ice-graph": 19
+      },
+      "depth_histogram": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 5,
+        "6": 1,
+        "7": 1,
+        "10": 2,
+        "25": 1
+      },
+      "unknown_reasons": {
+        "linear checkpoint 1: insufficient inductive candidates": 13,
+        "bounded linear candidate space exhausted": 6
+      }
+    },
+    "Incremental BMC": {
+      "inputs": 45,
+      "proved": 0,
+      "violated": 38,
+      "unknown": 7,
+      "queries": 1437,
+      "seconds": 0.7314,
+      "median_ms": 5.99,
+      "p95_ms": 86.715,
+      "replay_ms": 110.671,
+      "sources": {
+        "bmc": 38
+      },
+      "depth_histogram": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 6,
+        "6": 2,
+        "7": 2,
+        "8": 4,
+        "10": 2,
+        "12": 2,
+        "20": 2,
+        "25": 2,
+        "50": 2,
+        "75": 2,
+        "100": 2
+      },
+      "unknown_reasons": {
+        "depth bound exhausted": 7
+      }
+    }
+  },
+  "csv_sha256": "3fc9e14ae134f17a613742e54e3981b6c21a39e6918eae89c50fbf21b962b077"
+}

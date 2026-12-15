@@ -1,0 +1,71 @@
+{
+  "case": "split_32_a",
+  "z3": "4.15.4",
+  "method": "LoopInv (Trace Recovery)",
+  "timeout_ms": 10000,
+  "runs": [
+    {
+      "repetition": 1,
+      "backend": "default",
+      "exit_code": -11,
+      "status": "ERROR",
+      "reason": "Z3_optimize_check"
+    },
+    {
+      "repetition": 1,
+      "backend": "wmax",
+      "exit_code": 0,
+      "status": "UNKNOWN",
+      "reason": "linear checkpoint 1: insufficient inductive candidates",
+      "invariant": "",
+      "trace": null,
+      "rounds": 40,
+      "queries": 123,
+      "elapsed_ms": 1311.932,
+      "replay_ms": 0.0,
+      "last_unsat": null
+    },
+    {
+      "repetition": 2,
+      "backend": "wmax",
+      "exit_code": 0,
+      "status": "UNKNOWN",
+      "reason": "linear checkpoint 1: insufficient inductive candidates",
+      "invariant": "",
+      "trace": null,
+      "rounds": 41,
+      "queries": 126,
+      "elapsed_ms": 1493.688,
+      "replay_ms": 0.0,
+      "last_unsat": null
+    },
+    {
+      "repetition": 2,
+      "backend": "default",
+      "exit_code": -11,
+      "status": "ERROR",
+      "reason": "Z3_optimize_check"
+    },
+    {
+      "repetition": 3,
+      "backend": "default",
+      "exit_code": -11,
+      "status": "ERROR",
+      "reason": "Z3_optimize_check"
+    },
+    {
+      "repetition": 3,
+      "backend": "wmax",
+      "exit_code": 0,
+      "status": "UNKNOWN",
+      "reason": "linear checkpoint 1: insufficient inductive candidates",
+      "invariant": "",
+      "trace": null,
+      "rounds": 40,
+      "queries": 123,
+      "elapsed_ms": 1301.426,
+      "replay_ms": 0.0,
+      "last_unsat": null
+    }
+  ]
+}

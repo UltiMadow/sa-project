@@ -1,0 +1,101 @@
+{
+  "LoopInv (Adaptive Search)": {
+    "modular": "off",
+    "affine": "off",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "off"
+  },
+  "LoopInv (Postcondition)": {
+    "modular": "off",
+    "affine": "off",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "post"
+  },
+  "LoopInv (Property Guidance)": {
+    "modular": "off",
+    "affine": "off",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh"
+  },
+  "LoopInv (Feedback Reuse)": {
+    "modular": "off",
+    "affine": "off",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both"
+  },
+  "LoopInv (Parity)": {
+    "modular": "parity",
+    "affine": "off",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh"
+  },
+  "LoopInv (Global Congruences)": {
+    "modular": "gcd",
+    "affine": "off",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh"
+  },
+  "LoopInv (Conditional Congruences)": {
+    "modular": "gcd-phase",
+    "affine": "off",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh"
+  },
+  "LoopInv (Conserved Equalities)": {
+    "modular": "gcd-phase",
+    "affine": "directions",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh"
+  },
+  "LoopInv (Branch Bounds)": {
+    "modular": "gcd-phase",
+    "affine": "branches",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh"
+  },
+  "LoopInv (Affine Relations)": {
+    "modular": "gcd-phase",
+    "affine": "both",
+    "phase_equalities": false,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh"
+  },
+  "LoopInv": {
+    "modular": "gcd-phase",
+    "affine": "both",
+    "phase_equalities": true,
+    "templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh"
+  }
+}

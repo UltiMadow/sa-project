@@ -1,0 +1,26 @@
+{
+  "name": "AE-VAL Multi-Phase / AE-VAL Unsafe",
+  "sources": {
+    "aeval-benchmarks": {
+      "commit": "88ba27f8ce40a653919958e9d1abc79490cee8b0",
+      "archive_sha256": "639ee2eb25f6c49a0a35ec2b7d92ce15fc8c11c6c62da3eb963c5658014b040a"
+    },
+    "aeval-unsafe": {
+      "commit": "de86ef1051b1c521b8c04f5c30c13f417d339529",
+      "archive_sha256": "c790bedcaddbd519de44798ba63e9e06f20a45514f443521e29611e56c523936"
+    }
+  },
+  "earlier_inputs": 289,
+  "candidate_permutations": 2441,
+  "counts": {
+    "dev": 72,
+    "test": 36
+  },
+  "sha256": {
+    "dev.json": "0d9f45cdde68d72d94d8ada60b2f870b87854c6bf968d5c095cefb244143ec22",
+    "test.json": "6d7b0974abfae5d067073509a4c2e78629310e37767b7e22fad0f0295dff672e",
+    "references.json": "634a3ebdf94ae0d58ffda4b27d310862bacd55d8644137d3c94359ad544e37fc",
+    "selection.json": "24eb89fbf2fed7c1186af0bd37600e3470bbeeed81c1d57cd317cede0a258bb0"
+  },
+  "importer_sha256": "3e0947c89dafb6e58833edc27eabc0ae58021d562cc19ca3011fe3cfe93fdaec"
+}

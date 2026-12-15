@@ -1,6 +1,8 @@
-# 循环不变量合成器
+# LoopInv 循环不变量合成器
 
-本工具读取一个整数循环的 JSON 描述，自动寻找能证明退出断言的归纳不变量。
+LoopInv 读取一个整数循环的 JSON 描述，用 ICE 学习归纳不变量，以 Z3 验证退出断言。也可以从 ICE 反例恢复错误路径，或单独运行增量有界模型检测。
+
+[正式方法与数据集名称](benchmarks/generalization/NAMES.md) · [泛化评测报告](benchmarks/generalization/RESULTS.md) · [逐程序对照](benchmarks/generalization/comparison.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
 ## 环境配置
 
@@ -23,6 +25,87 @@ bash evaluate.sh
 ```bash
 SA_PYTHON=python3.12 SA_VENV_DIR=build/venv312 bash evaluate.sh
 ```
+
+## 证明、证伪与证书回放
+
+在仓库根目录完成环境配置后，运行以下命令。前三次调用分别使用路径恢复、离线检查器和增量 BMC。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/wrong_assertion.json --trace-out build/trace.json
+build/venv/bin/python -m loopinv.verify examples/wrong_assertion.json --check-trace build/trace.json
+build/venv/bin/python -m loopinv.verify examples/wrong_assertion.json --method bmc --max-depth 100
+build/venv/bin/python -m loopinv.verify examples/sheared_counter.json
+```
+
+| 选项 | 行为 |
+| --- | --- |
+| `--method recover`（默认） | LoopInv (Trace Recovery) 保留完整证明搜索，复用 ICE 图与已有的 0 至 2 步查询 |
+| `--method proof` | 仅搜索证明，保持原有的两态输出。原命令 `python -m loopinv` 也继续使用两态输出 |
+| `--method bmc` | Incremental BMC 从 0 步逐层展开，包含 `--max-depth` 指定的最后一层，默认 100 |
+| `--timeout-ms 10000` | 单输入预算，包含在线路径检查。ICE 最多搜索 128 轮 |
+| `--trace-out PATH` | 仅在得到 `VIOLATED` 时写入证书。文件包含输入摘要、变量顺序、整数状态、从 1 开始的分支编号、来源与深度 |
+| `--check-trace PATH` | 根据原程序和证书独立核验。无效输入、证书不符或检查超时均以非零退出码结束 |
+
+`PROVED` 表示不变量通过初始化、保持性与退出安全性三项检查。`VIOLATED` 表示存在一条已核验的执行路径。以 `wrong_assertion` 为例，按 `(x,y,n)` 排列的状态可以从 `(0,0,1)` 经分支 1 到达 `(1,2,1)`，此时退出且 `2 != 3*1`。`UNKNOWN` 表示预算内未获得证据。BMC 达到深度上限也只返回 `UNKNOWN`。两种方法当前独立运行。
+
+### 证伪评测
+
+[完整表格与逐例证书](benchmarks/falsification/RESULTS.md) · [Synthetic-Falsification 清单](benchmarks/synthetic-falsification/manifest.json) · [算法与后续实验](docs/M7.md)
+
+| 命令 | 用途 |
+| --- | --- |
+| `make falsification-manifest` | 在 `build/` 中重建 70 个原版及参考答案，核验最短错误深度和安全不变量，逐文件比较 |
+| `make bench-falsification-audit` | 重新验证已保存的证明及路径，重建表格并与归档逐字节比较，无需重新搜索 |
+| `make bench-falsification WORKERS=8` | 对 858 个回归输入重跑冻结版与路径恢复，对 45 个专项开发输入额外运行 BMC，并单进程复测专项集，输出到 `build/falsification/` |
+
+完整对照从本地 Git 提交 `154acbc` 导出冻结包到临时目录并核验 SHA-256，需保留该提交的历史。清单复核、归档复核与单程序分析只使用仓库文件。专项集中另有 25 个按生成模板留出的原版，开发评测不会调用求解方法评测它们。
+
+## 多阶段循环与深层错误评测
+
+[六组对照表](benchmarks/reachability/RESULTS.md) · [实验分析与异常复测](benchmarks/reachability/NOTES.md) · [AE-VAL 逐例结果](benchmarks/reachability/aeval/decisions.csv) · [合成集逐例结果](benchmarks/reachability/deep/decisions.csv)
+
+| 数据集 | 开发输入 | 留出输入 | 用途 |
+| --- | ---: | ---: | --- |
+| [AE-VAL Multi-Phase](https://github.com/chc-comp/aeval-benchmarks) | 36 | 18 | 多阶段整数循环安全证明 |
+| [AE-VAL Unsafe](https://github.com/chc-comp/aeval-unsafe) | 36 | 18 | 与安全版共享入口和转移的错误程序 |
+| [Synthetic-Deep-Reachability](benchmarks/deep-reachability/manifest.json) | 48 | 0 | 四个程序族，最短错误深度从 100 到 100,000，每组有安全对照 |
+
+单例入口只读取开发集。下面的命令可以查看第一对 AE-VAL 程序中的错误版、比较两种 BMC 预算，最后离线重放导出的路径。常规预算为 10 秒，`bmc` 还限制深度为 100，`bmc-time` 只限时。
+
+```bash
+build/venv/bin/python -m evaluation.reachability_case aeval split_01_b --show
+build/venv/bin/python -m evaluation.reachability_case aeval split_01_b --method bmc
+build/venv/bin/python -m evaluation.reachability_case aeval split_01_b --method bmc-time --trace-out build/aeval-trace.json
+build/venv/bin/python -m evaluation.reachability_case aeval split_01_b --check-trace build/aeval-trace.json
+build/venv/bin/python -m evaluation.reachability_case deep phases_1000_a --method recover
+```
+
+如果本机未在限时内找到路径，程序返回 `UNKNOWN`，不会写入新证书。还可使用 `proof`、`spacer` 和 `golem`。前者需本地 Git 历史含冻结提交，Golem 需先运行 `make golem-setup`。AE-VAL 清单中带 `aeval-smt` 标记的案例包含取模或整数除法，应使用上述专用入口。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-reachability-audit` | 离线复验已存证据、重建报告并逐文件对比。无需上游源码或 Golem 程序 |
+| `make reachability-manifests` | 按固定版本重建两组输入并比较。首次下载的两个上游 ZIP 缓存在 `build/aeval/` |
+| `make bench-reachability WORKERS=8` | 从现有清单运行 432 次公开集和 288 次合成集评测，写入 `build/reachability/`，不评测留出程序 |
+| `build/venv/bin/python -m evaluation.optimizer_check` | 对发生进程异常的公开样例单独复测默认与 wmax 后端，写入 `build/reachability/optimizer-check.json` |
+
+## 完整方法与泛化评测
+
+在仓库根目录完成上述环境配置后，可以按正式名称运行完整方法或指定消融配置。省略 `--method` 时使用完整的 LoopInv。支持的名称见 [配置表](benchmarks/generalization/variants.json)。
+
+```bash
+build/venv/bin/python -m evaluation.variant examples/phase_alternating.json
+build/venv/bin/python -m evaluation.variant examples/phase_alternating.json --method 'LoopInv (Affine Relations)'
+```
+
+泛化实验使用 [冻结提交 154acbc](https://github.com/UltiMadow/sa-project/commit/154acbc1c3f061f353bbf397bea3af8a0bde287b) 的 `loopinv/` 和 Code2Inv 的两个预留清单。评测脚本位于独立的 `evaluation/` 目录，重新评测时从本地 Git 历史导出原始包并核对 SHA-256，不会切换工作区版本。基线为 Z3 Spacer、Golem 和 ICE-DT。每个输入限 10 秒，两个 ICE 方法另限 128 轮，补充实验单独取消 ICE-DT 的轮数上限。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-generalization-audit` | 读取归档并复验等价性、证明、错误路径及命名配置，重建并对比表格。无需下载 Golem |
+| `make bench-generalization WORKERS=8` | 运行 840 次主实验和 210 次 ICE-DT 补充实验，结果写到 `build/generalization/` |
+
+完整重跑使用 Linux x86-64 或 WSL，首次运行自动安装固定版本的 Golem。也可以先用 `build/venv/bin/python -m loopinv.golem --archive /path/to/golem-x64-linux.tar.bz2` 安装离线包。归档中的计时来自一次实测，重跑时间会受机器和负载影响。
 
 ## 单独运行一个样例
 
@@ -50,19 +133,23 @@ build/venv/bin/python -m loopinv examples/sheared_counter.json \
 
 ### 原子谓词与受限析取
 
-`syntax`（M1）递归提取入口、循环守卫、各分支的 `when` 和退出断言中的整数线性比较。它会处理嵌套否定、链式比较及严格不等式，把等式和它的两个单侧界都作为候选。只有运行在当前输入上的验证查询能决定哪些候选可用于最终证明。
+`syntax` 递归提取入口、循环守卫、各分支的 `when` 和退出断言中的整数线性比较。它会处理嵌套否定、链式比较及严格不等式，把等式和它的两个单侧界都作为候选。只有运行在当前输入上的验证查询能决定哪些候选可用于最终证明。
 
-`disjunctive`（M2）在 M1 上增加形如 `(p or q)` 的子句。每个子句从入口和退出断言各取一个原子，跳过相同两项并合并顺序相反的重复子句。ICE 将单个原子和二元析取都作为可选项，最终不变量是选中各项的合取。`candidate_counts` 按生成阶段统计去重后新增的候选。
+`disjunctive` 在 `syntax` 上增加形如 `(p or q)` 的子句。每个子句从入口和退出断言各取一个原子，跳过相同两项并合并顺序相反的重复子句。ICE 将单个原子和二元析取都作为可选项，最终不变量是选中各项的合取。`candidate_counts` 按生成阶段统计去重后新增的候选。
 
-### 自适应 ICE（M3.1 和 M3.2）
+<a id="自适应-icem31-和-m32"></a>
 
-`adaptive` 先使用 M1 的候选池。学习器按顺序记录入口正例、退出负例和一步转移的蕴含反例。只有当 Z3 判定当前候选无法同时满足这些样本时，才增加一个二元析取子句。每次扩展重新编码全部历史反例，时间和轮数预算由各阶段共享。如果沿已知蕴含边能从正例走到负例，任何状态分类都无法满足这批反例，工具会以 `conflicting ICE examples` 返回 `UNKNOWN`。
+### 自适应 ICE
+
+`adaptive` 先使用 `syntax` 的候选池。学习器按顺序记录入口正例、退出负例和一步转移的蕴含反例。只有当 Z3 判定当前候选无法同时满足这些样本时，才增加一个二元析取子句。每次扩展重新编码全部历史反例，时间和轮数预算由各阶段共享。如果沿已知蕴含边能从正例走到负例，任何状态分类都无法满足这批反例，工具会以 `conflicting ICE examples` 返回 `UNKNOWN`。
 
 每个子句从入口、退出断言各选一个原子。假设两边各有 m、n 个原子，Z3 用 m + n 个布尔变量表示选择，与原有合取联合求解。学习器把解还原为具体子句后，再验证初始化、归纳保持和安全退出。达到子句上限仍无法满足反例时返回 `UNKNOWN`，原因是 `adaptive disjunction limit reached`。
 
 输出的 `adaptive` 字段包含扩展次数 `expansions`、当前析取选择变量数 `selectors`、累计重放数 `replayed_examples`，以及原始反例数 `positive`、`negative`、`implications`。重放不重复计入原始反例。静态候选计入 `candidate_counts`，`selection_ms` 统计 ICE 选择候选的耗时，包含扩展和重放。
 
-### 反例驱动的线性谓词合成（M3.3）
+<a id="反例驱动的线性谓词合成m33"></a>
+
+### 反例驱动的线性谓词合成
 
 用 [linear_counter.json](examples/linear_counter.json) 比较两种自适应模式，每轮 `i` 加 1，`y` 非确定地加 2 或 3。
 
@@ -129,7 +216,9 @@ build/venv/bin/python -m loopinv.benchmark --manifest build/code2inv/pairs.json 
 
 选样记录和生成的模型位于 `build/code2inv/`，逐例实验数据位于 `build/code2inv/benchmark/`。本轮的选样、核验和实验数据已归档。[Code2Inv 实验报告](benchmarks/code2inv/RESULTS.md)
 
-### M1、M2 与 Spacer 对照
+<a id="m1m2-与-spacer-对照"></a>
+
+### 原子谓词、受限析取与 Z3 Spacer
 
 准备好上面的 12 个开发集输入后，可以单独运行一个改写和一个需要析取的原版：
 
@@ -141,7 +230,9 @@ build/venv/bin/python -m loopinv build/code2inv/inputs/code2inv_3.json \
   --mode disjunctive --proof-dir build/proof/m2-code2inv-3
 ```
 
-### M3 开发集对照
+<a id="m3-开发集对照"></a>
+
+### 自适应 ICE 开发集对照
 
 以下命令在编号 3 上运行自适应搜索并导出证明，然后对照八种 ICE 模式与 Spacer。
 
@@ -153,15 +244,17 @@ build/venv/bin/python -m loopinv.spacer_benchmark --manifest build/code2inv/pair
   --max-disjunctions 3 --independent-constants
 ```
 
-脚本只评测清单内的程序。12 个原版和 48 个改写每种方法各运行一次，当前共 540 次求解。加入 M3.3 前的归档有 480 次。每次求解预算为 10 秒，ICE 另有 128 轮上限。`--independent-constants` 让每次合成只使用当前输入的候选常数。省略该参数则在同一原版及其改写之间共享常数并集。
+脚本只评测清单内的程序。12 个原版和 48 个改写每种方法各运行一次，当前共 540 次求解。加入线性拟合前的归档有 480 次。每次求解预算为 10 秒，ICE 另有 128 轮上限。`--independent-constants` 让每次合成只使用当前输入的候选常数。省略该参数则在同一原版及其改写之间共享常数并集。
 
 Spacer 以 Horn 规则表示初始状态、守卫成立时的循环转移，以及断言失败的退出。错误退出不可达时返回 `PROVED`，可达时返回 `VIOLATED`，查询超时或未定时返回 `UNKNOWN`。计时包括 ICE 的生成、搜索和验证，或 Spacer 的规则构造和可达性查询。求解计时在输入准备和等价核验完成后开始。
 
-输出目录包含 `summary.md`、逐次求解的 `results.csv`、换元核验记录 `equivalence.json` 和改写文件 `variants/`。CSV 中的 `coefficient` 留空表示原版，ICE 行还记录不变量、候选数量、轮数和查询数。[M3 开发集报告](benchmarks/code2inv/M3_RESULTS.md) · [M3 运行明细](benchmarks/code2inv/m3_results.csv) · [M1/M2 评测报告](benchmarks/code2inv/M1_M2_RESULTS.md) · [先前五方法报告](benchmarks/code2inv/SPACER_RESULTS.md)
+输出目录包含 `summary.md`、逐次求解的 `results.csv`、换元核验记录 `equivalence.json` 和改写文件 `variants/`。CSV 中的 `coefficient` 留空表示原版，ICE 行还记录不变量、候选数量、轮数和查询数。[自适应 ICE 开发集报告](benchmarks/code2inv/M3_RESULTS.md) · [自适应 ICE 运行明细](benchmarks/code2inv/m3_results.csv) · [原子谓词与受限析取评测报告](benchmarks/code2inv/M1_M2_RESULTS.md) · [先前五方法报告](benchmarks/code2inv/SPACER_RESULTS.md)
 
-## B1 基准与评测
+<a id="b1-基准与评测"></a>
 
-仓库内的 [B1 清单](benchmarks/b1/) 已包含转换后的整数循环。用 `bash evaluate.sh` 准备环境后，可以离线运行下列目标。没有 GNU Make 的环境可以直接运行表中的 Python 模块，解释器选用 `build/venv/bin/python`。
+## Code2Inv 与合成基准评测
+
+仓库内的 [Code2Inv 与合成程序清单](benchmarks/b1/) 已包含转换后的整数循环。用 `bash evaluate.sh` 准备环境后，可以离线运行下列目标。没有 GNU Make 的环境可以直接运行表中的 Python 模块，解释器选用 `build/venv/bin/python`。
 
 | 目标 | 等价的模块参数 | 用途 |
 | --- | --- | --- |
@@ -171,8 +264,8 @@ Spacer 以 Horn 规则表示初始状态、守卫成立时的循环转移，以�
 | `make bench-challenge` | `-m loopinv.b1 challenge` | 24 个带参考证明或错误轨迹的人工程序 |
 | `make bench-dev` | `-m loopinv.b1 dev` | 依次运行上述三组，八种 ICE 模式和 Spacer |
 | `make bench-audit` | `-m loopinv.b1_audit` | 对开发集 CSV 重做换元与不变量核验，另测四子句上限 |
-| `make bench-scale REPEAT=5` | `-m loopinv.scale --repeat 5` | M2 和 M3.2 的 30 组固定反例与端到端实验 |
-| `make bench-final` | `-m loopinv.b1 final` | 仅在算法冻结后使用，运行 9 个 Extended-Test 和 33 个 Holdout |
+| `make bench-scale REPEAT=5` | `-m loopinv.scale --repeat 5` | 受限析取与自适应 ICE 的 30 组固定反例与端到端实验 |
+| `make bench-final` | `-m loopinv.b1 final` | 旧版 ICE 模式评测入口。完整方法与三种基线的正式对照使用 `make bench-generalization` |
 
 默认输出在 `build/b1/<组名>/`。主评测输出逐次结果、等价查询、改写 JSON 和汇总表，计时从导入和换元核验后开始。单次预算 10 秒，最多 128 轮，默认 3 个符号子句，候选常数只取自当前输入。规模实验为覆盖四子句样例把上限设成 4。其 `replay` 阶段只判断样本一致性，`full` 阶段验证循环。命令行增加 `--resume` 可在同一配置下续跑规模实验。
 
@@ -188,11 +281,13 @@ build/venv/bin/python -m loopinv.suites --source build/code2inv-upstream
 build/venv/bin/python -m loopinv.challenge
 ```
 
-导入器支持独立出现的 `if (unknown())` 和 `while (unknown())`。前者在每次执行时允许两条路径，后者允许在任意循环头继续或退出，包括执行零轮。旧版 `loopinv.code2inv --count 12` 继续按原筛选条件复现 Core。B1 对没有合适守卫变量的循环优先选择首个变化变量，单变量程序只测原版。每个改写核验入口、继续条件、转移和后置条件，有显式退出条件时再核验该条件。
+导入器支持独立出现的 `if (unknown())` 和 `while (unknown())`。前者在每次执行时允许两条路径，后者允许在任意循环头继续或退出，包括执行零轮。旧版 `loopinv.code2inv --count 12` 继续按原筛选条件复现 Core。扩展导入器对没有合适守卫变量的循环优先选择首个变化变量，单变量程序只测原版。每个改写核验入口、继续条件、转移和后置条件，有显式退出条件时再核验该条件。
 
-[B1 评测结果与局限](benchmarks/b1/RESULTS.md) · [上游导入核验与分组](benchmarks/b1/selection.json) · [人工程序参考答案](benchmarks/b1/certificates.json)
+[Code2Inv 与合成基准评测结果与局限](benchmarks/b1/RESULTS.md) · [上游导入核验与分组](benchmarks/b1/selection.json) · [人工程序参考答案](benchmarks/b1/certificates.json)
 
-### M3.3 开发集复现
+<a id="m33-开发集复现"></a>
+
+### 线性谓词合成开发集复现
 
 ```bash
 make bench-dev B1_OUT=build/m33-dev
@@ -201,11 +296,11 @@ build/venv/bin/python -m loopinv.m33_report --results build/m33-dev
 build/venv/bin/python -m loopinv.b1_audit --results benchmarks/m33/results --output build/m33-recheck.json
 ```
 
-前两条命令运行开发集并复核结果，第三条生成跨组对照表，最后一条直接复核归档。每组的 `summary.md` 按同一原版编号和换元系数配对，给出相对 M3.2 的新增证明、丢失证明、耗时差和查询差。[M3.3 对照报告](benchmarks/m33/RESULTS.md) · [自动生成的逐例对照](benchmarks/m33/results/comparison.md)
+前两条命令运行开发集并复核结果，第三条生成跨组对照表，最后一条直接复核归档。每组的 `summary.md` 按同一原版编号和换元系数配对，给出相对 自适应 ICE 的新增证明、丢失证明、耗时差和查询差。[线性拟合对照报告](benchmarks/m33/RESULTS.md) · [自动生成的逐例对照](benchmarks/m33/results/comparison.md)
 
 ### LaM4Inv 线性基准开发子集
 
-[LaM4Inv 论文](https://chentaolue.github.io/pub-papers/ASE24.pdf#page=10)收录 316 个程序。项目从[上游线性基准](https://github.com/SoftWiser-group/LaM4Inv/tree/a8898c609aed06da139d1a0797cc52c2d2f00d6d/Benchmarks/Linear)的 SyGuS 和 SV-COMP 两组中分别选取 55 和 52 个原版，再生成 408 个等价改写，共 515 个评测输入。表格统一标作 **LaM4Inv（开发子集）**。为兼容历史归档，清单和 CSV 沿用内部标识 `b2-dev`。
+[LaM4Inv 论文](https://chentaolue.github.io/pub-papers/ASE24.pdf#page=10)收录 316 个程序。项目从[上游线性基准](https://github.com/SoftWiser-group/LaM4Inv/tree/a8898c609aed06da139d1a0797cc52c2d2f00d6d/Benchmarks/Linear)的 SyGuS 和 SV-COMP 两组中分别选取 55 和 52 个原版，再生成 408 个等价改写，共 515 个评测输入。正式名称为 **LaM4Inv-Linear-Dev**。为兼容历史归档，清单和 CSV 沿用内部标识 `b2-dev`。
 
 可直接从仓库中的[冻结输入](benchmarks/b2/b2-dev.json)运行。评测和复核均无需下载上游仓库或配置模型 API。
 
@@ -232,7 +327,9 @@ diff benchmarks/b2/b2-dev.json build/b2/suites/b2-dev.json
 
 [LaM4Inv 开发子集的筛选规则与对照结果](benchmarks/b2/RESULTS.md) · [按方法对照](benchmarks/b2/results/comparison.md) · [逐程序结果](benchmarks/b2/results/summary.md)
 
-### B2.2 与 Golem、ICE-DT 对照
+<a id="b22-与-golemice-dt-对照"></a>
+
+### Golem 与 ICE-DT 对照
 
 在 Linux x86-64 或 WSL 中使用上面的 Python 环境。首次运行主实验时，脚本会下载 [Golem 0.10.0](https://github.com/usi-verification-and-security/golem/releases/tag/v0.10.0)，校验压缩包和可执行文件的 SHA-256，安装到 `build/b22/tools/golem`。使用离线发行包时，先运行 `build/venv/bin/python -m loopinv.golem --archive /path/to/golem-x64-linux.tar.bz2`。ICE-DT 使用项目内的论文算法复现版，无额外依赖。
 
@@ -251,11 +348,13 @@ diff benchmarks/b22/results/audit.json build/b22/audit/audit.json
 diff benchmarks/b22/results/comparison.md build/b22/audit/comparison.md
 ```
 
-[B2.2 实验分析和方法说明](benchmarks/b22/RESULTS.md) · [十一种方法及补充实验](benchmarks/b22/results/comparison.md) · [证明复核](benchmarks/b22/results/audit.json)
+[Golem、ICE-DT 实验分析和方法说明](benchmarks/b22/RESULTS.md) · [十一种方法及补充实验](benchmarks/b22/results/comparison.md) · [证明复核](benchmarks/b22/results/audit.json)
 
-### M4.1 分阶段线性合成预算
+<a id="m41-分阶段线性合成预算"></a>
 
-`adaptive-linear` 默认仍使用 M3.3 的完整预算。通过 `--linear-budget` 选择策略，或用 `--linear-limits-ms` 指定一个硬上限或三个递增的毫秒数。线性阶段的时间从短路径检查前开始计算，所有策略共用 `--timeout-ms` 设定的全局时限。
+### 分阶段线性合成预算
+
+`adaptive-linear` 默认仍使用 完整预算。通过 `--linear-budget` 选择策略，或用 `--linear-limits-ms` 指定一个硬上限或三个递增的毫秒数。线性阶段的时间从短路径检查前开始计算，所有策略共用 `--timeout-ms` 设定的全局时限。
 
 ```bash
 build/venv/bin/python -m loopinv examples/linear_counter.json --mode adaptive-linear --linear-budget staged
@@ -271,7 +370,7 @@ make bench-m41
 
 分阶段策略只统计本次线性合成中已完成的失败验证。若候选通过初始化和归纳保持，随后在退出条件上失败，记为一次归纳候选。第一次检查至少需要一次，第二次至少需要两次。反馈不足 8 次时所需次数各减一。阶段切换保留求解器与反例。提前停止只返回 `UNKNOWN`，不会输出证明。单次运行的 `schedule` 字段记录实际检查时刻、反馈和停机原因。
 
-评测覆盖 B1 的 Core、Extended-Dev、Challenge 和 LaM4Inv 开发子集，每个输入和策略都在新进程内运行。默认最多 8 个进程，可用 `WORKERS=4` 调整。结果默认写入 `build/m41/`。补充实验仍在 1 秒和 3 秒检查进展，之后只受 10 秒总预算约束，可用以下命令重跑。
+评测覆盖 Code2Inv-Core、Code2Inv-Extended-Dev、Synthetic-Challenge 和 LaM4Inv-Linear-Dev，每个输入和策略都在新进程内运行。默认最多 8 个进程，可用 `WORKERS=4` 调整。结果默认写入 `build/m41/`。补充实验仍在 1 秒和 3 秒检查进展，之后只受 10 秒总预算约束，可用以下命令重跑。
 
 ```bash
 build/venv/bin/python -m loopinv examples/linear_counter.json --mode adaptive-linear --linear-limits-ms 1000 3000 10000
@@ -286,11 +385,13 @@ diff benchmarks/m41/results/audit.json build/m41/recheck/audit.json
 diff benchmarks/m41/results/comparison.md build/m41/recheck/comparison.md
 ```
 
-[M4.1 实验分析](benchmarks/m41/RESULTS.md) · [配对对照及证明变化](benchmarks/m41/results/comparison.md) · [逐输入结果](benchmarks/m41/results/results.csv) · [放宽上限的补充实验](benchmarks/m41/extended/comparison.md)
+[分阶段预算实验分析](benchmarks/m41/RESULTS.md) · [配对对照及证明变化](benchmarks/m41/results/comparison.md) · [逐输入结果](benchmarks/m41/results/results.csv) · [放宽上限的补充实验](benchmarks/m41/extended/comparison.md)
 
-### M4.2-A 复用归纳不变量
+<a id="m42-a-复用归纳不变量"></a>
 
-在 `adaptive-linear` 下加 `--strengthen` 开启。可单独使用，也可配合 M4.1 的时间检查点。默认关闭，原有模式和预算不变。
+### 复用归纳不变量
+
+在 `adaptive-linear` 下加 `--strengthen` 开启。可单独使用，也可配合分阶段时间检查点。默认关闭，原有模式和预算不变。
 
 ```bash
 build/venv/bin/python -m loopinv examples/inductive_strengthening.json --mode adaptive-linear --strengthen --linear-limits-ms 1000 3000 10000
@@ -300,7 +401,7 @@ build/venv/bin/python -m loopinv examples/inductive_strengthening.json --mode ad
 
 JSON 中 `linear.attempts` 是进入补强的次数，`extra_rounds` 是送去验证的补强候选数，`exhausted` 和 `capped` 分别记录池内无解与轮数达限的回退次数。只有最终证明由补强产生时，`strengthened_from` 才会给出最后一次补强前的归纳不变量。`invariant` 保存完整证明。
 
-以下命令在 828 个开发输入上交叉比较完整预算、M4.1 放宽上限策略与补强开关。每次求解限时 10 秒、最多 128 轮，默认使用 8 个进程。第二条命令只串行复测本轮四组判定存在差异的输入。
+以下命令在 828 个开发输入上交叉比较完整预算、放宽上限策略与补强开关。每次求解限时 10 秒、最多 128 轮，默认使用 8 个进程。第二条命令只串行复测本轮四组判定存在差异的输入。
 
 ```bash
 make bench-m42
@@ -322,11 +423,13 @@ make bench-m42-repeat-audit M42_OUT=benchmarks/m42/results M42_REPEAT=benchmarks
 make bench-m42-audit M42_OUT=benchmarks/m42/progress
 ```
 
-[M4.2-A 实验分析](benchmarks/m42/RESULTS.md) · [四组对照](benchmarks/m42/results/comparison.md) · [逐输入记录](benchmarks/m42/results/results.csv) · [串行复测](benchmarks/m42/serial/comparison.md) · [进展计数对照](benchmarks/m42/progress/comparison.md)
+[归纳不变量加强实验分析](benchmarks/m42/RESULTS.md) · [四组对照](benchmarks/m42/results/comparison.md) · [逐输入记录](benchmarks/m42/results/results.csv) · [串行复测](benchmarks/m42/serial/comparison.md) · [进展计数对照](benchmarks/m42/progress/comparison.md)
 
-### M4.2-B 和 M4.2-C 线性模板选择
+<a id="m42-b-和-m42-c-线性模板选择"></a>
 
-`--mode adaptive-linear` 下可通过 `--linear-templates` 选择策略。默认 `plain` 保留原搜索，以下示例都启用 M4.2-A 补强和按拟合计进展的分阶段预算。
+### 线性模板选择
+
+`--mode adaptive-linear` 下可通过 `--linear-templates` 选择策略。默认 `plain` 保留原搜索，以下示例都启用 归纳不变量加强和按拟合计进展的分阶段预算。
 
 | 参数值 | 优先尝试的模板 |
 | --- | --- |
@@ -362,9 +465,11 @@ make bench-m42bc-audit M42BC_OUT=benchmarks/m42bc
 
 [实验分析](benchmarks/m42bc/RESULTS.md) · [开发集对照](benchmarks/m42bc/dev/comparison.md) · [Scalability](benchmarks/m42bc/scale/comparison.md) · [差异输入复测](benchmarks/m42bc/serial/comparison.md)
 
-### M4.3 根据反例切换搜索阶段
+<a id="m43-根据反例切换搜索阶段"></a>
 
-用下面的命令在 M4.2-B/C 的 `ABC+offset` 上同时开启两项策略。
+### LoopInv (Adaptive Search) 自适应搜索
+
+用下面的命令在 线性模板联合配置 `ABC+offset` 上同时开启两项策略。
 
 ```bash
 build/venv/bin/python -m loopinv examples/linear_counter.json \
@@ -397,13 +502,15 @@ make bench-m43-scale-repeat
 make bench-m43-audit M43_OUT=benchmarks/m43
 ```
 
-[M4.3 实验分析](benchmarks/m43/RESULTS.md) · [开发集](benchmarks/m43/dev/comparison.md) · [Scalability](benchmarks/m43/scale/comparison.md) · [开发集复测](benchmarks/m43/serial/comparison.md) · [Scalability 复测](benchmarks/m43/scale-serial/comparison.md)
+[自适应搜索实验分析](benchmarks/m43/RESULTS.md) · [开发集](benchmarks/m43/dev/comparison.md) · [Scalability](benchmarks/m43/scale/comparison.md) · [开发集复测](benchmarks/m43/serial/comparison.md) · [Scalability 复测](benchmarks/m43/scale-serial/comparison.md)
 
-### M4.4 性质引导的候选生成
+<a id="m44-性质引导的候选生成"></a>
 
-设 `P` 是 JSON 的 `pre`，`Q` 是 `post`。`exit` 只控制何时退出。M4.4 在构造普通谓词池前直接验证完整的布尔公式，保留原式中的合取、析取与否定。每个公式占一轮，和后续 ICE 共用总时限。只有初始化、归纳保持、退出安全性全部通过才返回 `PROVED`。常规析取槽上限只约束后续 ICE 的符号搜索。
+### LoopInv (Property Guidance) 性质引导
 
-**从 M5 起，主要对照为 M4.4 的 `both-fresh`。** 先验证 Q 和 P ∨ Q。若两者都失败，ICE 从空样本开始，随后正常学习验证器返回的反例。对照和新方法共享每个输入的 10 秒、128 轮预算，各自在同轮重跑。基础配置沿用 M4.3 的 `adaptive` 与 M4.2 的 `ABC+offset`。以下命令可在仓库根目录复现该配置。
+设 `P` 是 JSON 的 `pre`，`Q` 是 `post`。`exit` 只控制何时退出。性质引导方法在构造普通谓词池前直接验证完整的布尔公式，保留原式中的合取、析取与否定。每个公式占一轮，和后续 ICE 共用总时限。只有初始化、归纳保持、退出安全性全部通过才返回 `PROVED`。常规析取槽上限只约束后续 ICE 的符号搜索。
+
+**主要内部对照为 LoopInv (Property Guidance)，对应 `both-fresh`。** 先验证 Q 和 P ∨ Q。若两者都失败，ICE 从空样本开始，随后正常学习验证器返回的反例。对照和新方法共享每个输入的 10 秒、128 轮预算，各自在同轮重跑。基础配置沿用 `adaptive` 与 `ABC+offset`。以下命令可在仓库根目录复现该配置。
 
 ```bash
 build/venv/bin/python -m loopinv examples/linear_counter.json \
@@ -430,7 +537,7 @@ make bench-m44 bench-m44-scale M44_FLAGS=--followup
 make bench-m44-repeat bench-m44-scale-repeat M44_FLAGS=--followup
 ```
 
-M4.4 历史实验以 M4.3 为基线，对比 `post`、`both-fresh` 和 `both`。归档表格中标为“M4.4”的一列对应全量复用 `both`，后续主要对照请取 `both-fresh` 列。补充实验重新运行 M4.3、`both-fresh` 和 `selective`。默认使用 8 个进程，差异复测逐项串行执行。没有判定分歧时自动跳过复测。结果分别位于 `build/m44/` 和 `build/m44/followup/`。
+性质引导实验以 LoopInv (Adaptive Search) 为基线，对比 `post`、`both-fresh` 和 `both`。归档表格中标为“M4.4”的一列对应全量复用 `both`，后续主要对照请取 `both-fresh` 列。补充实验重新运行 LoopInv (Adaptive Search)、`both-fresh` 和 `selective`。默认使用 8 个进程，差异复测逐项串行执行。没有判定分歧时自动跳过复测。结果分别位于 `build/m44/` 和 `build/m44/followup/`。
 
 仅核验归档数据并重建表格，可运行以下命令。
 
@@ -439,11 +546,13 @@ make bench-m44-audit M44_OUT=benchmarks/m44
 make bench-m44-audit M44_OUT=benchmarks/m44 M44_FLAGS=--followup
 ```
 
-[M4.4 实验分析](benchmarks/m44/RESULTS.md) · [开发集](benchmarks/m44/dev/comparison.md) · [Scalability](benchmarks/m44/scale/comparison.md) · [差异复测](benchmarks/m44/serial/comparison.md) · [选择性复用](benchmarks/m44/followup/dev/comparison.md)
+[性质引导实验分析](benchmarks/m44/RESULTS.md) · [开发集](benchmarks/m44/dev/comparison.md) · [Scalability](benchmarks/m44/scale/comparison.md) · [差异复测](benchmarks/m44/serial/comparison.md) · [选择性复用](benchmarks/m44/followup/dev/comparison.md)
 
-### M5.1 和 M5.2-A 同余不变量
+<a id="m51-和-m52-a-同余不变量"></a>
 
-在 M4.4 `both-fresh` 配置上增加 `--modular gcd`，复现 [周期计数器](examples/modular_counter.json) 的证明。
+### LoopInv (Global Congruences) 全局同余
+
+在 LoopInv (Property Guidance) 的 `both-fresh` 配置上增加 `--modular gcd`，复现 [周期计数器](examples/modular_counter.json) 的证明。
 
 ```bash
 build/venv/bin/python -m loopinv examples/modular_counter.json \
@@ -459,8 +568,8 @@ build/venv/bin/python -m loopinv examples/modular_counter.json \
 | `--modular` | 行为 |
 | --- | --- |
 | `off` | 默认关闭，保留原有搜索 |
-| `parity` | M5.1 的固定模数对照，只尝试模 2 |
-| `gcd` | M5.2-A，从正例差分和更新量的最大公约数中发现模数，保留合数 |
+| `parity` | 固定模数对照，只尝试模 2 |
+| `gcd` | 从正例差分和更新量的最大公约数中发现模数，保留合数 |
 | `gcd-screened` | 补充实验，进一步检查常量步长和入口条件以减少候选 |
 
 后三项适用于 `adaptive-linear`。普通合取无法满足已有 ICE 样本时，至多扩充一次，最多检查 128 个方向，模数为 2 到 32，最多加入 32 个全局同余谓词。扩充后重放已有样本。输出中的 `linear.modular` 记录正例数、方向、两个 GCD、模数、余数及发现开销，`candidate_counts.modular` 记录加入的数量。若前置性质验证已成功则跳过学习器。
@@ -482,11 +591,13 @@ make bench-m5-audit M5_OUT=benchmarks/m5
 make bench-m5-audit M5_OUT=benchmarks/m5 M5_FLAGS=--followup
 ```
 
-[M5 实验分析](benchmarks/m5/RESULTS.md) · [开发集](benchmarks/m5/dev/comparison.md) · [Synthetic-Modular](benchmarks/m5/modular/comparison.md) · [开发集复测](benchmarks/m5/serial/comparison.md) · [专项复测](benchmarks/m5/modular-serial/comparison.md) · [候选筛选实验](benchmarks/m5/followup/dev/comparison.md)
+[全局同余实验分析](benchmarks/m5/RESULTS.md) · [开发集](benchmarks/m5/dev/comparison.md) · [Synthetic-Modular](benchmarks/m5/modular/comparison.md) · [开发集复测](benchmarks/m5/serial/comparison.md) · [专项复测](benchmarks/m5/modular-serial/comparison.md) · [候选筛选实验](benchmarks/m5/followup/dev/comparison.md)
 
-### M5.3 条件同余不变量
+<a id="m53-条件同余不变量"></a>
 
-在 M4.4 `both-fresh` 的同一配置下，使用 `--modular gcd-phase`。仅当全局 GCD 谓词仍不能拟合 ICE 样本时，才尝试一次条件同余扩充。
+### LoopInv (Conditional Congruences) 条件同余
+
+在 LoopInv (Property Guidance) 的 `both-fresh` 配置下，使用 `--modular gcd-phase`。仅当全局 GCD 谓词仍不能拟合 ICE 样本时，才尝试一次条件同余扩充。
 
 ```bash
 build/venv/bin/python -m loopinv examples/phase_modular_counter.json \
@@ -509,11 +620,13 @@ make bench-m5-audit M5_OUT=benchmarks/m5 M5_FLAGS=--phase
 
 前两条命令同轮比较 `both-fresh`、`gcd` 和 `gcd-phase`，并对判定差异串行复测，结果写入 `build/m5/phase/`。最后一条独立复查仓库归档，重建表格至 `build/m5/recheck/phase/`。
 
-[M5.3 实验分析](benchmarks/m5/phase/RESULTS.md) · [开发集](benchmarks/m5/phase/dev/comparison.md) · [Synthetic-Modular](benchmarks/m5/phase/modular/comparison.md) · [开发集复测](benchmarks/m5/phase/serial/comparison.md) · [专项复测](benchmarks/m5/phase/modular-serial/comparison.md)
+[条件同余实验分析](benchmarks/m5/phase/RESULTS.md) · [开发集](benchmarks/m5/phase/dev/comparison.md) · [Synthetic-Modular](benchmarks/m5/phase/modular/comparison.md) · [开发集复测](benchmarks/m5/phase/serial/comparison.md) · [专项复测](benchmarks/m5/phase/modular-serial/comparison.md)
 
-### M6.1 多变量线性方向与 M6.2 分支辅助不变量
+<a id="m61-多变量线性方向与-m62-分支辅助不变量"></a>
 
-在 M5.3 的配置上增加 `--affine both` 即可启用联合搜索。下例会生成三份 SMT-LIB 查询，并在 JSON 输出中给出精简证明和被排除的分支。
+### LoopInv (Affine Relations) 仿射关系
+
+在 LoopInv (Conditional Congruences) 上增加 `--affine both` 即可启用联合搜索。下例会生成三份 SMT-LIB 查询，并在 JSON 输出中给出精简证明和被排除的分支。
 
 ```bash
 build/venv/bin/python -m loopinv examples/affine_hidden_branch.json \
@@ -527,9 +640,9 @@ build/venv/bin/python -m loopinv examples/affine_hidden_branch.json \
 | `--affine` | 在 `adaptive-linear` 中的行为 |
 | --- | --- |
 | `off` | 默认值，保留原有搜索 |
-| `directions` | M6.1，从所有分支的仿射赋值提取同时守恒的二元、三元线性形式 |
-| `branches` | M6.2，在各分支内提取二元方向，用 ICE 正例确定上下界，再联合筛选 |
-| `both` | M6 联合版，同时尝试上面两组候选 |
+| `directions` | LoopInv (Conserved Equalities)，从所有分支的仿射赋值提取同时守恒的二元、三元线性形式 |
+| `branches` | LoopInv (Branch Bounds)，在各分支内提取二元方向，用 ICE 正例确定上下界，再联合筛选 |
+| `both` | LoopInv (Affine Relations)，同时尝试上面两组候选 |
 
 [换元示例](examples/affine_shear.json)和[分支示例](examples/affine_hidden_branch.json)分别改编自 LaM4Inv 开发子集的 186、187。把上面命令的文件名改为 `examples/affine_shear.json` 并设 `--affine directions`，即可单独验证三变量等式 `s - 3*x - z == 0` 的生成。
 
@@ -545,11 +658,13 @@ make bench-m6-audit M6_OUT=benchmarks/m6
 
 前两行将五组方法的主实验和差异复测写入 `build/m6/`。第三行可单独运行，读取仓库归档，复核原始证明、反例和精简证明，重建表格至 `build/m6/recheck/`。若主实验没有判定差异，则跳过对应的复测。
 
-[M6 实验分析](benchmarks/m6/RESULTS.md) · [开发集](benchmarks/m6/dev/comparison.md) · [Synthetic-Modular](benchmarks/m6/modular/comparison.md) · [Scalability](benchmarks/m6/scale/comparison.md) · [开发集复测](benchmarks/m6/serial/comparison.md) · [专项复测](benchmarks/m6/modular-serial/comparison.md)
+[仿射关系实验分析](benchmarks/m6/RESULTS.md) · [开发集](benchmarks/m6/dev/comparison.md) · [Synthetic-Modular](benchmarks/m6/modular/comparison.md) · [Scalability](benchmarks/m6/scale/comparison.md) · [开发集复测](benchmarks/m6/serial/comparison.md) · [专项复测](benchmarks/m6/modular-serial/comparison.md)
 
-### M6.3 分支条件等式
+<a id="m63-分支条件等式"></a>
 
-在 M6 联合配置上加 `--phase-equalities`。省略该开关即可运行原来的 M6。下例使用交替递增的两个计数器，计步变量已经改写成 `s = n + 3*b`。
+### LoopInv 完整方法与分支条件等式
+
+在 LoopInv (Affine Relations) 的配置上加 `--phase-equalities`，即可运行完整的 LoopInv。下例使用交替递增的两个计数器，计步变量已经改写成 `s = n + 3*b`。
 
 ```bash
 build/venv/bin/python -m loopinv examples/phase_alternating.json \
@@ -577,9 +692,9 @@ make bench-m63-parallel bench-m63-serial
 make bench-m63-audit M63_OUT=benchmarks/m63
 ```
 
-前两行分别运行三组对照和两组稳定性复测，写入 `build/m63/`。并行复测默认 8 个进程，覆盖 20 个版本。串行复测覆盖 6 个重点输入。每组对 M6 与 M6.3 各重复 5 次。最后一行可单独运行，读取归档，在 `build/m63/recheck/` 重建核验记录、短错误路径和表格。开发集的短路径检查在合成结束后进行，保留原始 `UNKNOWN` 与数据集标签。
+前两行分别运行三组对照和两组稳定性复测，写入 `build/m63/`。并行复测默认 8 个进程，覆盖 20 个版本。串行复测覆盖 6 个重点输入。每组对 LoopInv (Affine Relations) 与 LoopInv 各重复 5 次。最后一行可单独运行，读取归档，在 `build/m63/recheck/` 重建核验记录、短错误路径和表格。开发集的短路径检查在合成结束后进行，保留原始 `UNKNOWN` 与数据集标签。
 
-[M6.3 实验分析](benchmarks/m63/RESULTS.md) · [开发集](benchmarks/m63/dev/comparison.md) · [串行复测](benchmarks/m63/serial/comparison.md) · [并行复测](benchmarks/m63/parallel/comparison.md) · [专项集](benchmarks/m63/modular/comparison.md) · [规模实验](benchmarks/m63/scale/comparison.md)
+[分支条件等式实验分析](benchmarks/m63/RESULTS.md) · [开发集](benchmarks/m63/dev/comparison.md) · [串行复测](benchmarks/m63/serial/comparison.md) · [并行复测](benchmarks/m63/parallel/comparison.md) · [专项集](benchmarks/m63/modular/comparison.md) · [规模实验](benchmarks/m63/scale/comparison.md)
 
 ## 添加输入
 

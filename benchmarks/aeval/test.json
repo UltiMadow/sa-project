@@ -1,0 +1,1376 @@
+[
+  {
+    "name": "split_05_a",
+    "family": "geometric",
+    "pair": 5,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x > 0) and (y < 0) and (z == 1))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((y >= 0))",
+          "updates": {
+            "x": "(x + 1)",
+            "y": "(y + 2)",
+            "z": "(z * 2)"
+          }
+        },
+        {
+          "when": "((not (y >= 0)))",
+          "updates": {
+            "x": "(x + 1)",
+            "y": "(y + 2)",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((y >= x))",
+      "post": "(z > 1)"
+    }
+  },
+  {
+    "name": "split_05_b",
+    "family": "geometric",
+    "pair": 5,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x > 0) and (y < 0) and (z == 1))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((y >= 0))",
+          "updates": {
+            "x": "(x + 1)",
+            "y": "(y + 2)",
+            "z": "(z * 2)"
+          }
+        },
+        {
+          "when": "((not (y >= 0)))",
+          "updates": {
+            "x": "(x + 1)",
+            "y": "(y + 2)",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((y >= x))",
+      "post": "(not (z > 1))"
+    }
+  },
+  {
+    "name": "split_06_a",
+    "family": "sign-flip",
+    "pair": 6,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 1) and (y == 0) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x > 0) and (x > 0))",
+          "updates": {
+            "x": "(- x)",
+            "y": "(y + 1)",
+            "z": "z"
+          }
+        },
+        {
+          "when": "((not (x > 0)) and (not (x > 0)))",
+          "updates": {
+            "x": "(- x)",
+            "y": "y",
+            "z": "(z + 1)"
+          }
+        }
+      ],
+      "exit": "((x == 1) and (y == 342341341))",
+      "post": "(342341341 == z)"
+    }
+  },
+  {
+    "name": "split_06_b",
+    "family": "sign-flip",
+    "pair": 6,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 1) and (y == 0) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x > 0) and (x > 0))",
+          "updates": {
+            "x": "(- x)",
+            "y": "(y + 1)",
+            "z": "z"
+          }
+        },
+        {
+          "when": "((not (x > 0)) and (not (x > 0)))",
+          "updates": {
+            "x": "(- x)",
+            "y": "y",
+            "z": "(z + 1)"
+          }
+        }
+      ],
+      "exit": "((x == 1) and (y == 342341341))",
+      "post": "(not (342341341 == z))"
+    }
+  },
+  {
+    "name": "split_13_a",
+    "family": "sign-flip",
+    "pair": 13,
+    "spec": {
+      "variables": [
+        "x",
+        "z"
+      ],
+      "pre": "((x == 1) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (= (mod x 3) 1))"
+          },
+          "updates": {
+            "x": "(- x)",
+            "z": "(z + x)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (= (mod x 3) 1)))"
+          },
+          "updates": {
+            "x": "(- x)",
+            "z": "(z - x)"
+          }
+        }
+      ],
+      "exit": "True",
+      "post": "(z >= 0)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_13_b",
+    "family": "sign-flip",
+    "pair": 13,
+    "spec": {
+      "variables": [
+        "x",
+        "z"
+      ],
+      "pre": "((x == 1) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (= (mod x 3) 1))"
+          },
+          "updates": {
+            "x": "(- x)",
+            "z": "(z + x)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (= (mod x 3) 1)))"
+          },
+          "updates": {
+            "x": "(- x)",
+            "z": "(z - x)"
+          }
+        }
+      ],
+      "exit": "True",
+      "post": "(not (z >= 0))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_14_a",
+    "family": "wrapping",
+    "pair": 14,
+    "spec": {
+      "variables": [
+        "x",
+        "z"
+      ],
+      "pre": "((x == -100) and (z == -100))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((z < 4))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 5)"
+            },
+            "z": "(z + 1)"
+          }
+        },
+        {
+          "when": "((not (z < 4)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 5)"
+            },
+            "z": {
+              "smt2": "(mod z 4)"
+            }
+          }
+        }
+      ],
+      "exit": "((z >= 0))",
+      "post": "(x == z)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_14_b",
+    "family": "wrapping",
+    "pair": 14,
+    "spec": {
+      "variables": [
+        "x",
+        "z"
+      ],
+      "pre": "((x == (- 100)) and (z == (- 100)))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((z < 4))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 5)"
+            },
+            "z": "(z + 1)"
+          }
+        },
+        {
+          "when": "((not (z < 4)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 5)"
+            },
+            "z": {
+              "smt2": "(mod z 4)"
+            }
+          }
+        }
+      ],
+      "exit": "((z >= 0))",
+      "post": "(not (x == z))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_15_a",
+    "family": "wrapping",
+    "pair": 15,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 500))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 1000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z + 2)"
+          }
+        },
+        {
+          "when": "((not (x < 500)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 1000)"
+            },
+            "y": "(y + 1)",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x == 0))",
+      "post": "(y == z)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_15_b",
+    "family": "wrapping",
+    "pair": 15,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 500))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 1000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z + 2)"
+          }
+        },
+        {
+          "when": "((not (x < 500)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 1000)"
+            },
+            "y": "(y + 1)",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x == 0) and (y > 0))",
+      "post": "(not (y == z))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_16_a",
+    "family": "wrapping",
+    "pair": 16,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0) and (w == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 1000) and (x < 1000))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 2000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z + 1)",
+            "w": "w"
+          }
+        },
+        {
+          "when": "((not (x < 1000)) and (not (x < 1000)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 2000)"
+            },
+            "y": "(y + 1)",
+            "z": "z",
+            "w": "(w + 1)"
+          }
+        }
+      ],
+      "exit": "((y == 1000000))",
+      "post": "(z == w)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_16_b",
+    "family": "wrapping",
+    "pair": 16,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0) and (w == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 1000) and (x < 1000))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 2000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z + 1)",
+            "w": "w"
+          }
+        },
+        {
+          "when": "((not (x < 1000)) and (not (x < 1000)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 2000)"
+            },
+            "y": "(y + 1)",
+            "z": "z",
+            "w": "(w + 1)"
+          }
+        }
+      ],
+      "exit": "((y == 1000000))",
+      "post": "(not (z == w))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_18_a",
+    "family": "geometric",
+    "pair": 18,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "((x == 1) and (y == 1))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((y < 16))",
+          "updates": {
+            "x": "(x * 2)",
+            "y": "(y * 2)"
+          }
+        },
+        {
+          "when": "((not (y < 16)))",
+          "updates": {
+            "x": "(x * 2)",
+            "y": {
+              "smt2": "(mod x 16)"
+            }
+          }
+        }
+      ],
+      "exit": "((x > 16))",
+      "post": "(0 == y)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_18_b",
+    "family": "geometric",
+    "pair": 18,
+    "spec": {
+      "variables": [
+        "x",
+        "y"
+      ],
+      "pre": "((x == 1) and (y == 1))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((y < 16))",
+          "updates": {
+            "x": "(x * 2)",
+            "y": "(y * 2)"
+          }
+        },
+        {
+          "when": "((not (y < 16)))",
+          "updates": {
+            "x": "(x * 2)",
+            "y": {
+              "smt2": "(mod x 16)"
+            }
+          }
+        }
+      ],
+      "exit": "((x > 16))",
+      "post": "(not (0 == y))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_19_a",
+    "family": "geometric",
+    "pair": 19,
+    "spec": {
+      "variables": [
+        "x",
+        "z"
+      ],
+      "pre": "((x == 1) and (z == (- 1)))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 0))",
+          "updates": {
+            "x": "(- (x + x))",
+            "z": "(4 * z)"
+          }
+        },
+        {
+          "when": "((not (x < 0)))",
+          "updates": {
+            "x": "(- (x + x))",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x > 5143523))",
+      "post": "(0 == (x + z))"
+    }
+  },
+  {
+    "name": "split_19_b",
+    "family": "geometric",
+    "pair": 19,
+    "spec": {
+      "variables": [
+        "x",
+        "z"
+      ],
+      "pre": "((x == 1) and (z == (- 1)))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 0))",
+          "updates": {
+            "x": "(- (x + x))",
+            "z": "(4 * z)"
+          }
+        },
+        {
+          "when": "((not (x < 0)))",
+          "updates": {
+            "x": "(- (x + x))",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x > 5143523))",
+      "post": "(not (0 == (x + z)))"
+    }
+  },
+  {
+    "name": "split_20_a",
+    "family": "sign-flip",
+    "pair": 20,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == -1))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (= (mod x 2) 0))"
+          },
+          "updates": {
+            "x": "(x + 1)",
+            "y": "(- (y + x))",
+            "z": "(1 + z)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (= (mod x 2) 0)))"
+          },
+          "updates": {
+            "x": "(x + 1)",
+            "y": "(- (y + x))",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x == 942573485))",
+      "post": "(0 == (y + z))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_20_b",
+    "family": "sign-flip",
+    "pair": 20,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == (- 1)))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (= (mod x 2) 0))"
+          },
+          "updates": {
+            "x": "(x + 1)",
+            "y": "(- (y + x))",
+            "z": "(1 + z)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (= (mod x 2) 0)))"
+          },
+          "updates": {
+            "x": "(x + 1)",
+            "y": "(- (y + x))",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x == 942573485))",
+      "post": "(not (0 == (y + z)))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_23_a",
+    "family": "quotient-threshold",
+    "pair": 23,
+    "spec": {
+      "variables": [
+        "x",
+        "z"
+      ],
+      "pre": "((x == 1000) and (z == 100))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (< (div x 10) z) (< (div x 10) z))"
+          },
+          "updates": {
+            "x": "(x + 1)",
+            "z": "(z - 1)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (< (div x 10) z)) (not (< (div x 10) z)))"
+          },
+          "updates": {
+            "x": "(x - 1)",
+            "z": "(z + 1)"
+          }
+        }
+      ],
+      "exit": "True",
+      "post": "(z < x)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_23_b",
+    "family": "quotient-threshold",
+    "pair": 23,
+    "spec": {
+      "variables": [
+        "x",
+        "z"
+      ],
+      "pre": "((x == 1000) and (z == 100))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (< (div x 10) z) (< (div x 10) z))"
+          },
+          "updates": {
+            "x": "(x + 1)",
+            "z": "(z - 1)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (< (div x 10) z)) (not (< (div x 10) z)))"
+          },
+          "updates": {
+            "x": "(x - 1)",
+            "z": "(z + 1)"
+          }
+        }
+      ],
+      "exit": "True",
+      "post": "(not (z < x))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_25_a",
+    "family": "wrapping",
+    "pair": 25,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y == 10) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x == y))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 10)"
+            },
+            "y": {
+              "smt2": "(mod (- y 1) 10)"
+            },
+            "z": "0"
+          }
+        },
+        {
+          "when": "((not (x == y)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 10)"
+            },
+            "y": {
+              "smt2": "(mod (- y 1) 10)"
+            },
+            "z": "(z + 1)"
+          }
+        }
+      ],
+      "exit": "True",
+      "post": "(z <= 5)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_25_b",
+    "family": "wrapping",
+    "pair": 25,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y == 10) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x == y))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 10)"
+            },
+            "y": {
+              "smt2": "(mod (- y 1) 10)"
+            },
+            "z": "0"
+          }
+        },
+        {
+          "when": "((not (x == y)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 10)"
+            },
+            "y": {
+              "smt2": "(mod (- y 1) 10)"
+            },
+            "z": "(z + 1)"
+          }
+        }
+      ],
+      "exit": "True",
+      "post": "(not (z <= 5))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_26_a",
+    "family": "quotient-threshold",
+    "pair": 26,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y >= 25) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (>= y (div x 50)))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "y",
+            "z": "(z + 1)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (>= y (div x 50))))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "y",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x > (50 * y)))",
+      "post": "(z > 0)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_26_b",
+    "family": "quotient-threshold",
+    "pair": 26,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y >= 25) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (>= y (div x 50)))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "y",
+            "z": "(z + 1)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (>= y (div x 50))))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "y",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x > (50 * y)))",
+      "post": "(not (z > 0))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_27_a",
+    "family": "quotient-threshold",
+    "pair": 27,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y >= 0) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (= y (div x 1000)))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "y",
+            "z": "(z + 1)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (= y (div x 1000))))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "y",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x > (1000 * (1 + y))))",
+      "post": "(z == 1000)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_27_b",
+    "family": "quotient-threshold",
+    "pair": 27,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y >= 0) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (= y (div x 1000)))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "y",
+            "z": "(z + 1)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (= y (div x 1000))))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "y",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((x > (1000 * (1 + y))))",
+      "post": "(not (z == 1000))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_28_a",
+    "family": "quotient-threshold",
+    "pair": 28,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y >= 100) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (<= y (div x 50)))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "(y - 1)",
+            "z": "(z + 1)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (<= y (div x 50))))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "(y - 1)",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((y == 0))",
+      "post": "(z > 0)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_28_b",
+    "family": "quotient-threshold",
+    "pair": 28,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y >= 100) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (<= y (div x 50)))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "(y - 1)",
+            "z": "(z + 1)"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(and (not (<= y (div x 50))))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": "(y - 1)",
+            "z": "z"
+          }
+        }
+      ],
+      "exit": "((y == 0))",
+      "post": "(not (z > 0))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_30_a",
+    "family": "geometric",
+    "pair": 30,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "pre": "((x == 52) and (y == 97) and (z == (- 76)) and (w == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "(((((- 5) * x) + (3 * y) + (4 * z) + (- 8754)) > 0))",
+          "updates": {
+            "x": "(13 - (7 * x))",
+            "y": "(54 - (2 * y))",
+            "z": "(((- 5) * x) + (3 * y) + (4 * z) + (- 8754))",
+            "w": "(w - x)"
+          }
+        },
+        {
+          "when": "((not ((((- 5) * x) + (3 * y) + (4 * z) + (- 8754)) > 0)))",
+          "updates": {
+            "x": "(13 - (7 * x))",
+            "y": "(54 - (2 * y))",
+            "z": "(((- 5) * x) + (3 * y) + (4 * z) + (- 8754))",
+            "w": "w"
+          }
+        }
+      ],
+      "exit": "((y >= 80914))",
+      "post": "(w > 0)"
+    }
+  },
+  {
+    "name": "split_30_b",
+    "family": "geometric",
+    "pair": 30,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "pre": "((x == 52) and (y == 97) and (z == (- 76)) and (w == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "(((((- 5) * x) + (3 * y) + (4 * z) + (- 8754)) > 0))",
+          "updates": {
+            "x": "(13 - (7 * x))",
+            "y": "(54 - (2 * y))",
+            "z": "(((- 5) * x) + (3 * y) + (4 * z) + (- 8754))",
+            "w": "(w - x)"
+          }
+        },
+        {
+          "when": "((not ((((- 5) * x) + (3 * y) + (4 * z) + (- 8754)) > 0)))",
+          "updates": {
+            "x": "(13 - (7 * x))",
+            "y": "(54 - (2 * y))",
+            "z": "(((- 5) * x) + (3 * y) + (4 * z) + (- 8754))",
+            "w": "w"
+          }
+        }
+      ],
+      "exit": "((y >= 80914))",
+      "post": "(not (w > 0))"
+    }
+  },
+  {
+    "name": "split_33_a",
+    "family": "wrapping",
+    "pair": 33,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (= (div z 100) (div (+ 1 x) 100)))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": {
+              "smt2": "(mod (+ y 1) 100)"
+            },
+            "z": "z"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(let ((a!1 (not (= (div z 100) (div (+ 1 x) 100)))))\n  (and a!1))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": {
+              "smt2": "(mod (+ y 1) 100)"
+            },
+            "z": "(z + 100)"
+          }
+        }
+      ],
+      "exit": "True",
+      "post": "(x == (z + y))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_33_b",
+    "family": "wrapping",
+    "pair": 33,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": {
+            "smt2": "(and (= (div z 100) (div (+ 1 x) 100)))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": {
+              "smt2": "(mod (+ y 1) 100)"
+            },
+            "z": "z"
+          }
+        },
+        {
+          "when": {
+            "smt2": "(let ((a!1 (not (= (div z 100) (div (+ 1 x) 100)))))\n  (and a!1))"
+          },
+          "updates": {
+            "x": "(1 + x)",
+            "y": {
+              "smt2": "(mod (+ y 1) 100)"
+            },
+            "z": "(z + 100)"
+          }
+        }
+      ],
+      "exit": "True",
+      "post": "(not (x == (z + y)))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_50_a",
+    "family": "wrapping",
+    "pair": 50,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0) and (w == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 1000) and (not (x >= 1000)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 2000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z + 1)",
+            "w": "w"
+          }
+        },
+        {
+          "when": "((not (x < 1000)) and (x >= 1000))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 2000)"
+            },
+            "y": "(y + 1)",
+            "z": "z",
+            "w": "(w + 1)"
+          }
+        }
+      ],
+      "exit": "((y == 999000))",
+      "post": "(1000 == (z - w))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_50_b",
+    "family": "wrapping",
+    "pair": 50,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0) and (w == 0))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 1000) and (not (x >= 1000)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 2000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z + 1)",
+            "w": "w"
+          }
+        },
+        {
+          "when": "((not (x < 1000)) and (x >= 1000))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 2000)"
+            },
+            "y": "(y + 1)",
+            "z": "z",
+            "w": "(w + 1)"
+          }
+        }
+      ],
+      "exit": "((y == 999000))",
+      "post": "(not (1000 == (z - w)))",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_53_a",
+    "family": "wrapping",
+    "pair": 53,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0) and (w == 500))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 500) and (not (x >= 500)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 1000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z + 1)",
+            "w": "(w - 1)"
+          }
+        },
+        {
+          "when": "((not (x < 500)) and (x >= 500))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 1000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z - 1)",
+            "w": "(w + 1)"
+          }
+        }
+      ],
+      "exit": "((y == 2250))",
+      "post": "(z == w)",
+      "format": "aeval-smt"
+    }
+  },
+  {
+    "name": "split_53_b",
+    "family": "wrapping",
+    "pair": 53,
+    "spec": {
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "pre": "((x == 0) and (y == 0) and (z == 0) and (w == 500))",
+      "guard": "True",
+      "branches": [
+        {
+          "when": "((x < 500) and (not (x >= 500)))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 1000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z + 1)",
+            "w": "(w - 1)"
+          }
+        },
+        {
+          "when": "((not (x < 500)) and (x >= 500))",
+          "updates": {
+            "x": {
+              "smt2": "(mod (+ x 1) 1000)"
+            },
+            "y": "(y + 1)",
+            "z": "(z - 1)",
+            "w": "(w + 1)"
+          }
+        }
+      ],
+      "exit": "((y == 2250))",
+      "post": "(not (z == w))",
+      "format": "aeval-smt"
+    }
+  }
+]
