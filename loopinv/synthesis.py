@@ -210,7 +210,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                linear_limits_ms: tuple[int, ...] | None = None, strengthen: bool = False,
                progress_per_fit: bool = False, linear_templates: str = "plain",
                derived_offsets: bool = False, stage_policy: str = "sequential",
-               property_candidates: str = "off", modular: str = "off", affine: str = "off") -> Result:
+               property_candidates: str = "off", modular: str = "off", affine: str = "off",
+               phase_equalities: bool = False) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -239,6 +240,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         raise ValueError("modular candidates require adaptive-linear and a valid strategy")
     if affine not in AFFINE_MODES or (affine != "off" and (mode != "adaptive-linear" or not loop.syntax)):
         raise ValueError("affine guidance requires adaptive-linear, loop syntax and a valid strategy")
+    if phase_equalities and (mode != "adaptive-linear" or not loop.syntax):
+        raise ValueError("phase equalities require adaptive-linear and loop syntax")
     if property_candidates != "off" and (search != "ice" or loop.syntax is None):
         raise ValueError("property candidates require ICE and loop syntax")
     if progress_per_fit and not (strengthen and linear_limits_ms and len(linear_limits_ms) == 3):
@@ -263,6 +266,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                 counts["conditional"] = len(ice.phase.stats["atoms"])
             if ice.affine:
                 counts["affine"] = len(ice.affine.stats["atoms"])
+            if ice.regional:
+                counts["phase_equalities"] = len(ice.regional.stats["clauses"])
             linear["learned"] = (" and ".join(c.display(loop.names) for c in ice.fitted)
                                  if invariant is not None else "")
             if isinstance(ice, StrengtheningSearch):
@@ -322,7 +327,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             router = StageRouter(stage_policy) if stage_policy != "sequential" else None
             ice = learner(items, entry, exit_atoms, max_disjunctions, loop, max_linear,
                           coefficient_bound, guide, router, ModularGuide(modular) if modular != "off" else None,
-                          AffineGuide(affine) if affine != "off" else None)
+                          AffineGuide(affine) if affine != "off" else None, phase_equalities)
         elif mode == "adaptive":
             ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions)
         elif search == "ice":

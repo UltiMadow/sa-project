@@ -1,0 +1,1285 @@
+{
+  "inputs": 100,
+  "equivalence_queries": 360,
+  "property_witnesses": 400,
+  "screened": 0,
+  "seeded_examples": 0,
+  "base_queries": 135,
+  "strengthened_proofs": 45,
+  "modular_atoms": 650,
+  "proofs_using_congruence": 150,
+  "without_modular_sat": 100,
+  "affine_samples": 1625,
+  "affine_atoms": 1060,
+  "runs": 200,
+  "proof_queries": 552,
+  "prefix_states": 150,
+  "regional_samples": 1890,
+  "regional_clauses": 185,
+  "regional_proofs": 100,
+  "without_clauses_sat": 100,
+  "regional_explanation_checks": 1425,
+  "conditional_checks": 380,
+  "conditional_atoms": 380,
+  "without_modular_unsat": 50,
+  "proofs_using_conditional": 15,
+  "without_conditional_sat": 15,
+  "proofs": {
+    "M6": 84,
+    "M6.3": 100
+  },
+  "workers": 8,
+  "csv_sha256": "c3a1912e539660e7a499a317ed59b37047e34266cad6206373cbdb74985ae771",
+  "certificates": [
+    {
+      "split": "run-1",
+      "case": "lam4inv_176",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_176",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_176",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_176",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_176",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_181",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_181",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_181",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_181",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_181",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_244",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and a - b == 0",
+      "checks": 15
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_244",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear + 2*b == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_244",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_244",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 2*b == 0",
+      "checks": 17
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_244",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 4
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 4*b == 0",
+      "checks": 16
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_245",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": null,
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_245",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_245",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_245",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-1",
+      "case": "lam4inv_245",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 21
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_176",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_176",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_176",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_176",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_181",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_181",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_181",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_181",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_181",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_244",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and a - b == 0",
+      "checks": 15
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_244",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear + 2*b == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_244",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_244",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 2*b == 0",
+      "checks": 17
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_244",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 4
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 4*b == 0",
+      "checks": 16
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_245",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": null,
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_245",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_245",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_245",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_245",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 21
+    },
+    {
+      "split": "run-2",
+      "case": "lam4inv_176",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_176",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_176",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_176",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_181",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_181",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_181",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_181",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_181",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_244",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and a - b == 0",
+      "checks": 15
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_244",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear + 2*b == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_244",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_244",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 2*b == 0",
+      "checks": 17
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_244",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 4
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 4*b == 0",
+      "checks": 16
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_245",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": null,
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_245",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_245",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_245",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_245",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 21
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_176",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-3",
+      "case": "lam4inv_176",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_176",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_176",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_181",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_181",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_181",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_181",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_181",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_244",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and a - b == 0",
+      "checks": 15
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_244",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear + 2*b == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_244",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_244",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 2*b == 0",
+      "checks": 17
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_244",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 4
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 4*b == 0",
+      "checks": 16
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_245",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": null,
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_245",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_245",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_245",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_245",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 21
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_176",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_176",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-4",
+      "case": "lam4inv_176",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_176",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_181",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_181",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_181",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_181",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_181",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_244",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and a - b == 0",
+      "checks": 15
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_244",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear + 2*b == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_244",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear == 0",
+      "checks": 14
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_244",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 2*b == 0",
+      "checks": 17
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_244",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 4
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 4*b == 0",
+      "checks": 16
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_245",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": null,
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_245",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_245",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_245",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_245",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 21
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_176",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_176",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_176",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "run-5",
+      "case": "lam4inv_176",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    }
+  ]
+}

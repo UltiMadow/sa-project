@@ -1,0 +1,1010 @@
+{
+  "inputs": 828,
+  "equivalence_queries": 2844,
+  "property_witnesses": 3252,
+  "screened": 0,
+  "seeded_examples": 0,
+  "runs": 2484,
+  "proof_queries": 7023,
+  "modular_atoms": 1022,
+  "proofs_using_congruence": 47,
+  "affine_samples": 3818,
+  "affine_atoms": 1358,
+  "direct_Q": 828,
+  "short_errors": 40,
+  "affine_proofs": 102,
+  "explanation_checks": 1572,
+  "without_affine_sat": 84,
+  "direct_P_or_Q": 60,
+  "prefix_states": 78,
+  "base_queries": 546,
+  "strengthened_proofs": 182,
+  "regional_samples": 884,
+  "regional_clauses": 107,
+  "without_modular_unsat": 21,
+  "without_affine_unsat": 18,
+  "conditional_checks": 82,
+  "conditional_atoms": 82,
+  "without_modular_sat": 26,
+  "regional_proofs": 20,
+  "without_clauses_sat": 20,
+  "regional_explanation_checks": 285,
+  "proofs_using_conditional": 7,
+  "without_conditional_sat": 7,
+  "proofs": {
+    "both-fresh": 768,
+    "M6": 785,
+    "M6.3": 788
+  },
+  "workers": 8,
+  "csv_sha256": "02e9508bde59797ba77f06a055ee86a9a5c374e3b1956849c2be7b3ad67615bc",
+  "certificates": [
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_176",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_176",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_176",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_176",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_176",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == 0) and (b == 1 or i - j == 1) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 1",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_181",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -2*k + n <= 0 and (b + n) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_181",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and 3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_181",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_181",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_181",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "sat",
+      "blocked": [],
+      "compact": "(not (b == 1) or i - j == -1) and (b == 1 or i - j == 0) and b <= 1 and -b <= 0 and -3*b - 2*k + shear <= 0 and (shear) % 2 == 0",
+      "checks": 13
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_244",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and a - b == 0",
+      "checks": 15
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_244",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear + 2*b == 0",
+      "checks": 14
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_244",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear == 0",
+      "checks": 14
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_244",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 2*b == 0",
+      "checks": 17
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_244",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 4
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and shear - 4*b == 0",
+      "checks": 16
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_245",
+      "coefficient": "",
+      "without_clauses": "sat",
+      "without_modular": null,
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_245",
+      "coefficient": "-3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_245",
+      "coefficient": "-1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 14
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_245",
+      "coefficient": "1",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 15
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_245",
+      "coefficient": "3",
+      "without_clauses": "sat",
+      "without_modular": "unsat",
+      "blocked": [
+        {
+          "branch": 3,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "(not (c - last == 0) or st == 1) and c == 200000",
+      "checks": 21
+    }
+  ],
+  "errors": [
+    {
+      "split": "core",
+      "case": "code2inv_26",
+      "coefficient": "",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "x": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_26",
+      "coefficient": "-3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "shear": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_26",
+      "coefficient": "-1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "shear": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_26",
+      "coefficient": "1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "shear": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_26",
+      "coefficient": "3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "shear": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_27",
+      "coefficient": "",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "x": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_27",
+      "coefficient": "-3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "shear": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_27",
+      "coefficient": "-1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "shear": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_27",
+      "coefficient": "1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "shear": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_27",
+      "coefficient": "3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "n": 0,
+          "shear": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_106",
+      "coefficient": "",
+      "expected": "invalid",
+      "trace": [
+        {
+          "a": -1,
+          "j": 0,
+          "k": 0,
+          "m": 0
+        },
+        {
+          "a": -1,
+          "j": 0,
+          "k": 1,
+          "m": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_106",
+      "coefficient": "-3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "a": 0,
+          "j": 0,
+          "shear": -3,
+          "m": 1
+        },
+        {
+          "a": 0,
+          "j": 0,
+          "shear": -2,
+          "m": 1
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_106",
+      "coefficient": "-1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "a": 0,
+          "j": 0,
+          "shear": -1,
+          "m": 1
+        },
+        {
+          "a": 0,
+          "j": 0,
+          "shear": 0,
+          "m": 1
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_106",
+      "coefficient": "1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "a": -1,
+          "j": 0,
+          "shear": 0,
+          "m": 0
+        },
+        {
+          "a": -1,
+          "j": 0,
+          "shear": 1,
+          "m": 0
+        }
+      ]
+    },
+    {
+      "split": "core",
+      "case": "code2inv_106",
+      "coefficient": "3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "a": 0,
+          "j": 0,
+          "shear": 3,
+          "m": 1
+        },
+        {
+          "a": 0,
+          "j": 0,
+          "shear": 4,
+          "m": 1
+        }
+      ]
+    },
+    {
+      "split": "extended-dev",
+      "case": "code2inv_61",
+      "coefficient": "",
+      "expected": "unclassified",
+      "trace": [
+        {
+          "c": 0,
+          "n": 1,
+          "tmp": 0
+        },
+        {
+          "c": 1,
+          "n": 1,
+          "tmp": 0
+        }
+      ]
+    },
+    {
+      "split": "extended-dev",
+      "case": "code2inv_61",
+      "coefficient": "-3",
+      "expected": "unclassified",
+      "trace": [
+        {
+          "shear": -3,
+          "n": 1,
+          "tmp": 0
+        },
+        {
+          "shear": -2,
+          "n": 1,
+          "tmp": 0
+        }
+      ]
+    },
+    {
+      "split": "extended-dev",
+      "case": "code2inv_61",
+      "coefficient": "-1",
+      "expected": "unclassified",
+      "trace": [
+        {
+          "shear": -1,
+          "n": 1,
+          "tmp": 0
+        },
+        {
+          "shear": 0,
+          "n": 1,
+          "tmp": 0
+        }
+      ]
+    },
+    {
+      "split": "extended-dev",
+      "case": "code2inv_61",
+      "coefficient": "1",
+      "expected": "unclassified",
+      "trace": [
+        {
+          "shear": 1,
+          "n": 1,
+          "tmp": 0
+        },
+        {
+          "shear": 2,
+          "n": 1,
+          "tmp": 0
+        }
+      ]
+    },
+    {
+      "split": "extended-dev",
+      "case": "code2inv_61",
+      "coefficient": "3",
+      "expected": "unclassified",
+      "trace": [
+        {
+          "shear": 3,
+          "n": 1,
+          "tmp": 0
+        },
+        {
+          "shear": 4,
+          "n": 1,
+          "tmp": 0
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "linear_bug",
+      "coefficient": "",
+      "expected": "invalid",
+      "trace": [
+        {
+          "i": 0,
+          "n": 1,
+          "y": 0
+        },
+        {
+          "i": 1,
+          "n": 1,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "linear_bug",
+      "coefficient": "-3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "y": 0
+        },
+        {
+          "shear": -2,
+          "n": 1,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "linear_bug",
+      "coefficient": "-1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "y": 0
+        },
+        {
+          "shear": 0,
+          "n": 1,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "linear_bug",
+      "coefficient": "1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "y": 0
+        },
+        {
+          "shear": 2,
+          "n": 1,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "linear_bug",
+      "coefficient": "3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "y": 0
+        },
+        {
+          "shear": 4,
+          "n": 1,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "multi_bug",
+      "coefficient": "",
+      "expected": "invalid",
+      "trace": [
+        {
+          "i": 0,
+          "n": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "i": 1,
+          "n": 1,
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "multi_bug",
+      "coefficient": "-3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "shear": -5,
+          "n": 1,
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "multi_bug",
+      "coefficient": "-1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "shear": -1,
+          "n": 1,
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "multi_bug",
+      "coefficient": "1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "shear": 3,
+          "n": 1,
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "multi_bug",
+      "coefficient": "3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "shear": 7,
+          "n": 1,
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "disj_bug",
+      "coefficient": "",
+      "expected": "invalid",
+      "trace": [
+        {
+          "x": 0,
+          "y0": 0,
+          "y1": 0
+        },
+        {
+          "x": 1,
+          "y0": 0,
+          "y1": 1
+        },
+        {
+          "x": 2,
+          "y0": 0,
+          "y1": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "disj_bug",
+      "coefficient": "-3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "y0": 0,
+          "y1": 0
+        },
+        {
+          "shear": 1,
+          "y0": 0,
+          "y1": 1
+        },
+        {
+          "shear": 2,
+          "y0": 0,
+          "y1": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "disj_bug",
+      "coefficient": "-1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "y0": 0,
+          "y1": 0
+        },
+        {
+          "shear": 1,
+          "y0": 0,
+          "y1": 1
+        },
+        {
+          "shear": 2,
+          "y0": 0,
+          "y1": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "disj_bug",
+      "coefficient": "1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "y0": 0,
+          "y1": 0
+        },
+        {
+          "shear": 1,
+          "y0": 0,
+          "y1": 1
+        },
+        {
+          "shear": 2,
+          "y0": 0,
+          "y1": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "disj_bug",
+      "coefficient": "3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "y0": 0,
+          "y1": 0
+        },
+        {
+          "shear": 1,
+          "y0": 0,
+          "y1": 1
+        },
+        {
+          "shear": 2,
+          "y0": 0,
+          "y1": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "mixed_bug",
+      "coefficient": "",
+      "expected": "invalid",
+      "trace": [
+        {
+          "i": 0,
+          "n": 1,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "i": 1,
+          "n": 1,
+          "y": 4,
+          "mode": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "mixed_bug",
+      "coefficient": "-3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "shear": -11,
+          "n": 1,
+          "y": 4,
+          "mode": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "mixed_bug",
+      "coefficient": "-1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "shear": -3,
+          "n": 1,
+          "y": 4,
+          "mode": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "mixed_bug",
+      "coefficient": "1",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "shear": 5,
+          "n": 1,
+          "y": 4,
+          "mode": 1
+        }
+      ]
+    },
+    {
+      "split": "challenge",
+      "case": "mixed_bug",
+      "coefficient": "3",
+      "expected": "invalid",
+      "trace": [
+        {
+          "shear": 0,
+          "n": 1,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "shear": 13,
+          "n": 1,
+          "y": 4,
+          "mode": 1
+        }
+      ]
+    }
+  ]
+}

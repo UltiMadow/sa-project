@@ -77,6 +77,7 @@ class ModularGuide:
     def __init__(self, mode: str):
         self.mode = mode
         self.tried = False
+        self.prefix = []
         self.stats = dict(mode=mode, tried=False, positives=0, prefix=0, directions=0,
                           queries=0, elapsed_ms=0, atoms=[])
 
@@ -120,6 +121,7 @@ class ModularGuide:
         points = set(data.positive)
         if loop.deltas is None or not points:
             trace = sample_prefix(loop, budget, 2 if loop.deltas is None else 0)
+            self.prefix = trace
             self.stats["prefix"] = len(trace)
             points.update(trace)
         self.stats["positives"] = len(points)

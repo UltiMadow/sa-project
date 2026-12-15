@@ -1,0 +1,101 @@
+{
+  "timeout_ms": 10000,
+  "max_rounds": 128,
+  "max_disjunctions": 3,
+  "max_linear": 2,
+  "coefficient_bound": 32,
+  "profiles": {
+    "M6": {
+      "templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "adaptive",
+      "property_candidates": "both-fresh",
+      "modular": "gcd-phase",
+      "affine": "both",
+      "phase_equalities": false
+    },
+    "M6.3": {
+      "templates": "both",
+      "derived_offsets": true,
+      "stage_policy": "adaptive",
+      "property_candidates": "both-fresh",
+      "modular": "gcd-phase",
+      "affine": "both",
+      "phase_equalities": true
+    }
+  },
+  "min_feedback": 8,
+  "manifests": {
+    "core": "deeacd670efc7b6599798853e20eb3b7dff5381b520d17c70e3b0fd97c95f795",
+    "extended-dev": "84dabd6e103904b0ec0ff5397d347ad4eb523404537440ebfe025e9554d64a10",
+    "challenge": "5da43563ecb7bc861320d0dddab374913bfb1e5e8d3088bfeb8241c7ca109609",
+    "b2-dev": "44bd71cb24ea81c35794d06eb5e50734b94cca25edf57af3c82fd41f10b6070c"
+  },
+  "max_per_attempt": 8,
+  "max_extra_rounds": 16,
+  "limits_ms": [
+    1000,
+    3000,
+    10000
+  ],
+  "progress_per_fit": true,
+  "strengthen": true,
+  "template_trials": 6,
+  "trial_ms": 100,
+  "max_variables": 12,
+  "scaling": false,
+  "window": 8,
+  "trigger": 6,
+  "probe_rounds": 8,
+  "probe_pairs": 128,
+  "mask_pairs": 65536,
+  "max_regions": 8,
+  "max_conditional": 16,
+  "require_phase_motion": true,
+  "check_phase_history": true,
+  "max_modulus": 32,
+  "max_directions": 128,
+  "max_modular_atoms": 32,
+  "suite": "parallel",
+  "affine_window": 12,
+  "min_steps": 3,
+  "max_affine_rounds": 16,
+  "max_supports": 256,
+  "max_branches": 8,
+  "max_atoms": 96,
+  "regional_arms": 12,
+  "regional_directions": 16,
+  "regional_rounds": 12,
+  "repetitions": 5,
+  "targets": [
+    [
+      "lam4inv_176",
+      "3"
+    ],
+    [
+      "lam4inv_181",
+      "-3"
+    ],
+    [
+      "lam4inv_181",
+      "-1"
+    ],
+    [
+      "lam4inv_244",
+      ""
+    ],
+    [
+      "lam4inv_244",
+      "-3"
+    ],
+    [
+      "lam4inv_245",
+      "3"
+    ]
+  ],
+  "include_family_controls": true,
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 8,
+  "csv_sha256": "c3a1912e539660e7a499a317ed59b37047e34266cad6206373cbdb74985ae771"
+}

@@ -547,6 +547,40 @@ make bench-m6-audit M6_OUT=benchmarks/m6
 
 [M6 实验分析](benchmarks/m6/RESULTS.md) · [开发集](benchmarks/m6/dev/comparison.md) · [Synthetic-Modular](benchmarks/m6/modular/comparison.md) · [Scalability](benchmarks/m6/scale/comparison.md) · [开发集复测](benchmarks/m6/serial/comparison.md) · [专项复测](benchmarks/m6/modular-serial/comparison.md)
 
+### M6.3 分支条件等式
+
+在 M6 联合配置上加 `--phase-equalities`。省略该开关即可运行原来的 M6。下例使用交替递增的两个计数器，计步变量已经改写成 `s = n + 3*b`。
+
+```bash
+build/venv/bin/python -m loopinv examples/phase_alternating.json \
+  --mode adaptive-linear --strengthen --progress-per-fit \
+  --linear-limits-ms 1000 3000 10000 --linear-templates both \
+  --derived-offsets --stage-policy adaptive --property-candidates both-fresh \
+  --timeout-ms 10000 --max-rounds 128 --modular gcd-phase \
+  --affine both --phase-equalities --proof-dir build/m63/proof
+```
+
+预期结果为 `PROVED`。下列等式由样本提出，最终与计步界、标志位范围和奇偶关系一起通过 Z3 核验。
+
+| 分支条件 | 提议的等式 |
+| --- | --- |
+| `b == 1` | `i - j == 0` |
+| `b != 1` | `i - j == 1` |
+
+在普通合取首次无法拟合当前反例时，学习器按分支比较划分正例，复用已有的短执行前缀。对性质和分支中的线性表达式，若某个区域的投影为常数且全局不恒定，就尝试对应的条件等式。守卫方向使用已有界。最多考察 12 个分支比较、16 个方向，使用原有的 `--max-disjunctions` 名额。临时搜索最多 12 轮，计入合成总预算。失败后保留反例，继续原搜索。
+
+`linear.phase_equalities` 记录候选、正例前缀、ICE 反例和合取大小。用 `--proof-dir` 导出原始证明的三个 SMT-LIB 查询。新搜索直接获证时，输出的 `affine_explanation.compact` 给出经过独立复验的精简证明。
+
+```bash
+make bench-m63 bench-m63-modular bench-m63-scale
+make bench-m63-parallel bench-m63-serial
+make bench-m63-audit M63_OUT=benchmarks/m63
+```
+
+前两行分别运行三组对照和两组稳定性复测，写入 `build/m63/`。并行复测默认 8 个进程，覆盖 20 个版本。串行复测覆盖 6 个重点输入。每组对 M6 与 M6.3 各重复 5 次。最后一行可单独运行，读取归档，在 `build/m63/recheck/` 重建核验记录、短错误路径和表格。开发集的短路径检查在合成结束后进行，保留原始 `UNKNOWN` 与数据集标签。
+
+[M6.3 实验分析](benchmarks/m63/RESULTS.md) · [开发集](benchmarks/m63/dev/comparison.md) · [串行复测](benchmarks/m63/serial/comparison.md) · [并行复测](benchmarks/m63/parallel/comparison.md) · [专项集](benchmarks/m63/modular/comparison.md) · [规模实验](benchmarks/m63/scale/comparison.md)
+
 ## 添加输入
 
 可以从 [sheared_counter.json](examples/sheared_counter.json) 或 [多分支样例](examples/branching_counter.json) 复制一份 JSON 并修改。

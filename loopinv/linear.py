@@ -13,6 +13,7 @@ from .ice import Budget, Candidate, Counterexample, Disjunction, Predicate, Sear
 from .model import ExpressionParser, Loop
 from .modular import ModularGuide
 from .phase import PhaseGuide
+from .phase_equalities import PhaseEqualities
 from .routing import StageRouter
 from .stages import LinearBudget
 from .templates import Evidence, TemplateGuide, branch_origins, term
@@ -78,7 +79,7 @@ class LinearIceSearch(AdaptiveIceSearch):
                  exit_atoms: tuple[Predicate, ...], max_disjunctions: int, loop: Loop,
                  max_linear: int, coefficient_bound: int, guide: TemplateGuide | None = None,
                  router: StageRouter | None = None, modular: ModularGuide | None = None,
-                 affine: AffineGuide | None = None):
+                 affine: AffineGuide | None = None, phase_equalities: bool = False):
         super().__init__(pool, entry, exit_atoms, max_disjunctions)
         self.loop = loop
         self.max_linear = max_linear
@@ -86,6 +87,7 @@ class LinearIceSearch(AdaptiveIceSearch):
         self.guide = guide
         self.router = router
         self.affine = affine
+        self.regional = PhaseEqualities() if phase_equalities and self.limit else None
         self.modular = modular
         self.phase = PhaseGuide() if modular and modular.mode == "gcd-phase" and self.limit else None
         self.phase_choices: list[z3.BoolRef] = []
@@ -128,6 +130,8 @@ class LinearIceSearch(AdaptiveIceSearch):
                 states.append(after)
 
     def select(self, budget: Budget) -> tuple[Candidate, ...] | None:
+        if self.regional and self.regional.active:
+            return super().select(budget)
         if self.affine and self.started is None:
             candidate = self.affine.probe(self, budget)
             if candidate is not None:
@@ -142,6 +146,10 @@ class LinearIceSearch(AdaptiveIceSearch):
         added = []
         if self.modular and not self.modular.tried:
             added = self.modular.discover(self, budget)
+        if self.regional and not self.regional.stats["start"]:
+            self.regional.prepare(self, branch_arms(self.loop), added, budget)
+            if not added and self.regional.active:
+                return True
         # Only try conditional atoms when the global pool cannot fit the history.
         if not added and self.phase and not self.phase.tried:
             added = self.phase.discover(self, branch_arms(self.loop), budget)
@@ -195,6 +203,10 @@ class LinearIceSearch(AdaptiveIceSearch):
         return True
 
     def select_once(self, budget: Budget) -> tuple[Candidate, ...] | None:
+        if self.regional and self.regional.active:
+            candidate = self.regional.probe(self, budget)
+            if candidate is not None:
+                return candidate
         if self.guide and self.atoms:
             candidate = self.guide.try_fit(self, budget)
             if candidate is not None:
@@ -249,6 +261,7 @@ class LinearIceSearch(AdaptiveIceSearch):
             **({"routing": self.router.statistics()} if self.router else {}),
             **({"modular": self.modular.stats} if self.modular else {}),
             **({"affine": self.affine.stats} if self.affine else {}),
+            **({"phase_equalities": self.regional.stats} if self.regional else {}),
             "linear_slots": len(self.atoms),
             "linear_rounds": self.linear_rounds,
             "linear_queries": sum(budget.queries.values()) - self.initial_queries if active else 0,

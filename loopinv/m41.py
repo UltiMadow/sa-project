@@ -82,12 +82,13 @@ def measure(item: Input, profile: str, limits: tuple[int, ...] | None, *,
             linear_templates: str = "plain", derived_offsets: bool = False,
             max_disjunctions: int = CLAUSES, stage_policy: str = "sequential",
             property_candidates: str = "off", modular: str = "off",
-            affine: str = "off") -> tuple[dict, Result]:
+            affine: str = "off", phase_equalities: bool = False) -> tuple[dict, Result]:
     loop = parse_loop(item.spec)
     r = synthesize(loop, mode="adaptive-linear", timeout_ms=TIMEOUT_MS, max_rounds=MAX_ROUNDS,
                    max_disjunctions=max_disjunctions, max_linear=DEFAULT_SLOTS, coefficient_bound=DEFAULT_BOUND,
                    linear_templates=linear_templates, derived_offsets=derived_offsets,
                    stage_policy=stage_policy, property_candidates=property_candidates, modular=modular, affine=affine,
+                   phase_equalities=phase_equalities,
                    linear_limits_ms=limits, strengthen=strengthen, progress_per_fit=progress_per_fit)
     formula = "" if r.invariant is None else (" and ".join(c.display(loop.names) for c in r.invariant)
                                               or "True")

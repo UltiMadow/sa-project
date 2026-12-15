@@ -15,6 +15,7 @@ M43_OUT ?= build/m43
 M44_OUT ?= build/m44
 M5_OUT ?= build/m5
 M6_OUT ?= build/m6
+M63_OUT ?= build/m63
 M5_FLAGS ?=
 M5_SUBDIR = $(if $(filter --phase,$(M5_FLAGS)),/phase,$(if $(filter --followup,$(M5_FLAGS)),/followup))
 M44_FLAGS ?=
@@ -177,4 +178,19 @@ bench-m6 bench-m6-modular bench-m6-scale bench-m6-repeat bench-m6-modular-repeat
 bench-m6-audit: modular-manifest
 	@set -e; for suite in dev modular scale serial modular-serial scale-serial; do \
 		$(PYTHON) -m loopinv.m6_report --suite "$$suite" --results "$(M6_OUT)" --output-dir build/m6/recheck; \
+	done
+
+.PHONY: bench-m63 bench-m63-modular bench-m63-scale bench-m63-parallel bench-m63-serial bench-m63-audit
+bench-m63: SUITE = dev
+bench-m63-modular: SUITE = modular
+bench-m63-scale: SUITE = scale
+bench-m63-parallel: SUITE = parallel
+bench-m63-serial: SUITE = serial
+bench-m63 bench-m63-modular bench-m63-scale bench-m63-parallel bench-m63-serial:
+	$(PYTHON) -m loopinv.m63 --suite $(SUITE) --workers $(WORKERS) --output-dir "$(M63_OUT)"
+	$(PYTHON) -m loopinv.m63_report --suite $(SUITE) --results "$(M63_OUT)" --output-dir "$(M63_OUT)"
+
+bench-m63-audit: modular-manifest
+	@set -e; for suite in dev modular scale parallel serial; do \
+		$(PYTHON) -m loopinv.m63_report --suite "$$suite" --results "$(M63_OUT)" --output-dir build/m63/recheck; \
 	done

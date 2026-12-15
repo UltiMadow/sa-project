@@ -1,0 +1,110 @@
+{
+  "inputs": 30,
+  "equivalence_queries": 0,
+  "property_witnesses": 180,
+  "screened": 0,
+  "seeded_examples": 0,
+  "runs": 90,
+  "modular_atoms": 74,
+  "proofs_using_congruence": 48,
+  "without_modular_sat": 48,
+  "affine_samples": 24,
+  "affine_atoms": 2,
+  "proof_queries": 144,
+  "prefix_states": 24,
+  "conditional_checks": 18,
+  "conditional_atoms": 18,
+  "proofs_using_conditional": 12,
+  "without_conditional_sat": 12,
+  "proofs": {
+    "M6": 24,
+    "M6.3": 24
+  },
+  "workers": 8,
+  "reference_audit": {
+    "reference_queries": 72,
+    "reachable_safe_exits": 24,
+    "error_traces": {
+      "bug_2": [
+        {
+          "x": 0
+        },
+        {
+          "x": 2
+        },
+        {
+          "x": 4
+        }
+      ],
+      "bug_3": [
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "bug_4": [
+        {
+          "i": 0,
+          "b": 3
+        },
+        {
+          "i": 1,
+          "b": 0
+        },
+        {
+          "i": 2,
+          "b": 1
+        }
+      ],
+      "bug_5": [
+        {
+          "x": 0
+        },
+        {
+          "x": 5
+        },
+        {
+          "x": 10
+        }
+      ],
+      "bug_7": [
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 7,
+          "y": 0
+        },
+        {
+          "x": 16,
+          "y": 1
+        }
+      ],
+      "bug_8": [
+        {
+          "i": 0,
+          "b": 7
+        },
+        {
+          "i": 1,
+          "b": 0
+        },
+        {
+          "i": 2,
+          "b": 1
+        }
+      ]
+    }
+  },
+  "csv_sha256": "9ed0b6077e34ea87b5a4e0900eedb357507927dac727a125583d1b66be1f8a5b",
+  "certificates": []
+}

@@ -1,0 +1,10 @@
+{
+  "variables": ["b", "i", "j", "k", "s"],
+  "pre": "b == 1 and i == j and s == 3 and k >= 1",
+  "guard": "s - 3*b < 2*k",
+  "branches": [
+    {"when": "b == 1", "updates": {"b": "0", "i": "i+1", "s": "s-3*b+1"}},
+    {"when": "b != 1", "updates": {"b": "1", "j": "j+1", "s": "s-3*b+4"}}
+  ],
+  "post": "i == j"
+}

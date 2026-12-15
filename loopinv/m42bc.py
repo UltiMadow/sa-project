@@ -104,14 +104,14 @@ def evaluate(task: tuple[m41.Input, str]) -> dict:
 
 def measure(item: m41.Input, profile: str, mode: str, offsets: bool,
             stage_policy: str = "sequential", property_candidates: str = "off",
-            modular: str = "off", affine: str = "off") -> tuple[dict, dict]:
+            modular: str = "off", affine: str = "off", phase_equalities: bool = False) -> tuple[dict, dict]:
     if item.split == "replay":
         row, stats, queries = replay(item, profile, mode, offsets, stage_policy)
     else:
         row, result = m41.measure(item, profile, LIMITS, strengthen=True, progress_per_fit=True,
                                   linear_templates=mode, derived_offsets=offsets,
                                   stage_policy=stage_policy, property_candidates=property_candidates, modular=modular,
-                                  affine=affine,
+                                  affine=affine, phase_equalities=phase_equalities,
                                   max_disjunctions=4 if item.split == "full" else m41.CLAUSES)
         stats, queries = result.linear or {}, result.queries
         if result.properties is not None:

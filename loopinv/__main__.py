@@ -46,6 +46,8 @@ def main() -> None:
                         help="add parity, global GCD or branch-conditional GCD predicates to adaptive-linear ICE")
     parser.add_argument("--affine", choices=AFFINE_MODES, default="off",
                         help="try sparse conserved directions and/or branch-local auxiliary bounds")
+    parser.add_argument("--phase-equalities", action="store_true",
+                        help="learn branch-conditional equalities from ICE positive examples")
     limits = parser.add_mutually_exclusive_group()
     limits.add_argument("--linear-budget", choices=PROFILES, default="full",
                         help="adaptive-linear profile: full (M3.3), fixed or staged (M4.1)")
@@ -64,7 +66,7 @@ def main() -> None:
                             linear_templates=args.linear_templates, derived_offsets=args.derived_offsets,
                             stage_policy=args.stage_policy,
                             property_candidates=args.property_candidates,
-                            modular=args.modular, affine=args.affine,
+                            modular=args.modular, affine=args.affine, phase_equalities=args.phase_equalities,
                             linear_limits_ms=(tuple(args.linear_limits_ms) if args.linear_limits_ms
                                               else PROFILES[args.linear_budget]))
         proof_files = {}
@@ -78,6 +80,9 @@ def main() -> None:
                 path.write_text(solver.to_smt2(), encoding="utf-8")
                 proof_files[name] = str(path)
             trial = (result.linear or {}).get("affine", {})
+            regional = (result.linear or {}).get("phase_equalities", {})
+            if regional.get("sizes") and not regional["stop"]:
+                trial = regional
             if trial.get("sizes") and not trial["stop"]:
                 from .affine_proof import explain
                 text = " and ".join(item.display(loop.names) for item in result.invariant)

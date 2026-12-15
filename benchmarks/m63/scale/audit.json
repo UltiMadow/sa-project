@@ -1,0 +1,27 @@
+{
+  "inputs": 90,
+  "equivalence_queries": 0,
+  "replay_checks": 468,
+  "runs": 270,
+  "screened": 0,
+  "direct_Q": 18,
+  "proof_queries": 540,
+  "property_witnesses": 252,
+  "direct_P_or_Q": 72,
+  "seeded_examples": 0,
+  "modular_atoms": 730,
+  "proofs_using_congruence": 0,
+  "affine_samples": 516,
+  "affine_atoms": 136,
+  "affine_proofs": 34,
+  "explanation_checks": 1562,
+  "without_affine_sat": 34,
+  "proofs": {
+    "both-fresh": 60,
+    "M6": 60,
+    "M6.3": 60
+  },
+  "workers": 8,
+  "csv_sha256": "a5f009f48c9df47566ea6ad7db97aa5f4245278b35003d4f1f253fd5e23a4d58",
+  "certificates": []
+}
