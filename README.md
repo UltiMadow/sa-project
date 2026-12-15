@@ -511,6 +511,42 @@ make bench-m5-audit M5_OUT=benchmarks/m5 M5_FLAGS=--phase
 
 [M5.3 实验分析](benchmarks/m5/phase/RESULTS.md) · [开发集](benchmarks/m5/phase/dev/comparison.md) · [Synthetic-Modular](benchmarks/m5/phase/modular/comparison.md) · [开发集复测](benchmarks/m5/phase/serial/comparison.md) · [专项复测](benchmarks/m5/phase/modular-serial/comparison.md)
 
+### M6.1 多变量线性方向与 M6.2 分支辅助不变量
+
+在 M5.3 的配置上增加 `--affine both` 即可启用联合搜索。下例会生成三份 SMT-LIB 查询，并在 JSON 输出中给出精简证明和被排除的分支。
+
+```bash
+build/venv/bin/python -m loopinv examples/affine_hidden_branch.json \
+  --mode adaptive-linear --strengthen --progress-per-fit \
+  --linear-limits-ms 1000 3000 10000 --linear-templates both \
+  --derived-offsets --stage-policy adaptive --property-candidates both-fresh \
+  --timeout-ms 10000 --max-rounds 128 --modular gcd-phase \
+  --affine both --proof-dir build/m6/hidden_branch-proof
+```
+
+| `--affine` | 在 `adaptive-linear` 中的行为 |
+| --- | --- |
+| `off` | 默认值，保留原有搜索 |
+| `directions` | M6.1，从所有分支的仿射赋值提取同时守恒的二元、三元线性形式 |
+| `branches` | M6.2，在各分支内提取二元方向，用 ICE 正例确定上下界，再联合筛选 |
+| `both` | M6 联合版，同时尝试上面两组候选 |
+
+[换元示例](examples/affine_shear.json)和[分支示例](examples/affine_hidden_branch.json)分别改编自 LaM4Inv 开发子集的 186、187。把上面命令的文件名改为 `examples/affine_shear.json` 并设 `--affine directions`，即可单独验证三变量等式 `s - 3*x - z == 0` 的生成。
+
+在进入符号系数搜索前，若最近 12 条 ICE 样本中有至少 3 条保持性反例，且已有正负例，求解器可尝试一次临时合取搜索。最多试 16 轮，使用原有总时限和轮数上限。每次仍验证所有分支，失败的反例也会交给原学习器。这里的方向由更新表达式精确计算，`--coefficient-bound` 只约束原有的符号系数拟合。
+
+输出的 `linear.affine` 记录候选来源、反例与每轮合取大小。若新搜索直接获证，指定 `--proof-dir` 后还会进行离线复核。`affine_explanation.blocked` 的分支编号从 1 开始，`matching_edges` 是历史中匹配该分支的转移条数。`compact` 是经删项和复验的精简证明。三份 SMT-LIB 文件对应原始证明。离线检查与精简均在合成计时结束后进行。
+
+```bash
+make bench-m6 bench-m6-modular bench-m6-scale
+make bench-m6-repeat bench-m6-modular-repeat bench-m6-scale-repeat
+make bench-m6-audit M6_OUT=benchmarks/m6
+```
+
+前两行将五组方法的主实验和差异复测写入 `build/m6/`。第三行可单独运行，读取仓库归档，复核原始证明、反例和精简证明，重建表格至 `build/m6/recheck/`。若主实验没有判定差异，则跳过对应的复测。
+
+[M6 实验分析](benchmarks/m6/RESULTS.md) · [开发集](benchmarks/m6/dev/comparison.md) · [Synthetic-Modular](benchmarks/m6/modular/comparison.md) · [Scalability](benchmarks/m6/scale/comparison.md) · [开发集复测](benchmarks/m6/serial/comparison.md) · [专项复测](benchmarks/m6/modular-serial/comparison.md)
+
 ## 添加输入
 
 可以从 [sheared_counter.json](examples/sheared_counter.json) 或 [多分支样例](examples/branching_counter.json) 复制一份 JSON 并修改。

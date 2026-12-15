@@ -14,6 +14,7 @@ M42BC_OUT ?= build/m42bc
 M43_OUT ?= build/m43
 M44_OUT ?= build/m44
 M5_OUT ?= build/m5
+M6_OUT ?= build/m6
 M5_FLAGS ?=
 M5_SUBDIR = $(if $(filter --phase,$(M5_FLAGS)),/phase,$(if $(filter --followup,$(M5_FLAGS)),/followup))
 M44_FLAGS ?=
@@ -161,3 +162,19 @@ bench-m5-audit: modular-manifest
 	$(PYTHON) -m loopinv.m5_report --suite modular $(M5_FLAGS) --results "$(M5_OUT)" --output-dir build/m5/recheck
 	$(if $(wildcard $(M5_OUT)$(M5_SUBDIR)/serial/config.json),$(PYTHON) -m loopinv.m5_report --suite serial $(M5_FLAGS) --results "$(M5_OUT)" --output-dir build/m5/recheck)
 	$(if $(wildcard $(M5_OUT)$(M5_SUBDIR)/modular-serial/config.json),$(PYTHON) -m loopinv.m5_report --suite modular-serial $(M5_FLAGS) --results "$(M5_OUT)" --output-dir build/m5/recheck)
+
+.PHONY: bench-m6 bench-m6-modular bench-m6-scale bench-m6-repeat bench-m6-modular-repeat bench-m6-scale-repeat bench-m6-audit
+bench-m6: SUITE = dev
+bench-m6-modular: SUITE = modular
+bench-m6-scale: SUITE = scale
+bench-m6-repeat: SUITE = serial
+bench-m6-modular-repeat: SUITE = modular-serial
+bench-m6-scale-repeat: SUITE = scale-serial
+bench-m6 bench-m6-modular bench-m6-scale bench-m6-repeat bench-m6-modular-repeat bench-m6-scale-repeat:
+	$(PYTHON) -m loopinv.m6 --suite $(SUITE) --workers $(WORKERS) --output-dir "$(M6_OUT)"
+	$(PYTHON) -m loopinv.m6_report --suite $(SUITE) --results "$(M6_OUT)" --output-dir "$(M6_OUT)"
+
+bench-m6-audit: modular-manifest
+	@set -e; for suite in dev modular scale serial modular-serial scale-serial; do \
+		$(PYTHON) -m loopinv.m6_report --suite "$$suite" --results "$(M6_OUT)" --output-dir build/m6/recheck; \
+	done

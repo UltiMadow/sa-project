@@ -7,6 +7,7 @@ from time import monotonic
 import z3
 
 from .adaptive import AdaptiveIceSearch
+from .affine import AffineGuide
 from .algebra import nullspace
 from .ice import Budget, Candidate, Counterexample, Disjunction, Predicate, SearchStopped
 from .model import ExpressionParser, Loop
@@ -76,13 +77,15 @@ class LinearIceSearch(AdaptiveIceSearch):
     def __init__(self, pool: list[Candidate], entry: tuple[Predicate, ...],
                  exit_atoms: tuple[Predicate, ...], max_disjunctions: int, loop: Loop,
                  max_linear: int, coefficient_bound: int, guide: TemplateGuide | None = None,
-                 router: StageRouter | None = None, modular: ModularGuide | None = None):
+                 router: StageRouter | None = None, modular: ModularGuide | None = None,
+                 affine: AffineGuide | None = None):
         super().__init__(pool, entry, exit_atoms, max_disjunctions)
         self.loop = loop
         self.max_linear = max_linear
         self.bound = coefficient_bound
         self.guide = guide
         self.router = router
+        self.affine = affine
         self.modular = modular
         self.phase = PhaseGuide() if modular and modular.mode == "gcd-phase" and self.limit else None
         self.phase_choices: list[z3.BoolRef] = []
@@ -125,6 +128,10 @@ class LinearIceSearch(AdaptiveIceSearch):
                 states.append(after)
 
     def select(self, budget: Budget) -> tuple[Candidate, ...] | None:
+        if self.affine and self.started is None:
+            candidate = self.affine.probe(self, budget)
+            if candidate is not None:
+                return candidate
         if self.router and self.started is None:
             candidate = self.router.probe(self, budget)
             if candidate is not None:
@@ -241,6 +248,7 @@ class LinearIceSearch(AdaptiveIceSearch):
             **(self.guide.statistics() if self.guide else {}),
             **({"routing": self.router.statistics()} if self.router else {}),
             **({"modular": self.modular.stats} if self.modular else {}),
+            **({"affine": self.affine.stats} if self.affine else {}),
             "linear_slots": len(self.atoms),
             "linear_rounds": self.linear_rounds,
             "linear_queries": sum(budget.queries.values()) - self.initial_queries if active else 0,

@@ -1,0 +1,12 @@
+{
+  "variables": ["w", "x", "y", "z"],
+  "pre": "w == 0 and x == 0 and y == 0 and z == 0",
+  "guard": "True",
+  "exit": "True",
+  "branches": [
+    {"when": "x >= 4", "updates": {"w": "w+1", "x": "x+1", "y": "y+2", "z": "z+10"}},
+    {"when": "x < 4 and y > 10*w and z >= 100*x", "updates": {"w": "w+1", "y": "-y", "z": "z+10"}},
+    {"when": "x < 4 and not (y > 10*w and z >= 100*x)", "updates": {"w": "w+1", "x": "x+1", "y": "y+100", "z": "z+10"}}
+  ],
+  "post": "x < 4 or y > 2"
+}

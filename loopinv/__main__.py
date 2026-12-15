@@ -6,6 +6,7 @@ from pathlib import Path
 
 import z3
 
+from .affine import MODES as AFFINE_MODES
 from .model import load_loop
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS
 from .modular import MODES as MODULAR_MODES
@@ -43,6 +44,8 @@ def main() -> None:
                         help="try Q or Q then (P or Q) before ICE, with full, fresh or selective feedback")
     parser.add_argument("--modular", choices=MODULAR_MODES, default="off",
                         help="add parity, global GCD or branch-conditional GCD predicates to adaptive-linear ICE")
+    parser.add_argument("--affine", choices=AFFINE_MODES, default="off",
+                        help="try sparse conserved directions and/or branch-local auxiliary bounds")
     limits = parser.add_mutually_exclusive_group()
     limits.add_argument("--linear-budget", choices=PROFILES, default="full",
                         help="adaptive-linear profile: full (M3.3), fixed or staged (M4.1)")
@@ -61,10 +64,11 @@ def main() -> None:
                             linear_templates=args.linear_templates, derived_offsets=args.derived_offsets,
                             stage_policy=args.stage_policy,
                             property_candidates=args.property_candidates,
-                            modular=args.modular,
+                            modular=args.modular, affine=args.affine,
                             linear_limits_ms=(tuple(args.linear_limits_ms) if args.linear_limits_ms
                                               else PROFILES[args.linear_budget]))
         proof_files = {}
+        explanation = {}
         if args.proof_dir is not None and result.checks:
             args.proof_dir.mkdir(parents=True, exist_ok=True)
             for name, formula in result.checks.items():
@@ -73,6 +77,11 @@ def main() -> None:
                 path = args.proof_dir / f"{name}.smt2"
                 path.write_text(solver.to_smt2(), encoding="utf-8")
                 proof_files[name] = str(path)
+            trial = (result.linear or {}).get("affine", {})
+            if trial.get("sizes") and not trial["stop"]:
+                from .affine_proof import explain
+                text = " and ".join(item.display(loop.names) for item in result.invariant)
+                explanation = explain(loop, text, trial["evidence"])
     except (OSError, ValueError) as error:
         parser.exit(2, f"error: {error}\n")
 
@@ -93,6 +102,7 @@ def main() -> None:
         **({"schedule": result.schedule} if result.schedule is not None else {}),
         **({"properties": result.properties} if result.properties is not None else {}),
         "proof_files": proof_files,
+        **({"affine_explanation": explanation} if explanation else {}),
     }, ensure_ascii=False))
 
 

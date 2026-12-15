@@ -1,0 +1,356 @@
+{
+  "inputs": 21,
+  "equivalence_queries": 70,
+  "property_witnesses": 210,
+  "screened": 0,
+  "seeded_examples": 0,
+  "runs": 105,
+  "base_queries": 87,
+  "strengthened_proofs": 29,
+  "modular_atoms": 539,
+  "proofs_using_congruence": 38,
+  "without_modular_sat": 38,
+  "proof_queries": 213,
+  "affine_samples": 586,
+  "affine_atoms": 388,
+  "affine_proofs": 19,
+  "explanation_checks": 460,
+  "without_affine_sat": 19,
+  "conditional_checks": 104,
+  "conditional_atoms": 104,
+  "proofs_using_conditional": 10,
+  "without_conditional_sat": 10,
+  "proofs": {
+    "gcd-phase": 12,
+    "M6.1": 16,
+    "M6.2": 18,
+    "M6": 21,
+    "both-fresh": 4
+  },
+  "workers": 1,
+  "csv_sha256": "41aabaed516068050de022da3eec42d7795a8aac606d305b57eb9a0c859f3eae",
+  "certificates": [
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_186",
+      "coefficient": "-3",
+      "profile": "M6.1",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 1
+        }
+      ],
+      "compact": "shear + 3*x - z == 0 and -3*x + y <= 0 and x - y <= 0",
+      "checks": 15
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_186",
+      "coefficient": "-3",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 1
+        }
+      ],
+      "compact": "shear + 3*x - z == 0 and -2*shear - 3*y <= 0 and -3*x + y <= 0",
+      "checks": 22
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_186",
+      "coefficient": "-1",
+      "profile": "M6.1",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "shear + x - z == 0 and -3*x + y <= 0 and x - y <= 0",
+      "checks": 15
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_186",
+      "coefficient": "-1",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "2*x - y <= 0 and 10*shear - 9*z <= 0 and -3*x + y <= 0",
+      "checks": 21
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_186",
+      "coefficient": "-1",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "shear + x - z == 0 and 2*x - y <= 0 and -3*x + y <= 0",
+      "checks": 22
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_186",
+      "coefficient": "1",
+      "profile": "M6.1",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 4
+        }
+      ],
+      "compact": "shear - x - z == 0 and -3*x + y <= 0 and x - y <= 0",
+      "checks": 16
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_186",
+      "coefficient": "1",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 4
+        }
+      ],
+      "compact": "shear - x - z == 0 and 2*x - y <= 0 and -3*x + y <= 0",
+      "checks": 23
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_186",
+      "coefficient": "3",
+      "profile": "M6.1",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "shear - 3*x - z == 0 and -3*x + y <= 0 and x - y <= 0",
+      "checks": 18
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_186",
+      "coefficient": "3",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "shear - 3*x - z == 0 and 2*x - y <= 0 and -3*x + y <= 0",
+      "checks": 25
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "-10*w + z <= 0 and -100*x + y <= 0 and 10*x - z <= 0 and 2*w - y <= 0",
+      "checks": 27
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 2
+        }
+      ],
+      "compact": "10*w - z == 0 and -100*x + y <= 0 and 10*x - z <= 0 and 2*w - y <= 0",
+      "checks": 28
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "-3",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "shear + 2*x <= 0 and -shear - 2*x <= 0 and 50*shear + y <= 0 and 5*shear + z <= 0 and -shear - y <= 0",
+      "checks": 30
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "-3",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "10*shear + 30*x - z == 0 and shear + 2*x <= 0 and -shear - 2*x <= 0 and 50*shear + y <= 0 and -shear - y <= 0",
+      "checks": 31
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "-1",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "-100*x + y <= 0 and -10*x + z <= 0 and 2*x - y <= 0 and -shear <= 0",
+      "checks": 25
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "-1",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 3
+        }
+      ],
+      "compact": "10*shear + 10*x - z == 0 and -100*x + y <= 0 and 2*x - y <= 0",
+      "checks": 26
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "1",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 1
+        }
+      ],
+      "compact": "shear - 2*x <= 0 and -50*shear + y <= 0 and -5*shear + z <= 0 and 2*x - y <= 0",
+      "checks": 28
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "1",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 1
+        }
+      ],
+      "compact": "10*shear - 10*x - z == 0 and shear - 2*x <= 0 and -50*shear + y <= 0 and 2*x - y <= 0",
+      "checks": 29
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "3",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 1
+        }
+      ],
+      "compact": "shear - 4*x <= 0 and -shear + 4*x <= 0 and -25*shear + y <= 0 and -5*shear + 2*z <= 0 and shear - 2*y <= 0",
+      "checks": 29
+    },
+    {
+      "split": "b2-dev",
+      "case": "lam4inv_187",
+      "coefficient": "3",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [
+        {
+          "branch": 2,
+          "matching_edges": 1
+        }
+      ],
+      "compact": "10*shear - 30*x - z == 0 and shear - 4*x <= 0 and -shear + 4*x <= 0 and -25*shear + y <= 0 and shear - 2*y <= 0",
+      "checks": 30
+    }
+  ],
+  "repeat_changes": [
+    {
+      "case": "lam4inv_244",
+      "coefficient": "",
+      "profile": "M6",
+      "before": "UNKNOWN",
+      "after": "PROVED"
+    },
+    {
+      "case": "lam4inv_244",
+      "coefficient": "-3",
+      "profile": "gcd-phase",
+      "before": "UNKNOWN",
+      "after": "PROVED"
+    },
+    {
+      "case": "lam4inv_244",
+      "coefficient": "-3",
+      "profile": "M6.1",
+      "before": "UNKNOWN",
+      "after": "PROVED"
+    },
+    {
+      "case": "lam4inv_245",
+      "coefficient": "3",
+      "profile": "gcd-phase",
+      "before": "UNKNOWN",
+      "after": "PROVED"
+    },
+    {
+      "case": "lam4inv_245",
+      "coefficient": "3",
+      "profile": "M6.1",
+      "before": "UNKNOWN",
+      "after": "PROVED"
+    }
+  ]
+}

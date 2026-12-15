@@ -1,0 +1,370 @@
+{
+  "inputs": 90,
+  "equivalence_queries": 0,
+  "replay_checks": 780,
+  "runs": 450,
+  "screened": 0,
+  "direct_Q": 30,
+  "proof_queries": 900,
+  "property_witnesses": 420,
+  "direct_P_or_Q": 120,
+  "seeded_examples": 0,
+  "modular_atoms": 1460,
+  "proofs_using_congruence": 0,
+  "affine_samples": 516,
+  "affine_atoms": 136,
+  "affine_proofs": 34,
+  "explanation_checks": 1562,
+  "without_affine_sat": 34,
+  "proofs": {
+    "both-fresh": 60,
+    "gcd-phase": 60,
+    "M6.1": 60,
+    "M6.2": 60,
+    "M6": 60
+  },
+  "workers": 8,
+  "csv_sha256": "a6e44deb3a449350a0e13abd6b4f13e4c313b0cddb678f6d7cd68fd5cbf5a1b3",
+  "certificates": [
+    {
+      "split": "variables",
+      "case": "3",
+      "coefficient": "2",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "2*i - y <= 0",
+      "checks": 12
+    },
+    {
+      "split": "variables",
+      "case": "3",
+      "coefficient": "2",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "2*i - y <= 0",
+      "checks": 12
+    },
+    {
+      "split": "variables",
+      "case": "3",
+      "coefficient": "4",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "4*i - y <= 0",
+      "checks": 12
+    },
+    {
+      "split": "variables",
+      "case": "3",
+      "coefficient": "4",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "4*i - y <= 0",
+      "checks": 12
+    },
+    {
+      "split": "variables",
+      "case": "4",
+      "coefficient": "3",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "3*i - y <= 0",
+      "checks": 17
+    },
+    {
+      "split": "variables",
+      "case": "4",
+      "coefficient": "3",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "3*i - y <= 0",
+      "checks": 17
+    },
+    {
+      "split": "variables",
+      "case": "4",
+      "coefficient": "5",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 17
+    },
+    {
+      "split": "variables",
+      "case": "4",
+      "coefficient": "5",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 17
+    },
+    {
+      "split": "variables",
+      "case": "4",
+      "coefficient": "7",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "7*i - y <= 0",
+      "checks": 17
+    },
+    {
+      "split": "variables",
+      "case": "4",
+      "coefficient": "7",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "7*i - y <= 0",
+      "checks": 17
+    },
+    {
+      "split": "variables",
+      "case": "5",
+      "coefficient": "4",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "4*i - y <= 0",
+      "checks": 24
+    },
+    {
+      "split": "variables",
+      "case": "5",
+      "coefficient": "4",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "4*i - y <= 0",
+      "checks": 24
+    },
+    {
+      "split": "variables",
+      "case": "5",
+      "coefficient": "5",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 24
+    },
+    {
+      "split": "variables",
+      "case": "5",
+      "coefficient": "5",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 24
+    },
+    {
+      "split": "variables",
+      "case": "6",
+      "coefficient": "3",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "3*i - y <= 0",
+      "checks": 33
+    },
+    {
+      "split": "variables",
+      "case": "6",
+      "coefficient": "3",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "3*i - y <= 0",
+      "checks": 33
+    },
+    {
+      "split": "variables",
+      "case": "6",
+      "coefficient": "5",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 33
+    },
+    {
+      "split": "variables",
+      "case": "6",
+      "coefficient": "5",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 33
+    },
+    {
+      "split": "variables",
+      "case": "6",
+      "coefficient": "7",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "7*i - y <= 0",
+      "checks": 33
+    },
+    {
+      "split": "variables",
+      "case": "6",
+      "coefficient": "7",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "7*i - y <= 0",
+      "checks": 33
+    },
+    {
+      "split": "variables",
+      "case": "8",
+      "coefficient": "5",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 57
+    },
+    {
+      "split": "variables",
+      "case": "8",
+      "coefficient": "5",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 57
+    },
+    {
+      "split": "variables",
+      "case": "8",
+      "coefficient": "7",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "7*i - y <= 0",
+      "checks": 57
+    },
+    {
+      "split": "variables",
+      "case": "8",
+      "coefficient": "7",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "7*i - y <= 0",
+      "checks": 57
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "2",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "2*i - y <= 0",
+      "checks": 89
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "2",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "2*i - y <= 0",
+      "checks": 89
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "3",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "3*i - y <= 0",
+      "checks": 89
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "3",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "3*i - y <= 0",
+      "checks": 89
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "4",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "4*i - y <= 0",
+      "checks": 89
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "4",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "4*i - y <= 0",
+      "checks": 89
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "5",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 89
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "5",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "5*i - y <= 0",
+      "checks": 89
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "7",
+      "profile": "M6.2",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "7*i - y <= 0",
+      "checks": 89
+    },
+    {
+      "split": "variables",
+      "case": "10",
+      "coefficient": "7",
+      "profile": "M6",
+      "without_new": "sat",
+      "blocked": [],
+      "compact": "7*i - y <= 0",
+      "checks": 89
+    }
+  ]
+}

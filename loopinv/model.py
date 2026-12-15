@@ -50,6 +50,7 @@ class LoopSyntax:
     entry: ast.expr
     exit: ast.expr
     conditions: tuple[ast.expr, ...]
+    updates: tuple[tuple[Linear, ...], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -214,6 +215,7 @@ def parse_loop(data: dict) -> Loop:
         explicit_exit = parser.boolean(exit_guard, state)
         conditions.append(exit_guard)
     transitions = []
+    branch_updates = []
     all_deltas = []
     for number, branch in enumerate(branches, start=1):
         if not isinstance(branch, dict) or not isinstance(branch.get("updates"), dict):
@@ -229,6 +231,7 @@ def parse_loop(data: dict) -> Loop:
             if name in updates else parser.variables[name]
             for name in names
         ]
+        branch_updates.append(tuple(rhs))
         equations = [after == value.encode(state) for after, value in zip(next_state, rhs)]
         transitions.append(z3.And(parser.boolean(condition, state), *equations))
         if all(value.coefficients == parser.variables[name].coefficients
@@ -239,4 +242,4 @@ def parse_loop(data: dict) -> Loop:
                 postcondition, parser.bounds(guard_expression),
                 tuple(all_deltas) if len(all_deltas) == len(branches) else None,
                 tuple(sorted(parser.constants)),
-                LoopSyntax(entry_expression, exit_expression, tuple(conditions)), explicit_exit)
+                LoopSyntax(entry_expression, exit_expression, tuple(conditions), tuple(branch_updates)), explicit_exit)
