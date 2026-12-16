@@ -45,6 +45,7 @@ build/venv/bin/python -m loopinv.verify examples/sheared_counter.json
 | `--method schedule` | LoopInv (Verification) 在 ICE 轮次之间插入短证伪查询，按结果调度余下预算，见[调度与复现](#证明与证伪调度) |
 | `--method piecewise` | 在固定预算交替调度上加入[分段仿射不变量](#分段仿射不变量)的生成和 ICE 筛选 |
 | `--method periodic` | 在 `piecewise` 上加入[周期仿射不变量](#周期仿射不变量)，按余数推导线性关系，并回放有限前缀中的错误路径 |
+| `--method stride` | 在 `periodic` 上加入[步长与跨界分析](#步长与跨界分析)，处理非单位步长、移动阈值和常数重置 |
 | `--timeout-ms 10000` | 单输入预算，包含在线路径检查。ICE 最多搜索 128 轮 |
 | `--trace-out PATH` | 仅在得到 `VIOLATED` 时写入证书。文件包含输入摘要、变量顺序、整数状态、从 1 开始的分支编号、来源与深度 |
 | `--check-trace PATH` | 根据原程序和证书独立核验。无效输入、证书不符或检查超时均以非零退出码结束 |
@@ -215,6 +216,29 @@ build/venv/bin/python -m evaluation.reachability_case aeval split_32_b --check-t
 | `make bench-periodic-audit` | 从归档的逐例结果复核不变量和路径，逐字节比对报告与统计 |
 
 默认使用 4 个并发进程，输出位于 `build/periodic`。可用 `PERIODIC_WORKERS=1` 串行运行，或用 `PERIODIC_OUT` 指定输出目录。
+
+## 步长与跨界分析
+
+[算法与样例](docs/M8.md#步长与跨界分析) · [开发集](benchmarks/stride/dev/RESULTS.md) · [回归集](benchmarks/stride/regression/RESULTS.md) · [实验分析](benchmarks/stride/NOTES.md)
+
+`stride` 保留 `periodic` 的证明与证伪策略。当分支条件涉及相对速率或非单位步长时，它会尝试概括同一分支的连续多步更新，计算跨过阈值后可能落在哪些位置。默认模式仍为 `recover`，无需新依赖。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/stride_reset.json --method stride
+build/venv/bin/python -m evaluation.reachability_case aeval split_35_a --method stride
+build/venv/bin/python -m evaluation.reachability_case aeval split_09_a --method stride
+build/venv/bin/python -m unittest discover -s tests -p test_stride.py -v
+```
+
+第一例从 0 开始每次加 3，首次越过 100 时恰好到达 102，下一步把 `y` 重置为 0。后两例分别演示移动阈值、重置前后的奇偶性变化。输出中的 `stride.partitions` 记录各阶段的来源、分支编号、步长或重置常量以及保留的余数关系。`stride.proved` 表示新候选直接通过了三项验证，最终判定看顶层 `status`。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-stride` | 在 165 个开发输入上比较 `periodic` 和 `stride`，重验所有证明及错误路径 |
+| `make bench-stride-regression` | 在 858 个回归输入上进行同预算对照及复核 |
+| `make bench-stride-audit` | 离线复核归档，重新生成并逐字节比对两套报告与统计 |
+
+默认使用 4 个并发进程，结果保存在 `build/stride`。可用 `STRIDE_WORKERS=1` 串行运行，或用 `STRIDE_OUT` 指定输出目录。
 
 ## 多阶段循环与深层错误评测
 

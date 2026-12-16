@@ -27,6 +27,8 @@ SCHEDULING_OUT ?= build/scheduling
 PIECEWISE_OUT ?= build/piecewise
 PERIODIC_OUT ?= build/periodic
 PERIODIC_WORKERS ?= 4
+STRIDE_OUT ?= build/stride
+STRIDE_WORKERS ?= 4
 GUIDANCE_WORKERS ?= 12
 M5_FLAGS ?=
 M5_SUBDIR = $(if $(filter --phase,$(M5_FLAGS)),/phase,$(if $(filter --followup,$(M5_FLAGS)),/followup))
@@ -165,6 +167,21 @@ bench-periodic-audit:
 		$(PYTHON) -m evaluation.periodic_report --results "benchmarks/periodic/$$suite" --output-dir "build/periodic/recheck/$$suite"; \
 		for file in RESULTS.md audit.json; do \
 			cmp "benchmarks/periodic/$$suite/$$file" "build/periodic/recheck/$$suite/$$file"; \
+		done; \
+	done
+
+.PHONY: bench-stride bench-stride-regression bench-stride-audit
+bench-stride: SUITE = dev
+bench-stride-regression: SUITE = regression
+bench-stride bench-stride-regression:
+	$(PYTHON) -m evaluation.scheduling $(SUITE) --stride --workers $(STRIDE_WORKERS) --output-dir "$(STRIDE_OUT)"
+	$(PYTHON) -m evaluation.stride_report --results "$(STRIDE_OUT)/$(SUITE)"
+
+bench-stride-audit:
+	@set -e; for suite in dev regression; do \
+		$(PYTHON) -m evaluation.stride_report --results "benchmarks/stride/$$suite" --output-dir "build/stride/recheck/$$suite"; \
+		for file in RESULTS.md audit.json; do \
+			cmp "benchmarks/stride/$$suite/$$file" "build/stride/recheck/$$suite/$$file"; \
 		done; \
 	done
 

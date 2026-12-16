@@ -9,9 +9,9 @@ from loopinv.ice import SearchStopped
 from loopinv.trace import check_trace
 from . import history_run, isolated, pinned, reachability as run, scheduling
 
+LIVE = scheduling.PIECEWISE_PROFILES | scheduling.PERIODIC_PROFILES | scheduling.STRIDE_PROFILES
 METHODS = {"proof": run.BASE, "recover": run.RECOVER, "bmc": run.BMC, "bmc-time": run.UNBOUNDED_DEPTH,
-           "spacer": run.SPACER, "golem": run.GOLEM, **scheduling.PIECEWISE_PROFILES,
-           **scheduling.PERIODIC_PROFILES}
+           "spacer": run.SPACER, "golem": run.GOLEM, **LIVE}
 
 
 def main(argv=None):
@@ -28,7 +28,7 @@ def main(argv=None):
     if case is None:
         parser.error("unknown development case")
     if args.trace_out and (args.show or args.check_trace or args.method not in (
-            "recover", "bmc", "bmc-time", *scheduling.PIECEWISE_PROFILES, "periodic")):
+            "recover", "bmc", "bmc-time", *LIVE)):
         parser.error("choose a trace-producing method")
     if args.show:
         print(json.dumps(case, indent=2))
@@ -46,7 +46,7 @@ def main(argv=None):
         run.golem.check_binary(run.golem.BINARY)
     item = run.m41.Input(case["family"], args.name, "", "", case["spec"])
     manager = pinned.package("frozen_loopinv") if method == run.BASE else nullcontext()
-    if args.method in scheduling.PIECEWISE_PROFILES or args.method in scheduling.PERIODIC_PROFILES:
+    if args.method in LIVE:
         answer = history_run.isolate("evaluation.scheduling", dict(spec=case["spec"], method=args.method),
                                      timeout=20)
         answer.update(case=args.name, profile=method)

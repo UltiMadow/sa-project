@@ -23,6 +23,7 @@ from .properties import MODES as PROPERTY_MODES, PropertyCandidate, PropertyGuid
 from .routing import POLICIES, StageRouter
 from .scheduling import Interleaver
 from .stages import LinearBudget
+from .stride import StrideGuide, StrideInvariant
 from .strengthen import StrengtheningSearch
 from .templates import MODES as TEMPLATE_MODES, TemplateGuide
 from .trace import TraceFound, certify
@@ -165,7 +166,7 @@ def restricted_disjunctions(entry: tuple[Predicate, ...], exit_atoms: tuple[Pred
                 yield Disjunction(*sorted((left, right)))
 
 
-Hypothesis = tuple[Candidate | PropertyCandidate | SegmentEquality | PhaseBound | PrefixTail, ...]
+Hypothesis = tuple[Candidate | PropertyCandidate | SegmentEquality | PhaseBound | PrefixTail | StrideInvariant, ...]
 
 
 def obligations(loop: Loop, candidate: Hypothesis) -> dict[str, z3.BoolRef]:
@@ -210,6 +211,7 @@ class Result:
     history: tuple[Counterexample, ...] = ()
     piecewise: dict | None = None
     periodic: dict | None = None
+    stride: dict | None = None
 
 
 def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
@@ -222,7 +224,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                property_candidates: str = "off", modular: str = "off", affine: str = "off",
                phase_equalities: bool = False, recover_traces: bool = False,
                interleave: Interleaver | None = None, piecewise: bool = False,
-               periodic: bool = False) -> Result:
+               periodic: bool = False, stride: bool = False) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -255,6 +257,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         raise ValueError("affine guidance requires adaptive-linear, loop syntax and a valid strategy")
     if phase_equalities and (mode != "adaptive-linear" or not loop.syntax):
         raise ValueError("phase equalities require adaptive-linear and loop syntax")
+    if stride and (mode != "adaptive-linear" or not loop.syntax):
+        raise ValueError("stride guidance requires adaptive-linear and loop syntax")
     if periodic and (mode != "adaptive-linear" or not loop.syntax):
         raise ValueError("periodic guidance requires adaptive-linear and loop syntax")
     if piecewise and (mode != "adaptive-linear" or not loop.syntax):
@@ -276,6 +280,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     ice = None
     properties = PropertyGuide(loop, property_candidates) if property_candidates != "off" else None
     segments = PiecewiseGuide() if piecewise else None
+    strides = StrideGuide() if stride else None
     cycles = (PeriodicGuide(recover_traces=recover_traces,
                             max_depth=interleave.max_depth if interleave else None) if periodic else None)
 
@@ -308,7 +313,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                       properties.stats if properties else None, trace, replay_ms,
                       tuple(ice.history) if isinstance(ice, AdaptiveIceSearch) else (),
                       segments.stats if segments else None,
-                      cycles.stats if cycles else None)
+                      cycles.stats if cycles else None,
+                      strides.stats if strides else None)
 
     pool: dict[Candidate, None] = {}
 
@@ -376,6 +382,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                     candidate = cycles.probe(ice, budget) if cycles else None
                     if candidate is None and segments:
                         candidate = segments.probe(ice, budget)
+                    if candidate is None and strides:
+                        candidate = strides.probe(ice, budget)
                     if candidate is None:
                         candidate = ice.select(budget)
                 finally:
@@ -392,6 +400,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                     cycles.stats.update(proved=True, stop="verified")
                 elif segments and segments.selected:
                     segments.stats.update(proved=True, stop="verified")
+                elif strides and strides.selected:
+                    strides.stats.update(proved=True, stop="verified")
                 return result("all three verification conditions are unsatisfiable", candidate, checks)
             if schedule:
                 continued = progress_per_fit and isinstance(ice, StrengtheningSearch) and bool(ice.base)
