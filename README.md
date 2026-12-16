@@ -509,6 +509,52 @@ build/venv/bin/python -m loopinv.verify examples/relational_safe.smt2 --method l
 
 按 SHA-256 排序分批运行，每个进程接收匿名 SMT-LIB。外层时限 10 秒、地址空间上限 1 GiB，含启动、导入、求解和证书核验。串行复测沿用资源上限，主表保留第一次结果。两个新配置运行时分别复制当前求解器并记录源码指纹，归档要求两份指纹一致。只通过开发集接口读取程序。
 
+## 按规模选择候选池与前置 BMC
+
+[完整报告](benchmarks/chc26/portfolio/RESULTS.md) · [逐项配对](benchmarks/chc26/portfolio/comparison.csv) · [分层复跑](benchmarks/chc26/portfolio/layered.csv) · [按规模选池](benchmarks/chc26/portfolio/hybrid-pool.csv) · [前置 BMC](benchmarks/chc26/portfolio/probe-first.csv) · [回退项串行复测](benchmarks/chc26/portfolio/serial.csv)
+
+| `loopinv.verify --method` | 控制流程 |
+| --- | --- |
+| `layered` | 上节的分层策略，完整对照从 `153fe57` 导出 |
+| `hybrid-pool` | 保留独立 Q，按固定池大小决定是否立刻加入变量差值 |
+| `probe-first` | 继承选池策略，直接性质验证未成功时先检查短错误路径，再进入 ICE |
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relational_safe.smt2 --method hybrid-pool --timeout-ms 10000
+build/venv/bin/python -m loopinv.verify examples/relational_safe.smt2 --method probe-first --timeout-ms 10000
+```
+
+**候选选择。** [选池逻辑](loopinv/verify.py) 根据状态宽度 d 与常数个数 k 估算完整固定池大小 `1 + k·d·(d+1)`。不超过 512 条时优先使用完整差值池，避免多次扩充和重放。若未定且仍有轮次与至少 100 毫秒的证明预算，再用分层方式从头搜索一次，允许生成和方向。重试跳过已试过的性质候选，两次合计最多 128 轮，历史合并后可供末尾证伪使用。大池直接采用原有分层策略。
+
+**调度。** [前置检查](loopinv/scheduling.py) 在独立 Z3 上下文中增量展开，逐层检查深度 0～16，遵守用户设置的更小深度上限。分配的时间为传入组合求解器的预算的 1/16，最多 500 毫秒，同时保留至少一半剩余墙钟时间。发现路径后须在真实程序上回放。未命中、超时或回放失败都不能推导安全。只有完整排除到 16 步时才允许给小池重试补充时间，该次重试最多可用一个初始证明时间片，额外借用时间受到剩余墙钟预算限制。两种策略都保留已有的 ICE 中途探测和末尾证伪。
+
+检查单项输出中的 `phase` 可区分前置检错（`early-bmc`）、第一轮搜索（`ice`）、重试（`retry`）、中途探测（`probe`）与末尾证伪（`completion`）。`pool_policy` 表示预计采用的初始策略，`initial_fixed` 是实际初次生成的固定候选数，`layered_retry` 记录是否重试。前置检查计入总墙钟和查询次数，在 ICE 活跃耗时中扣除。
+
+### 805 项开发集对照
+
+| 策略 | 目标恢复 | 证明 | 检错 | 判定率 | 共同证明中位秒 | 共同检错中位秒 | 累计秒 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 分层归档 | 0/4 | 256 | 263 | 64.47% | 0.695 | 2.659 | 3,678.31 |
+| 分层复跑 | 0/4 | 259 | 263 | 64.84% | 0.674 | 2.664 | 3,650.21 |
+| 按规模选池 | 4/4 | 261 | 263 | 65.09% | 0.806 | 2.672 | 3,660.25 |
+| 选池 + 前置 BMC | 4/4 | 260 | 263 | 64.97% | 0.756 | 0.664 | 3,263.11 |
+
+两种新策略均恢复了 `s_multipl_08`、两个 `Addition03` 和 `016-horn` 的证明，完整固定池分别只有 101、271、271、127 项。相对分层归档，按规模选池新增 8 个证明、丢失 3 个，加入前置 BMC 后新增 6 个、丢失 2 个。分层复跑自身多出 3 个证明，说明单次结果会波动。各策略均保留同一批 263 个检错。
+
+四列共同证明 252 项。相对分层复跑，最终策略累计进程时间减少 10.60%，共同检错的内部查询中位数从 89 降至 5，代价是共同证明查询中位数从 16 增至 32.5。这批已检出的错误均在前置检查的 16 步以内被发现，不能直接外推到深层错误。最终策略仍有 278 项超时、4 项内存不足。分组耗时、证书与回退项见完整报告。
+
+### 选池与调度实验复现
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-portfolio-audit` | 仅核对归档、逐项配对、回退清单与统计，不启动求解器 |
+| `make chc26-portfolio-replay WORKERS=6` | 使用冻结分层版核验三轮实验与串行复测的成功证书 |
+| `make chc26-portfolio-dev CHC_PORTFOLIO_OUT=build/chc26/portfolio-new CHC_DEV_WORKERS=14` | 运行三个配置各 805 项，串行复测回退项并写入 `report/RESULTS.md` |
+| `make chc26-portfolio-resume CHC_PORTFOLIO_OUT=build/chc26/portfolio-new CHC_DEV_WORKERS=14` | 从相同源码与参数续跑未完成任务 |
+| `build/venv/bin/python -m unittest discover -s tests -p 'test*portfolio.py' -v` | 运行算法和配对统计的专项测试 |
+
+重跑和证书复核需要 Git 历史含上述冻结版本，且已按前文运行 `make chc26-fetch`。外部时限为每项 10 秒、地址空间上限 1 GiB，按程序摘要排序，三轮依次运行。输入仅来自 `chc26.load_dev()`。四个恢复目标由两份历史归档筛出，只用于评测统计。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

@@ -307,6 +307,20 @@ chc26-layers-audit:
 chc26-layers-replay:
 	$(PYTHON) -m evaluation.chc_layers_report --replay $(WORKERS)
 
+CHC_PORTFOLIO_OUT ?= build/chc26/portfolio-rerun
+
+.PHONY: chc26-portfolio-dev chc26-portfolio-resume chc26-portfolio-audit chc26-portfolio-replay
+chc26-portfolio-resume: PORTFOLIO_FLAGS = --resume
+chc26-portfolio-dev chc26-portfolio-resume:
+	$(PYTHON) -m evaluation.chc_portfolio --workers $(CHC_DEV_WORKERS) --output "$(CHC_PORTFOLIO_OUT)" $(PORTFOLIO_FLAGS)
+	$(PYTHON) -m evaluation.chc_portfolio_report --from-run "$(CHC_PORTFOLIO_OUT)" --archive "$(CHC_PORTFOLIO_OUT)/report"
+
+chc26-portfolio-audit:
+	$(PYTHON) -m evaluation.chc_portfolio_report
+
+chc26-portfolio-replay:
+	$(PYTHON) -m evaluation.chc_portfolio_report --replay $(WORKERS)
+
 .PHONY: bench-heldout bench-heldout-audit
 bench-heldout: golem-setup
 	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)

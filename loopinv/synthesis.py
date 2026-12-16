@@ -349,6 +349,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                     return result("candidate round budget exhausted")
                 if properties.screened:
                     break
+        if interleave and interleave.early_ms:
+            trace = interleave.before_pool(loop, schedule)
+            if trace:
+                return result("verified early error trace", trace=trace)
         active = ATOM_MODES[:ATOM_MODES.index(mode) + 1] if mode in ATOM_MODES else ATOM_MODES
         entry = exit_atoms = ()
         add_candidates("fixed", fixed_predicates(loop, budget, unary=layered))

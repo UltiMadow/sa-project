@@ -1,0 +1,8 @@
+sha256,method,status,elapsed_ms,import_ms,reason,evidence,certificate,phase,ice_ms,queries,rounds,samples,property_hit,initial_fixed,added_pairs
+018b703cb9c2686e45bddace23404335f8a6da9c5f1647ebb230063981648603,hybrid-pool,TIMEOUT,10000,52.751,wall time limit,,,,,,,,,,
+cbe11929a534d335f5f86c5a0de076853ee73ac267e773e6ce1747d151e727b3,hybrid-pool,PROVED,1723.308,309.965,all three verification conditions are unsatisfiable,rule-model,x57 <= 2 and -x57 <= 0 and -x65 <= -1,ice,1274.539,79,34,32,,1261,0
+d9f62b5b6c182c0a896faa7687cc62c7f9b7adc1b6db4bf404b1cbd31d9e9030,hybrid-pool,PROVED,1887.953,498.973,all three verification conditions are unsatisfiable,rule-model,-x22 <= 0 and -x24 <= 0 and x70 == 1,ice,1251.673,83,35,33,,1101,0
+018b703cb9c2686e45bddace23404335f8a6da9c5f1647ebb230063981648603,probe-first,TIMEOUT,10000,55.027,wall time limit,,,,,,,,,,
+8b634641db1327e8bac7e6c38ec47e00ffca065df494aa7ebeb4079e1f0ad706,probe-first,PROVED,2505.307,495.278,all three verification conditions are unsatisfiable,rule-model,-x24 <= 0 and -x66 <= 0 and -x70 <= -1,ice,1358.25,96,38,36,,1101,0
+a55e6d2d036b402a2c67f5557bcdaa09bba1c754e248e54eb3b7877f2e19c56f,probe-first,PROVED,2701.955,473.189,all three verification conditions are unsatisfiable,rule-model,-x81 <= 0 and x82 == 1,ice,1573.902,95,31,29,,1431,0
+f9adb343ab4ac35865a72c8915efa3b2c38c21b3025c5088f7cf216e4460ac1e,probe-first,PROVED,2280.232,302.764,all three verification conditions are unsatisfiable,rule-model,x26 <= 2 and -x27 <= 0 and -x65 <= -1,ice,1312.394,97,33,31,,1261,0

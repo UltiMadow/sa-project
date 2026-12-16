@@ -8,12 +8,15 @@ from time import monotonic
 import z3
 
 from .acceleration import accelerated_bmc
+from .bmc import Unrolling
 from .graph import CounterexampleGraph
 from .guided import guided_bmc
-from .ice import Budget, Counterexample
+from .ice import Budget, Counterexample, SearchStopped
 from .stages import LinearBudget
-from .trace import TraceFound
+from .trace import TraceFound, certify
 
+EARLY_BOUND = 16
+EARLY_CAP_MS = 500
 ICE_CAP_MS = 2000
 PROBE_MS = 100
 FIRST = 8
@@ -50,6 +53,50 @@ class Interleaver:
         self.frontier = None
         self.next_sample = FIRST
         self.probe_loop = None
+        self.early_ms = 0
+        self.early_event = None
+
+    def enable_early(self, timeout_ms):
+        self.early_ms = min(EARLY_CAP_MS, timeout_ms // 16)
+
+    def before_pool(self, loop, proof: LinearBudget) -> dict | None:
+        """Try a bounded exact-depth refutation after whole-formula guesses.
+
+        Keep this event separate from the two feedback probes. On a miss, the
+        ICE time budget resumes, but no work is refunded to the wall budget.
+        """
+        if not self.early_ms or self.early_event is not None:
+            return None
+        proof.remaining_ms()
+        bound = EARLY_BOUND if self.max_depth is None else min(self.max_depth, EARLY_BOUND)
+        start = monotonic()
+        child = Budget(self.early_ms)
+        child.deadline = min(child.deadline, (self.wall.deadline + start)/2)
+        reason, trace, replay = "depth bound exhausted", None, 0.0
+        try:
+            self.probe_loop = isolated_loop(loop)
+            points = Unrolling(self.probe_loop).search(bound, child)
+            if points is not None:
+                check = monotonic()
+                try:
+                    trace = certify(loop, points, "bmc", child)
+                finally:
+                    replay = (monotonic()-check)*1000
+                reason = "verified error trace"
+        except (SearchStopped, ValueError) as exc:
+            reason = str(exc)
+        end = monotonic()
+        if end > child.deadline:
+            trace, reason = None, "slice expired"
+        duration = end-start
+        self.paused += duration
+        proof.exclude_probe(duration, self.wall.deadline)
+        self.early_event = dict(kind="early-bmc", samples=0, bound=bound, extra_ice_ms=0,
+                                prefix=0, suffix=0, elapsed_ms=round(duration*1000, 3),
+                                queries=sum(child.queries.values()), replay_ms=replay,
+                                completed=bound == EARLY_BOUND and reason == "depth bound exhausted",
+                                via="bmc" if trace else "none", reason=reason)
+        return trace
 
     def after_refine(self, loop, history: tuple[Counterexample, ...], proof: LinearBudget) -> bool:
         """Return true only when the independent search has already certified a trace."""

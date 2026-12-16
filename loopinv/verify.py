@@ -13,13 +13,15 @@ from .graph import CounterexampleGraph
 from .guided import STRATEGIES as GUIDANCE_MODES, guided_bmc
 from .history import Snapshot
 from .ice import Budget, SearchStopped
+from .layers import EAGER_LIMIT, pool_size
 from .model import load_loop
 from .scheduling import POLICIES, Interleaver, proof_limit
 from .synthesis import synthesize
 from .trace import ACCEL_MODES, check_trace
 
 GUIDES = ("piecewise", "periodic", "stride", "quadratic")
-CHC_PROFILES = ("independent-q", "layered")
+PORTFOLIO = ("hybrid-pool", "probe-first")
+CHC_PROFILES = ("independent-q", "layered", *PORTFOLIO)
 LIVE_METHODS = POLICIES + GUIDES + CHC_PROFILES
 STRATEGIES = GUIDANCE_MODES + ACCEL_MODES + LIVE_METHODS
 
@@ -42,6 +44,47 @@ def summarize(loop, result) -> dict:
                 last_unsat=getattr(result, "last_unsat", None))
 
 
+def _live_search(loop, strategy, timeout_ms, policy, enabled):
+    """Select the initial language and budget a second pass on small inputs."""
+    options = dict(OPTIONS, recover_traces=True, interleave=policy, **dict.fromkeys(enabled, True))
+    hybrid = strategy in PORTFOLIO
+    eager = hybrid and pool_size(loop) <= EAGER_LIMIT
+    if strategy in CHC_PROFILES:
+        options.update(independent_q=True, layered=strategy == "layered" or (hybrid and not eager))
+    limit = proof_limit(timeout_ms)
+    result = synthesize(loop, **options, timeout_ms=limit)
+    if not eager or result.status != "UNKNOWN" or policy.winner:
+        return result, False
+
+    # An eager pass may stop on a fitting checkpoint or exhaust its language.
+    # A fresh layered attempt can supply sums. Do not repeat property probes
+    # or grant more rounds. A completed early prefix can buy one retry slice.
+    left = max(0, int(limit - result.elapsed_ms + policy.paused*1000))
+    rounds = options["max_rounds"] - result.rounds
+    early = policy.early_event
+    grant = 0
+    if early and early["completed"]:
+        # Preserve at least half the remaining wall time for trace completion.
+        spare = max(0, int((policy.wall.deadline - monotonic())*500))
+        grant = max(0, min(limit, spare) - left)
+    if left + grant < 100 or rounds <= 0:
+        return result, False
+    if grant:
+        early["extra_ice_ms"] = grant
+        left += grant
+    options.update(layered=True, property_candidates="off", max_rounds=rounds)
+    retry = synthesize(loop, **options, timeout_ms=left)
+    retry.elapsed_ms += result.elapsed_ms
+    retry.rounds += result.rounds
+    retry.replay_ms += result.replay_ms
+    for key, value in result.queries.items():
+        retry.queries[key] += value
+    retry.properties = result.properties
+    retry.candidate_counts["fixed"] = result.candidate_counts["fixed"]
+    retry.history = result.history + retry.history
+    return retry, True
+
+
 def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=True, snapshot=None):
     """Return a decision and the exact history available when ICE stopped."""
     if (strategy not in STRATEGIES or timeout_ms <= 0 or
@@ -52,24 +95,23 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     budget = Budget(timeout_ms)
     policy = (Interleaver(budget, timeout_ms, max_depth, elastic=strategy == "schedule")
               if strategy in LIVE_METHODS else None)
+    if strategy == "probe-first":
+        policy.enable_early(timeout_ms)
     first = None
     answer = None
     phase = "completion"
     # New profiles inherit the previous synthesis options and fixed ICE budget.
     enabled = GUIDES[:GUIDES.index(strategy)+1] if strategy in GUIDES else ()
-    options = {}
     if strategy in CHC_PROFILES:
         enabled = GUIDES
-        options = dict(independent_q=True, layered=strategy == "layered")
     if snapshot is None:
-        first = synthesize(loop, **OPTIONS, recover_traces=True, timeout_ms=proof_limit(timeout_ms),
-                           interleave=policy, **options, **dict.fromkeys(enabled, True))
+        first, retried = _live_search(loop, strategy, timeout_ms, policy, enabled)
         snapshot = Snapshot.capture(loop, first.history)
         within_bound = first.trace is None or max_depth is None or first.trace["depth"] <= max_depth
         if policy and policy.winner:
             phase, answer = "probe", policy.winner
         elif first.status != "UNKNOWN" and within_bound:
-            phase, answer = "ice", summarize(loop, first)
+            phase, answer = ("retry" if retried else "ice"), summarize(loop, first)
             answer.update(via="ice", graph=CounterexampleGraph(first.history).statistics(),
                           depth=first.trace["depth"] if first.trace else None)
     else:
@@ -80,6 +122,14 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         answer = complete(loop, snapshot, mode, max_depth=max_depth, fallback=fallback, budget=budget)
 
     events = policy.events if policy else []
+    if policy and policy.early_event:
+        events = [policy.early_event, *events]
+        if policy.early_event["via"] == "bmc":
+            phase = "early-bmc"
+            answer["via"] = "bmc"
+    if strategy in PORTFOLIO:
+        answer.update(pool_policy="eager" if pool_size(loop) <= EAGER_LIMIT else "layered",
+                      layered_retry=retried)
     for name in enabled:
         answer[name] = getattr(first, name)
     if strategy in CHC_PROFILES:

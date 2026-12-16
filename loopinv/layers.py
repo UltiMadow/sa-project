@@ -15,6 +15,15 @@ from .routing import rejection_table
 MAX_PAIRS = 1024
 
 
+# The estimate includes the false predicate, unary bounds and ordered differences.
+EAGER_LIMIT = 512
+
+
+def pool_size(loop: Loop) -> int:
+    width = len(loop.names)
+    return 1 + len(loop.constants)*width*(width+1)
+
+
 def extension(loop: Loop, pool: list[Candidate], history: list[Counterexample],
               budget: Budget) -> list[Predicate]:
     """Choose new pair predicates for this history, without allocating Z3 selectors.
