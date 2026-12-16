@@ -17,6 +17,8 @@ from .ice import Budget, Candidate, Counterexample, Disjunction, IceSearch, Pred
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS, LinearIceSearch
 from .model import ExpressionParser, Linear, Loop
 from .modular import MODES as MODULAR_MODES, ModularGuide
+from .piecewise import PiecewiseGuide, SegmentEquality
+from .periodic import PeriodicGuide, PhaseBound, PrefixTail
 from .properties import MODES as PROPERTY_MODES, PropertyCandidate, PropertyGuide
 from .routing import POLICIES, StageRouter
 from .scheduling import Interleaver
@@ -163,7 +165,7 @@ def restricted_disjunctions(entry: tuple[Predicate, ...], exit_atoms: tuple[Pred
                 yield Disjunction(*sorted((left, right)))
 
 
-Hypothesis = tuple[Candidate | PropertyCandidate, ...]
+Hypothesis = tuple[Candidate | PropertyCandidate | SegmentEquality | PhaseBound | PrefixTail, ...]
 
 
 def obligations(loop: Loop, candidate: Hypothesis) -> dict[str, z3.BoolRef]:
@@ -206,6 +208,8 @@ class Result:
     trace: dict | None = None
     replay_ms: float = 0.0
     history: tuple[Counterexample, ...] = ()
+    piecewise: dict | None = None
+    periodic: dict | None = None
 
 
 def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
@@ -217,7 +221,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                derived_offsets: bool = False, stage_policy: str = "sequential",
                property_candidates: str = "off", modular: str = "off", affine: str = "off",
                phase_equalities: bool = False, recover_traces: bool = False,
-               interleave: Interleaver | None = None) -> Result:
+               interleave: Interleaver | None = None, piecewise: bool = False,
+               periodic: bool = False) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -250,6 +255,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         raise ValueError("affine guidance requires adaptive-linear, loop syntax and a valid strategy")
     if phase_equalities and (mode != "adaptive-linear" or not loop.syntax):
         raise ValueError("phase equalities require adaptive-linear and loop syntax")
+    if periodic and (mode != "adaptive-linear" or not loop.syntax):
+        raise ValueError("periodic guidance requires adaptive-linear and loop syntax")
+    if piecewise and (mode != "adaptive-linear" or not loop.syntax):
+        raise ValueError("piecewise guidance requires adaptive-linear and loop syntax")
     if property_candidates != "off" and (search != "ice" or loop.syntax is None):
         raise ValueError("property candidates require ICE and loop syntax")
     if progress_per_fit and not (strengthen and linear_limits_ms and len(linear_limits_ms) == 3):
@@ -266,6 +275,9 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     selection_ms = 0.0
     ice = None
     properties = PropertyGuide(loop, property_candidates) if property_candidates != "off" else None
+    segments = PiecewiseGuide() if piecewise else None
+    cycles = (PeriodicGuide(recover_traces=recover_traces,
+                            max_depth=interleave.max_depth if interleave else None) if periodic else None)
 
     def result(reason: str, invariant: Hypothesis | None = None,
                checks: dict[str, z3.BoolRef] | None = None, *,
@@ -294,7 +306,9 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                       ice.statistics() if isinstance(ice, AdaptiveIceSearch) else None, linear,
                       schedule.statistics() if schedule else None,
                       properties.stats if properties else None, trace, replay_ms,
-                      tuple(ice.history) if isinstance(ice, AdaptiveIceSearch) else ())
+                      tuple(ice.history) if isinstance(ice, AdaptiveIceSearch) else (),
+                      segments.stats if segments else None,
+                      cycles.stats if cycles else None)
 
     pool: dict[Candidate, None] = {}
 
@@ -359,7 +373,11 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                     schedule.before_selection()
                 started = monotonic()
                 try:
-                    candidate = ice.select(budget)
+                    candidate = cycles.probe(ice, budget) if cycles else None
+                    if candidate is None and segments:
+                        candidate = segments.probe(ice, budget)
+                    if candidate is None:
+                        candidate = ice.select(budget)
                 finally:
                     selection_ms += (monotonic() - started) * 1000
             if candidate is None:
@@ -370,6 +388,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             if schedule:
                 schedule.remaining_ms()
             if example is None:
+                if cycles and cycles.selected:
+                    cycles.stats.update(proved=True, stop="verified")
+                elif segments and segments.selected:
+                    segments.stats.update(proved=True, stop="verified")
                 return result("all three verification conditions are unsatisfiable", candidate, checks)
             if schedule:
                 continued = progress_per_fit and isinstance(ice, StrengtheningSearch) and bool(ice.base)

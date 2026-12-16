@@ -1,0 +1,337 @@
+{
+  "safe": 812,
+  "unsafe": 46,
+  "stats": {
+    "schedule-fixed": {
+      "proved": 795,
+      "violated": 46,
+      "unknown": 17,
+      "errors": 0,
+      "timeouts": 17,
+      "queries": 30522,
+      "seconds": 399.439644,
+      "median_ms": 130.17849999999999,
+      "p95_ms": 1188.459,
+      "ice_s": 239.82213,
+      "probe_s": 22.32712,
+      "search_s": 134.227194,
+      "replay_s": 0.515273,
+      "safe_s": 391.236417,
+      "unsafe_s": 8.203227,
+      "attempts": 285,
+      "triggered": 256,
+      "extended": 0,
+      "extended_proved": 0,
+      "extended_used": 0,
+      "routes": {
+        "ice/ice": 31,
+        "probe/accelerated": 15
+      }
+    },
+    "piecewise": {
+      "proved": 795,
+      "violated": 46,
+      "unknown": 17,
+      "errors": 0,
+      "timeouts": 17,
+      "queries": 30522,
+      "seconds": 399.445177,
+      "median_ms": 130.33350000000002,
+      "p95_ms": 1173.476,
+      "ice_s": 239.69426,
+      "probe_s": 22.560667,
+      "search_s": 134.139026,
+      "replay_s": 0.492476,
+      "safe_s": 391.095339,
+      "unsafe_s": 8.349838,
+      "attempts": 285,
+      "triggered": 256,
+      "extended": 0,
+      "extended_proved": 0,
+      "extended_used": 0,
+      "routes": {
+        "ice/ice": 31,
+        "probe/accelerated": 15
+      }
+    }
+  },
+  "groups": {
+    "core": {
+      "schedule-fixed": {
+        "proved": 45,
+        "violated": 15,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "queries": 1444,
+        "seconds": 6.840525,
+        "median_ms": 52.8735,
+        "p95_ms": 343.887,
+        "ice_s": 5.439537,
+        "probe_s": 1.253799,
+        "search_s": 0.0,
+        "replay_s": 0.03423,
+        "safe_s": 5.541465,
+        "unsafe_s": 1.29906,
+        "attempts": 16,
+        "triggered": 16,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {
+          "ice/ice": 13,
+          "probe/accelerated": 2
+        }
+      },
+      "piecewise": {
+        "proved": 45,
+        "violated": 15,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "queries": 1444,
+        "seconds": 6.945051,
+        "median_ms": 52.8945,
+        "p95_ms": 357.515,
+        "ice_s": 5.549799,
+        "probe_s": 1.251909,
+        "search_s": 0.0,
+        "replay_s": 0.036892,
+        "safe_s": 5.61044,
+        "unsafe_s": 1.334611,
+        "attempts": 16,
+        "triggered": 16,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {
+          "ice/ice": 13,
+          "probe/accelerated": 2
+        }
+      }
+    },
+    "extended-dev": {
+      "schedule-fixed": {
+        "proved": 128,
+        "violated": 5,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "queries": 1711,
+        "seconds": 8.368811,
+        "median_ms": 18.283,
+        "p95_ms": 245.602,
+        "ice_s": 7.360508,
+        "probe_s": 0.660673,
+        "search_s": 0.0,
+        "replay_s": 0.113038,
+        "safe_s": 7.938468,
+        "unsafe_s": 0.430343,
+        "attempts": 7,
+        "triggered": 7,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {
+          "ice/ice": 5
+        }
+      },
+      "piecewise": {
+        "proved": 128,
+        "violated": 5,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "queries": 1710,
+        "seconds": 8.458559,
+        "median_ms": 17.135,
+        "p95_ms": 240.02,
+        "ice_s": 7.428714,
+        "probe_s": 0.679705,
+        "search_s": 0.0,
+        "replay_s": 0.103839,
+        "safe_s": 8.009755,
+        "unsafe_s": 0.448804,
+        "attempts": 7,
+        "triggered": 7,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {
+          "ice/ice": 5
+        }
+      }
+    },
+    "challenge": {
+      "schedule-fixed": {
+        "proved": 93,
+        "violated": 20,
+        "unknown": 7,
+        "errors": 0,
+        "timeouts": 7,
+        "queries": 7401,
+        "seconds": 122.154256,
+        "median_ms": 365.873,
+        "p95_ms": 10018.108,
+        "ice_s": 59.884242,
+        "probe_s": 6.708885,
+        "search_s": 55.151189,
+        "replay_s": 0.089422,
+        "safe_s": 116.52943,
+        "unsafe_s": 5.624826,
+        "attempts": 87,
+        "triggered": 70,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {
+          "ice/ice": 7,
+          "probe/accelerated": 13
+        }
+      },
+      "piecewise": {
+        "proved": 93,
+        "violated": 20,
+        "unknown": 7,
+        "errors": 0,
+        "timeouts": 7,
+        "queries": 7408,
+        "seconds": 122.167575,
+        "median_ms": 370.25649999999996,
+        "p95_ms": 10009.615,
+        "ice_s": 59.955545,
+        "probe_s": 6.751716,
+        "search_s": 55.046313,
+        "replay_s": 0.094634,
+        "safe_s": 116.428,
+        "unsafe_s": 5.739575,
+        "attempts": 87,
+        "triggered": 70,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {
+          "ice/ice": 7,
+          "probe/accelerated": 13
+        }
+      }
+    },
+    "b2-dev": {
+      "schedule-fixed": {
+        "proved": 505,
+        "violated": 0,
+        "unknown": 10,
+        "errors": 0,
+        "timeouts": 10,
+        "queries": 18499,
+        "seconds": 255.080508,
+        "median_ms": 153.211,
+        "p95_ms": 1156.504,
+        "ice_s": 161.253032,
+        "probe_s": 12.663498,
+        "search_s": 79.076005,
+        "replay_s": 0.0,
+        "safe_s": 255.080508,
+        "unsafe_s": 0.0,
+        "attempts": 162,
+        "triggered": 150,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {}
+      },
+      "piecewise": {
+        "proved": 505,
+        "violated": 0,
+        "unknown": 10,
+        "errors": 0,
+        "timeouts": 10,
+        "queries": 18492,
+        "seconds": 254.935183,
+        "median_ms": 158.979,
+        "p95_ms": 1118.029,
+        "ice_s": 160.93642,
+        "probe_s": 12.82802,
+        "search_s": 79.092713,
+        "replay_s": 0.0,
+        "safe_s": 254.935183,
+        "unsafe_s": 0.0,
+        "attempts": 162,
+        "triggered": 150,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {}
+      }
+    },
+    "modular": {
+      "schedule-fixed": {
+        "proved": 24,
+        "violated": 6,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "queries": 1467,
+        "seconds": 6.995544,
+        "median_ms": 199.99099999999999,
+        "p95_ms": 424.857,
+        "ice_s": 5.884811,
+        "probe_s": 1.040265,
+        "search_s": 0.0,
+        "replay_s": 0.278583,
+        "safe_s": 6.146546,
+        "unsafe_s": 0.848998,
+        "attempts": 13,
+        "triggered": 13,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {
+          "ice/ice": 6
+        }
+      },
+      "piecewise": {
+        "proved": 24,
+        "violated": 6,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "queries": 1468,
+        "seconds": 6.938809,
+        "median_ms": 179.51049999999998,
+        "p95_ms": 414.249,
+        "ice_s": 5.823782,
+        "probe_s": 1.049317,
+        "search_s": 0.0,
+        "replay_s": 0.257111,
+        "safe_s": 6.111961,
+        "unsafe_s": 0.826848,
+        "attempts": 13,
+        "triggered": 13,
+        "extended": 0,
+        "extended_proved": 0,
+        "extended_used": 0,
+        "routes": {
+          "ice/ice": 6
+        }
+      }
+    }
+  },
+  "differences": {
+    "PROVED": {
+      "gained": [],
+      "lost": []
+    },
+    "VIOLATED": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  "errors": [],
+  "generated": 0,
+  "tried": 0,
+  "refined": 0,
+  "piecewise_proofs": [],
+  "generation_queries": 0,
+  "generation_selection_s": 0.161293
+}

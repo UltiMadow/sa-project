@@ -1,0 +1,54 @@
+{
+  "suite": "regression",
+  "profiles": {
+    "schedule-fixed": "LoopInv (Interleaved, Fixed ICE Budget)",
+    "piecewise": "LoopInv (Piecewise Affine Invariants)"
+  },
+  "timeout_ms": 10000,
+  "options": {
+    "mode": "adaptive-linear",
+    "strengthen": true,
+    "progress_per_fit": true,
+    "max_rounds": 128,
+    "linear_limits_ms": [
+      1000,
+      3000,
+      10000
+    ],
+    "linear_templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh",
+    "modular": "gcd-phase",
+    "affine": "both",
+    "phase_equalities": true
+  },
+  "piecewise": {
+    "phases": 12,
+    "branches": 16,
+    "rounds": 8,
+    "generation_ms": 250
+  },
+  "ice_ms": 2000,
+  "extension_ms": 0,
+  "acceleration": {
+    "max_phases": 6,
+    "max_words": 16,
+    "max_refinements": 12,
+    "max_ms": 1000,
+    "fraction": 0.25
+  },
+  "guide_fraction": 0.3333333333333333,
+  "max_endpoints": 8,
+  "first": 8,
+  "second": 24,
+  "slice_ms": 100,
+  "short_bound": 64,
+  "inputs_sha256": "6f39f74625b9e35b1d5feb15fee6d2f65341324152d1b70cbcf8863bee7f6f51",
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 8,
+  "source_sha256": "af289a36ba72ce8d9ce67450735b25a0163a49b5db80401d6a37d1d7b6f716de",
+  "runner_sha256": "e4d5797aa51e5f116bb6afb0793f9fb1a26e5510c6036dabb0b7b131a3294b6c",
+  "csv_sha256": "d9d885eaad488852657454028d027880bcfbf79a7c6763b0e7f0f66faa1e529c"
+}

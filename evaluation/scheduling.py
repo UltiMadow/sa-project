@@ -14,7 +14,7 @@ from time import monotonic
 
 import z3
 
-from loopinv import m41, scheduling, verify
+from loopinv import m41, periodic, piecewise, scheduling, verify
 from loopinv.suites import dump
 from . import falsification, history_run, pinned, reachability
 from .guidance import ACCEL_CONFIG, GUIDE_FRACTION, MAX_ENDPOINTS, NAMES
@@ -28,6 +28,10 @@ FIELDS = ("suite", "case", "coefficient", "method", "status", "reason", "phase",
           "elapsed_ms", "queries", "replay_ms", "rounds", "samples", "ice_ms", "ice_queries",
           "ice_reason", "probe_ms", "probe_queries", "search_ms", "search_queries", "depth",
           "events", "invariant", "trace")
+PIECEWISE_PROFILES = {"schedule-fixed": PROFILES["schedule-fixed"],
+                      "piecewise": "LoopInv (Piecewise Affine Invariants)"}
+PERIODIC_PROFILES = {"piecewise": PIECEWISE_PROFILES["piecewise"],
+                     "periodic": "LoopInv (Periodic Affine Invariants)"}
 
 
 def inputs(suite):
@@ -42,10 +46,21 @@ def inputs(suite):
         raise ValueError(suite)
 
 
-def settings(suite, cases):
+def settings(suite, cases, *, compare_piecewise=False, compare_periodic=False):
     profiles = {k: v for k, v in PROFILES.items() if suite == "dev" or k != "plain"}
-    return dict(suite=suite, profiles=profiles, timeout_ms=TOTAL_MS, options=verify.OPTIONS,
-                ice_ms=scheduling.proof_limit(TOTAL_MS), extension_ms=scheduling.proof_limit(TOTAL_MS),
+    extra = {}
+    if compare_piecewise or compare_periodic:
+        profiles = PIECEWISE_PROFILES
+        extra.update(piecewise=dict(phases=piecewise.MAX_PHASES, branches=piecewise.MAX_BRANCHES,
+                                    rounds=piecewise.MAX_ROUNDS, generation_ms=piecewise.GENERATION_MS))
+    if compare_periodic:
+        profiles = PERIODIC_PROFILES
+        extra.update(periodic=dict(modulus=periodic.MAX_MODULUS, branches=periodic.MAX_BRANCHES,
+                                   directions=periodic.MAX_DIRECTIONS, prefix=periodic.MAX_PREFIX, replay_prefix=True,
+                                   rounds=periodic.MAX_ROUNDS, generation_ms=periodic.GENERATION_MS))
+    return dict(suite=suite, profiles=profiles, timeout_ms=TOTAL_MS, options=verify.OPTIONS, **extra,
+                ice_ms=scheduling.proof_limit(TOTAL_MS),
+                extension_ms=0 if extra else scheduling.proof_limit(TOTAL_MS),
                 acceleration=ACCEL_CONFIG,
                 guide_fraction=GUIDE_FRACTION, max_endpoints=MAX_ENDPOINTS,
                 first=scheduling.FIRST, second=scheduling.SECOND, slice_ms=scheduling.PROBE_MS,
@@ -66,7 +81,7 @@ def solve(job):
             r.update(status="UNKNOWN", reason="time budget exhausted", trace=None, depth=None, invariant="")
     else:
         r = verify.solve(loop, method, timeout_ms=TOTAL_MS)
-    return {k: v for k, v in r.items() if k in FIELDS}
+    return {k: v for k, v in r.items() if k in FIELDS or k in ("piecewise", "periodic")}
 
 
 def evaluate(task):
@@ -77,14 +92,15 @@ def evaluate(task):
         r.update(elapsed_ms=round((monotonic()-started)*1000, 3), phase="error", via="error")
         print(case["suite"], case["name"], method, r["reason"], flush=True)
     else:
-        for key in ("events", "trace"):
-            r[key] = json.dumps(r[key], separators=(",", ":")) if r[key] is not None else ""
+        for key in ("events", "trace", "piecewise", "periodic"):
+            if key in r:
+                r[key] = json.dumps(r[key], separators=(",", ":")) if r[key] is not None else ""
     return dict(suite=case["suite"], case=case["name"], coefficient=case["coefficient"], method=method, **r)
 
 
-def run(suite, output, workers):
+def run(suite, output, workers, *, compare_piecewise=False, compare_periodic=False):
     cases = list(inputs(suite))
-    config = settings(suite, cases)
+    config = settings(suite, cases, compare_piecewise=compare_piecewise, compare_periodic=compare_periodic)
     methods = list(config["profiles"])
     tasks = [(c, methods[(i+j) % len(methods)]) for i, c in enumerate(cases) for j in range(len(methods))]
     root = output / suite
@@ -94,7 +110,8 @@ def run(suite, output, workers):
                   source_sha256=pinned.fingerprint(source), runner_sha256=m41.digest(Path(__file__)))
     temp = root / "results.partial.csv"
     with temp.open("w", encoding="utf-8", newline="") as stream, ThreadPoolExecutor(workers) as pool:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
+        fields = FIELDS + tuple(k for k in ("piecewise", "periodic") if k in config)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for i, row in enumerate(pool.map(evaluate, tasks), 1):
             writer.writerow(row)
@@ -112,11 +129,16 @@ if __name__ == "__main__":
     parser.add_argument("suite", nargs="?", choices=("dev", "regression"), default="dev")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--workers", type=int, default=8)
-    parser.add_argument("--output-dir", type=Path, default=ROOT)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--piecewise", action="store_true", help="compare fixed interleaving with phase synthesis")
+    modes.add_argument("--periodic", action="store_true", help="compare piecewise with periodic synthesis")
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     if args.worker:
         import resource
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         print(json.dumps(solve(json.load(sys.stdin))))
     else:
-        run(args.suite, args.output_dir, args.workers)
+        default = Path("build/periodic") if args.periodic else Path("build/piecewise") if args.piecewise else ROOT
+        run(args.suite, args.output_dir or default, args.workers,
+            compare_piecewise=args.piecewise, compare_periodic=args.periodic)

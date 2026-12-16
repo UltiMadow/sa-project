@@ -51,9 +51,19 @@ class FalsificationTests(unittest.TestCase):
         _, cases = read_manifest(m41.MANIFESTS["core"])
         case = next(c for c in cases if c["name"] == "code2inv_106")
         loop = parse_loop(case["spec"])
+        # Different valid SMT models can already connect the ICE graph before
+        # the linear learner runs. Check the live witness, then isolate its fallback.
         result = solve(loop, RECOVER)
         self.assertEqual(result["status"], "VIOLATED")
+        self.assertIn(result["trace"]["source"], ("ice-graph", "short-trace"))
+        self.assertEqual(result["trace"]["depth"], 1)
+        validate(loop, dict(result, trace=json.dumps(result["trace"]), profile=RECOVER,
+                            split="core", case="code2inv_106", coefficient=""), True, None)
+        with patch("loopinv.adaptive.find_path", return_value=None):
+            result = solve(loop, RECOVER)
+        self.assertEqual(result["status"], "VIOLATED")
         self.assertEqual(result["trace"]["source"], "short-trace")
+        self.assertEqual(result["trace"]["depth"], 1)
         row = dict(result, trace=json.dumps(result["trace"]), profile=RECOVER,
                    split="core", case="code2inv_106", coefficient="")
         validate(loop, row, True, None)

@@ -18,7 +18,8 @@ from .scheduling import POLICIES, Interleaver, proof_limit
 from .synthesis import synthesize
 from .trace import ACCEL_MODES, check_trace
 
-STRATEGIES = GUIDANCE_MODES + ACCEL_MODES + POLICIES
+LIVE_METHODS = POLICIES + ("piecewise", "periodic")
+STRATEGIES = GUIDANCE_MODES + ACCEL_MODES + LIVE_METHODS
 
 BASE = "LoopInv"
 RECOVER = "LoopInv (Trace Recovery)"
@@ -44,17 +45,18 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     if (strategy not in STRATEGIES or timeout_ms <= 0 or
             (max_depth is not None and (type(max_depth) is not int or max_depth < 0))):
         raise ValueError("invalid strategy, depth or timeout")
-    if strategy in POLICIES and (snapshot is not None or not fallback):
+    if strategy in LIVE_METHODS and (snapshot is not None or not fallback):
         raise ValueError("scheduling requires live ICE and the fallback portfolio")
     budget = Budget(timeout_ms)
     policy = (Interleaver(budget, timeout_ms, max_depth, elastic=strategy == "schedule")
-              if strategy in POLICIES else None)
+              if strategy in LIVE_METHODS else None)
     first = None
     answer = None
     phase = "completion"
     if snapshot is None:
         first = synthesize(loop, **OPTIONS, recover_traces=True, timeout_ms=proof_limit(timeout_ms),
-                           interleave=policy)
+                           interleave=policy, piecewise=strategy in ("piecewise", "periodic"),
+                           periodic=strategy == "periodic")
         snapshot = Snapshot.capture(loop, first.history)
         within_bound = first.trace is None or max_depth is None or first.trace["depth"] <= max_depth
         if policy and policy.winner:
@@ -71,6 +73,10 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         answer = complete(loop, snapshot, mode, max_depth=max_depth, fallback=fallback, budget=budget)
 
     events = policy.events if policy else []
+    if strategy in ("piecewise", "periodic"):
+        answer["piecewise"] = first.piecewise
+    if strategy == "periodic":
+        answer["periodic"] = first.periodic
     ice_queries = sum(first.queries.values()) if first else 0
     probe_queries = sum(e["queries"] for e in events)
     search_queries = sum(budget.queries.values())

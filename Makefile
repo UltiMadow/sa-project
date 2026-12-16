@@ -24,6 +24,9 @@ DEPTH_OUT ?= build/depth
 RELATION_OUT ?= build/relation
 ACCEL_OUT ?= build/acceleration
 SCHEDULING_OUT ?= build/scheduling
+PIECEWISE_OUT ?= build/piecewise
+PERIODIC_OUT ?= build/periodic
+PERIODIC_WORKERS ?= 4
 GUIDANCE_WORKERS ?= 12
 M5_FLAGS ?=
 M5_SUBDIR = $(if $(filter --phase,$(M5_FLAGS)),/phase,$(if $(filter --followup,$(M5_FLAGS)),/followup))
@@ -128,6 +131,42 @@ bench-scheduling-audit:
 		done; \
 	done
 	$(PYTHON) -m evaluation.scheduling_probe --check benchmarks/scheduling/serial.json
+
+.PHONY: bench-piecewise bench-piecewise-regression bench-piecewise-serial bench-piecewise-audit
+bench-piecewise: SUITE = dev
+bench-piecewise-regression: SUITE = regression
+bench-piecewise bench-piecewise-regression:
+	$(PYTHON) -m evaluation.scheduling $(SUITE) --piecewise --workers $(WORKERS) --output-dir "$(PIECEWISE_OUT)"
+	$(PYTHON) -m evaluation.piecewise_report --results "$(PIECEWISE_OUT)/$(SUITE)"
+
+bench-piecewise-serial:
+	$(PYTHON) -m evaluation.piecewise_recheck --results "$(PIECEWISE_OUT)/regression"
+	$(PYTHON) -m evaluation.piecewise_recheck --results "$(PIECEWISE_OUT)/regression" --proof-only
+
+bench-piecewise-audit:
+	@set -e; for suite in dev regression; do \
+		$(PYTHON) -m evaluation.piecewise_report --results "benchmarks/piecewise/$$suite" --output-dir "build/piecewise/recheck/$$suite"; \
+		for file in RESULTS.md audit.json; do \
+			cmp "benchmarks/piecewise/$$suite/$$file" "build/piecewise/recheck/$$suite/$$file"; \
+		done; \
+	done
+	$(PYTHON) -m evaluation.piecewise_recheck --results benchmarks/piecewise/regression --replay
+	$(PYTHON) -m evaluation.piecewise_recheck --results benchmarks/piecewise/regression --replay --proof-only
+
+.PHONY: bench-periodic bench-periodic-regression bench-periodic-audit
+bench-periodic: SUITE = dev
+bench-periodic-regression: SUITE = regression
+bench-periodic bench-periodic-regression:
+	$(PYTHON) -m evaluation.scheduling $(SUITE) --periodic --workers $(PERIODIC_WORKERS) --output-dir "$(PERIODIC_OUT)"
+	$(PYTHON) -m evaluation.periodic_report --results "$(PERIODIC_OUT)/$(SUITE)"
+
+bench-periodic-audit:
+	@set -e; for suite in dev regression; do \
+		$(PYTHON) -m evaluation.periodic_report --results "benchmarks/periodic/$$suite" --output-dir "build/periodic/recheck/$$suite"; \
+		for file in RESULTS.md audit.json; do \
+			cmp "benchmarks/periodic/$$suite/$$file" "build/periodic/recheck/$$suite/$$file"; \
+		done; \
+	done
 
 .PHONY: reachability-manifests bench-reachability bench-reachability-audit
 reachability-manifests:

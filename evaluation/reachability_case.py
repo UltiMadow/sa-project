@@ -7,10 +7,11 @@ from pathlib import Path
 
 from loopinv.ice import SearchStopped
 from loopinv.trace import check_trace
-from . import isolated, pinned, reachability as run
+from . import history_run, isolated, pinned, reachability as run, scheduling
 
 METHODS = {"proof": run.BASE, "recover": run.RECOVER, "bmc": run.BMC, "bmc-time": run.UNBOUNDED_DEPTH,
-           "spacer": run.SPACER, "golem": run.GOLEM}
+           "spacer": run.SPACER, "golem": run.GOLEM, **scheduling.PIECEWISE_PROFILES,
+           **scheduling.PERIODIC_PROFILES}
 
 
 def main(argv=None):
@@ -26,7 +27,8 @@ def main(argv=None):
     case = next((c for c in run.load(args.suite) if c["name"] == args.name), None)
     if case is None:
         parser.error("unknown development case")
-    if args.trace_out and (args.show or args.check_trace or args.method not in ("recover", "bmc", "bmc-time")):
+    if args.trace_out and (args.show or args.check_trace or args.method not in (
+            "recover", "bmc", "bmc-time", *scheduling.PIECEWISE_PROFILES, "periodic")):
         parser.error("choose a trace-producing method")
     if args.show:
         print(json.dumps(case, indent=2))
@@ -44,10 +46,17 @@ def main(argv=None):
         run.golem.check_binary(run.golem.BINARY)
     item = run.m41.Input(case["family"], args.name, "", "", case["spec"])
     manager = pinned.package("frozen_loopinv") if method == run.BASE else nullcontext()
-    with manager as folder:
-        dispatch = isolated.guarded if args.suite == "aeval" else run.evaluate
-        answer = dispatch((item, method), archive=str(folder.parent) if folder else None)
-    raw = answer.pop("trace")
+    if args.method in scheduling.PIECEWISE_PROFILES or args.method in scheduling.PERIODIC_PROFILES:
+        answer = history_run.isolate("evaluation.scheduling", dict(spec=case["spec"], method=args.method),
+                                     timeout=20)
+        answer.update(case=args.name, profile=method)
+        trace = answer.pop("trace", None)
+        raw = json.dumps(trace) if trace else ""
+    else:
+        with manager as folder:
+            dispatch = isolated.guarded if args.suite == "aeval" else run.evaluate
+            answer = dispatch((item, method), archive=str(folder.parent) if folder else None)
+        raw = answer.pop("trace")
     if raw:
         answer["depth"] = json.loads(raw)["depth"]
         if args.trace_out:

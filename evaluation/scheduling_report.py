@@ -58,7 +58,7 @@ def validate(loop, r, expected):
             or status == "PROVED" and phase != "ice"
             or not 0 <= int(r["rounds"]) <= run.verify.OPTIONS["max_rounds"]):
         raise ValueError("invalid scheduling phase")
-    if len(events) > 2 or (events and r["method"] not in scheduling.POLICIES):
+    if len(events) > 2 or (events and r["method"] not in run.verify.LIVE_METHODS):
         raise ValueError("unexpected probe")
     for i, e in enumerate(events):
         threshold = max(scheduling.SECOND, events[0]["samples"] + scheduling.FIRST) if i else scheduling.FIRST
@@ -89,7 +89,8 @@ def validate(loop, r, expected):
         verify_proof(loop, r["invariant"])
     if status == "VIOLATED":
         trace = json.loads(r["trace"])
-        sources = {"ice": ("short-trace", "ice-graph"), "graph": ("ice-graph",),
+        ice_sources = ("short-trace", "ice-graph") + (("periodic-prefix",) if r["method"] == "periodic" else ())
+        sources = {"ice": ice_sources, "graph": ("ice-graph",),
                    "accelerated": ("accelerate",), "guided": ("relation",),
                    "plain": ("bmc",), "fallback": ("bmc",)}
         if (trace["depth"] != int(r["depth"]) or trace["source"] not in sources[r["via"]]
@@ -103,11 +104,12 @@ def validate(loop, r, expected):
         raise ValueError("depth without a witness")
 
 
-def audit(root):
+def audit(root, *, compare_piecewise=False, compare_periodic=False):
     config = json.loads((root/"config.json").read_text())
     suite = config["suite"]
     cases = list(run.inputs(suite))
-    want = json.loads(json.dumps(run.settings(suite, cases)))
+    want = json.loads(json.dumps(run.settings(suite, cases, compare_piecewise=compare_piecewise,
+                                              compare_periodic=compare_periodic)))
     if (any(config[k] != v for k, v in want.items()) or config["csv_sha256"] != m41.digest(root/"results.csv")):
         raise ValueError("changed results, parameters or inputs")
     csv.field_size_limit(64*1024**2)
@@ -162,10 +164,10 @@ def metrics(pairs, method):
                 routes=dict(Counter(r["phase"]+"/"+r["via"] for r in rows if r["status"] == "VIOLATED")))
 
 
-def differences(pairs, baseline):
+def differences(pairs, baseline, method="schedule"):
     return {status: {direction: [p["case"] for p in pairs if p[a]["status"] == status
                                  and p[b]["status"] != status]
-                     for direction, a, b in (("gained", "schedule", baseline), ("lost", baseline, "schedule"))}
+                     for direction, a, b in (("gained", method, baseline), ("lost", baseline, method))}
             for status in ("PROVED", "VIOLATED")}
 
 

@@ -43,6 +43,8 @@ build/venv/bin/python -m loopinv.verify examples/sheared_counter.json
 | `--method proof` | 仅搜索证明，保持原有的两态输出。原命令 `python -m loopinv` 也继续使用两态输出 |
 | `--method bmc` | Incremental BMC 从 0 步逐层展开，包含 `--max-depth` 指定的最后一层，默认 100 |
 | `--method schedule` | LoopInv (Verification) 在 ICE 轮次之间插入短证伪查询，按结果调度余下预算，见[调度与复现](#证明与证伪调度) |
+| `--method piecewise` | 在固定预算交替调度上加入[分段仿射不变量](#分段仿射不变量)的生成和 ICE 筛选 |
+| `--method periodic` | 在 `piecewise` 上加入[周期仿射不变量](#周期仿射不变量)，按余数推导线性关系，并回放有限前缀中的错误路径 |
 | `--timeout-ms 10000` | 单输入预算，包含在线路径检查。ICE 最多搜索 128 轮 |
 | `--trace-out PATH` | 仅在得到 `VIOLATED` 时写入证书。文件包含输入摘要、变量顺序、整数状态、从 1 开始的分支编号、来源与深度 |
 | `--check-trace PATH` | 根据原程序和证书独立核验。无效输入、证书不符或检查超时均以非零退出码结束 |
@@ -167,6 +169,52 @@ build/venv/bin/python -m loopinv.verify examples/accelerated_phases.json --check
 | `make bench-scheduling-regression WORKERS=8` | 在 858 个回归输入上比较路径恢复、固定加速和两种交替调度，输出到 `build/scheduling/regression/` |
 | `make bench-scheduling-serial` | 对 5 个诊断样例按正序、反序各运行一次，输出到 `build/scheduling/serial.json` |
 | `make bench-scheduling-audit` | 离线复核主表与串行记录中的证据，逐字节比较两套主表及统计 |
+
+## 分段仿射不变量
+
+[算法与示例](docs/M8.md) · [开发集](benchmarks/piecewise/dev/RESULTS.md) · [回归集](benchmarks/piecewise/regression/RESULTS.md) · [结果分析](benchmarks/piecewise/NOTES.md)
+
+`piecewise` 沿共同计数器划分阶段，通过每段的更新和起点值推导等式。它保留 `schedule-fixed` 的 2 秒有效证明预算和完整证伪回退。默认命令仍使用 `recover`，环境依赖不变。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/piecewise_window.json --method piecewise
+build/venv/bin/python -m evaluation.reachability_case aeval split_47_a --method piecewise
+build/venv/bin/python -m evaluation.reachability_case aeval split_47_a --method schedule-fixed
+```
+
+第一条命令证明一亿步窗口的安全性。第二条使用只读参数决定阶段边界，第三条提供同预算对照。查看输出中的 `invariant` 和 `piecewise`。其中 `partitions` 记录计数器和切点，`clauses` 是生成的候选，`sizes` 是每次提交验证的合取项数，`selected` 给出最后一次尝试的候选下标（从 0 开始）。`piecewise.proved` 标识分段候选是否直接通过三项检查。最终程序判定以顶层 `status` 为准。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-piecewise WORKERS=8` | 对 165 个开发输入重跑两组对照，输出到 `build/piecewise/dev/` |
+| `make bench-piecewise-regression WORKERS=8` | 对 858 个回归输入重跑对照，输出到 `build/piecewise/regression/` |
+| `make bench-piecewise-serial` | 选择任一组未定或异常的回归输入，串行重复主对照，再用全部 10 秒做纯证明诊断，另存 `serial.json` 和 `proof-only.json` |
+| `make bench-piecewise-audit` | 重验归档中的不变量、错误路径与串行记录，逐字节比较主表和统计 |
+
+## 周期仿射不变量
+
+[算法与推导](docs/M8.md#周期仿射不变量) · [开发集](benchmarks/periodic/dev/RESULTS.md) · [回归集](benchmarks/periodic/regression/RESULTS.md) · [结果分析](benchmarks/periodic/NOTES.md)
+
+`periodic` 适合含取模分支的循环。它沿用 `piecewise` 的分段分析、ICE 验证和证伪回退。两种模式在 10 秒总时限下都最多使用 2 秒进行证明。默认模式仍为 `recover`，无需安装新依赖。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/periodic_counter.json --method periodic
+build/venv/bin/python -m evaluation.reachability_case aeval split_08_a --method periodic
+build/venv/bin/python -m evaluation.reachability_case aeval split_32_b --method periodic --trace-out build/prefix.json
+build/venv/bin/python -m evaluation.reachability_case aeval split_32_b --check-trace build/prefix.json
+```
+
+第一例每两步让 `x` 加 2、`y` 加 1。查看 `invariant` 可见偶数步满足 `x - 2*y == 0`，奇数步满足 `x - 2*y == -1`。第二例使用公开基准。最后两条命令导出并独立回放一条错误路径。
+
+`periodic.partitions` 记录余数图的入口、边数、周期净增量或有限前缀规模。`periodic.proved` 只记录周期候选是否直接证明成功，最终判定看顶层 `status`。路径来源 `periodic-prefix` 表示在构造前缀时发现了错误并已逐步核验。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-periodic` | 配对运行 165 个开发输入并复核证据 |
+| `make bench-periodic-regression` | 配对运行 858 个回归输入并复核证据 |
+| `make bench-periodic-audit` | 从归档的逐例结果复核不变量和路径，逐字节比对报告与统计 |
+
+默认使用 4 个并发进程，输出位于 `build/periodic`。可用 `PERIODIC_WORKERS=1` 串行运行，或用 `PERIODIC_OUT` 指定输出目录。
 
 ## 多阶段循环与深层错误评测
 
@@ -671,7 +719,7 @@ build/venv/bin/python -m loopinv examples/modular_counter.json \
   --proof-dir build/m5/proof
 ```
 
-本例得到 `b <= 4 and i - b <= 35 and (i - b) % 5 == 1`。其中模数 5 和余数 1 由算法推断。与线性证明一样，导出的三个 SMT-LIB 查询均须为 `unsat`。取模只扩展生成的不变量和证明读取器，输入 JSON 的语法保持不变。
+本例得到 `b <= 4 and i - b <= 35 and (i - b) % 5 == 1`。其中模数 5 和余数 1 由算法推断。与线性证明一样，导出的三个 SMT-LIB 查询均须为 `unsat`。这一模式无需输入取模条件。带取模分支的输入另见[周期仿射不变量](#周期仿射不变量)。
 
 | `--modular` | 行为 |
 | --- | --- |
@@ -818,6 +866,8 @@ make bench-m63-audit M63_OUT=benchmarks/m63
 | `post` | 退出时要检查的断言。 |
 
 更新表达式读取同一轮的旧状态，省略的变量保持原值。多个分支同时启用时，验证覆盖所有这些转移。表达式支持整数加减、常数乘法、比较以及 `and`、`or`、`not`。更新等式和守卫边界生成适用于各分支具有固定增量的循环。
+
+仅分支的 `when` 额外允许在比较的一侧或两侧使用 `仿射式 % m`，其中 `m` 是至少为 2 的整数字面量，例如 `(x - y) % 3 == 1`。求解器保留完整分支语义，普通线性提示跳过含取模的分支条件。周期候选生成支持的模数上限为 16。
 
 只运行单元测试可以使用：
 

@@ -1,0 +1,12 @@
+{
+  "variables": ["x", "y"],
+  "pre": "x == 0 and y == 0",
+  "guard": "True",
+  "branches": [
+    {"when": "x < 50000000", "updates": {"x": "x+1", "y": "0"}},
+    {"when": "50000000 <= x < 100000000", "updates": {"x": "x+1", "y": "y+1"}},
+    {"when": "x >= 100000000", "updates": {"x": "x+1"}}
+  ],
+  "exit": "x >= 100000000",
+  "post": "y == 50000000"
+}

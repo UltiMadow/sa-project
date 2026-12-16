@@ -17,14 +17,15 @@ SCHEMA = "loopinv-trace-v1"
 SEGMENT_SCHEMA = "loopinv-segments-v1"
 ACCEL_MODES = ("accelerate-single", "accelerate")
 GUIDED = ("prefix", "suffix", "bidirectional", *SCHEDULED_MODES)
-SOURCES = ("ice-graph", "short-trace", "bmc", "reference", *GUIDED)
+SOURCES = ("ice-graph", "short-trace", "periodic-prefix", "bmc", "reference", *GUIDED)
 
 
 class TraceFound(SearchStopped):
     """A candidate execution, still requiring independent replay."""
 
     def __init__(self, states: list[State], source: str):
-        super().__init__("conflicting ICE examples" + (" on a short trace" if source == "short-trace" else ""))
+        message = "conflicting ICE examples" + (" on a short trace" if source == "short-trace" else "")
+        super().__init__("error in periodic prefix" if source == "periodic-prefix" else message)
         self.states = states
         self.source = source
 

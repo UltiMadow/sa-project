@@ -1,0 +1,63 @@
+{
+  "suite": "dev",
+  "profiles": {
+    "piecewise": "LoopInv (Piecewise Affine Invariants)",
+    "periodic": "LoopInv (Periodic Affine Invariants)"
+  },
+  "timeout_ms": 10000,
+  "options": {
+    "mode": "adaptive-linear",
+    "strengthen": true,
+    "progress_per_fit": true,
+    "max_rounds": 128,
+    "linear_limits_ms": [
+      1000,
+      3000,
+      10000
+    ],
+    "linear_templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh",
+    "modular": "gcd-phase",
+    "affine": "both",
+    "phase_equalities": true
+  },
+  "piecewise": {
+    "phases": 12,
+    "branches": 16,
+    "rounds": 8,
+    "generation_ms": 250
+  },
+  "periodic": {
+    "modulus": 16,
+    "branches": 16,
+    "directions": 16,
+    "prefix": 48,
+    "replay_prefix": true,
+    "rounds": 8,
+    "generation_ms": 500
+  },
+  "ice_ms": 2000,
+  "extension_ms": 0,
+  "acceleration": {
+    "max_phases": 6,
+    "max_words": 16,
+    "max_refinements": 12,
+    "max_ms": 1000,
+    "fraction": 0.25
+  },
+  "guide_fraction": 0.3333333333333333,
+  "max_endpoints": 8,
+  "first": 8,
+  "second": 24,
+  "slice_ms": 100,
+  "short_bound": 64,
+  "inputs_sha256": "5cadae3a98eed547f04b1adf29f97d3eec9063f855b1bda41c6dc37bdfebcb4f",
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 4,
+  "source_sha256": "d65866a150c53cc68777cb036f5bb4b67beb46e37741807cb8c600578de23686",
+  "runner_sha256": "3847be34d3ce17fc7450b54389b10ccd390d2e1ba19ffee96891e8f617a3e2a1",
+  "csv_sha256": "2a78676c26dd055d9dd4d7bcff658434351a6973a83a3608f496645e6a48b7ab"
+}

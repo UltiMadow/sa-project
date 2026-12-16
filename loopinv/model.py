@@ -113,6 +113,9 @@ class ExpressionParser:
                     return lhs.scale(rhs.constant)
         raise ValueError(f"Expected an affine integer expression: {ast.unparse(node)}")
 
+    def comparison_term(self, node, state):
+        return self.linear(node).encode(state)
+
     def boolean(self, node: ast.expr, state: tuple[z3.ArithRef, ...]) -> z3.BoolRef:
         match node:
             case ast.Constant(value=value) if type(value) is bool:
@@ -124,7 +127,7 @@ class ExpressionParser:
             case ast.UnaryOp(op=ast.Not(), operand=value):
                 return z3.Not(self.boolean(value, state))
             case ast.Compare(left=left, ops=ops, comparators=right):
-                terms = [self.linear(term).encode(state) for term in (left, *right)]
+                terms = [self.comparison_term(term, state) for term in (left, *right)]
                 comparisons = {
                     ast.Lt: z3.ArithRef.__lt__, ast.LtE: z3.ArithRef.__le__,
                     ast.Gt: z3.ArithRef.__gt__, ast.GtE: z3.ArithRef.__ge__,
@@ -170,6 +173,16 @@ class ExpressionParser:
             if operator == "==":
                 bounds.append(difference.scale(-1))
         return tuple(bounds)
+
+
+class BranchParser(ExpressionParser):
+    """Allow remainder terms in branch tests only. Keep affine hints separate."""
+
+    def comparison_term(self, node, state):
+        match node:
+            case ast.BinOp(left=term, op=ast.Mod(), right=ast.Constant(value=m)) if type(m) is int and m >= 2:
+                return self.linear(term).encode(state) % m
+        return super().comparison_term(node, state)
 
 
 def read_spec(path: Path) -> dict:
@@ -225,7 +238,9 @@ def parse_loop(data: dict) -> Loop:
         if unexpected:
             raise ValueError(f"branch {number}: unknown updated variables {sorted(unexpected)}")
         condition = parser.parse(branch.get("when", "True"), f"branch {number} condition")
-        conditions.append(condition)
+        modular = any(isinstance(n, ast.Mod) for n in ast.walk(condition))
+        condition_parser = BranchParser(names) if modular else parser
+        conditions.append(ast.Constant(True) if modular else condition)
         rhs = [
             parser.linear(parser.parse(updates[name], f"branch {number} update {name}"))
             if name in updates else parser.variables[name]
@@ -233,7 +248,7 @@ def parse_loop(data: dict) -> Loop:
         ]
         branch_updates.append(tuple(rhs))
         equations = [after == value.encode(state) for after, value in zip(next_state, rhs)]
-        transitions.append(z3.And(parser.boolean(condition, state), *equations))
+        transitions.append(z3.And(condition_parser.boolean(condition, state), *equations))
         if all(value.coefficients == parser.variables[name].coefficients
                for value, name in zip(rhs, names)):
             all_deltas.append(tuple(value.constant for value in rhs))
