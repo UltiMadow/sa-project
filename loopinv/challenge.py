@@ -7,7 +7,7 @@ from pathlib import Path
 
 import z3
 
-from .congruence import InvariantParser
+from .congruence import InvariantParser, proof_solver
 from .model import Loop, parse_loop
 from .suites import COEFFICIENTS, case_for, dump
 
@@ -28,12 +28,13 @@ def verify_proof(loop: Loop, text: str | z3.BoolRef) -> dict[str, str]:
     }
     answers = {}
     for phase, formula in checks.items():
-        solver = z3.Solver()
+        solver = proof_solver(squares=isinstance(text, str) and "**" in text)
         solver.set(timeout=10000)
         solver.add(formula)
         answers[phase] = str(solver.check())
         if answers[phase] != "unsat":
-            raise ValueError(f"failed {phase} check for {text}")
+            reason = solver.reason_unknown() if answers[phase] == "unknown" else "counterexample"
+            raise ValueError(f"failed {phase} check ({reason}) for {text}")
     return answers
 
 

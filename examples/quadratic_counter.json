@@ -1,0 +1,11 @@
+{
+  "variables": ["x", "sum", "hits"],
+  "pre": "x == 0 and sum == 0 and hits == 0",
+  "guard": "True",
+  "branches": [
+    {"when": "sum > 10*x", "updates": {"x": "x + 1", "sum": "sum + x", "hits": "hits + 1"}},
+    {"when": "sum <= 10*x", "updates": {"x": "x + 1", "sum": "sum + x"}}
+  ],
+  "exit": "x >= 1000000",
+  "post": "hits == x - 22"
+}

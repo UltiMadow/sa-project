@@ -46,6 +46,7 @@ build/venv/bin/python -m loopinv.verify examples/sheared_counter.json
 | `--method piecewise` | 在固定预算交替调度上加入[分段仿射不变量](#分段仿射不变量)的生成和 ICE 筛选 |
 | `--method periodic` | 在 `piecewise` 上加入[周期仿射不变量](#周期仿射不变量)，按余数推导线性关系，并回放有限前缀中的错误路径 |
 | `--method stride` | 在 `periodic` 上加入[步长与跨界分析](#步长与跨界分析)，处理非单位步长、移动阈值和常数重置 |
+| `--method quadratic` | 在 `stride` 上加入[二次轨迹与反馈边界](#二次轨迹与反馈边界)，处理累加器、分段耦合更新和反馈守卫 |
 | `--timeout-ms 10000` | 单输入预算，包含在线路径检查。ICE 最多搜索 128 轮 |
 | `--trace-out PATH` | 仅在得到 `VIOLATED` 时写入证书。文件包含输入摘要、变量顺序、整数状态、从 1 开始的分支编号、来源与深度 |
 | `--check-trace PATH` | 根据原程序和证书独立核验。无效输入、证书不符或检查超时均以非零退出码结束 |
@@ -239,6 +240,31 @@ build/venv/bin/python -m unittest discover -s tests -p test_stride.py -v
 | `make bench-stride-audit` | 离线复核归档，重新生成并逐字节比对两套报告与统计 |
 
 默认使用 4 个并发进程，结果保存在 `build/stride`。可用 `STRIDE_WORKERS=1` 串行运行，或用 `STRIDE_OUT` 指定输出目录。
+
+## 二次轨迹与反馈边界
+
+[算法与样例](docs/M8.md#二次轨迹与反馈边界) · [开发集](benchmarks/quadratic/dev/RESULTS.md) · [回归集](benchmarks/quadratic/regression/RESULTS.md) · [实验分析](benchmarks/quadratic/NOTES.md)
+
+`quadratic` 先运行 `stride` 的候选生成器，再尝试推导具有常数一阶或二阶差分的轨迹。复杂反馈更新还可以使用出口条件和分支边界生成线性候选。验证时仍要检查原循环的三个条件。环境依赖和默认模式 `recover` 保持不变。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/quadratic_counter.json --method quadratic
+build/venv/bin/python -m evaluation.reachability_case aeval split_29_a --method quadratic
+build/venv/bin/python -m evaluation.reachability_case aeval split_39_a --method quadratic
+build/venv/bin/python -m unittest discover -s tests -p test_quadratic.py -v
+```
+
+第一例从 0 开始，每轮把旧的 `x` 累加到 `sum`。输出的 `invariant` 包含 `x + 2*sum == (x)**2`。当 `x` 首次达到 22 时，`sum > 10*x` 成立，下一次更新开始增加 `hits`。输入 JSON 的更新与断言仍使用原有语法，平方项仅用于导出的证明。
+
+`quadratic.partitions` 中的 `kind` 区分 `quadratic`（二次轨迹）、`affine`（分段线性轨迹）和 `feedback`（反馈边界）。`phases` 中的 `length` 为该段包含的循环头状态数，`null` 表示无上界。`quadratic.sizes` 记录 ICE 每次提交的子句数。`quadratic.proved` 只表示该模块直接证明成功，程序判定见顶层 `status`。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-quadratic` | 配对运行 165 个开发输入，比较 `stride` 与 `quadratic`，核验各项证据并区分证明来源 |
+| `make bench-quadratic-regression` | 重跑 858 个回归输入的同预算对照并核验证据 |
+| `make bench-quadratic-audit` | 仅从归档重放证明与路径，重新生成并逐字节核对报告和统计 |
+
+默认使用 4 个并发进程。可指定 `QUADRATIC_WORKERS=1` 串行运行，或用 `QUADRATIC_OUT` 修改默认输出目录 `build/quadratic`。
 
 ## 多阶段循环与深层错误评测
 

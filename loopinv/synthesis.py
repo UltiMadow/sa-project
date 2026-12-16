@@ -13,6 +13,7 @@ import z3
 from .adaptive import AdaptiveIceSearch
 from .affine import MODES as AFFINE_MODES, AffineGuide
 from .algebra import nullspace
+from .congruence import proof_solver
 from .ice import Budget, Candidate, Counterexample, Disjunction, IceSearch, Predicate, SearchStopped, dot
 from .linear import DEFAULT_BOUND, DEFAULT_SLOTS, LinearIceSearch
 from .model import ExpressionParser, Linear, Loop
@@ -20,6 +21,7 @@ from .modular import MODES as MODULAR_MODES, ModularGuide
 from .piecewise import PiecewiseGuide, SegmentEquality
 from .periodic import PeriodicGuide, PhaseBound, PrefixTail
 from .properties import MODES as PROPERTY_MODES, PropertyCandidate, PropertyGuide
+from .quadratic import QuadraticGuide, SquareEquality, Trajectory
 from .routing import POLICIES, StageRouter
 from .scheduling import Interleaver
 from .stages import LinearBudget
@@ -179,9 +181,10 @@ def obligations(loop: Loop, candidate: Hypothesis) -> dict[str, z3.BoolRef]:
     }
 
 
-def verify(loop: Loop, checks: dict[str, z3.BoolRef], budget: Budget) -> Counterexample | None:
+def verify(loop: Loop, checks: dict[str, z3.BoolRef], budget: Budget, *,
+           squares: bool = False) -> Counterexample | None:
     for phase, formula in checks.items():
-        solver = z3.Solver()
+        solver = proof_solver(squares=squares)
         solver.add(formula)
         if budget.check(solver, "verification") == z3.sat:
             model = solver.model()
@@ -212,6 +215,7 @@ class Result:
     piecewise: dict | None = None
     periodic: dict | None = None
     stride: dict | None = None
+    quadratic: dict | None = None
 
 
 def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
@@ -224,7 +228,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                property_candidates: str = "off", modular: str = "off", affine: str = "off",
                phase_equalities: bool = False, recover_traces: bool = False,
                interleave: Interleaver | None = None, piecewise: bool = False,
-               periodic: bool = False, stride: bool = False) -> Result:
+               periodic: bool = False, stride: bool = False, quadratic: bool = False) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -257,12 +261,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         raise ValueError("affine guidance requires adaptive-linear, loop syntax and a valid strategy")
     if phase_equalities and (mode != "adaptive-linear" or not loop.syntax):
         raise ValueError("phase equalities require adaptive-linear and loop syntax")
-    if stride and (mode != "adaptive-linear" or not loop.syntax):
-        raise ValueError("stride guidance requires adaptive-linear and loop syntax")
-    if periodic and (mode != "adaptive-linear" or not loop.syntax):
-        raise ValueError("periodic guidance requires adaptive-linear and loop syntax")
-    if piecewise and (mode != "adaptive-linear" or not loop.syntax):
-        raise ValueError("piecewise guidance requires adaptive-linear and loop syntax")
+    if (piecewise or periodic or stride or quadratic) and (mode != "adaptive-linear" or not loop.syntax):
+        raise ValueError("phase guidance requires adaptive-linear and loop syntax")
     if property_candidates != "off" and (search != "ice" or loop.syntax is None):
         raise ValueError("property candidates require ICE and loop syntax")
     if progress_per_fit and not (strengthen and linear_limits_ms and len(linear_limits_ms) == 3):
@@ -281,8 +281,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     properties = PropertyGuide(loop, property_candidates) if property_candidates != "off" else None
     segments = PiecewiseGuide() if piecewise else None
     strides = StrideGuide() if stride else None
+    coupled = QuadraticGuide() if quadratic else None
     cycles = (PeriodicGuide(recover_traces=recover_traces,
                             max_depth=interleave.max_depth if interleave else None) if periodic else None)
+    guides = tuple(g for g in (cycles, segments, strides, coupled) if g is not None)
 
     def result(reason: str, invariant: Hypothesis | None = None,
                checks: dict[str, z3.BoolRef] | None = None, *,
@@ -314,7 +316,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                       tuple(ice.history) if isinstance(ice, AdaptiveIceSearch) else (),
                       segments.stats if segments else None,
                       cycles.stats if cycles else None,
-                      strides.stats if strides else None)
+                      strides.stats if strides else None,
+                      coupled.stats if coupled else None)
 
     pool: dict[Candidate, None] = {}
 
@@ -372,6 +375,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
         enumeration = (candidate for size in range(len(items) + 1)
                        for candidate in combinations(items, size))
         while rounds < max_rounds:
+            source = None
             if ice is None:
                 candidate = next(enumeration, None)
             else:
@@ -379,12 +383,12 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                     schedule.before_selection()
                 started = monotonic()
                 try:
-                    candidate = cycles.probe(ice, budget) if cycles else None
-                    if candidate is None and segments:
-                        candidate = segments.probe(ice, budget)
-                    if candidate is None and strides:
-                        candidate = strides.probe(ice, budget)
-                    if candidate is None:
+                    for generator in guides:
+                        candidate = generator.probe(ice, budget)
+                        if candidate is not None:
+                            source = generator
+                            break
+                    else:
                         candidate = ice.select(budget)
                 finally:
                     selection_ms += (monotonic() - started) * 1000
@@ -392,16 +396,14 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                 return result("candidate space exhausted")
             rounds += 1
             checks = obligations(loop, candidate)
-            example = verify(loop, checks, budget)
+            squares = (isinstance(source, QuadraticGuide) and isinstance(candidate[0], Trajectory)
+                       and any(isinstance(p, SquareEquality) for cell in candidate[0].cells for p in cell))
+            example = verify(loop, checks, budget, squares=squares)
             if schedule:
                 schedule.remaining_ms()
             if example is None:
-                if cycles and cycles.selected:
-                    cycles.stats.update(proved=True, stop="verified")
-                elif segments and segments.selected:
-                    segments.stats.update(proved=True, stop="verified")
-                elif strides and strides.selected:
-                    strides.stats.update(proved=True, stop="verified")
+                if source is not None:
+                    source.stats.update(proved=True, stop="verified")
                 return result("all three verification conditions are unsatisfiable", candidate, checks)
             if schedule:
                 continued = progress_per_fit and isinstance(ice, StrengtheningSearch) and bool(ice.base)

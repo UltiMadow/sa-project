@@ -9,7 +9,8 @@ from loopinv.ice import SearchStopped
 from loopinv.trace import check_trace
 from . import history_run, isolated, pinned, reachability as run, scheduling
 
-LIVE = scheduling.PIECEWISE_PROFILES | scheduling.PERIODIC_PROFILES | scheduling.STRIDE_PROFILES
+LIVE = (scheduling.PIECEWISE_PROFILES | scheduling.PERIODIC_PROFILES
+        | scheduling.STRIDE_PROFILES | scheduling.QUADRATIC_PROFILES)
 METHODS = {"proof": run.BASE, "recover": run.RECOVER, "bmc": run.BMC, "bmc-time": run.UNBOUNDED_DEPTH,
            "spacer": run.SPACER, "golem": run.GOLEM, **LIVE}
 

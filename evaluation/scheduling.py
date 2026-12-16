@@ -14,7 +14,7 @@ from time import monotonic
 
 import z3
 
-from loopinv import m41, periodic, piecewise, scheduling, stride, verify
+from loopinv import m41, periodic, piecewise, quadratic, scheduling, stride, verify
 from loopinv.suites import dump
 from . import falsification, history_run, pinned, reachability
 from .guidance import ACCEL_CONFIG, GUIDE_FRACTION, MAX_ENDPOINTS, NAMES
@@ -34,7 +34,9 @@ PERIODIC_PROFILES = {"piecewise": PIECEWISE_PROFILES["piecewise"],
                      "periodic": "LoopInv (Periodic Affine Invariants)"}
 STRIDE_PROFILES = {"periodic": PERIODIC_PROFILES["periodic"],
                    "stride": "LoopInv (Stride-Aware Affine Invariants)"}
-GUIDES = ("piecewise", "periodic", "stride")
+QUADRATIC_PROFILES = {"stride": STRIDE_PROFILES["stride"],
+                      "quadratic": "LoopInv (Quadratic Trajectories and Feedback Bounds)"}
+GUIDES = verify.GUIDES
 
 
 def inputs(suite):
@@ -49,23 +51,29 @@ def inputs(suite):
         raise ValueError(suite)
 
 
-def settings(suite, cases, *, compare_piecewise=False, compare_periodic=False, compare_stride=False):
+def settings(suite, cases, *, compare_piecewise=False, compare_periodic=False, compare_stride=False,
+             compare_quadratic=False):
     profiles = {k: v for k, v in PROFILES.items() if suite == "dev" or k != "plain"}
     extra = {}
-    if compare_piecewise or compare_periodic or compare_stride:
+    if compare_piecewise or compare_periodic or compare_stride or compare_quadratic:
         profiles = PIECEWISE_PROFILES
         extra.update(piecewise=dict(phases=piecewise.MAX_PHASES, branches=piecewise.MAX_BRANCHES,
                                     rounds=piecewise.MAX_ROUNDS, generation_ms=piecewise.GENERATION_MS))
-    if compare_periodic or compare_stride:
+    if compare_periodic or compare_stride or compare_quadratic:
         profiles = PERIODIC_PROFILES
         extra.update(periodic=dict(modulus=periodic.MAX_MODULUS, branches=periodic.MAX_BRANCHES,
                                    directions=periodic.MAX_DIRECTIONS, prefix=periodic.MAX_PREFIX, replay_prefix=True,
                                    rounds=periodic.MAX_ROUNDS, generation_ms=periodic.GENERATION_MS))
-    if compare_stride:
+    if compare_stride or compare_quadratic:
         profiles = STRIDE_PROFILES
         extra.update(stride=dict(branches=stride.MAX_BRANCHES, arms=stride.MAX_ARMS, cells=stride.MAX_CELLS,
                                  atoms=stride.MAX_ATOMS, rounds=stride.StrideGuide.max_rounds,
                                  generation_ms=stride.GENERATION_MS))
+    if compare_quadratic:
+        profiles = QUADRATIC_PROFILES
+        extra.update(quadratic=dict(phases=quadratic.MAX_PHASES, branches=quadratic.MAX_BRANCHES,
+                                    variables=quadratic.MAX_VARIABLES, bits=quadratic.MAX_BITS,
+                                    rounds=quadratic.MAX_ROUNDS, generation_ms=quadratic.GENERATION_MS))
     return dict(suite=suite, profiles=profiles, timeout_ms=TOTAL_MS, options=verify.OPTIONS, **extra,
                 ice_ms=scheduling.proof_limit(TOTAL_MS),
                 extension_ms=0 if extra else scheduling.proof_limit(TOTAL_MS),
@@ -106,10 +114,11 @@ def evaluate(task):
     return dict(suite=case["suite"], case=case["name"], coefficient=case["coefficient"], method=method, **r)
 
 
-def run(suite, output, workers, *, compare_piecewise=False, compare_periodic=False, compare_stride=False):
+def run(suite, output, workers, *, compare_piecewise=False, compare_periodic=False, compare_stride=False,
+        compare_quadratic=False):
     cases = list(inputs(suite))
     config = settings(suite, cases, compare_piecewise=compare_piecewise, compare_periodic=compare_periodic,
-                      compare_stride=compare_stride)
+                      compare_stride=compare_stride, compare_quadratic=compare_quadratic)
     methods = list(config["profiles"])
     tasks = [(c, methods[(i+j) % len(methods)]) for i, c in enumerate(cases) for j in range(len(methods))]
     root = output / suite
@@ -142,6 +151,7 @@ if __name__ == "__main__":
     modes.add_argument("--piecewise", action="store_true", help="compare fixed interleaving with phase synthesis")
     modes.add_argument("--periodic", action="store_true", help="compare piecewise with periodic synthesis")
     modes.add_argument("--stride", action="store_true", help="compare periodic with stride-aware synthesis")
+    modes.add_argument("--quadratic", action="store_true", help="compare stride with coupled-loop synthesis")
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     if args.worker:
@@ -151,4 +161,5 @@ if __name__ == "__main__":
     else:
         default = next((Path("build")/g for g in GUIDES if getattr(args, g)), ROOT)
         run(args.suite, args.output_dir or default, args.workers,
-            compare_piecewise=args.piecewise, compare_periodic=args.periodic, compare_stride=args.stride)
+            compare_piecewise=args.piecewise, compare_periodic=args.periodic, compare_stride=args.stride,
+            compare_quadratic=args.quadratic)

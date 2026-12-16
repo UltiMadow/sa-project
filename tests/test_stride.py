@@ -175,7 +175,7 @@ class StrideTests(unittest.TestCase):
                 self.assertEqual(r["status"], "PROVED")
                 self.assertTrue(r["stride"]["proved"])
                 verify_proof(loop, r["invariant"])
-                row = dict(r, **{k: json.dumps(r[k]) for k in scheduling.GUIDES})
+                row = dict(r, **{k: json.dumps(r[k]) for k in scheduling.GUIDES if k in r})
                 stride_report.check_attempt(row)
                 with self.assertRaises(ValueError):
                     stride_report.check_attempt(dict(row, invariant="False"))

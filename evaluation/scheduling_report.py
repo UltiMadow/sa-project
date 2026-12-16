@@ -90,7 +90,7 @@ def validate(loop, r, expected):
     if status == "VIOLATED":
         trace = json.loads(r["trace"])
         ice_sources = ("short-trace", "ice-graph")
-        if r["method"] in run.STRIDE_PROFILES:
+        if r["method"] in ("periodic", "stride", "quadratic"):
             ice_sources += ("periodic-prefix",)
         sources = {"ice": ice_sources, "graph": ("ice-graph",),
                    "accelerated": ("accelerate",), "guided": ("relation",),
@@ -106,12 +106,14 @@ def validate(loop, r, expected):
         raise ValueError("depth without a witness")
 
 
-def audit(root, *, compare_piecewise=False, compare_periodic=False, compare_stride=False):
+def audit(root, *, compare_piecewise=False, compare_periodic=False, compare_stride=False,
+          compare_quadratic=False):
     config = json.loads((root/"config.json").read_text())
     suite = config["suite"]
     cases = list(run.inputs(suite))
     want = json.loads(json.dumps(run.settings(suite, cases, compare_piecewise=compare_piecewise,
-                                              compare_periodic=compare_periodic, compare_stride=compare_stride)))
+                                              compare_periodic=compare_periodic, compare_stride=compare_stride,
+                                              compare_quadratic=compare_quadratic)))
     if (any(config[k] != v for k, v in want.items()) or config["csv_sha256"] != m41.digest(root/"results.csv")):
         raise ValueError("changed results, parameters or inputs")
     csv.field_size_limit(64*1024**2)

@@ -29,6 +29,8 @@ PERIODIC_OUT ?= build/periodic
 PERIODIC_WORKERS ?= 4
 STRIDE_OUT ?= build/stride
 STRIDE_WORKERS ?= 4
+QUADRATIC_OUT ?= build/quadratic
+QUADRATIC_WORKERS ?= 4
 GUIDANCE_WORKERS ?= 12
 M5_FLAGS ?=
 M5_SUBDIR = $(if $(filter --phase,$(M5_FLAGS)),/phase,$(if $(filter --followup,$(M5_FLAGS)),/followup))
@@ -182,6 +184,21 @@ bench-stride-audit:
 		$(PYTHON) -m evaluation.stride_report --results "benchmarks/stride/$$suite" --output-dir "build/stride/recheck/$$suite"; \
 		for file in RESULTS.md audit.json; do \
 			cmp "benchmarks/stride/$$suite/$$file" "build/stride/recheck/$$suite/$$file"; \
+		done; \
+	done
+
+.PHONY: bench-quadratic bench-quadratic-regression bench-quadratic-audit
+bench-quadratic: SUITE = dev
+bench-quadratic-regression: SUITE = regression
+bench-quadratic bench-quadratic-regression:
+	$(PYTHON) -m evaluation.scheduling $(SUITE) --quadratic --workers $(QUADRATIC_WORKERS) --output-dir "$(QUADRATIC_OUT)"
+	$(PYTHON) -m evaluation.quadratic_report --results "$(QUADRATIC_OUT)/$(SUITE)"
+
+bench-quadratic-audit:
+	@set -e; for suite in dev regression; do \
+		$(PYTHON) -m evaluation.quadratic_report --results "benchmarks/quadratic/$$suite" --output-dir "build/quadratic/recheck/$$suite"; \
+		for file in RESULTS.md audit.json; do \
+			cmp "benchmarks/quadratic/$$suite/$$file" "build/quadratic/recheck/$$suite/$$file"; \
 		done; \
 	done
 

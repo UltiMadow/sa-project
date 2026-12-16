@@ -11,6 +11,14 @@ import z3
 from .model import ExpressionParser, Linear
 
 
+def proof_solver(*, squares=False):
+    """Keep the original VC, eliminate assignment equalities before expanding squares."""
+    if not squares:
+        return z3.Solver()
+    normalize = z3.With("simplify", som=True, arith_lhs=True)
+    return z3.Then("simplify", "solve-eqs", normalize, "smt").solver()
+
+
 @dataclass(frozen=True)
 class Congruence:
     coefficients: tuple[int, ...]
@@ -51,4 +59,17 @@ class InvariantParser(ExpressionParser):
                     raise ValueError("invalid modulus or residue in invariant")
                 # Parse the printed formula literally, independently of Congruence.encode.
                 return self.linear(lhs).encode(state) % m == r
+            case ast.Compare(left=lhs, ops=[ast.Eq()], comparators=[ast.BinOp() as rhs]):
+                # The only nonlinear certificate form is affine == c*(affine)**2.
+                # Parse it independently of the trajectory generator.
+                factor, square = Linear(self.zeros, 1), rhs
+                if (isinstance(rhs.op, ast.Mult) and isinstance(rhs.right, ast.BinOp)
+                        and isinstance(rhs.right.op, ast.Pow)):
+                    factor, square = self.linear(rhs.left), rhs.right
+                if isinstance(square.op, ast.Pow):
+                    if (not isinstance(square.right, ast.Constant) or type(square.right.value) is not int
+                            or square.right.value != 2 or any(factor.coefficients) or not factor.constant):
+                        raise ValueError("expected a nonzero constant times an affine square")
+                    value = self.linear(square.left).encode(state)
+                    return self.linear(lhs).encode(state) == factor.constant*(value*value)
         return super().boolean(node, state)

@@ -1,0 +1,79 @@
+{
+  "suite": "regression",
+  "profiles": {
+    "stride": "LoopInv (Stride-Aware Affine Invariants)",
+    "quadratic": "LoopInv (Quadratic Trajectories and Feedback Bounds)"
+  },
+  "timeout_ms": 10000,
+  "options": {
+    "mode": "adaptive-linear",
+    "strengthen": true,
+    "progress_per_fit": true,
+    "max_rounds": 128,
+    "linear_limits_ms": [
+      1000,
+      3000,
+      10000
+    ],
+    "linear_templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh",
+    "modular": "gcd-phase",
+    "affine": "both",
+    "phase_equalities": true
+  },
+  "piecewise": {
+    "phases": 12,
+    "branches": 16,
+    "rounds": 8,
+    "generation_ms": 250
+  },
+  "periodic": {
+    "modulus": 16,
+    "branches": 16,
+    "directions": 16,
+    "prefix": 48,
+    "replay_prefix": true,
+    "rounds": 8,
+    "generation_ms": 500
+  },
+  "stride": {
+    "branches": 6,
+    "arms": 12,
+    "cells": 16,
+    "atoms": 48,
+    "rounds": 1,
+    "generation_ms": 350
+  },
+  "quadratic": {
+    "phases": 12,
+    "branches": 6,
+    "variables": 8,
+    "bits": 256,
+    "rounds": 8,
+    "generation_ms": 300
+  },
+  "ice_ms": 2000,
+  "extension_ms": 0,
+  "acceleration": {
+    "max_phases": 6,
+    "max_words": 16,
+    "max_refinements": 12,
+    "max_ms": 1000,
+    "fraction": 0.25
+  },
+  "guide_fraction": 0.3333333333333333,
+  "max_endpoints": 8,
+  "first": 8,
+  "second": 24,
+  "slice_ms": 100,
+  "short_bound": 64,
+  "inputs_sha256": "6f39f74625b9e35b1d5feb15fee6d2f65341324152d1b70cbcf8863bee7f6f51",
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 4,
+  "source_sha256": "852201863bb89e4e8ab9c1125da82a7c86b67e67e570138b02c41587098e183d",
+  "runner_sha256": "06626a0094e0108fc86ad5e78ccdcfa56674a475b6c6881d491c869a7124d42e",
+  "csv_sha256": "309c1208014f93bae9712353cf23d11892b4ece8d9b227c14cd54c3c4e2ec940"
+}
