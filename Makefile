@@ -260,6 +260,26 @@ chc26-rebuild:
 		cmp "benchmarks/chc26/$$file" "build/chc26/generated/$$file"; \
 	done
 
+CHC_DEV_OUT ?= build/chc26/baseline
+CHC_DEV_WORKERS ?= 14
+.PHONY: chc26-baseline-dev chc26-baseline-resume chc26-baseline-audit chc26-baseline-replay chc26-diagnose
+chc26-baseline-dev: golem-setup
+	$(PYTHON) -m evaluation.chc_baseline --workers $(CHC_DEV_WORKERS) --output "$(CHC_DEV_OUT)"
+	$(PYTHON) -m evaluation.chc_report --from-run "$(CHC_DEV_OUT)" --archive "$(CHC_DEV_OUT)/report"
+
+chc26-baseline-resume: golem-setup
+	$(PYTHON) -m evaluation.chc_baseline --workers $(CHC_DEV_WORKERS) --output "$(CHC_DEV_OUT)" --resume
+	$(PYTHON) -m evaluation.chc_report --from-run "$(CHC_DEV_OUT)" --archive "$(CHC_DEV_OUT)/report"
+
+chc26-baseline-audit:
+	$(PYTHON) -m evaluation.chc_report
+
+chc26-baseline-replay:
+	$(PYTHON) -m evaluation.chc_report --replay $(WORKERS)
+
+chc26-diagnose: golem-setup
+	$(PYTHON) -m evaluation.chc_diagnostics --run "$(CHC_DEV_OUT)" --output "$(CHC_DEV_OUT)/diagnostics.csv"
+
 .PHONY: bench-heldout bench-heldout-audit
 bench-heldout: golem-setup
 	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)

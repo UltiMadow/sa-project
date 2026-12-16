@@ -1,0 +1,11 @@
+sha256,method,limit_gib,status,elapsed_ms,reason,evidence
+3900a4897af782c0c9664ffd500b9de51339e17055746a201a5ceb6b5cdb2127,quadratic,1,ERROR,4816.123,"exit 1: r_push _elems.Check(a0) ~~~~~~~~~~~~^^^^ File ""<project>/build/venv/lib/python3.13/site-packages/z3/z3core.py"", line 1583, in Check raise self.Exception(self.get_error_message(ctx, err)) z3.z3types.Z3Exception: b'out of memory'",
+3900a4897af782c0c9664ffd500b9de51339e17055746a201a5ceb6b5cdb2127,quadratic,4,TIMEOUT,10000,wall time limit,
+4001f49e94fd4f812673be5c2a9b6a36927552feb6ff9930947ee1ba683def71,quadratic,1,ERROR,5025.14,"exit 1: r_push _elems.Check(a0) ~~~~~~~~~~~~^^^^ File ""<project>/build/venv/lib/python3.13/site-packages/z3/z3core.py"", line 1583, in Check raise self.Exception(self.get_error_message(ctx, err)) z3.z3types.Z3Exception: b'out of memory'",
+4001f49e94fd4f812673be5c2a9b6a36927552feb6ff9930947ee1ba683def71,quadratic,4,TIMEOUT,10000,wall time limit,
+533b3306be8eb9986448a21ab1fe2c9a279e169731fd606b7bb7238a9f1e4eba,quadratic,1,ERROR,4295.084,"exit 1: r_push _elems.Check(a0) ~~~~~~~~~~~~^^^^ File ""<project>/build/venv/lib/python3.13/site-packages/z3/z3core.py"", line 1583, in Check raise self.Exception(self.get_error_message(ctx, err)) z3.z3types.Z3Exception: b'out of memory'",
+533b3306be8eb9986448a21ab1fe2c9a279e169731fd606b7bb7238a9f1e4eba,quadratic,4,TIMEOUT,10000,wall time limit,
+8a3f7441e9e7b4657c23d5ee06a4503c956627561350076fb023a5e71799445e,quadratic,1,ERROR,4429.271,"exit 1: ptions _elems.Check(a0) ~~~~~~~~~~~~^^^^ File ""<project>/build/venv/lib/python3.13/site-packages/z3/z3core.py"", line 1583, in Check raise self.Exception(self.get_error_message(ctx, err)) z3.z3types.Z3Exception: b'out of memory'",
+8a3f7441e9e7b4657c23d5ee06a4503c956627561350076fb023a5e71799445e,quadratic,4,TIMEOUT,10000,wall time limit,
+3ef7a75eced43d98c593409d50e94f6d0aed13ef04db9422e1956be3c68fcc31,spacer,1,ERROR,144.297,exit -11: ,
+3ef7a75eced43d98c593409d50e94f6d0aed13ef04db9422e1956be3c68fcc31,spacer,4,ERROR,127.417,exit -11: ,

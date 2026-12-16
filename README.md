@@ -1,6 +1,6 @@
 # LoopInv 循环不变量合成器
 
-LoopInv 读取一个整数循环的 JSON 描述，用 ICE 学习归纳不变量，以 Z3 验证退出断言。也可以从 ICE 反例恢复错误路径，或单独运行增量有界模型检测。
+LoopInv 读取整数循环 JSON 或线性 Horn 子句 SMT-LIB，用 ICE 学习归纳不变量，以 Z3 核验安全证明。也可以从 ICE 反例恢复错误路径，或单独运行增量有界模型检测。参见 [CHC-COMP 开发集基线](benchmarks/chc26/baseline/RESULTS.md)。
 
 [冻结版泛化评测](benchmarks/heldout/RESULTS.md) · [逐例对照](benchmarks/heldout/decisions.csv) · [旧版方法与数据集名称](benchmarks/generalization/NAMES.md) · [旧版泛化报告](benchmarks/generalization/RESULTS.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
@@ -394,6 +394,42 @@ build/venv/bin/python -m loopinv.verify examples/multi_phase_unsafe.smt2 --check
 组合方法包含 BMC 回退。两种方法检出的 187 项错误完全重合，所有确定结论均通过重新导入后的独立证书复核。该测试用于检查前端、求解与证书回放，展开两步未找到反例无法说明程序安全。尚未与外部基线做正式性能对照。
 
 上轮组合方法在原有 604 项上证明 29 项、检出 157 项错误。本轮保留 27 项证明和全部错误检出。对两项短时未定的程序串行复测，每项 1 秒时恢复 1 项，每项 10 秒时恢复 2 项。表中只列原始并行结果。
+
+## CHC-COMP 开发集基线
+
+[四方法对照表](benchmarks/chc26/baseline/RESULTS.md) · [逐项记录与证书](benchmarks/chc26/baseline/results.csv) · [软件版本与资源上限](benchmarks/chc26/baseline/config.json) · [参考标签](benchmarks/chc26/baseline/references.csv)
+
+评测范围固定为 CHC-COMP 2026 LIA-Lin 去重开发集的 805 项。每个程序分别运行 LoopInv、Spacer、Golem 和 ICE-DT，只向求解进程提供匿名 SMT-LIB。脚本没有切换到最终留出集的选项。运行器从 Git 归档读取提交 `3ccf168` 中的 `loopinv` 包并校验摘要，无需切换分支。请使用包含该提交的完整 Git 历史。
+
+### 10 秒预算下的开发集结果
+
+| 方法 | 安全证明 | 错误检出 | 判定率 | 全集平均用时 | 超时 | 异常 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| LoopInv | 106 | 263 | 45.84% | 6.343 秒 | 432 | 4 |
+| Spacer | 419 | 262 | 84.60% | 1.793 秒 | 123 | 1 |
+| Golem | 405 | 263 | 82.98% | 1.975 秒 | 137 | 0 |
+| ICE-DT | 164 | 0 | 20.37% | 6.541 秒 | 382 | 0 |
+
+ICE-DT 另有 259 项主动返回未定。LoopInv 对 265 项参考错误输入检出 263 项，另有 6 项安全证明仅由 LoopInv 在本轮给出。安全证明的主要差距集中在 542 项单关系混合状态输入上，LoopInv 证明了 14 项，Spacer 证明了 275 项。ICE-DT 单独补足的 109 项安全证明中，104 项来自这一组。并集只能描述两种方法的互补性，尚未测量在一个预算内调度两者的效果。
+
+[异常串行复测记录](benchmarks/chc26/baseline/diagnostics.csv) 单独保留。LoopInv 的 4 项内存不足在 1 GiB 下复现，改为 4 GiB 后全部达到 10 秒时限。Spacer 的 1 项异常退出在两个上限下均复现。主表采用原始运行结果。测试机器为 Intel Core Ultra 9 285H，WSL 可见 16 个逻辑处理器，软件配置见归档。
+
+### 复现命令
+
+先按文首说明准备虚拟环境。重新求解需要 Linux x86-64、Git、`prlimit`（Ubuntu 的 `util-linux`）、虚拟环境中的 `z3` 可执行文件和 Golem 0.10.0。首次准备缓存和安装 Golem 需要访问 GitHub。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-baseline-audit` | 离线核对已归档的 3,220 条记录、参考表、摘要和统计，不启动求解器 |
+| `make chc26-fetch WORKERS=4` | 如本机缺少缓存，获取固定版本的数据文件 |
+| `make chc26-baseline-replay WORKERS=4` | 从缓存复核开发集参考信息，并重新导入程序核验 LoopInv 与 ICE-DT 的所有已保存证书 |
+| `make chc26-baseline-dev CHC_DEV_OUT=build/chc26/rerun` | 运行完整对照并在输出目录下生成 `report/RESULTS.md`，自动检查或安装 Golem |
+| `make chc26-baseline-resume CHC_DEV_OUT=build/chc26/rerun` | 按相同配置续跑中断的对照，只追加缺少的记录 |
+| `make chc26-diagnose CHC_DEV_OUT=build/chc26/rerun` | 只对该次运行出现进程异常的输入串行复测，分别使用 1 GiB 和 4 GiB 地址空间，另写 `diagnostics.csv` |
+
+默认并行数 `CHC_DEV_WORKERS=14`。资源有限时可调低，并在续跑时保持一致。每项在独立进程中运行，墙钟时限为 10 秒，虚拟地址空间上限为 1 GiB。进程启动、读取、导入、求解与内置核验全部计时。外层超时记为 `TIMEOUT`，内部求解返回未定记为 `UNKNOWN`，进程异常保留为 `ERROR`。输出目录按次创建，已有记录不会被新实验覆盖。
+
+LoopInv 使用 `quadratic` 组合方法。ICE-DT 为本项目复现的 ICE-DT-penalty，最多 128 轮。两者使用同一个 CHC 前端，输出的证明或错误轨迹在预算内复核。Spacer 和 Golem 直接读取原始 CHC，Golem 启用见证验证。参考标签只在事后读取，明确标注占位的 9 项不计入方向一致率。该表用于项目内开发比较，未测最终留出集。
 
 ## 冻结版证明与证伪泛化评测
 
