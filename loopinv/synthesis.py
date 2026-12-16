@@ -41,13 +41,14 @@ def state_values(model: z3.ModelRef, state: tuple[z3.ArithRef, ...]) -> tuple[in
     return tuple(model.eval(variable, model_completion=True).as_long() for variable in state)
 
 
-def fixed_predicates(loop: Loop, budget: Budget) -> list[Predicate]:
+def fixed_predicates(loop: Loop, budget: Budget, *, unary: bool = False) -> list[Predicate]:
     width = len(loop.names)
     unit = [tuple(int(index == position) for index in range(width))
             for position in range(width)]
     directions = unit + [tuple(-value for value in vector) for vector in unit]
-    directions.extend(tuple(a - b for a, b in zip(left, right))
-                      for left in unit for right in unit if left != right)
+    if not unary:
+        directions.extend(tuple(a - b for a, b in zip(left, right))
+                          for left in unit for right in unit if left != right)
     # The empty set is also expressible, for an inconsistent precondition.
     predicates = [Predicate((0,) * width, -1)]
     for direction in directions:
@@ -228,7 +229,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                property_candidates: str = "off", modular: str = "off", affine: str = "off",
                phase_equalities: bool = False, recover_traces: bool = False,
                interleave: Interleaver | None = None, piecewise: bool = False,
-               periodic: bool = False, stride: bool = False, quadratic: bool = False) -> Result:
+               periodic: bool = False, stride: bool = False, quadratic: bool = False,
+               independent_q: bool = False, layered: bool = False) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -236,6 +238,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
 
     if mode in ("adaptive", "adaptive-linear") and search != "ice":
         raise ValueError(f"{mode} mode requires --search ice")
+    if layered and mode != "adaptive-linear":
+        raise ValueError("layered candidates require adaptive-linear ICE")
     if recover_traces and mode not in ("adaptive", "adaptive-linear"):
         raise ValueError("trace recovery requires adaptive or adaptive-linear ICE")
     if max_linear < 0 or coefficient_bound < 1:
@@ -278,8 +282,11 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     rounds = 0
     selection_ms = 0.0
     ice = None
-    properties = (PropertyGuide(loop, property_candidates)
-                  if property_candidates != "off" and loop.syntax.property_exact else None)
+    # Q does not need a printable P. Both checks still use the native entry.
+    kinds = PROPERTY_MODES[property_candidates]
+    if kinds and not loop.syntax.property_exact:
+        kinds = ("Q",) if independent_q and loop.syntax.post_exact else ()
+    properties = PropertyGuide(loop, property_candidates) if kinds else None
     segments = PiecewiseGuide() if piecewise else None
     strides = StrideGuide() if stride else None
     coupled = QuadraticGuide() if quadratic else None
@@ -292,6 +299,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                trace: dict | None = None, replay_ms: float = 0.0) -> Result:
         linear = None
         if isinstance(ice, LinearIceSearch):
+            if layered:
+                counts["pairs"] = ice.added_pairs
             linear = ice.linear_statistics(budget)
             if ice.modular:
                 counts["modular"] = len(ice.modular.stats["atoms"])
@@ -330,7 +339,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
 
     try:
         if properties:
-            for kind in PROPERTY_MODES[property_candidates]:
+            for kind in kinds:
                 budget.remaining_ms()
                 rounds += 1
                 proof = properties.try_candidate(kind, budget, obligations, verify)
@@ -342,7 +351,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                     break
         active = ATOM_MODES[:ATOM_MODES.index(mode) + 1] if mode in ATOM_MODES else ATOM_MODES
         entry = exit_atoms = ()
-        add_candidates("fixed", fixed_predicates(loop, budget))
+        add_candidates("fixed", fixed_predicates(loop, budget, unary=layered))
         if "updates" in active:
             add_candidates("updates", update_equalities(loop, budget))
         if "guard" in active:
@@ -367,7 +376,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             ice = learner(items, entry, exit_atoms, max_disjunctions, loop, max_linear,
                           coefficient_bound, guide, router, ModularGuide(modular) if modular != "off" else None,
                           AffineGuide(affine) if affine != "off" and loop.syntax.updates else None,
-                          phase_equalities, budget=budget)
+                          phase_equalities, budget=budget, layered=layered)
         elif mode == "adaptive":
             ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions, budget=budget)
         elif search == "ice":

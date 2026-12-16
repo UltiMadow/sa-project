@@ -461,6 +461,54 @@ LoopInv 使用 `quadratic` 组合方法。ICE-DT 为本项目复现的 ICE-DT-pe
 
 重新运行与回放需要本地 Git 历史含冻结提交，并已运行 `make chc26-fetch`。计时并发数由 `CHC_DEV_WORKERS` 控制，离线并发数由 `WORKERS` 控制。Z3 选取的消去反例可能不同，回放检查各池结论，允许消去轮数变化。
 
+## 独立性质验证与分层候选生成
+
+[完整对照表](benchmarks/chc26/layers/RESULTS.md) · [逐项对照](benchmarks/chc26/layers/comparison.csv) · [串行复测](benchmarks/chc26/layers/serial.csv)
+
+| `loopinv.verify --method` | 策略 |
+| --- | --- |
+| `quadratic` | 保留原有性质开关与完整固定池。对照实验的原版复跑直接使用冻结提交 `3ccf168` |
+| `independent-q` | 若安全性质 Q 可精确打印就优先尝试 Q。只有初始条件 P 和 Q 均可精确打印时才尝试 P ∨ Q |
+| `layered` | 继承独立 Q，先用一元边界与程序谓词，按 ICE 反例扩充两变量边界 |
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relational_safe.smt2 --method independent-q --timeout-ms 10000
+build/venv/bin/python -m loopinv.verify examples/relational_safe.smt2 --method layered --timeout-ms 10000
+```
+
+[独立 Q](loopinv/synthesis.py) 只改变能尝试哪些候选。入口、归纳保持和出口检查始终使用原生公式。语法提取失败时的占位表达式不能作为完整证书输出。原有 `both-fresh` 语义保留，直接猜测失败后重新开始普通 ICE 搜索。
+
+[分层生成](loopinv/layers.py) 保留固定池的假谓词和一元边界，继续加入更新、守卫、语法等候选。当前合取无法满足已记录的正例、负例和蕴含样本时，先检查样本图是否已形成反例路径。仍需证明时，按样本取值的多样性排序变量，每组相同列最多取两个代表，每次最多考察 1,024 对变量，尝试两个方向的和与差。阈值来自程序常数。用位集表示每个边界排斥的样本，相同位集只保留一个代表，选出可共同满足当前样本的补充谓词。下一次冲突重新计算位集。
+
+[学习器](loopinv/linear.py) 只给选中的新谓词创建 Z3 选择变量，扩充后重新编码全部历史。找不到可行补充时继续已有的同余、析取、线性拟合与证伪流程。选择上限和启发式可能漏掉证明。所有安全结论仍须验证，错误路径须回放。新配置输出 `property_hit`、`initial_fixed`、`added_pairs`，分别记录直接命中的性质、初始固定池大小和按需加入的二元谓词个数。
+
+### 开发集结果
+
+| 版本 | 证明 | 新增 / 丢失证明 | 检出错误 | 判定率 | 全集平均秒 | PAR-2 秒 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 原始归档 | 106 | — | 263 | 45.84% | 6.343 | 11.773 |
+| 原版复跑 | 106 | 2 / 2 | 263 | 45.84% | 6.319 | 11.756 |
+| 独立 Q | 208 | 103 / 1 | 263 | 58.51% | 5.148 | 9.320 |
+| 独立 Q + 分层 | 256 | 154 / 4 | 263 | 64.47% | 4.569 | 8.142 |
+
+新增和丢失逐项对照原始归档，所有版本保留同一批 263 个错误检出。分层版比独立 Q 新增 52 个证明，丢失 4 个。其中 49 个新增证明在扩充二元边界前就已成功。另 3 个发生过扩充，例如 `0e086aa7` 使用两个相反方向的和约束得到 `x0 + x1 = 0`。独立 Q 和分层版分别解决前述 109 项中的 97 项和 104 项。
+
+分层版相对原始归档的总进程时间下降 27.96%，主要来自减少超时。共同检错项的内部查询中位数从原版复跑的 8 次升至 87 次，ICE 轮数中位数从 1 轮升至 31 轮。四项证明回退在主表均为超时，单独串行复测恢复其中两项。分层版另有四项内存不足。154 个新增证明有 151 个来自 VMT-CHC，结论仅适用于本次开发集。
+
+### 完整开发集复现
+
+先按前文准备 Python 虚拟环境。离线审计只需要仓库内归档。重跑和证书复核需要本地 Git 历史含冻结版本，且开发集已用 `make chc26-fetch` 缓存。无需额外安装 Golem。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-layers-audit` | 核对开发集来源、3 × 805 条记录、逐例配对、串行复测与报告摘要 |
+| `make chc26-layers-replay WORKERS=6` | 另用冻结版本重新导入并核验三次复测与串行复测的成功证书 |
+| `make chc26-layers-dev CHC_LAYERS_OUT=build/chc26/new CHC_DEV_WORKERS=14` | 独立运行原版、独立 Q、分层版，串行复测回退项，生成 `report/RESULTS.md` |
+| `make chc26-layers-resume CHC_LAYERS_OUT=build/chc26/new CHC_DEV_WORKERS=14` | 仅续跑未完成的计时任务，需保持相同配置和源码 |
+| `build/venv/bin/python -m unittest discover -s tests -p 'test*layers.py' -v` | 算法、配对统计及归档测试 |
+
+按 SHA-256 排序分批运行，每个进程接收匿名 SMT-LIB。外层时限 10 秒、地址空间上限 1 GiB，含启动、导入、求解和证书核验。串行复测沿用资源上限，主表保留第一次结果。两个新配置运行时分别复制当前求解器并记录源码指纹，归档要求两份指纹一致。只通过开发集接口读取程序。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

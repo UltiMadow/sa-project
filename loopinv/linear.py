@@ -11,6 +11,7 @@ from .affine import AffineGuide
 from .algebra import nullspace
 from .bmc import Unrolling
 from .ice import Budget, Candidate, Counterexample, Disjunction, Predicate, SearchStopped
+from .layers import extension
 from .model import ExpressionParser, Loop
 from .modular import ModularGuide
 from .phase import PhaseGuide
@@ -82,9 +83,11 @@ class LinearIceSearch(AdaptiveIceSearch):
                  max_linear: int, coefficient_bound: int, guide: TemplateGuide | None = None,
                  router: StageRouter | None = None, modular: ModularGuide | None = None,
                  affine: AffineGuide | None = None, phase_equalities: bool = False, *,
-                 budget: Budget | None = None):
+                 budget: Budget | None = None, layered: bool = False):
         super().__init__(pool, entry, exit_atoms, max_disjunctions, budget=budget)
         self.loop = loop
+        self.layered = layered
+        self.added_pairs = 0
         self.max_linear = max_linear
         self.bound = coefficient_bound
         self.guide = guide
@@ -130,6 +133,17 @@ class LinearIceSearch(AdaptiveIceSearch):
         return super().select(budget)
 
     def grow(self, budget: Budget) -> bool:
+        if self.layered:
+            extra = extension(self.loop, self.pool, self.history, budget)
+            if extra:
+                first = len(self.pool)
+                self.pool.extend(extra)
+                self.choices.extend(z3.Bool(f"select_{i}") for i in range(first, len(self.pool)))
+                self.added_pairs += len(extra)
+                self.rebuild(budget)
+                return True
+            # Move on to the existing modular, disjunctive and fitting stages.
+            self.layered = False
         added = []
         if self.modular and not self.modular.tried:
             added = self.modular.discover(self, budget)

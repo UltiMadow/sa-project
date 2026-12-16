@@ -44,6 +44,8 @@ class PropertyCandidate:
         syntax = self.loop.syntax
         if syntax is None or names != self.loop.names:
             raise ValueError("property candidate requires the original loop syntax")
+        if not syntax.post_exact or (self.kind == "P_or_Q" and not syntax.entry_exact):
+            raise ValueError("cannot print inexact property syntax")
         post = ast.unparse(syntax.exit)
         if self.kind == "P_or_Q":
             return f"(({ast.unparse(syntax.entry)}) or ({post}))"

@@ -19,7 +19,8 @@ from .synthesis import synthesize
 from .trace import ACCEL_MODES, check_trace
 
 GUIDES = ("piecewise", "periodic", "stride", "quadratic")
-LIVE_METHODS = POLICIES + GUIDES
+CHC_PROFILES = ("independent-q", "layered")
+LIVE_METHODS = POLICIES + GUIDES + CHC_PROFILES
 STRATEGIES = GUIDANCE_MODES + ACCEL_MODES + LIVE_METHODS
 
 BASE = "LoopInv"
@@ -56,9 +57,13 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     phase = "completion"
     # New profiles inherit the previous synthesis options and fixed ICE budget.
     enabled = GUIDES[:GUIDES.index(strategy)+1] if strategy in GUIDES else ()
+    options = {}
+    if strategy in CHC_PROFILES:
+        enabled = GUIDES
+        options = dict(independent_q=True, layered=strategy == "layered")
     if snapshot is None:
         first = synthesize(loop, **OPTIONS, recover_traces=True, timeout_ms=proof_limit(timeout_ms),
-                           interleave=policy, **dict.fromkeys(enabled, True))
+                           interleave=policy, **options, **dict.fromkeys(enabled, True))
         snapshot = Snapshot.capture(loop, first.history)
         within_bound = first.trace is None or max_depth is None or first.trace["depth"] <= max_depth
         if policy and policy.winner:
@@ -77,6 +82,10 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     events = policy.events if policy else []
     for name in enabled:
         answer[name] = getattr(first, name)
+    if strategy in CHC_PROFILES:
+        answer.update(property_hit=(first.properties or {}).get("hit", ""),
+                      initial_fixed=first.candidate_counts["fixed"],
+                      added_pairs=first.candidate_counts.get("pairs", 0))
     ice_queries = sum(first.queries.values()) if first else 0
     probe_queries = sum(e["queries"] for e in events)
     search_queries = sum(budget.queries.values())

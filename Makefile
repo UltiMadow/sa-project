@@ -293,6 +293,20 @@ chc26-gap-audit:
 chc26-gap-replay:
 	$(PYTHON) -m evaluation.chc_gap_report --replay --workers $(WORKERS)
 
+CHC_LAYERS_OUT ?= build/chc26/layers-rerun
+
+.PHONY: chc26-layers-dev chc26-layers-resume chc26-layers-audit chc26-layers-replay
+chc26-layers-resume: LAYERS_FLAGS = --resume
+chc26-layers-dev chc26-layers-resume:
+	$(PYTHON) -m evaluation.chc_layers --workers $(CHC_DEV_WORKERS) --output "$(CHC_LAYERS_OUT)" $(LAYERS_FLAGS)
+	$(PYTHON) -m evaluation.chc_layers_report --from-run "$(CHC_LAYERS_OUT)" --archive "$(CHC_LAYERS_OUT)/report"
+
+chc26-layers-audit:
+	$(PYTHON) -m evaluation.chc_layers_report
+
+chc26-layers-replay:
+	$(PYTHON) -m evaluation.chc_layers_report --replay $(WORKERS)
+
 .PHONY: bench-heldout bench-heldout-audit
 bench-heldout: golem-setup
 	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)

@@ -51,7 +51,13 @@ class LoopSyntax:
     exit: ast.expr
     conditions: tuple[ast.expr, ...]
     updates: tuple[tuple[Linear, ...], ...] = ()
-    property_exact: bool = True
+    entry_exact: bool = True
+    post_exact: bool = True
+
+    @property
+    def property_exact(self) -> bool:
+        """Both whole formulas are available for the combined hypothesis."""
+        return self.entry_exact and self.post_exact
 
 
 @dataclass(frozen=True)

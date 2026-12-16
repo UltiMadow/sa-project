@@ -1,0 +1,6 @@
+sha256,method,status,elapsed_ms,import_ms,reason,evidence,certificate,phase,ice_ms,queries,rounds,samples,property_hit,initial_fixed,added_pairs
+54928f0049ffe63e1d96ebe59804e5b2726a2062c6442d9eb55f8bfd0c7e01d2,independent-q,PROVED,1528.641,130.962,all three verification conditions are unsatisfiable,rule-model,pc - x3 <= 0 and x0 - x6 <= 0 and x2 - x5 == 0 and (x6 <= 0 or x1 - x4 == 0),ice,1258.374,120,41,38,,397,0
+198e7695ba518620c95c7b12665d4f467722ed0d965bf96d388c764fd9af0de4,layered,PROVED,1975.485,39.229,all three verification conditions are unsatisfiable,rule-model,-x2 <= -1 and -x0 + x1 <= 0 and (not (-pc == -1) or -x0 + x1 + x2 <= 0),ice,1649.622,234,51,48,,41,4
+33f089da5d6d78f0ae043a3deb97ab16e9c02ce273084b89d996ec6216edf117,layered,TIMEOUT,10000,78.918,wall time limit,,,,,,,,,,
+490c884983d86bdf2f32ddc0f97cc1c9901869a1116e8aa1e21f83aaf729a940,layered,PROVED,2115.346,72.656,all three verification conditions are unsatisfiable,rule-model,x0 + x1 - x2 - x3 <= 0,ice,1843.495,192,34,31,,91,15
+eed751ab6c9f05db87a3fbfb6ba004afa9b7b35b6b9f59d98eb0e4fd59a6eaed,layered,TIMEOUT,10000,48.005,wall time limit,,,,,,,,,,

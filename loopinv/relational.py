@@ -148,6 +148,6 @@ def relational_loop(state, after, initial, steps: Iterable[z3.BoolRef], bad, *,
     for e in nodes([initial, post, *steps]):
         if z3.is_int_value(e):
             parser.constants.update((e.as_long(), -e.as_long()))
-    syntax = LoopSyntax(entry_hint, post_hint, tuple(conditions), complete, p_ok and q_ok)
+    syntax = LoopSyntax(entry_hint, post_hint, tuple(conditions), complete, p_ok, q_ok)
     return Loop(names, state, after, initial, z3.BoolVal(True), z3.Or(*transitions), post,
                 (), deltas, tuple(sorted(parser.constants)), syntax, z3.BoolVal(True))
