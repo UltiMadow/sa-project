@@ -295,6 +295,21 @@ build/venv/bin/python -m evaluation.reachability_case deep phases_1000_a --metho
 | `make bench-reachability WORKERS=8` | 从现有清单运行 432 次公开集和 288 次合成集评测，写入 `build/reachability/`，不评测留出程序 |
 | `build/venv/bin/python -m evaluation.optimizer_check` | 对发生进程异常的公开样例单独复测默认与 wmax 后端，写入 `build/reachability/optimizer-check.json` |
 
+## CHC-COMP 2026 的 LIA-Lin 静态分析
+
+[结构统计与分区结果](benchmarks/chc26/RESULTS.md) · [逐项清单及重复映射](benchmarks/chc26/inventory.csv) · [固定版本和摘要](benchmarks/chc26/manifest.json) · [实验协议](benchmarks/chc26/PROTOCOL.md)
+
+本阶段只读取并分析 [官方清单](https://github.com/chc-comp/chc-comp26-benchmarks/blob/b4fa7a708e5863bbcdb5de50d692ead3a67cbedc/LIA-Lin.set) 的 1,406 项。去重后 1,268 项，其中历史隔离 117 项，开发 805 项，最终留出 346 项。当前分级估计导入难度，未测证明率。以下命令均不执行 CHC 求解。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-audit` | 离线核对归档、分组、划分哈希及表格，不需要上游文件 |
+| `make chc26-fetch WORKERS=4` | 使用 Git 获取固定版本的清单和必要文件，缓存于 `build/chc26/sparse`，再次运行只补缺失的对象 |
+| `make chc26-rebuild` | 从缓存重新做静态分析，与归档的六份文件逐字节比较 |
+| `build/venv/bin/python -m unittest discover -s tests -p test_chc26.py -v` | 仅执行结构分析和分区测试 |
+
+首次获取需要支持部分克隆的 Git 及 GitHub 网络连接。使用 Git 对象缓存，无需检出整个上游仓库。后续开发代码使用 `evaluation.chc26.load_dev()` 读取开发集的匿名标识及原始 SMT-LIB 字节。完整清单只用于静态审计和最终冻结后的评测。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

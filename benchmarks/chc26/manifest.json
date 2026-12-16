@@ -1,0 +1,264 @@
+{
+  "revision": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+  "source": "https://github.com/chc-comp/chc-comp26-benchmarks.git",
+  "manifest_sha256": "05e73db61e04b228231264765b91cbc043d27ce28e42088af173277b0045f058",
+  "solver_base": "c27b3f296ee2e2c5bfc9752b1b2d1b4c80145a0a",
+  "seed": "chc26-family-v1",
+  "holdout_target_percent": 30,
+  "history": {
+    "total": 1384,
+    "outside_affine": 56,
+    "unique_affine": 1252
+  },
+  "raw": {
+    "inputs": 1406,
+    "groups": 291,
+    "tiers": {
+      "A": 21,
+      "B": 117,
+      "C": 1219,
+      "D": 49
+    },
+    "reasons": {
+      "affine": 21,
+      "boolean_state": 881,
+      "extended_terms": 110,
+      "local_variables": 44,
+      "multiple_relations": 266,
+      "no_recursive_state": 49,
+      "relational_updates": 28,
+      "substitution": 7
+    },
+    "sources": {
+      "aeval-benchmarks": 54,
+      "aeval-unsafe": 54,
+      "eldarica-misc": 149,
+      "extra-small-lia": 55,
+      "hcai-bench": 86,
+      "hopv": 49,
+      "llreve-bench": 66,
+      "rust-horn": 11,
+      "vmt-chc-benchmarks": 882
+    },
+    "features": {
+      "error_sink": 231,
+      "recursive": 1357,
+      "bool_state": 901,
+      "bool_local": 89,
+      "locals": 292,
+      "ite": 162,
+      "div": 18,
+      "mod": 62,
+      "unresolved_updates": 1124,
+      "history_checked": 47,
+      "history_match": 0
+    },
+    "multiple_relations": 298,
+    "multiple_init": 58,
+    "multiple_steps": 359,
+    "multiple_bad": 116,
+    "max_arity": 144,
+    "max_rules": 96
+  },
+  "exact_unique": 1289,
+  "unique": {
+    "inputs": 1268,
+    "groups": 291,
+    "tiers": {
+      "A": 13,
+      "B": 116,
+      "C": 1093,
+      "D": 46
+    },
+    "reasons": {
+      "affine": 13,
+      "boolean_state": 780,
+      "extended_terms": 109,
+      "local_variables": 39,
+      "multiple_relations": 246,
+      "no_recursive_state": 46,
+      "relational_updates": 28,
+      "substitution": 7
+    },
+    "sources": {
+      "aeval-benchmarks": 54,
+      "aeval-unsafe": 54,
+      "eldarica-misc": 134,
+      "extra-small-lia": 55,
+      "hcai-bench": 84,
+      "hopv": 47,
+      "llreve-bench": 48,
+      "rust-horn": 11,
+      "vmt-chc-benchmarks": 781
+    },
+    "features": {
+      "error_sink": 216,
+      "recursive": 1222,
+      "bool_state": 800,
+      "bool_local": 87,
+      "locals": 273,
+      "ite": 159,
+      "div": 17,
+      "mod": 62,
+      "unresolved_updates": 1009,
+      "history_checked": 39,
+      "history_match": 0
+    },
+    "multiple_relations": 276,
+    "multiple_init": 44,
+    "multiple_steps": 324,
+    "multiple_bad": 102,
+    "max_arity": 144,
+    "max_rules": 96
+  },
+  "splits": {
+    "prior": {
+      "inputs": 117,
+      "groups": 60,
+      "tiers": {
+        "B": 108,
+        "C": 9
+      },
+      "reasons": {
+        "boolean_state": 4,
+        "extended_terms": 102,
+        "multiple_relations": 5,
+        "substitution": 6
+      },
+      "sources": {
+        "aeval-benchmarks": 54,
+        "aeval-unsafe": 54,
+        "eldarica-misc": 1,
+        "extra-small-lia": 3,
+        "rust-horn": 1,
+        "vmt-chc-benchmarks": 4
+      },
+      "features": {
+        "error_sink": 55,
+        "recursive": 117,
+        "bool_state": 5,
+        "bool_local": 0,
+        "locals": 7,
+        "ite": 111,
+        "div": 16,
+        "mod": 44,
+        "unresolved_updates": 6,
+        "history_checked": 0,
+        "history_match": 0
+      },
+      "multiple_relations": 5,
+      "multiple_init": 1,
+      "multiple_steps": 5,
+      "multiple_bad": 1,
+      "max_arity": 16,
+      "max_rules": 47
+    },
+    "dev": {
+      "inputs": 805,
+      "groups": 162,
+      "tiers": {
+        "A": 9,
+        "B": 6,
+        "C": 758,
+        "D": 32
+      },
+      "reasons": {
+        "affine": 9,
+        "boolean_state": 542,
+        "extended_terms": 5,
+        "local_variables": 25,
+        "multiple_relations": 170,
+        "no_recursive_state": 32,
+        "relational_updates": 21,
+        "substitution": 1
+      },
+      "sources": {
+        "eldarica-misc": 92,
+        "extra-small-lia": 36,
+        "hcai-bench": 59,
+        "hopv": 33,
+        "llreve-bench": 35,
+        "rust-horn": 7,
+        "vmt-chc-benchmarks": 543
+      },
+      "features": {
+        "error_sink": 110,
+        "recursive": 773,
+        "bool_state": 556,
+        "bool_local": 61,
+        "locals": 184,
+        "ite": 33,
+        "div": 1,
+        "mod": 13,
+        "unresolved_updates": 697,
+        "history_checked": 28,
+        "history_match": 0
+      },
+      "multiple_relations": 190,
+      "multiple_init": 30,
+      "multiple_steps": 223,
+      "multiple_bad": 69,
+      "max_arity": 144,
+      "max_rules": 96
+    },
+    "holdout": {
+      "inputs": 346,
+      "groups": 69,
+      "tiers": {
+        "A": 4,
+        "B": 2,
+        "C": 326,
+        "D": 14
+      },
+      "reasons": {
+        "affine": 4,
+        "boolean_state": 234,
+        "extended_terms": 2,
+        "local_variables": 14,
+        "multiple_relations": 71,
+        "no_recursive_state": 14,
+        "relational_updates": 7
+      },
+      "sources": {
+        "eldarica-misc": 41,
+        "extra-small-lia": 16,
+        "hcai-bench": 25,
+        "hopv": 14,
+        "llreve-bench": 13,
+        "rust-horn": 3,
+        "vmt-chc-benchmarks": 234
+      },
+      "features": {
+        "error_sink": 51,
+        "recursive": 332,
+        "bool_state": 239,
+        "bool_local": 26,
+        "locals": 82,
+        "ite": 15,
+        "div": 0,
+        "mod": 5,
+        "unresolved_updates": 306,
+        "history_checked": 11,
+        "history_match": 0
+      },
+      "multiple_relations": 81,
+      "multiple_init": 13,
+      "multiple_steps": 96,
+      "multiple_bad": 32,
+      "max_arity": 126,
+      "max_rules": 96
+    }
+  },
+  "exposed": {
+    "aeval-source": 108,
+    "possible-lam4inv": 8
+  },
+  "duplicate_clusters": 120,
+  "files": {
+    "prior.set": "7122c75cb95f26c0f7768a7324610054dd30b6739d6dae9d6e2d156be956cd86",
+    "dev.set": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+    "holdout.set": "9824e800b3732891c8d812fd830e2188a4459a65f201729378b2c32b7a3a7bbb",
+    "inventory.csv": "d0b8b44ce5d2814f146d1816b2163a43f8f89a499e38d83e8fa365fef6e4c7c6",
+    "RESULTS.md": "1ddff49f9c52dc44b216e8499416f9d4127da4b3473cc4d308c96ee86f4ac840"
+  }
+}

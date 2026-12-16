@@ -241,6 +241,19 @@ bench-falsification-audit: falsification-manifest
 		cmp "benchmarks/falsification/$$file" "build/falsification/recheck/$$file"; \
 	done
 
+.PHONY: chc26-fetch chc26-audit chc26-rebuild
+chc26-fetch:
+	$(PYTHON) -m evaluation.chc26_source --workers $(WORKERS)
+
+chc26-audit:
+	$(PYTHON) -m evaluation.chc26 --audit benchmarks/chc26
+
+chc26-rebuild:
+	$(PYTHON) -m evaluation.chc26
+	@set -e; for file in manifest.json inventory.csv dev.set holdout.set prior.set RESULTS.md; do \
+		cmp "benchmarks/chc26/$$file" "build/chc26/generated/$$file"; \
+	done
+
 .PHONY: bench-heldout bench-heldout-audit
 bench-heldout: golem-setup
 	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)
