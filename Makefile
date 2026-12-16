@@ -321,6 +321,20 @@ chc26-portfolio-audit:
 chc26-portfolio-replay:
 	$(PYTHON) -m evaluation.chc_portfolio_report --replay $(WORKERS)
 
+CHC_NATIVE_OUT ?= build/chc26/native-gap-rerun
+.PHONY: chc26-native-gap-dev chc26-native-gap-audit chc26-native-gap-replay
+chc26-native-gap-dev: golem-setup
+	$(PYTHON) -m evaluation.chc_native_gap --output "$(CHC_NATIVE_OUT)" --workers $(CHC_DEV_WORKERS)
+	$(PYTHON) -m evaluation.chc_native_language --output "$(CHC_NATIVE_OUT)" --workers $(CHC_DEV_WORKERS)
+	$(PYTHON) -m evaluation.chc_native_models --output "$(CHC_NATIVE_OUT)" --workers $(CHC_DEV_WORKERS)
+	$(PYTHON) -m evaluation.chc_native_report --from-run "$(CHC_NATIVE_OUT)" --archive "$(CHC_NATIVE_OUT)/report" --workers $(WORKERS)
+
+chc26-native-gap-audit:
+	$(PYTHON) -m evaluation.chc_native_report
+
+chc26-native-gap-replay:
+	$(PYTHON) -m evaluation.chc_native_report --replay --workers $(WORKERS)
+
 .PHONY: bench-heldout bench-heldout-audit
 bench-heldout: golem-setup
 	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)

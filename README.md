@@ -555,6 +555,23 @@ build/venv/bin/python -m loopinv.verify examples/relational_safe.smt2 --method p
 
 重跑和证书复核需要 Git 历史含上述冻结版本，且已按前文运行 `make chc26-fetch`。外部时限为每项 10 秒、地址空间上限 1 GiB，按程序摘要排序，三轮依次运行。输入仅来自 `chc26.load_dev()`。四个恢复目标由两份历史归档筛出，只用于评测统计。
 
+## Spacer、Golem 与 LoopInv 的开发集证明差距
+
+[分析报告](benchmarks/chc26/native-gap/RESULTS.md) · [逐程序明细](benchmarks/chc26/native-gap/comparison.csv) · [外部模型复核](benchmarks/chc26/native-gap/checks.json)
+
+主版本冻结为提交 `2aaa7e5` 的 `probe-first`。按输入摘要配对 805 项，取 Spacer 或 Golem 证明而主版本未证明的 190 项。两者共同证明 144 项，另有 32 项仅 Spacer 证明、14 项仅 Golem 证明。脚本仅通过 `chc26.load_dev()` 读取开发集程序。最终留出集不参与筛选或求解。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-native-gap-audit` | 离线核对来源、程序配对、摘要和表格，无需运行求解器 |
+| `make chc26-native-gap-replay WORKERS=8` | 重放所有成功探针的证明、原生模型和删除合取项的实验 |
+| `make chc26-native-gap-dev CHC_NATIVE_OUT=build/chc26/gap-new CHC_DEV_WORKERS=14` | 在新目录运行五组诊断，导出外部模型，核验并写入 `report/` |
+| `build/venv/bin/python -m unittest discover -s tests -p test_chc_native_gap.py -v` | 检查差集、候选淘汰、短归纳和原生模型重放 |
+
+重放需包含冻结提交的 Git 历史、已准备好的开发集缓存和项目虚拟环境。重新导出模型还需与基线归档摘要相同的 Z3、Golem。每个计时任务独立使用 10 秒和 1 GiB。五组诊断分别为主版本计时复跑、放宽证明阶段上限、一元候选淘汰、按结构扩展候选和最多 8 步的性质归纳。诊断输出与原始成绩分开保存。
+
+本轮导出的 334 份模型中，331 份通过双重复核。3 份 Spacer 模型未通过，报告列出了原始断言编号。删除实验仅对通过复核的模型统计。模型失效只说明该证书依赖被删项。有限语言的 `NO` 只排除该集合内的归纳合取，遇到超时则保留未定。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
