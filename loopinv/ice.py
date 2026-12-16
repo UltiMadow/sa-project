@@ -93,14 +93,26 @@ class Counterexample:
 
 
 class IceSearch:
-    def __init__(self, pool: list[Candidate]) -> None:
+    def __init__(self, pool: list[Candidate], *, budget: Budget | None = None) -> None:
         self.pool = pool
-        self.choices = [z3.Bool(f"select_{index}") for index in range(len(pool))]
+        self.budget = budget
+        self.choices = []
+        for index in range(len(pool)):
+            if budget and index % 256 == 0:
+                budget.remaining_ms()
+            self.choices.append(z3.Bool(f"select_{index}"))
         self.reset_optimizer()
 
     def reset_optimizer(self) -> None:
+        # On wide CHCs the quadratic predicate pool can exhaust a short budget
+        # during Python-side encoding, before Z3 receives its first timeout.
         self.optimizer = z3.Optimize()
-        self.optimizer.minimize(z3.Sum([z3.If(choice, 1, 0) for choice in self.choices]))
+        costs = []
+        for index, choice in enumerate(self.choices):
+            if self.budget and index % 256 == 0:
+                self.budget.remaining_ms()
+            costs.append(z3.If(choice, 1, 0))
+        self.optimizer.minimize(z3.Sum(costs))
 
     def select(self, budget: Budget) -> tuple[Candidate, ...] | None:
         if budget.check(self.optimizer, "selection") == z3.unsat:

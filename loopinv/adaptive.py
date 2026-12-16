@@ -42,8 +42,8 @@ class AdaptiveIceSearch(IceSearch):
     """Start with conjunctions. Grow only after UNSAT under all recorded examples."""
 
     def __init__(self, pool: list[Candidate], entry: tuple[Predicate, ...],
-                 exit_atoms: tuple[Predicate, ...], max_disjunctions: int):
-        super().__init__(pool)
+                 exit_atoms: tuple[Predicate, ...], max_disjunctions: int, *, budget: Budget | None = None):
+        super().__init__(pool, budget=budget)
         self.entry = entry
         self.exit_atoms = exit_atoms
         self.limit = max_disjunctions

@@ -1,0 +1,7 @@
+(set-logic HORN)
+(declare-fun Reach (Int) Bool)
+(assert (Reach 0))
+(assert (forall ((x Int) (y Int))
+  (=> (and (Reach x) (< x 10) (<= x y) (<= y (+ x 5))) (Reach y))))
+(assert (forall ((x Int)) (=> (and (Reach x) (> x 14)) false)))
+(check-sat)

@@ -35,15 +35,28 @@ def find_path(history: Iterable[Counterexample]) -> list[State] | None:
 
 
 def program_digest(loop: Loop) -> str:
+    # Equivalent CHC projections can differ in the order of SMT atoms across runs.
+    if loop.source_digest is not None:
+        return loop.source_digest
     # Bind variable order, ordered branch equations and exit semantics to the certificate.
     formulas = (loop.precondition, loop.guard, loop.transition, loop.exit_condition, loop.postcondition)
     data = [loop.names, *(expr.sexpr() for expr in formulas)]
     return hashlib.sha256(json.dumps(data, separators=(",", ":")).encode()).hexdigest()
 
 
-def _holds(formula, variables, values) -> bool:
+def _holds(formula, variables, values, budget=None) -> bool:
     pairs = zip(variables, (z3.IntVal(value, ctx=formula.ctx) for value in values), strict=True)
-    return z3.is_true(z3.simplify(z3.substitute(formula, *pairs)))
+    ground = z3.simplify(z3.substitute(formula, *pairs))
+    if z3.is_true(ground) or z3.is_false(ground):
+        return z3.is_true(ground)
+    # A closed existential edge may still need a local witness after the
+    # two concrete frames are substituted. Never solve for a missing state.
+    from .relational import symbols
+    if symbols(ground):
+        return False
+    solver = z3.Solver(ctx=formula.ctx)
+    solver.add(ground)
+    return (budget or Budget(10000)).check(solver, "verification") == z3.sat
 
 
 def _replay(loop: Loop, states: list, branches: list | None, budget: Budget) -> list[int]:
@@ -63,7 +76,7 @@ def _replay(loop: Loop, states: list, branches: list | None, budget: Budget) -> 
         options = range(1, len(alternatives) + 1) if branches is None else [branches[i]]
         for number in options:
             if (type(number) is int and 1 <= number <= len(alternatives)
-                    and _holds(alternatives[number - 1], loop.state + loop.next_state, before + after)):
+                    and _holds(alternatives[number - 1], loop.state + loop.next_state, before + after, budget)):
                 chosen.append(number)
                 break
         else:

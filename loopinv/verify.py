@@ -113,9 +113,60 @@ def solve(loop, method=RECOVER, *, timeout_ms=10000, max_depth=None):
     return summarize(loop, result)
 
 
+def _verify_loop(loop, args, *, program=None, budget=None):
+    timeout_ms = budget.remaining_ms() if budget else args.timeout_ms
+    if args.check_trace:
+        trace = json.loads(args.check_trace.read_text(encoding="utf-8"))
+        if program:
+            program.check_trace(trace, budget)
+        else:
+            check_trace(loop, trace, Budget(timeout_ms))
+        return dict(status="VIOLATED", reason="verified error trace", depth=trace["depth"])
+    if args.method not in STRATEGIES:
+        method = {"recover": RECOVER, "bmc": BMC, "proof": BASE}[args.method]
+        return solve(loop, method, timeout_ms=timeout_ms, max_depth=args.max_depth)
+    snapshot = None
+    if args.snapshot_in:
+        data = json.loads(args.snapshot_in.read_text(encoding="utf-8"))
+        snapshot = Snapshot.load(loop, data, args.history_limit)
+    output, snapshot = run_guided(loop, args.method, timeout_ms=timeout_ms,
+                                  max_depth=args.max_depth, fallback=not args.no_fallback,
+                                  snapshot=snapshot)
+    if args.snapshot_out:
+        args.snapshot_out.write_text(json.dumps(snapshot.export()) + "\n", encoding="utf-8")
+    return output
+
+
+def _verify_chc(args):
+    from .chc import UnsupportedCHC, load_chc
+
+    budget = Budget(args.timeout_ms)
+    metadata = {}
+    try:
+        program = load_chc(args.input, budget=budget)
+        metadata = program.describe()
+        metadata["import_ms"] = round((monotonic() - budget.started) * 1000, 3)
+        output = _verify_loop(program.loop, args, program=program, budget=budget)
+        if output["status"] == "PROVED":
+            program.check_invariant(output["invariant"], budget)
+            metadata["checked_rules"] = len(program.rules)
+        elif output["status"] == "VIOLATED" and not args.check_trace:
+            program.check_trace(output["trace"], budget)
+        budget.remaining_ms()
+    except UnsupportedCHC as exc:
+        output = dict(status="UNSUPPORTED", reason=str(exc))
+    except SearchStopped as exc:
+        output = dict(status="UNKNOWN", reason=str(exc))
+    metadata["queries"] = sum(budget.queries.values())
+    output["chc_status"] = {"PROVED": "sat", "VIOLATED": "unsat"}.get(output["status"], "unknown")
+    output["chc"] = metadata
+    output["total_ms"] = round((monotonic() - budget.started) * 1000, 3)
+    return output
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path)
+    parser.add_argument("input", type=Path, help="loop JSON or SMT-LIB HORN (.smt2 or .chc)")
     parser.add_argument("--timeout-ms", type=int, default=10000)
     parser.add_argument("--max-depth", type=int, help="inclusive full trace bound (BMC default 100)")
     action = parser.add_mutually_exclusive_group()
@@ -137,27 +188,12 @@ def main(argv=None):
     if len(paths) != len(set(paths)) or (args.check_trace and args.trace_out):
         parser.error("choose separate input and output paths")
     try:
-        loop = load_loop(args.input)
-        if args.check_trace:
-            trace = json.loads(args.check_trace.read_text(encoding="utf-8"))
-            check_trace(loop, trace, Budget(args.timeout_ms))
-            output = dict(status="VIOLATED", reason="verified error trace", depth=trace["depth"])
+        if args.input.suffix.lower() in (".smt2", ".chc"):
+            output = _verify_chc(args)
         else:
-            if args.method in STRATEGIES:
-                snapshot = None
-                if args.snapshot_in:
-                    data = json.loads(args.snapshot_in.read_text(encoding="utf-8"))
-                    snapshot = Snapshot.load(loop, data, args.history_limit)
-                output, snapshot = run_guided(loop, args.method, timeout_ms=args.timeout_ms,
-                                              max_depth=args.max_depth, fallback=not args.no_fallback,
-                                              snapshot=snapshot)
-                if args.snapshot_out:
-                    args.snapshot_out.write_text(json.dumps(snapshot.export()) + "\n", encoding="utf-8")
-            else:
-                method = {"recover": RECOVER, "bmc": BMC, "proof": BASE}[args.method]
-                output = solve(loop, method, timeout_ms=args.timeout_ms, max_depth=args.max_depth)
-            if args.trace_out and output["trace"] is not None:
-                args.trace_out.write_text(json.dumps(output["trace"], indent=2) + "\n", encoding="utf-8")
+            output = _verify_loop(load_loop(args.input), args)
+        if args.trace_out and output.get("trace") is not None:
+            args.trace_out.write_text(json.dumps(output["trace"], indent=2) + "\n", encoding="utf-8")
     except (ValueError, OSError, SearchStopped) as exc:
         parser.error(str(exc))
     print(json.dumps(output, indent=2))

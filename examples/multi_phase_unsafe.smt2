@@ -1,0 +1,8 @@
+(set-logic HORN)
+(declare-fun Ready (Int) Bool)
+(declare-fun Active (Int Bool) Bool)
+(assert (Ready 0))
+(assert (forall ((n Int)) (=> (Ready n) (Active (+ n 1) true))))
+(assert (forall ((n Int)) (=> (Active n true) (Ready n))))
+(assert (forall ((n Int)) (=> (and (Ready n) (distinct n 0)) false)))
+(check-sat)

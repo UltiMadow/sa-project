@@ -81,8 +81,9 @@ class LinearIceSearch(AdaptiveIceSearch):
                  exit_atoms: tuple[Predicate, ...], max_disjunctions: int, loop: Loop,
                  max_linear: int, coefficient_bound: int, guide: TemplateGuide | None = None,
                  router: StageRouter | None = None, modular: ModularGuide | None = None,
-                 affine: AffineGuide | None = None, phase_equalities: bool = False):
-        super().__init__(pool, entry, exit_atoms, max_disjunctions)
+                 affine: AffineGuide | None = None, phase_equalities: bool = False, *,
+                 budget: Budget | None = None):
+        super().__init__(pool, entry, exit_atoms, max_disjunctions, budget=budget)
         self.loop = loop
         self.max_linear = max_linear
         self.bound = coefficient_bound

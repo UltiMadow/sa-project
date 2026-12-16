@@ -1,0 +1,153 @@
+"""Build a Loop from exact integer relations, without inventing missing assignments."""
+
+from __future__ import annotations
+
+import ast
+from collections.abc import Iterable
+
+import z3
+
+from .model import ExpressionParser, Loop, LoopSyntax
+
+
+def nodes(roots):
+    """Visit an SMT DAG once, including quantifier bodies."""
+    todo, seen = list(roots), set()
+    while todo:
+        expr = todo.pop()
+        if expr.get_id() not in seen:
+            seen.add(expr.get_id())
+            yield expr
+            if z3.is_quantifier(expr):
+                todo.append(expr.body())
+            elif z3.is_app(expr):
+                todo.extend(expr.children())
+
+
+def conjuncts(expr):
+    if z3.is_and(expr):
+        for arg in expr.children():
+            yield from conjuncts(arg)
+    elif not z3.is_true(expr):
+        yield expr
+
+
+def symbols(expr):
+    return {e for e in nodes([expr]) if z3.is_app(e) and e.decl().kind() == z3.Z3_OP_UNINTERPRETED}
+
+
+def _syntax(expr, variables):
+    """Only serialize operators expressible by the existing candidate parser."""
+    if z3.is_true(expr) or z3.is_false(expr):
+        return ast.Constant(z3.is_true(expr))
+    if z3.is_int_value(expr):
+        return ast.Constant(expr.as_long())
+    if expr in variables:
+        return ast.Name(str(expr), ast.Load())
+    args = [_syntax(e, variables) for e in expr.children()]
+    if z3.is_not(expr):
+        return ast.UnaryOp(ast.Not(), args[0])
+    if z3.is_and(expr) or z3.is_or(expr):
+        if len(args) == 1:
+            return args[0]
+        return ast.BoolOp(ast.And() if z3.is_and(expr) else ast.Or(), args)
+    if z3.is_app_of(expr, z3.Z3_OP_UMINUS):
+        return ast.UnaryOp(ast.USub(), args[0])
+    for kind, op in ((z3.Z3_OP_ADD, ast.Add), (z3.Z3_OP_SUB, ast.Sub), (z3.Z3_OP_MUL, ast.Mult)):
+        if z3.is_app_of(expr, kind):
+            result = args[0]
+            for arg in args[1:]:
+                result = ast.BinOp(result, op(), arg)
+            return result
+    if len(args) == 2 and z3.is_int(expr.arg(0)):
+        comparisons = {z3.Z3_OP_EQ: ast.Eq, z3.Z3_OP_DISTINCT: ast.NotEq, z3.Z3_OP_LE: ast.LtE,
+                       z3.Z3_OP_LT: ast.Lt, z3.Z3_OP_GE: ast.GtE, z3.Z3_OP_GT: ast.Gt}
+        if expr.decl().kind() in comparisons:
+            return ast.Compare(args[0], [comparisons[expr.decl().kind()]()], [args[1]])
+    raise ValueError("no affine syntax for this SMT term")
+
+
+def _hint(expr, state, parser):
+    try:
+        hint = _syntax(expr, set(state))
+        parser.boolean(hint, state)
+        return hint, True
+    except ValueError:
+        # Never print or try a partial approximation as a whole-formula hypothesis.
+        return ast.Constant(True), False
+
+
+def _updates(equations, state, after, parser):
+    """All or nothing. Accelerators assume a complete parallel assignment per branch."""
+    if len(equations) != len(after):
+        return ()
+    rhs, next_vars = {}, set(after)
+    for eq in equations:
+        if not z3.is_eq(eq):
+            return ()
+        x, y = eq.children()
+        if y in next_vars:
+            x, y = y, x
+        if x not in next_vars or x in rhs or not symbols(y) <= state:
+            return ()
+        try:
+            rhs[x] = parser.linear(_syntax(y, state))
+        except ValueError:
+            return ()
+    return tuple(rhs[v] for v in after)
+
+
+def relational_loop(state, after, initial, steps: Iterable[z3.BoolRef], bad, *,
+                    allow_existential_steps=False) -> Loop:
+    """Steps are a union of relations. Bad may hold even when a transition is enabled."""
+    state, after, steps = tuple(state), tuple(after), tuple(steps)
+    here, later = set(state), set(after)
+    if (not state or len(state) != len(after) or len(here | later) != 2*len(state)
+            or any(not z3.is_int(x) or not z3.is_const(x) or z3.is_int_value(x) for x in state+after)):
+        raise ValueError("expected distinct integer state and successor variables")
+    names = tuple(map(str, state))
+    parser = ExpressionParser(names)
+    def validate(expr, allowed, *, allow_exists=False):
+        if allow_exists and z3.is_quantifier(expr) and expr.is_exists():
+            # Opening the block keeps the free-symbol validation below strict.
+            locals_ = [z3.FreshConst(expr.var_sort(i)) for i in reversed(range(expr.num_vars()))]
+            allowed = allowed.union(locals_)
+            expr = z3.substitute_vars(expr.body(), *locals_)
+        if not z3.is_bool(expr) or not symbols(expr) <= allowed or any(
+                z3.is_quantifier(e) or z3.is_var(e) for e in nodes([expr])):
+            raise ValueError("unbound variable or non-groundable relation")
+
+    validate(initial, here)
+    validate(bad, here)
+    for step in steps:
+        validate(step, here | later, allow_exists=allow_existential_steps)
+    initial, post = z3.simplify(initial), z3.simplify(z3.Not(bad))
+    entry_hint, p_ok = _hint(initial, state, parser)
+    post_hint, q_ok = _hint(post, state, parser)
+    conditions = [ast.Constant(True), ast.Constant(True)]
+    transitions, updates = [], []
+    for step in steps:
+        if z3.is_quantifier(step):
+            conditions.append(ast.Constant(True))
+            transitions.append(z3.And(True, step))
+            updates.append(())
+            continue
+        guards, constraints = [], []
+        for term in conjuncts(step):
+            (constraints if symbols(term) & later else guards).append(term)
+        guard = z3.And(*guards) if guards else z3.BoolVal(True)
+        conditions.append(_hint(guard, state, parser)[0])
+        # Do not simplify away the outer Or or And. Branch numbers are certificate data.
+        transitions.append(z3.And(guard, *constraints))
+        updates.append(_updates(constraints, here, after, parser))
+    complete = tuple(updates) if all(updates) else ()
+    deltas = None
+    if complete and all(v.coefficients == parser.variables[n].coefficients
+                        for branch in complete for n, v in zip(names, branch)):
+        deltas = tuple(tuple(v.constant for v in branch) for branch in complete)
+    for e in nodes([initial, post, *steps]):
+        if z3.is_int_value(e):
+            parser.constants.update((e.as_long(), -e.as_long()))
+    syntax = LoopSyntax(entry_hint, post_hint, tuple(conditions), complete, p_ok and q_ok)
+    return Loop(names, state, after, initial, z3.BoolVal(True), z3.Or(*transitions), post,
+                (), deltas, tuple(sorted(parser.constants)), syntax, z3.BoolVal(True))

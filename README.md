@@ -310,6 +310,91 @@ build/venv/bin/python -m evaluation.reachability_case deep phases_1000_a --metho
 
 首次获取需要支持部分克隆的 Git 及 GitHub 网络连接。使用 Git 对象缓存，无需检出整个上游仓库。后续开发代码使用 `evaluation.chc26.load_dev()` 读取开发集的匿名标识及原始 SMT-LIB 字节。完整清单只用于静态审计和最终冻结后的评测。
 
+## 线性 CHC 前端与关系式转移
+
+`loopinv.verify` 可以直接读取 `.smt2`、`.chc` 和原有的 JSON。以下样例在仓库中自带，无需下载比赛数据。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relational_safe.smt2 --method quadratic
+build/venv/bin/python -m loopinv.verify examples/relational_unsafe.smt2 --method bmc --max-depth 2 --trace-out build/chc-trace.json
+build/venv/bin/python -m loopinv.verify examples/relational_unsafe.smt2 --check-trace build/chc-trace.json
+build/venv/bin/python -m loopinv.verify examples/mixed_flag_safe.smt2 --method quadratic
+build/venv/bin/python -m loopinv.verify examples/mixed_flag_unsafe.smt2 --method bmc --max-depth 3 --trace-out build/mixed-trace.json
+build/venv/bin/python -m loopinv.verify examples/mixed_flag_unsafe.smt2 --check-trace build/mixed-trace.json
+build/venv/bin/python -m unittest discover -s tests -p test_chc.py -v
+```
+
+- [安全例](examples/relational_safe.smt2) 从 0 出发，当前值小于 10 时，允许后继取当前值到当前值加 5 之间的任意整数。最大可达值为 14，ICE 可以证明 `x0 <= 14`。
+- [错误例](examples/relational_unsafe.smt2) 每步增量为 1 或 2，到达 3 时出错。最短轨迹有两步，两次增量必须不同。BMC 可以输出 `0 → 2 → 3` 或 `0 → 1 → 3`，回放逐步验证局部变量是否存在。
+- [布尔与整数安全例](examples/mixed_flag_safe.smt2) 同时更新 `flag' = not flag` 与 `n' = 1 - n`，ICE 可以学到 `x0 == x1`，即标志位的数值等于计数器。
+- [布尔与整数错误例](examples/mixed_flag_unsafe.smt2) 每步翻转标志位并递增计数器，BMC 最短反例为 `(0,0) → (1,1) → (0,2) → (1,3)`。
+- CHC 可满足意味着存在满足全部子句的关系解释。输出中的 `PROVED` 对应 `chc_status=sat`，`VIOLATED` 对应 `unsat`。`UNKNOWN` 和 `UNSUPPORTED` 均没有安全结论。三项 `chc.equivalence` 的 `unsat` 仅表示找不到转换前后的差异。命令行的 `--timeout-ms` 覆盖导入、求解和证书复核，完整用时见 `total_ms`，导入用时见 `chc.import_ms`。
+
+[前端](loopinv/chc.py) 解析 SMT-LIB HORN 的声明、全称量化断言、事实和蕴含式。支持多个关系、多个入口、多个转移和多个安全查询，每条规则的前提至多出现一个关系原子。关系可为零元，或带整数、布尔及混合参数。支持 `let`、整数和布尔局部变量、`ite` 和常数非零除数的 `div`、`mod`。暂不支持非线性 Horn 子句、非线性乘法、无关系前提的独立 `false` 查询和 Z3 的 `rule/query` 扩展语法。
+
+[关系式循环模型](loopinv/relational.py) 按参数位置建立 `x0, x1, ...`，将每条规则的局部变量限制在该规则内部。入口取并集，转移保留分支顺序，任意状态都要检查错误条件。未赋值的后继分量只受原有公式约束。仅当每个分支都能还原出完整仿射赋值时，才会提供依赖赋值的候选生成和加速信息。
+
+转换时另用参数等式与存在量词构造每条原始规则的关系，Z3 分别检查入口、逐分支转移、错误条件的异或是否不可满足。导出证明前按原始子句复核打印的不变量。普通错误轨迹还会在原始子句上逐步查找见证，压缩轨迹在已核验的转移关系上做符号回放。CHC 证书绑定到输入文本，修改输入后需重新生成。
+
+### 布尔状态的整数编码
+
+输出的 `chc.arguments` 和 `chc.sorts` 逐位对应。例如 `Reach(Bool, Int)` 产生 `x0, x1`。证书中的 `x0` 以 0 表示假、1 表示真，`x1` 是普通整数。编码给每个布尔位置添加 `0 <= x <= 1`，再用 `x == 1` 代替原布尔值。入口和错误条件约束当前状态，每条转移同时约束当前与后继状态。未指定更新的布尔后继可以在 0 和 1 之间自由选择。
+
+等价性检查的参考公式保留原始布尔参数，先在原类型上消去量词，再用 `x == 0 or x == 1` 限定取值并用 `x != 0` 解释为布尔值。这样可以检查遗漏的取值范围和错误翻译。复核证明和具体轨迹时直接在原始子句中使用 `ite(flag, 1, 0)`。高维程序有较多候选，ICE 构造选择变量和优化目标时每 256 项检查一次剩余时间。
+
+### 多关系与程序计数器
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/multi_phase_safe.smt2 --method quadratic
+build/venv/bin/python -m loopinv.verify examples/multi_phase_unsafe.smt2 --method bmc --max-depth 2 --trace-out build/multi-trace.json
+build/venv/bin/python -m loopinv.verify examples/multi_phase_unsafe.smt2 --check-trace build/multi-trace.json
+```
+
+多关系程序或单个零元关系使用 `(pc, x0, ..., xN)`。按规则中的首次出现顺序给每个关系分配编号，同一规则中先看前提再看结论。参数按位置共用寄存器，宽度取最大参数个数。每个关系使用自己的参数类型，未使用的位置固定为 0。单个非零元关系保留原有变量布局。
+
+| [安全例](examples/multi_phase_safe.smt2)中的关系原子 | pc | x0 | x1 |
+| --- | ---: | ---: | ---: |
+| `Ready(n)` | 0 | n | 0 |
+| `Active(n, flag)` | 1 | n | `ite(flag, 1, 0)` |
+
+安全例先加 1，返回时减 1。ICE 可以学到 `pc == x0`，对应 `Ready` 处计数为 0 和 `Active` 处计数为 1。[错误例](examples/multi_phase_unsafe.smt2) 返回时漏掉减法，最短错误路径为 `Ready(0) → Active(1, true) → Ready(1)`。命令行的 `chc.locations` 给出原生关系签名，`chc.step_rules` 把从 1 开始的分支号映射到原始断言序号。证明复核把不变量中的 `pc` 和参数代回各自的原始关系。轨迹回放也检查编号、参数和补零位置。
+
+只用于推出 `false` 的零元错误关系通常可以折叠为错误查询。若有入口可直接产生该关系，则保留其控制位置，以便识别零步反例。
+
+默认通过量词消去得到转移公式。对于超过 64 个未直接出现在关系参数位置的局部变量，保留转移内部的存在量词，避免提前消去大块量词的开销。核验时打开同一组绑定，检查任意见证取值下的公式等价性。每次展开都有独立见证，具体路径回放时在两端状态固定后检查见证是否存在。该策略只用于转移，数量见 `chc.existential_steps`。
+
+### 开发集导入与短时集成测试
+
+准备好上游缓存后运行下列命令。两个入口均只调用 `load_dev()`，没有留出集选项。并行运行使用相互独立的进程，`WORKERS=1` 可切换到串行。
+
+| 命令 | 检查范围 | 逐项记录 |
+| --- | --- | --- |
+| `make chc26-import-dev WORKERS=8` | 805 项的语法支持与等价性，导入预算每项 10 秒 | `build/chc26/import-dev.csv` |
+| `make chc26-smoke-dev WORKERS=8` | 重复导入、两步增量 BMC 和 `quadratic` 组合方法，每种方法每项 1 秒，另做证书复核 | `build/chc26/smoke-dev.csv` |
+
+[纯整数前端记录](benchmarks/chc26/frontend/integer-dev.csv) · [混合类型前端记录](benchmarks/chc26/frontend/mixed-dev.csv) · [多关系前端记录](benchmarks/chc26/frontend/multi-dev.csv)
+
+| 前端 | 成功导入 / 开发集 | 导入覆盖率 | 通过的等价性检查 | 未支持 | 导入未定 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 单关系纯整数 | 62 / 805 | 7.70% | 186 | 743 | 0 |
+| 单关系整数与布尔 | 604 / 805 | 75.03% | 1,812 | 201 | 0 |
+| 多关系整数与布尔 | 805 / 805 | 100% | 2,415 | 0 | 0 |
+
+本轮两个命令的导入结果逐项一致。新增 201 项中，190 项有多个关系，11 项在折叠后只需要一个零元关系。有 2 项各保留了 2 条含存在量词的转移。CSV 的 `pc` 标识是否使用程序计数器，`relations` 是折叠后的关系数，`int_slots`、`bool_slots` 分别是各关系整数、布尔参数个数的最大值。最终留出集 346 项仍封存。
+
+| 本轮输入 | 方法 | PROVED | VIOLATED | UNKNOWN |
+| --- | --- | ---: | ---: | ---: |
+| 已支持的 604 项 | 两步 BMC | 0 | 157 | 447 |
+| 已支持的 604 项 | `quadratic` | 27 | 157 | 420 |
+| 新增 201 项 | 两步 BMC | 0 | 30 | 171 |
+| 新增 201 项 | `quadratic` | 29 | 30 | 142 |
+| 全部 805 项 | 两步 BMC | 0 | 187 | 618 |
+| 全部 805 项 | `quadratic` | 56 | 187 | 562 |
+
+组合方法包含 BMC 回退。两种方法检出的 187 项错误完全重合，所有确定结论均通过重新导入后的独立证书复核。该测试用于检查前端、求解与证书回放，展开两步未找到反例无法说明程序安全。尚未与外部基线做正式性能对照。
+
+上轮组合方法在原有 604 项上证明 29 项、检出 157 项错误。本轮保留 27 项证明和全部错误检出。对两项短时未定的程序串行复测，每项 1 秒时恢复 1 项，每项 10 秒时恢复 2 项。表中只列原始并行结果。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

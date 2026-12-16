@@ -278,7 +278,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     rounds = 0
     selection_ms = 0.0
     ice = None
-    properties = PropertyGuide(loop, property_candidates) if property_candidates != "off" else None
+    properties = (PropertyGuide(loop, property_candidates)
+                  if property_candidates != "off" and loop.syntax.property_exact else None)
     segments = PiecewiseGuide() if piecewise else None
     strides = StrideGuide() if stride else None
     coupled = QuadraticGuide() if quadratic else None
@@ -365,11 +366,12 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             router = StageRouter(stage_policy) if stage_policy != "sequential" else None
             ice = learner(items, entry, exit_atoms, max_disjunctions, loop, max_linear,
                           coefficient_bound, guide, router, ModularGuide(modular) if modular != "off" else None,
-                          AffineGuide(affine) if affine != "off" else None, phase_equalities)
+                          AffineGuide(affine) if affine != "off" and loop.syntax.updates else None,
+                          phase_equalities, budget=budget)
         elif mode == "adaptive":
-            ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions)
+            ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions, budget=budget)
         elif search == "ice":
-            ice = IceSearch(items)
+            ice = IceSearch(items, budget=budget)
         if properties:
             properties.seed(ice, budget)
         enumeration = (candidate for size in range(len(items) + 1)

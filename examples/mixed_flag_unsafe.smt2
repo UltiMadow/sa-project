@@ -1,0 +1,7 @@
+(set-logic HORN)
+(declare-fun Reach (Bool Int) Bool)
+(assert (Reach false 0))
+(assert (forall ((flag Bool) (n Int))
+  (=> (Reach flag n) (Reach (not flag) (+ n 1)))))
+(assert (=> (Reach true 3) false))
+(check-sat)

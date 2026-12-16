@@ -241,7 +241,13 @@ bench-falsification-audit: falsification-manifest
 		cmp "benchmarks/falsification/$$file" "build/falsification/recheck/$$file"; \
 	done
 
-.PHONY: chc26-fetch chc26-audit chc26-rebuild
+.PHONY: chc26-fetch chc26-audit chc26-rebuild chc26-import-dev chc26-smoke-dev
+chc26-import-dev:
+	$(PYTHON) -m evaluation.chc_import --workers $(WORKERS)
+
+chc26-smoke-dev:
+	$(PYTHON) -m evaluation.chc_import --smoke --workers $(WORKERS)
+
 chc26-fetch:
 	$(PYTHON) -m evaluation.chc26_source --workers $(WORKERS)
 

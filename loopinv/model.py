@@ -51,6 +51,7 @@ class LoopSyntax:
     exit: ast.expr
     conditions: tuple[ast.expr, ...]
     updates: tuple[tuple[Linear, ...], ...] = ()
+    property_exact: bool = True
 
 
 @dataclass(frozen=True)
@@ -67,6 +68,7 @@ class Loop:
     constants: tuple[int, ...]
     syntax: LoopSyntax | None = None
     explicit_exit: z3.BoolRef | None = None
+    source_digest: str | None = None
 
     @property
     def exit_condition(self) -> z3.BoolRef:
