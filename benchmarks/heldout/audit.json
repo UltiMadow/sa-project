@@ -1,0 +1,476 @@
+{
+  "commit": "c27b3f296ee2e2c5bfc9752b1b2d1b4c80145a0a",
+  "csv_sha256": "68162f3eecb253c4306960a196b57de2c35fca8cd3361b1d98881d97f4aec053",
+  "code2inv_reference_sha256": "e571aa34691f9361ce106b27ecf8ae07baa8745af40c7fda0d2470b1d5d188fa",
+  "inputs": 271,
+  "runs": 1084,
+  "rewrites": 168,
+  "equivalence_queries": 684,
+  "evidence": {
+    "verification_queries": 888,
+    "Golem_certificates": 205,
+    "LoopInv_traces": 41,
+    "LoopInv_certificates": 213,
+    "ICE-DT_certificates": 91
+  },
+  "ice_time_only": {
+    "runs": 271,
+    "csv_sha256": "cdef8f2e917ee6644fe31c400a28e20d9c03b02ed1271448a037abfaf1e63eee",
+    "evidence": {
+      "verification_queries": 297,
+      "ICE-DT_certificates": 99
+    },
+    "new": {
+      "safe": 21,
+      "capped": 1,
+      "time_only": 1,
+      "gained": 0,
+      "lost": 0,
+      "timeouts": 33,
+      "seconds": 375.622223
+    },
+    "retest": {
+      "safe": 205,
+      "capped": 90,
+      "time_only": 98,
+      "gained": 8,
+      "lost": 0,
+      "timeouts": 109,
+      "seconds": 1107.880047
+    }
+  },
+  "results": {
+    "new": {
+      "quadratic": {
+        "inputs": 61,
+        "safe": 21,
+        "proved": 11,
+        "violated": 36,
+        "unknown": 14,
+        "errors": 0,
+        "timeouts": 14,
+        "seconds": 157.917742,
+        "median_ms": 93.26,
+        "p95_ms": 10218.582,
+        "common": 0,
+        "common_s": 0.0
+      },
+      "spacer": {
+        "inputs": 61,
+        "safe": 21,
+        "proved": 5,
+        "violated": 26,
+        "unknown": 30,
+        "errors": 0,
+        "timeouts": 30,
+        "seconds": 307.293619,
+        "median_ms": 3918.816,
+        "p95_ms": 10003.225,
+        "common": 0,
+        "common_s": 0.0
+      },
+      "golem": {
+        "inputs": 61,
+        "safe": 21,
+        "proved": 11,
+        "violated": 34,
+        "unknown": 16,
+        "errors": 0,
+        "timeouts": 16,
+        "seconds": 195.175168,
+        "median_ms": 38.463,
+        "p95_ms": 10014.318,
+        "common": 0,
+        "common_s": 0.0
+      },
+      "ice-dt": {
+        "inputs": 61,
+        "safe": 21,
+        "proved": 1,
+        "violated": 0,
+        "unknown": 60,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 68.752224,
+        "median_ms": 1067.572,
+        "p95_ms": 2719.588,
+        "common": 0,
+        "common_s": 0.0
+      }
+    },
+    "retest": {
+      "quadratic": {
+        "inputs": 210,
+        "safe": 205,
+        "proved": 202,
+        "violated": 5,
+        "unknown": 3,
+        "errors": 0,
+        "timeouts": 3,
+        "seconds": 52.254275,
+        "median_ms": 19.0795,
+        "p95_ms": 503.211,
+        "common": 90,
+        "common_s": 8.607217
+      },
+      "spacer": {
+        "inputs": 210,
+        "safe": 205,
+        "proved": 200,
+        "violated": 5,
+        "unknown": 5,
+        "errors": 0,
+        "timeouts": 5,
+        "seconds": 53.224606,
+        "median_ms": 10.1955,
+        "p95_ms": 97.26,
+        "common": 90,
+        "common_s": 1.307831
+      },
+      "golem": {
+        "inputs": 210,
+        "safe": 205,
+        "proved": 194,
+        "violated": 5,
+        "unknown": 11,
+        "errors": 0,
+        "timeouts": 11,
+        "seconds": 113.81965,
+        "median_ms": 6.9879999999999995,
+        "p95_ms": 10008.892,
+        "common": 90,
+        "common_s": 0.859675
+      },
+      "ice-dt": {
+        "inputs": 210,
+        "safe": 205,
+        "proved": 90,
+        "violated": 0,
+        "unknown": 120,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 288.865202,
+        "median_ms": 604.492,
+        "p95_ms": 4509.686,
+        "common": 90,
+        "common_s": 7.265104
+      }
+    },
+    "all": {
+      "quadratic": {
+        "inputs": 271,
+        "safe": 226,
+        "proved": 213,
+        "violated": 41,
+        "unknown": 17,
+        "errors": 0,
+        "timeouts": 17,
+        "seconds": 210.172017,
+        "median_ms": 72.073,
+        "p95_ms": 10081.058,
+        "common": 90,
+        "common_s": 8.607217
+      },
+      "spacer": {
+        "inputs": 271,
+        "safe": 226,
+        "proved": 205,
+        "violated": 31,
+        "unknown": 35,
+        "errors": 0,
+        "timeouts": 35,
+        "seconds": 360.518225,
+        "median_ms": 11.279,
+        "p95_ms": 10001.719,
+        "common": 90,
+        "common_s": 1.307831
+      },
+      "golem": {
+        "inputs": 271,
+        "safe": 226,
+        "proved": 205,
+        "violated": 39,
+        "unknown": 27,
+        "errors": 0,
+        "timeouts": 27,
+        "seconds": 308.994818,
+        "median_ms": 7.758,
+        "p95_ms": 10013.192,
+        "common": 90,
+        "common_s": 0.859675
+      },
+      "ice-dt": {
+        "inputs": 271,
+        "safe": 226,
+        "proved": 91,
+        "violated": 0,
+        "unknown": 180,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 357.617426,
+        "median_ms": 668.277,
+        "p95_ms": 4276.955,
+        "common": 90,
+        "common_s": 7.265104
+      }
+    },
+    "aeval": {
+      "quadratic": {
+        "inputs": 36,
+        "safe": 18,
+        "proved": 8,
+        "violated": 14,
+        "unknown": 14,
+        "errors": 0,
+        "timeouts": 14,
+        "seconds": 156.126993,
+        "median_ms": 1217.0265,
+        "p95_ms": 10287.447,
+        "common": 0,
+        "common_s": 0.0
+      },
+      "spacer": {
+        "inputs": 36,
+        "safe": 18,
+        "proved": 2,
+        "violated": 6,
+        "unknown": 28,
+        "errors": 0,
+        "timeouts": 28,
+        "seconds": 280.848091,
+        "median_ms": 10001.506000000001,
+        "p95_ms": 10008.105,
+        "common": 0,
+        "common_s": 0.0
+      },
+      "golem": {
+        "inputs": 36,
+        "safe": 18,
+        "proved": 8,
+        "violated": 12,
+        "unknown": 16,
+        "errors": 0,
+        "timeouts": 16,
+        "seconds": 194.703598,
+        "median_ms": 7574.377,
+        "p95_ms": 10015.131,
+        "common": 0,
+        "common_s": 0.0
+      },
+      "ice-dt": {
+        "inputs": 36,
+        "safe": 18,
+        "proved": 1,
+        "violated": 0,
+        "unknown": 35,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 43.620325,
+        "median_ms": 1204.1525,
+        "p95_ms": 2378.046,
+        "common": 0,
+        "common_s": 0.0
+      }
+    },
+    "synthetic": {
+      "quadratic": {
+        "inputs": 25,
+        "safe": 3,
+        "proved": 3,
+        "violated": 22,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 1.790749,
+        "median_ms": 76.442,
+        "p95_ms": 105.8,
+        "common": 0,
+        "common_s": 0.0
+      },
+      "spacer": {
+        "inputs": 25,
+        "safe": 3,
+        "proved": 3,
+        "violated": 20,
+        "unknown": 2,
+        "errors": 0,
+        "timeouts": 2,
+        "seconds": 26.445528,
+        "median_ms": 15.204,
+        "p95_ms": 10001.24,
+        "common": 0,
+        "common_s": 0.0
+      },
+      "golem": {
+        "inputs": 25,
+        "safe": 3,
+        "proved": 3,
+        "violated": 22,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 0.47157,
+        "median_ms": 10.5,
+        "p95_ms": 57.136,
+        "common": 0,
+        "common_s": 0.0
+      },
+      "ice-dt": {
+        "inputs": 25,
+        "safe": 3,
+        "proved": 0,
+        "violated": 0,
+        "unknown": 25,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 25.131899,
+        "median_ms": 477.784,
+        "p95_ms": 2861.241,
+        "common": 0,
+        "common_s": 0.0
+      }
+    },
+    "extended-test": {
+      "quadratic": {
+        "inputs": 45,
+        "safe": 40,
+        "proved": 40,
+        "violated": 5,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 4.138689,
+        "median_ms": 72.904,
+        "p95_ms": 269.509,
+        "common": 19,
+        "common_s": 1.911128
+      },
+      "spacer": {
+        "inputs": 45,
+        "safe": 40,
+        "proved": 40,
+        "violated": 5,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 0.376796,
+        "median_ms": 8.316,
+        "p95_ms": 11.663,
+        "common": 19,
+        "common_s": 0.149852
+      },
+      "golem": {
+        "inputs": 45,
+        "safe": 40,
+        "proved": 40,
+        "violated": 5,
+        "unknown": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 0.285079,
+        "median_ms": 6.326,
+        "p95_ms": 8.752,
+        "common": 19,
+        "common_s": 0.118214
+      },
+      "ice-dt": {
+        "inputs": 45,
+        "safe": 40,
+        "proved": 19,
+        "violated": 0,
+        "unknown": 26,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 58.960395,
+        "median_ms": 621.79,
+        "p95_ms": 3440.194,
+        "common": 19,
+        "common_s": 0.749088
+      }
+    },
+    "holdout": {
+      "quadratic": {
+        "inputs": 165,
+        "safe": 165,
+        "proved": 162,
+        "violated": 0,
+        "unknown": 3,
+        "errors": 0,
+        "timeouts": 3,
+        "seconds": 48.115586,
+        "median_ms": 13.099,
+        "p95_ms": 525.62,
+        "common": 71,
+        "common_s": 6.696089
+      },
+      "spacer": {
+        "inputs": 165,
+        "safe": 165,
+        "proved": 160,
+        "violated": 0,
+        "unknown": 5,
+        "errors": 0,
+        "timeouts": 5,
+        "seconds": 52.84781,
+        "median_ms": 11.148,
+        "p95_ms": 100.109,
+        "common": 71,
+        "common_s": 1.157979
+      },
+      "golem": {
+        "inputs": 165,
+        "safe": 165,
+        "proved": 154,
+        "violated": 0,
+        "unknown": 11,
+        "errors": 0,
+        "timeouts": 11,
+        "seconds": 113.534571,
+        "median_ms": 7.562,
+        "p95_ms": 10012.493,
+        "common": 71,
+        "common_s": 0.741461
+      },
+      "ice-dt": {
+        "inputs": 165,
+        "safe": 165,
+        "proved": 71,
+        "violated": 0,
+        "unknown": 94,
+        "errors": 0,
+        "timeouts": 0,
+        "seconds": 229.904807,
+        "median_ms": 481.359,
+        "p95_ms": 4509.686,
+        "common": 71,
+        "common_s": 6.516016
+      }
+    }
+  },
+  "retention": {
+    "quadratic": {
+      "original": 41,
+      "variants": 161,
+      "retained": 161,
+      "eligible": 164
+    },
+    "spacer": {
+      "original": 40,
+      "variants": 160,
+      "retained": 160,
+      "eligible": 160
+    },
+    "golem": {
+      "original": 40,
+      "variants": 154,
+      "retained": 154,
+      "eligible": 160
+    },
+    "ice-dt": {
+      "original": 26,
+      "variants": 64,
+      "retained": 54,
+      "eligible": 104
+    }
+  }
+}

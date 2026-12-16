@@ -1,0 +1,21 @@
+{
+  "commit": "c27b3f296ee2e2c5bfc9752b1b2d1b4c80145a0a",
+  "source_sha256": "852201863bb89e4e8ab9c1125da82a7c86b67e67e570138b02c41587098e183d",
+  "workers": 8,
+  "timeout_ms": 10000,
+  "profile": {
+    "algorithm": "ICE-DT-penalty",
+    "max_rounds": null,
+    "teacher_bounds": [
+      2,
+      5,
+      10,
+      null
+    ]
+  },
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "inputs_sha256": "3938063773c2321eecbf364889869f31065c44b25f2739b2988876b2544279d9",
+  "runner_sha256": "2c32a9cf20b737cb9cadf95c3ed393de56a4147bad52edbf97301819a0b79072",
+  "csv_sha256": "cdef8f2e917ee6644fe31c400a28e20d9c03b02ed1271448a037abfaf1e63eee"
+}

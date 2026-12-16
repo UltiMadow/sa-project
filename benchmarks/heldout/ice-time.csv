@@ -1,0 +1,272 @@
+suite,case,coefficient,method,status,reason,elapsed_ms,rounds,queries,invariant,trace,details
+aeval,split_05_a,,ice-dt,UNKNOWN,time budget exhausted,10000.098,306,3003,,,{}
+aeval,split_05_b,,ice-dt,UNKNOWN,inconsistent ICE sample,356.787,49,362,,,{}
+aeval,split_06_a,,ice-dt,UNKNOWN,time budget exhausted,10000.819,911,10888,,,{}
+aeval,split_06_b,,ice-dt,UNKNOWN,time budget exhausted,10000.457,918,10972,,,{}
+aeval,split_13_a,,ice-dt,UNKNOWN,time budget exhausted,10000.173,214,2193,,,{}
+aeval,split_13_b,,ice-dt,UNKNOWN,inconsistent ICE sample,5.535,4,11,,,{}
+aeval,split_14_a,,ice-dt,UNKNOWN,time budget exhausted,10000.174,220,2457,,,{}
+aeval,split_14_b,,ice-dt,UNKNOWN,time budget exhausted,10031.288,201,2225,,,{}
+aeval,split_15_a,,ice-dt,UNKNOWN,time budget exhausted,10000.124,318,3282,,,{}
+aeval,split_15_b,,ice-dt,UNKNOWN,time budget exhausted,10000.458,434,5098,,,{}
+aeval,split_16_a,,ice-dt,UNKNOWN,time budget exhausted,10000.385,721,8608,,,{}
+aeval,split_16_b,,ice-dt,UNKNOWN,time budget exhausted,10001.452,721,8608,,,{}
+aeval,split_18_a,,ice-dt,PROVED,all three verification conditions valid,483.511,80,774,(((y <= -1) and (False)) or (not (y <= -1) and ((((x <= -3) and (True)) or (not (x <= -3) and ((((x <= 0) and (True)) or (not (x <= 0) and ((((y <= 0) and (True)) or (not (y <= 0) and ((((x - y <= 12) and ((((x - y <= -9) and (False)) or (not (x - y <= -9) and ((((x - y <= -1) and (False)) or (not (x - y <= -1) and ((((x - y <= 0) and ((((x <= 2) and (True)) or (not (x <= 2) and ((((x <= 3) and (False)) or (not (x <= 3) and ((((x <= 4) and (True)) or (not (x <= 4) and ((((x <= 5) and (False)) or (not (x <= 5) and ((((x <= 6) and (False)) or (not (x <= 6) and ((((x <= 7) and (False)) or (not (x <= 7) and ((((x <= 8) and (True)) or (not (x <= 8) and ((((x <= 10) and (False)) or (not (x <= 10) and ((((x <= 11) and (False)) or (not (x <= 11) and ((((x <= 12) and (False)) or (not (x <= 12) and ((((x <= 13) and (False)) or (not (x <= 13) and ((((x <= 14) and (False)) or (not (x <= 14) and ((((x <= 16) and (not (x <= 15))) or (not (x <= 16) and (False))))))))))))))))))))))))))))))))))))))))) or (not (x - y <= 0) and (False))))))))))) or (not (x - y <= 12) and (False))))))))))))))),,{}
+aeval,split_18_b,,ice-dt,UNKNOWN,time budget exhausted,10000.143,455,3872,,,{}
+aeval,split_19_a,,ice-dt,UNKNOWN,time budget exhausted,10000.262,1101,13177,,,{}
+aeval,split_19_b,,ice-dt,UNKNOWN,time budget exhausted,10000.324,1116,13357,,,{}
+aeval,split_20_a,,ice-dt,UNKNOWN,time budget exhausted,10000.599,865,10336,,,{}
+aeval,split_20_b,,ice-dt,UNKNOWN,time budget exhausted,10000.971,866,10348,,,{}
+aeval,split_23_a,,ice-dt,UNKNOWN,time budget exhausted,10001.671,1519,14152,,,{}
+aeval,split_23_b,,ice-dt,UNKNOWN,inconsistent ICE sample,6100.979,1205,9597,,,{}
+aeval,split_25_a,,ice-dt,UNKNOWN,time budget exhausted,10000.178,245,2299,,,{}
+aeval,split_25_b,,ice-dt,UNKNOWN,inconsistent ICE sample,30.899,13,71,,,{}
+aeval,split_26_a,,ice-dt,UNKNOWN,time budget exhausted,10000.875,706,8334,,,{}
+aeval,split_26_b,,ice-dt,UNKNOWN,time budget exhausted,10000.426,712,8395,,,{}
+aeval,split_27_a,,ice-dt,UNKNOWN,time budget exhausted,10000.51,699,8316,,,{}
+aeval,split_27_b,,ice-dt,UNKNOWN,time budget exhausted,10000.79,896,10704,,,{}
+aeval,split_28_a,,ice-dt,UNKNOWN,time budget exhausted,10000.094,696,7792,,,{}
+aeval,split_28_b,,ice-dt,UNKNOWN,inconsistent ICE sample,3309.272,427,4296,,,{}
+aeval,split_30_a,,ice-dt,UNKNOWN,time budget exhausted,10000.53,668,7784,,,{}
+aeval,split_30_b,,ice-dt,UNKNOWN,time budget exhausted,10000.458,660,7688,,,{}
+aeval,split_33_a,,ice-dt,UNKNOWN,time budget exhausted,10003.207,462,4383,,,{}
+aeval,split_33_b,,ice-dt,UNKNOWN,inconsistent ICE sample,3.53,3,6,,,{}
+aeval,split_50_a,,ice-dt,UNKNOWN,time budget exhausted,10000.477,690,8236,,,{}
+aeval,split_50_b,,ice-dt,UNKNOWN,time budget exhausted,10000.138,690,8236,,,{}
+aeval,split_53_a,,ice-dt,UNKNOWN,time budget exhausted,10000.303,689,8227,,,{}
+aeval,split_53_b,,ice-dt,UNKNOWN,time budget exhausted,10000.398,682,8152,,,{}
+synthetic,test_06,,ice-dt,UNKNOWN,inconsistent ICE sample,94.981,33,352,,,{}
+synthetic,test_04,,ice-dt,UNKNOWN,inconsistent ICE sample,27.973,11,103,,,{}
+synthetic,test_12,,ice-dt,UNKNOWN,inconsistent ICE sample,831.289,243,2872,,,{}
+synthetic,test_24,,ice-dt,UNKNOWN,time budget exhausted,10019.755,241,2566,,,{}
+synthetic,test_05,,ice-dt,UNKNOWN,inconsistent ICE sample,50.055,18,172,,,{}
+synthetic,test_10,,ice-dt,UNKNOWN,inconsistent ICE sample,149.985,48,532,,,{}
+synthetic,test_03,,ice-dt,UNKNOWN,inconsistent ICE sample,21.17,9,79,,,{}
+synthetic,test_19,,ice-dt,UNKNOWN,inconsistent ICE sample,1300.798,92,871,,,{}
+synthetic,test_14,,ice-dt,UNKNOWN,inconsistent ICE sample,696.096,76,748,,,{}
+synthetic,test_13,,ice-dt,UNKNOWN,inconsistent ICE sample,204.299,38,346,,,{}
+synthetic,test_22,,ice-dt,UNKNOWN,inconsistent ICE sample,9057.13,225,2291,,,{}
+synthetic,test_08,,ice-dt,UNKNOWN,inconsistent ICE sample,535.013,153,1792,,,{}
+synthetic,test_25,,ice-dt,UNKNOWN,time budget exhausted,10000.266,236,2528,,,{}
+synthetic,test_16,,ice-dt,UNKNOWN,inconsistent ICE sample,9929.075,287,3130,,,{}
+synthetic,test_11,,ice-dt,UNKNOWN,inconsistent ICE sample,388.498,123,1432,,,{}
+synthetic,test_07,,ice-dt,UNKNOWN,inconsistent ICE sample,242.263,78,892,,,{}
+synthetic,test_23,,ice-dt,UNKNOWN,time budget exhausted,10000.144,225,2400,,,{}
+synthetic,test_17,,ice-dt,UNKNOWN,time budget exhausted,10000.192,323,3677,,,{}
+synthetic,test_02,,ice-dt,UNKNOWN,inconsistent ICE sample,10.279,5,30,,,{}
+synthetic,test_01,,ice-dt,UNKNOWN,inconsistent ICE sample,2.863,3,6,,,{}
+synthetic,test_20,,ice-dt,UNKNOWN,inconsistent ICE sample,3669.333,155,1547,,,{}
+synthetic,test_18,,ice-dt,UNKNOWN,inconsistent ICE sample,99.981,23,178,,,{}
+synthetic,test_21,,ice-dt,UNKNOWN,inconsistent ICE sample,4251.598,158,1584,,,{}
+synthetic,test_15,,ice-dt,UNKNOWN,inconsistent ICE sample,2556.346,151,1559,,,{}
+synthetic,test_09,,ice-dt,UNKNOWN,inconsistent ICE sample,1144.546,303,3592,,,{}
+extended-test,code2inv_15,,ice-dt,PROVED,all three verification conditions valid,35.664,9,52,(((m + n <= 1) and (True)) or (not (m + n <= 1) and (m - n <= -1))),,{}
+extended-test,code2inv_15,-3,ice-dt,PROVED,all three verification conditions valid,33.368,10,49,(((m + n <= 1) and (True)) or (not (m + n <= 1) and (m - n <= -1))),,{}
+extended-test,code2inv_15,-1,ice-dt,PROVED,all three verification conditions valid,35.368,9,48,(((m + n <= 1) and (True)) or (not (m + n <= 1) and (m - n <= -1))),,{}
+extended-test,code2inv_15,1,ice-dt,PROVED,all three verification conditions valid,27.894,8,41,(((m - n <= -1) and (True)) or (not (m - n <= -1) and (m <= 0))),,{}
+extended-test,code2inv_15,3,ice-dt,PROVED,all three verification conditions valid,31.443,8,42,(((m - n <= -1) and (True)) or (not (m - n <= -1) and (m <= 0))),,{}
+extended-test,code2inv_16,,ice-dt,UNKNOWN,time budget exhausted,10000.115,255,1779,,,{}
+extended-test,code2inv_16,-3,ice-dt,UNKNOWN,time budget exhausted,10004.27,257,2139,,,{}
+extended-test,code2inv_16,-1,ice-dt,UNKNOWN,time budget exhausted,10014.582,263,2546,,,{}
+extended-test,code2inv_16,1,ice-dt,UNKNOWN,time budget exhausted,10000.109,244,1926,,,{}
+extended-test,code2inv_16,3,ice-dt,UNKNOWN,time budget exhausted,10005.65,245,1398,,,{}
+extended-test,code2inv_17,,ice-dt,PROVED,all three verification conditions valid,40.154,11,65,(((m + n <= 3) and (True)) or (not (m + n <= 3) and (m - n <= -1))),,{}
+extended-test,code2inv_17,-3,ice-dt,PROVED,all three verification conditions valid,25.196,7,36,(((n <= 1) and (True)) or (not (n <= 1) and (m - n <= -1))),,{}
+extended-test,code2inv_17,-1,ice-dt,PROVED,all three verification conditions valid,35.081,10,52,(((m + n <= 3) and (True)) or (not (m + n <= 3) and (m - n <= -1))),,{}
+extended-test,code2inv_17,1,ice-dt,PROVED,all three verification conditions valid,50.918,12,80,(((m - n <= -1) and (True)) or (not (m - n <= -1) and (m <= 1))),,{}
+extended-test,code2inv_17,3,ice-dt,PROVED,all three verification conditions valid,22.959,6,36,(((n <= 1) and (True)) or (not (n <= 1) and (m - n <= -1))),,{}
+extended-test,code2inv_18,,ice-dt,UNKNOWN,time budget exhausted,10000.122,250,1724,,,{}
+extended-test,code2inv_18,-3,ice-dt,UNKNOWN,time budget exhausted,10000.103,287,1866,,,{}
+extended-test,code2inv_18,-1,ice-dt,UNKNOWN,time budget exhausted,10000.065,263,2176,,,{}
+extended-test,code2inv_18,1,ice-dt,UNKNOWN,time budget exhausted,10000.055,273,1757,,,{}
+extended-test,code2inv_18,3,ice-dt,UNKNOWN,time budget exhausted,10000.098,244,1542,,,{}
+extended-test,code2inv_71,,ice-dt,PROVED,all three verification conditions valid,613.527,130,1020,not (z <= -1),,{}
+extended-test,code2inv_71,-3,ice-dt,PROVED,all three verification conditions valid,598.244,131,1028,not (z <= -1),,{}
+extended-test,code2inv_71,-1,ice-dt,PROVED,all three verification conditions valid,609.083,131,1028,not (z <= -1),,{}
+extended-test,code2inv_71,1,ice-dt,PROVED,all three verification conditions valid,152.746,37,276,not (shear <= 34),,{}
+extended-test,code2inv_71,3,ice-dt,PROVED,all three verification conditions valid,136.524,35,260,not (shear <= 32),,{}
+extended-test,code2inv_72,,ice-dt,UNKNOWN,inconsistent ICE sample,588.176,133,1044,,,{}
+extended-test,code2inv_72,-3,ice-dt,UNKNOWN,inconsistent ICE sample,658.967,136,1068,,,{}
+extended-test,code2inv_72,-1,ice-dt,UNKNOWN,inconsistent ICE sample,629.063,136,1068,,,{}
+extended-test,code2inv_72,1,ice-dt,UNKNOWN,time budget exhausted,10000.462,973,7774,,,{}
+extended-test,code2inv_72,3,ice-dt,UNKNOWN,time budget exhausted,10000.804,973,7774,,,{}
+extended-test,code2inv_73,,ice-dt,PROVED,all three verification conditions valid,5.322,1,12,True,,{}
+extended-test,code2inv_73,-3,ice-dt,PROVED,all three verification conditions valid,5.611,1,12,True,,{}
+extended-test,code2inv_73,-1,ice-dt,PROVED,all three verification conditions valid,5.584,1,12,True,,{}
+extended-test,code2inv_73,1,ice-dt,PROVED,all three verification conditions valid,6.583,1,12,True,,{}
+extended-test,code2inv_73,3,ice-dt,PROVED,all three verification conditions valid,5.548,1,12,True,,{}
+extended-test,code2inv_87,,ice-dt,UNKNOWN,time budget exhausted,10031.146,195,1090,,,{}
+extended-test,code2inv_87,-3,ice-dt,UNKNOWN,time budget exhausted,10001.094,342,1921,,,{}
+extended-test,code2inv_87,-1,ice-dt,PROVED,all three verification conditions valid,21.296,7,34,(((shear + x <= 1) and (not (shear + y <= 0))) or (not (shear + x <= 1) and (False))),,{}
+extended-test,code2inv_87,1,ice-dt,UNKNOWN,time budget exhausted,10000.71,234,1102,,,{}
+extended-test,code2inv_87,3,ice-dt,UNKNOWN,time budget exhausted,10011.188,345,1741,,,{}
+extended-test,code2inv_88,,ice-dt,UNKNOWN,time budget exhausted,10000.089,146,825,,,{}
+extended-test,code2inv_88,-3,ice-dt,UNKNOWN,time budget exhausted,10014.566,313,1685,,,{}
+extended-test,code2inv_88,-1,ice-dt,PROVED,all three verification conditions valid,22.924,7,34,(((shear + x <= 1) and (not (shear + y <= 0))) or (not (shear + x <= 1) and (False))),,{}
+extended-test,code2inv_88,1,ice-dt,UNKNOWN,time budget exhausted,10000.115,146,803,,,{}
+extended-test,code2inv_88,3,ice-dt,UNKNOWN,time budget exhausted,10000.079,305,1639,,,{}
+holdout,code2inv_28,,ice-dt,PROVED,all three verification conditions valid,13.392,5,28,(((n <= -1) and (True)) or (not (n <= -1) and (not (x <= -1)))),,{}
+holdout,code2inv_28,-3,ice-dt,UNKNOWN,time budget exhausted,10000.071,775,4902,,,{}
+holdout,code2inv_28,-1,ice-dt,PROVED,all three verification conditions valid,13.422,6,29,(((n + shear <= -1) and (n <= -1)) or (not (n + shear <= -1) and (True))),,{}
+holdout,code2inv_28,1,ice-dt,PROVED,all three verification conditions valid,11.16,5,24,(((n <= -1) and (True)) or (not (n <= -1) and (n - shear <= 0))),,{}
+holdout,code2inv_28,3,ice-dt,UNKNOWN,time budget exhausted,10000.108,630,3634,,,{}
+holdout,code2inv_29,,ice-dt,PROVED,all three verification conditions valid,12.577,5,28,(((n <= -1) and (True)) or (not (n <= -1) and (not (x <= -1)))),,{}
+holdout,code2inv_29,-3,ice-dt,UNKNOWN,time budget exhausted,10000.705,784,4962,,,{}
+holdout,code2inv_29,-1,ice-dt,PROVED,all three verification conditions valid,14.521,6,29,(((n + shear <= -1) and (n <= -1)) or (not (n + shear <= -1) and (True))),,{}
+holdout,code2inv_29,1,ice-dt,PROVED,all three verification conditions valid,10.914,5,24,(((n <= -1) and (True)) or (not (n <= -1) and (n - shear <= 0))),,{}
+holdout,code2inv_29,3,ice-dt,UNKNOWN,time budget exhausted,10006.554,629,3634,,,{}
+holdout,code2inv_63,,ice-dt,PROVED,all three verification conditions valid,70.456,23,156,(((x - y <= 11) and (True)) or (not (x - y <= 11) and (x <= 1))),,{}
+holdout,code2inv_63,-3,ice-dt,UNKNOWN,time budget exhausted,10000.421,339,1945,,,{}
+holdout,code2inv_63,-1,ice-dt,PROVED,all three verification conditions valid,78.021,25,167,(((shear <= 11) and (True)) or (not (shear <= 11) and (shear + y <= 1))),,{}
+holdout,code2inv_63,1,ice-dt,UNKNOWN,time budget exhausted,10010.839,329,1990,,,{}
+holdout,code2inv_63,3,ice-dt,UNKNOWN,time budget exhausted,10000.233,328,1948,,,{}
+holdout,code2inv_64,,ice-dt,PROVED,all three verification conditions valid,73.74,24,175,(((x + y <= 20) and (True)) or (not (x + y <= 20) and (x <= 1))),,{}
+holdout,code2inv_64,-3,ice-dt,UNKNOWN,time budget exhausted,10000.137,347,2057,,,{}
+holdout,code2inv_64,-1,ice-dt,PROVED,all three verification conditions valid,66.172,24,159,(((y <= 9) and (True)) or (not (y <= 9) and (shear + y <= 1))),,{}
+holdout,code2inv_64,1,ice-dt,PROVED,all three verification conditions valid,124.938,43,287,(((shear <= 20) and (True)) or (not (shear <= 20) and (shear - y <= 1))),,{}
+holdout,code2inv_64,3,ice-dt,UNKNOWN,time budget exhausted,10000.109,350,2129,,,{}
+holdout,code2inv_65,,ice-dt,PROVED,all three verification conditions valid,764.646,203,1604,(((x - y <= 101) and (True)) or (not (x - y <= 101) and (x <= 1))),,{}
+holdout,code2inv_65,-3,ice-dt,UNKNOWN,time budget exhausted,10000.299,686,3989,,,{}
+holdout,code2inv_65,-1,ice-dt,PROVED,all three verification conditions valid,959.265,205,1619,(((shear <= 101) and (True)) or (not (shear <= 101) and (shear + y <= 1))),,{}
+holdout,code2inv_65,1,ice-dt,UNKNOWN,time budget exhausted,10000.568,388,2878,,,{}
+holdout,code2inv_65,3,ice-dt,UNKNOWN,time budget exhausted,10000.115,377,2292,,,{}
+holdout,code2inv_66,,ice-dt,PROVED,all three verification conditions valid,1403.501,204,1625,(((x + y <= 200) and (True)) or (not (x + y <= 200) and (x <= 1))),,{}
+holdout,code2inv_66,-3,ice-dt,UNKNOWN,time budget exhausted,10000.065,675,3707,,,{}
+holdout,code2inv_66,-1,ice-dt,PROVED,all three verification conditions valid,1469.093,204,1612,(((y <= 99) and (True)) or (not (y <= 99) and (shear + y <= 1))),,{}
+holdout,code2inv_66,1,ice-dt,PROVED,all three verification conditions valid,2724.606,403,2807,(((shear <= 200) and (True)) or (not (shear <= 200) and (shear - y <= 1))),,{}
+holdout,code2inv_66,3,ice-dt,UNKNOWN,time budget exhausted,10000.451,738,4285,,,{}
+holdout,code2inv_67,,ice-dt,PROVED,all three verification conditions valid,47.397,10,42,(((y <= -1) and (x <= 1)) or (not (y <= -1) and (True))),,{}
+holdout,code2inv_67,-3,ice-dt,UNKNOWN,time budget exhausted,10038.864,147,838,,,{}
+holdout,code2inv_67,-1,ice-dt,PROVED,all three verification conditions valid,66.045,13,63,(((n - shear <= -2) and (shear + y <= 1)) or (not (n - shear <= -2) and (True))),,{}
+holdout,code2inv_67,1,ice-dt,PROVED,all three verification conditions valid,208.526,31,135,(((n <= 0) and (True)) or (not (n <= 0) and ((((y <= -2) and (shear - y <= 1)) or (not (y <= -2) and ((((n - shear <= 1) and ((((y <= -1) and (shear <= 0)) or (not (y <= -1) and (True))))) or (not (n - shear <= 1) and (True))))))))),,{}
+holdout,code2inv_67,3,ice-dt,UNKNOWN,time budget exhausted,10000.167,308,1762,,,{}
+holdout,code2inv_68,,ice-dt,PROVED,all three verification conditions valid,75.051,17,68,(((n <= 0) and (True)) or (not (n <= 0) and ((((n - y <= -1) and (x <= 1)) or (not (n - y <= -1) and (True)))))),,{}
+holdout,code2inv_68,-3,ice-dt,UNKNOWN,time budget exhausted,10009.99,320,1767,,,{}
+holdout,code2inv_68,-1,ice-dt,PROVED,all three verification conditions valid,77.817,15,64,(((n + y <= 2) and (True)) or (not (n + y <= 2) and ((((n <= 0) and (True)) or (not (n <= 0) and ((((n - y <= -1) and (shear + y <= 1)) or (not (n - y <= -1) and (True))))))))),,{}
+holdout,code2inv_68,1,ice-dt,PROVED,all three verification conditions valid,86.196,18,78,(((n <= 0) and (True)) or (not (n <= 0) and ((((n - shear <= -3) and (shear - y <= 1)) or (not (n - shear <= -3) and (True)))))),,{}
+holdout,code2inv_68,3,ice-dt,UNKNOWN,time budget exhausted,10001.474,266,1699,,,{}
+holdout,code2inv_70,,ice-dt,PROVED,all three verification conditions valid,102.063,20,86,(((n <= 0) and (True)) or (not (n <= 0) and ((((n - y <= 0) and (x <= 1)) or (not (n - y <= 0) and (True)))))),,{}
+holdout,code2inv_70,-3,ice-dt,UNKNOWN,time budget exhausted,10019.618,325,1834,,,{}
+holdout,code2inv_70,-1,ice-dt,PROVED,all three verification conditions valid,62.473,15,56,(((n <= 0) and (True)) or (not (n <= 0) and ((((n - y <= 0) and (shear + y <= 1)) or (not (n - y <= 0) and (True)))))),,{}
+holdout,code2inv_70,1,ice-dt,PROVED,all three verification conditions valid,68.394,16,65,(((n <= 0) and (True)) or (not (n <= 0) and ((((n - shear <= -2) and (shear - y <= 1)) or (not (n - shear <= -2) and (True)))))),,{}
+holdout,code2inv_70,3,ice-dt,UNKNOWN,time budget exhausted,10012.27,291,1581,,,{}
+holdout,code2inv_83,,ice-dt,UNKNOWN,time budget exhausted,10001.036,843,10089,,,{}
+holdout,code2inv_83,-3,ice-dt,UNKNOWN,time budget exhausted,10000.736,1297,5185,,,{}
+holdout,code2inv_83,-1,ice-dt,UNKNOWN,time budget exhausted,10000.428,1375,5498,,,{}
+holdout,code2inv_83,1,ice-dt,PROVED,all three verification conditions valid,77.917,20,124,(((y <= 0) and (shear - y <= -5000)) or (not (y <= 0) and (True))),,{}
+holdout,code2inv_83,3,ice-dt,UNKNOWN,time budget exhausted,10010.677,1024,4477,,,{}
+holdout,code2inv_84,,ice-dt,PROVED,all three verification conditions valid,525.095,104,808,(((x - y <= -1) and (True)) or (not (x - y <= -1) and (x <= -50))),,{}
+holdout,code2inv_84,-3,ice-dt,UNKNOWN,time budget exhausted,10000.647,504,2917,,,{}
+holdout,code2inv_84,-1,ice-dt,PROVED,all three verification conditions valid,547.478,104,815,(((shear <= -1) and (True)) or (not (shear <= -1) and (shear + y <= -50))),,{}
+holdout,code2inv_84,1,ice-dt,PROVED,all three verification conditions valid,74.118,20,124,(((y <= 0) and (shear - y <= -50)) or (not (y <= 0) and (True))),,{}
+holdout,code2inv_84,3,ice-dt,UNKNOWN,time budget exhausted,10000.219,291,1737,,,{}
+holdout,code2inv_85,,ice-dt,UNKNOWN,time budget exhausted,10000.527,843,10093,,,{}
+holdout,code2inv_85,-3,ice-dt,UNKNOWN,time budget exhausted,10000.652,1328,5309,,,{}
+holdout,code2inv_85,-1,ice-dt,UNKNOWN,time budget exhausted,10000.725,1383,5529,,,{}
+holdout,code2inv_85,1,ice-dt,PROVED,all three verification conditions valid,75.527,20,124,(((y <= 0) and (shear - y <= -15000)) or (not (y <= 0) and (True))),,{}
+holdout,code2inv_85,3,ice-dt,UNKNOWN,time budget exhausted,10001.671,1328,5309,,,{}
+holdout,code2inv_91,,ice-dt,PROVED,all three verification conditions valid,28.811,7,46,(((x <= -1) and (False)) or (not (x <= -1) and (not (y <= -1)))),,{}
+holdout,code2inv_91,-3,ice-dt,PROVED,all three verification conditions valid,15.578,4,23,(((x <= -1) and (False)) or (not (x <= -1) and (not (shear <= -1)))),,{}
+holdout,code2inv_91,-1,ice-dt,PROVED,all three verification conditions valid,25.877,5,32,(((x <= -1) and (False)) or (not (x <= -1) and (not (shear <= -1)))),,{}
+holdout,code2inv_91,1,ice-dt,PROVED,all three verification conditions valid,38.016,8,55,(((x <= -1) and (False)) or (not (x <= -1) and (x - shear <= 0))),,{}
+holdout,code2inv_91,3,ice-dt,PROVED,all three verification conditions valid,38.767,8,56,(((x <= -1) and (False)) or (not (x <= -1) and ((((x <= 0) and (not (shear <= -1))) or (not (x <= 0) and (False)))))),,{}
+holdout,code2inv_94,,ice-dt,UNKNOWN,time budget exhausted,10000.107,213,1689,,,{}
+holdout,code2inv_94,-3,ice-dt,UNKNOWN,time budget exhausted,10000.122,207,1444,,,{}
+holdout,code2inv_94,-1,ice-dt,UNKNOWN,time budget exhausted,10000.058,223,1747,,,{}
+holdout,code2inv_94,1,ice-dt,UNKNOWN,time budget exhausted,10000.057,221,1531,,,{}
+holdout,code2inv_94,3,ice-dt,UNKNOWN,time budget exhausted,10019.782,206,1589,,,{}
+holdout,code2inv_95,,ice-dt,UNKNOWN,time budget exhausted,10000.14,169,968,,,{}
+holdout,code2inv_95,-3,ice-dt,UNKNOWN,time budget exhausted,10000.037,172,972,,,{}
+holdout,code2inv_95,-1,ice-dt,PROVED,all three verification conditions valid,58.932,9,64,(((shear - y <= -2) and (False)) or (not (shear - y <= -2) and ((((shear <= 0) and (True)) or (not (shear <= 0) and (y <= 0)))))),,{}
+holdout,code2inv_95,1,ice-dt,UNKNOWN,time budget exhausted,10000.133,169,969,,,{}
+holdout,code2inv_95,3,ice-dt,UNKNOWN,time budget exhausted,10000.138,273,1845,,,{}
+holdout,code2inv_96,,ice-dt,UNKNOWN,time budget exhausted,10014.231,171,980,,,{}
+holdout,code2inv_96,-3,ice-dt,UNKNOWN,time budget exhausted,10000.084,177,1022,,,{}
+holdout,code2inv_96,-1,ice-dt,PROVED,all three verification conditions valid,70.082,9,64,(((shear - y <= -2) and (False)) or (not (shear - y <= -2) and ((((shear <= 0) and (True)) or (not (shear <= 0) and (y <= 0)))))),,{}
+holdout,code2inv_96,1,ice-dt,UNKNOWN,time budget exhausted,10000.07,176,1002,,,{}
+holdout,code2inv_96,3,ice-dt,UNKNOWN,time budget exhausted,10000.187,208,1338,,,{}
+holdout,code2inv_97,,ice-dt,PROVED,all three verification conditions valid,22.855,4,23,not (y <= 1),,{}
+holdout,code2inv_97,-3,ice-dt,PROVED,all three verification conditions valid,20.856,4,23,not (y <= 1),,{}
+holdout,code2inv_97,-1,ice-dt,PROVED,all three verification conditions valid,23.457,4,23,not (y <= 1),,{}
+holdout,code2inv_97,1,ice-dt,PROVED,all three verification conditions valid,23.177,5,24,not (y <= 1),,{}
+holdout,code2inv_97,3,ice-dt,PROVED,all three verification conditions valid,23.824,4,23,not (y <= 1),,{}
+holdout,code2inv_98,,ice-dt,PROVED,all three verification conditions valid,21.308,4,23,not (y <= 1),,{}
+holdout,code2inv_98,-3,ice-dt,PROVED,all three verification conditions valid,19.288,4,23,not (y <= 1),,{}
+holdout,code2inv_98,-1,ice-dt,PROVED,all three verification conditions valid,18.671,4,23,not (y <= 1),,{}
+holdout,code2inv_98,1,ice-dt,PROVED,all three verification conditions valid,25.004,5,24,not (y <= 1),,{}
+holdout,code2inv_98,3,ice-dt,PROVED,all three verification conditions valid,27.607,5,24,not (y <= 1),,{}
+holdout,code2inv_99,,ice-dt,UNKNOWN,time budget exhausted,10008.25,315,2942,,,{}
+holdout,code2inv_99,-3,ice-dt,UNKNOWN,time budget exhausted,10017.013,210,1861,,,{}
+holdout,code2inv_99,-1,ice-dt,UNKNOWN,time budget exhausted,10021.615,219,1870,,,{}
+holdout,code2inv_99,1,ice-dt,PROVED,all three verification conditions valid,24.565,6,29,(((n - shear <= -1) and (False)) or (not (n - shear <= -1) and (n - shear <= 0))),,{}
+holdout,code2inv_99,3,ice-dt,UNKNOWN,time budget exhausted,10000.168,250,2003,,,{}
+holdout,code2inv_100,,ice-dt,UNKNOWN,time budget exhausted,10001.034,315,2867,,,{}
+holdout,code2inv_100,-3,ice-dt,UNKNOWN,time budget exhausted,10000.07,229,1993,,,{}
+holdout,code2inv_100,-1,ice-dt,UNKNOWN,time budget exhausted,10000.09,214,1807,,,{}
+holdout,code2inv_100,1,ice-dt,PROVED,all three verification conditions valid,46.167,10,53,(((n - shear <= -1) and (False)) or (not (n - shear <= -1) and ((((n - y <= -1) and (False)) or (not (n - y <= -1) and (n - shear <= 0)))))),,{}
+holdout,code2inv_100,3,ice-dt,UNKNOWN,time budget exhausted,10000.085,249,2092,,,{}
+holdout,code2inv_101,,ice-dt,PROVED,all three verification conditions valid,23.544,6,29,(((n - x <= -1) and (n <= -1)) or (not (n - x <= -1) and (True))),,{}
+holdout,code2inv_101,-3,ice-dt,UNKNOWN,time budget exhausted,10000.167,615,3443,,,{}
+holdout,code2inv_101,-1,ice-dt,PROVED,all three verification conditions valid,20.285,5,28,(((n <= -1) and (True)) or (not (n <= -1) and (shear <= 0))),,{}
+holdout,code2inv_101,1,ice-dt,UNKNOWN,time budget exhausted,10006.055,506,4036,,,{}
+holdout,code2inv_101,3,ice-dt,UNKNOWN,time budget exhausted,10000.552,495,3043,,,{}
+holdout,code2inv_102,,ice-dt,PROVED,all three verification conditions valid,20.877,6,29,(((n - x <= -1) and (n <= -1)) or (not (n - x <= -1) and (True))),,{}
+holdout,code2inv_102,-3,ice-dt,UNKNOWN,time budget exhausted,10000.141,615,3443,,,{}
+holdout,code2inv_102,-1,ice-dt,PROVED,all three verification conditions valid,18.535,5,28,(((n <= -1) and (True)) or (not (n <= -1) and (shear <= 0))),,{}
+holdout,code2inv_102,1,ice-dt,UNKNOWN,time budget exhausted,10000.13,499,3984,,,{}
+holdout,code2inv_102,3,ice-dt,UNKNOWN,time budget exhausted,10000.049,492,3027,,,{}
+holdout,code2inv_109,,ice-dt,UNKNOWN,time budget exhausted,10000.079,223,971,,,{}
+holdout,code2inv_109,-3,ice-dt,UNKNOWN,time budget exhausted,10000.449,297,1247,,,{}
+holdout,code2inv_109,-1,ice-dt,UNKNOWN,time budget exhausted,10000.082,205,807,,,{}
+holdout,code2inv_109,1,ice-dt,UNKNOWN,time budget exhausted,10000.076,177,700,,,{}
+holdout,code2inv_109,3,ice-dt,UNKNOWN,time budget exhausted,10000.068,278,1432,,,{}
+holdout,code2inv_110,,ice-dt,PROVED,all three verification conditions valid,109.632,19,100,(((i - sn <= 0) and (False)) or (not (i - sn <= 0) and ((((i - sn <= 1) and ((((i - n <= 1) and (True)) or (not (i - n <= 1) and ((((i <= 1) and (not (i <= 0))) or (not (i <= 1) and (False)))))))) or (not (i - sn <= 1) and (False)))))),,{}
+holdout,code2inv_110,-3,ice-dt,UNKNOWN,time budget exhausted,10000.103,211,1217,,,{}
+holdout,code2inv_110,-1,ice-dt,PROVED,all three verification conditions valid,70.533,14,65,(((shear <= 0) and (False)) or (not (shear <= 0) and ((((shear <= 1) and ((((n - sn <= -1) and ((((sn <= 0) and (not (sn <= -1))) or (not (sn <= 0) and (False))))) or (not (n - sn <= -1) and (True))))) or (not (shear <= 1) and (False)))))),,{}
+holdout,code2inv_110,1,ice-dt,UNKNOWN,time budget exhausted,10007.297,276,2129,,,{}
+holdout,code2inv_110,3,ice-dt,UNKNOWN,time budget exhausted,10012.868,275,2092,,,{}
+holdout,code2inv_111,,ice-dt,PROVED,all three verification conditions valid,116.332,21,103,(((sn <= -1) and (False)) or (not (sn <= -1) and ((((i - sn <= 0) and (False)) or (not (i - sn <= 0) and ((((i - sn <= 1) and ((((i - n <= 1) and (True)) or (not (i - n <= 1) and (i <= 1))))) or (not (i - sn <= 1) and (False))))))))),,{}
+holdout,code2inv_111,-3,ice-dt,UNKNOWN,time budget exhausted,10004.451,216,1238,,,{}
+holdout,code2inv_111,-1,ice-dt,PROVED,all three verification conditions valid,90.851,17,84,(((shear <= 0) and (False)) or (not (shear <= 0) and ((((shear <= 1) and ((((n - sn <= -1) and ((((sn <= 0) and (not (sn <= -1))) or (not (sn <= 0) and (False))))) or (not (n - sn <= -1) and (True))))) or (not (shear <= 1) and (False)))))),,{}
+holdout,code2inv_111,1,ice-dt,UNKNOWN,time budget exhausted,10000.138,271,2095,,,{}
+holdout,code2inv_111,3,ice-dt,UNKNOWN,time budget exhausted,10004.24,301,2565,,,{}
+holdout,code2inv_118,,ice-dt,PROVED,all three verification conditions valid,75.78,19,100,(((i - sn <= 0) and (False)) or (not (i - sn <= 0) and ((((i - sn <= 1) and ((((i - size <= 1) and (True)) or (not (i - size <= 1) and ((((i <= 1) and (not (i <= 0))) or (not (i <= 1) and (False)))))))) or (not (i - sn <= 1) and (False)))))),,{}
+holdout,code2inv_118,-3,ice-dt,UNKNOWN,time budget exhausted,10000.303,227,1309,,,{}
+holdout,code2inv_118,-1,ice-dt,PROVED,all three verification conditions valid,45.25,14,65,(((shear <= 0) and (False)) or (not (shear <= 0) and ((((shear <= 1) and ((((size - sn <= -1) and ((((sn <= 0) and (not (sn <= -1))) or (not (sn <= 0) and (False))))) or (not (size - sn <= -1) and (True))))) or (not (shear <= 1) and (False)))))),,{}
+holdout,code2inv_118,1,ice-dt,UNKNOWN,time budget exhausted,10015.689,276,2007,,,{}
+holdout,code2inv_118,3,ice-dt,UNKNOWN,time budget exhausted,10010.44,283,2351,,,{}
+holdout,code2inv_119,,ice-dt,PROVED,all three verification conditions valid,75.193,21,103,(((sn <= -1) and (False)) or (not (sn <= -1) and ((((i - sn <= 0) and (False)) or (not (i - sn <= 0) and ((((i - sn <= 1) and ((((i - size <= 1) and (True)) or (not (i - size <= 1) and (i <= 1))))) or (not (i - sn <= 1) and (False))))))))),,{}
+holdout,code2inv_119,-3,ice-dt,UNKNOWN,time budget exhausted,10000.141,224,1286,,,{}
+holdout,code2inv_119,-1,ice-dt,PROVED,all three verification conditions valid,51.622,17,84,(((shear <= 0) and (False)) or (not (shear <= 0) and ((((shear <= 1) and ((((size - sn <= -1) and ((((sn <= 0) and (not (sn <= -1))) or (not (sn <= 0) and (False))))) or (not (size - sn <= -1) and (True))))) or (not (shear <= 1) and (False)))))),,{}
+holdout,code2inv_119,1,ice-dt,UNKNOWN,time budget exhausted,10000.122,282,2305,,,{}
+holdout,code2inv_119,3,ice-dt,UNKNOWN,time budget exhausted,10000.161,288,2344,,,{}
+holdout,code2inv_120,,ice-dt,PROVED,all three verification conditions valid,80.542,21,202,(((i - sn <= 1) and ((((i - sn <= 0) and (False)) or (not (i - sn <= 0) and (i <= 9))))) or (not (i - sn <= 1) and (False))),,{}
+holdout,code2inv_120,-3,ice-dt,UNKNOWN,time budget exhausted,10017.058,234,2519,,,{}
+holdout,code2inv_120,-1,ice-dt,PROVED,all three verification conditions valid,120.17,27,254,(((shear <= 0) and (False)) or (not (shear <= 0) and ((((shear <= 1) and (sn <= 8)) or (not (shear <= 1) and (False)))))),,{}
+holdout,code2inv_120,1,ice-dt,UNKNOWN,time budget exhausted,10047.135,245,2656,,,{}
+holdout,code2inv_120,3,ice-dt,UNKNOWN,time budget exhausted,10000.081,219,2301,,,{}
+holdout,code2inv_121,,ice-dt,PROVED,all three verification conditions valid,92.397,22,209,(((i - sn <= 1) and ((((i - sn <= 0) and (False)) or (not (i - sn <= 0) and (i <= 9))))) or (not (i - sn <= 1) and (False))),,{}
+holdout,code2inv_121,-3,ice-dt,UNKNOWN,time budget exhausted,10025.197,217,2334,,,{}
+holdout,code2inv_121,-1,ice-dt,PROVED,all three verification conditions valid,118.259,27,254,(((shear <= 0) and (False)) or (not (shear <= 0) and ((((shear <= 1) and (sn <= 8)) or (not (shear <= 1) and (False)))))),,{}
+holdout,code2inv_121,1,ice-dt,UNKNOWN,time budget exhausted,10000.405,230,2511,,,{}
+holdout,code2inv_121,3,ice-dt,UNKNOWN,time budget exhausted,10000.242,221,2311,,,{}
+holdout,code2inv_128,,ice-dt,PROVED,all three verification conditions valid,7.399,3,18,not (x <= 0),,{}
+holdout,code2inv_128,-3,ice-dt,UNKNOWN,time budget exhausted,10000.992,237,1577,,,{}
+holdout,code2inv_128,-1,ice-dt,PROVED,all three verification conditions valid,9.685,4,19,not (shear + y <= 0),,{}
+holdout,code2inv_128,1,ice-dt,PROVED,all three verification conditions valid,13.01,4,19,not (shear - y <= 0),,{}
+holdout,code2inv_128,3,ice-dt,UNKNOWN,time budget exhausted,10000.138,219,1427,,,{}
+holdout,code2inv_130,,ice-dt,PROVED,all three verification conditions valid,210.155,36,183,(((d2 <= 0) and (False)) or (not (d2 <= 0) and ((((d1 - d2 <= -1) and (False)) or (not (d1 - d2 <= -1) and ((((d1 <= 1) and ((((x1 + x2 <= -1) and (not (x1 <= 0))) or (not (x1 + x2 <= -1) and (True))))) or (not (d1 <= 1) and (False))))))))),,{}
+holdout,code2inv_130,-3,ice-dt,UNKNOWN,time budget exhausted,10000.107,241,1588,,,{}
+holdout,code2inv_130,-1,ice-dt,PROVED,all three verification conditions valid,194.922,37,189,(((d2 + d3 <= 1) and (False)) or (not (d2 + d3 <= 1) and ((((d1 <= 0) and (False)) or (not (d1 <= 0) and ((((d2 <= 1) and ((((x2 <= -1) and (not (shear + x2 <= 0))) or (not (x2 <= -1) and (True))))) or (not (d2 <= 1) and (False))))))))),,{}
+holdout,code2inv_130,1,ice-dt,PROVED,all three verification conditions valid,192.682,34,175,(((d3 <= 0) and (False)) or (not (d3 <= 0) and ((((d2 <= 0) and (False)) or (not (d2 <= 0) and ((((d1 + d2 <= 2) and ((((d1 <= 0) and (False)) or (not (d1 <= 0) and ((((shear <= -1) and (not (shear - x2 <= 0))) or (not (shear <= -1) and (True)))))))) or (not (d1 + d2 <= 2) and (False))))))))),,{}
+holdout,code2inv_130,3,ice-dt,UNKNOWN,time budget exhausted,10000.113,268,1849,,,{}
+holdout,code2inv_131,,ice-dt,PROVED,all three verification conditions valid,341.968,55,296,(((d3 <= 0) and (False)) or (not (d3 <= 0) and ((((d2 - d3 <= -1) and (False)) or (not (d2 - d3 <= -1) and ((((d2 <= 1) and ((((x3 <= -1) and (not (x1 <= 0))) or (not (x3 <= -1) and (True))))) or (not (d2 <= 1) and (False))))))))),,{}
+holdout,code2inv_131,-3,ice-dt,UNKNOWN,time budget exhausted,10000.061,268,1408,,,{}
+holdout,code2inv_131,-1,ice-dt,PROVED,all three verification conditions valid,270.248,43,214,(((d2 + d3 <= 1) and (False)) or (not (d2 + d3 <= 1) and ((((d3 <= 1) and ((((x3 <= -1) and (not (shear + x2 <= 0))) or (not (x3 <= -1) and (True))))) or (not (d3 <= 1) and (False)))))),,{}
+holdout,code2inv_131,1,ice-dt,PROVED,all three verification conditions valid,169.849,32,163,(((d2 <= 0) and (False)) or (not (d2 <= 0) and ((((d1 - d2 <= -1) and (False)) or (not (d1 - d2 <= -1) and ((((d3 <= 1) and ((((x3 <= -1) and (not (shear - x2 <= 0))) or (not (x3 <= -1) and (True))))) or (not (d3 <= 1) and (False))))))))),,{}
+holdout,code2inv_131,3,ice-dt,UNKNOWN,time budget exhausted,10000.091,260,1427,,,{}
+holdout,code2inv_133,,ice-dt,PROVED,all three verification conditions valid,11.416,4,23,not (n - x <= -1),,{}
+holdout,code2inv_133,-3,ice-dt,UNKNOWN,time budget exhausted,10000.188,801,4495,,,{}
+holdout,code2inv_133,-1,ice-dt,PROVED,all three verification conditions valid,8.833,3,18,shear <= 0,,{}
+holdout,code2inv_133,1,ice-dt,UNKNOWN,time budget exhausted,10000.241,568,5031,,,{}
+holdout,code2inv_133,3,ice-dt,UNKNOWN,time budget exhausted,10000.353,637,3926,,,{}

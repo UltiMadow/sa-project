@@ -2,7 +2,7 @@
 
 LoopInv 读取一个整数循环的 JSON 描述，用 ICE 学习归纳不变量，以 Z3 验证退出断言。也可以从 ICE 反例恢复错误路径，或单独运行增量有界模型检测。
 
-[正式方法与数据集名称](benchmarks/generalization/NAMES.md) · [泛化评测报告](benchmarks/generalization/RESULTS.md) · [逐程序对照](benchmarks/generalization/comparison.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
+[冻结版泛化评测](benchmarks/heldout/RESULTS.md) · [逐例对照](benchmarks/heldout/decisions.csv) · [旧版方法与数据集名称](benchmarks/generalization/NAMES.md) · [旧版泛化报告](benchmarks/generalization/RESULTS.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
 ## 环境配置
 
@@ -294,6 +294,21 @@ build/venv/bin/python -m evaluation.reachability_case deep phases_1000_a --metho
 | `make reachability-manifests` | 按固定版本重建两组输入并比较。首次下载的两个上游 ZIP 缓存在 `build/aeval/` |
 | `make bench-reachability WORKERS=8` | 从现有清单运行 432 次公开集和 288 次合成集评测，写入 `build/reachability/`，不评测留出程序 |
 | `build/venv/bin/python -m evaluation.optimizer_check` | 对发生进程异常的公开样例单独复测默认与 wmax 后端，写入 `build/reachability/optimizer-check.json` |
+
+## 冻结版证明与证伪泛化评测
+
+[完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
+
+本轮冻结在 [m8.4-frozen](https://github.com/UltiMadow/sa-project/tree/m8.4-frozen)（`c27b3f2`）。首次对照评测使用 AE-VAL 的 18 对程序和 Synthetic-Falsification 的 25 个留出程序。LoopInv 在其中证明 11/21 个安全程序，检出 36/40 个错误程序。另对旧版用过的 Code2Inv-Extended-Test 和 Code2Inv-Holdout 共 210 个输入单列复测。
+
+每方法每输入共 10 秒。LoopInv 采用 `quadratic`，其中 ICE 最多 2 秒、128 轮。基线为 Z3 Spacer、Golem 和项目复现的 ICE-DT。ICE-DT 只证明安全，主实验限制 128 轮，另做只限时的补充实验。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-heldout-audit` | 从归档复核结果、等价换元、证明和路径，重建并比较报告。无需安装 Golem 或下载上游程序 |
+| `make bench-heldout WORKERS=8` | 从本地 Git 历史导出冻结包并校验指纹，运行 1,084 次主实验和 271 次补充实验，写入 `build/heldout/` |
+
+完整重跑需要 Linux x86-64 或 WSL、包含冻结提交的 Git 历史和固定版本 Golem。可用 `HELDOUT_OUT` 指定输出目录。开发集命令仍只评测开发输入。本轮使用后，上述留出程序在后续研究中应标作已测数据。
 
 ## 完整方法与泛化评测
 

@@ -20,9 +20,9 @@ def fingerprint(directory: Path) -> str:
 
 
 @contextmanager
-def package(name="loopinv"):
+def package(name="loopinv", *, commit=COMMIT, source_sha256=SOURCE_SHA256):
     root = Path(__file__).resolve().parents[1]
-    archive = subprocess.check_output(["git", "archive", "--format=tar", COMMIT, "loopinv"], cwd=root)
+    archive = subprocess.check_output(["git", "archive", "--format=tar", commit, "loopinv"], cwd=root)
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / name
         folder.mkdir()
@@ -31,6 +31,6 @@ def package(name="loopinv"):
                 path = Path(member.name)
                 if member.isfile() and path.parent == Path("loopinv") and path.suffix == ".py":
                     (folder / path.name).write_bytes(tar.extractfile(member).read())
-        if fingerprint(folder) != SOURCE_SHA256:
+        if fingerprint(folder) != source_sha256:
             raise ValueError("unexpected frozen package digest")
         yield folder

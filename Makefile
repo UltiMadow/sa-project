@@ -17,6 +17,7 @@ M5_OUT ?= build/m5
 M6_OUT ?= build/m6
 M63_OUT ?= build/m63
 GENERALIZATION_OUT ?= build/generalization
+HELDOUT_OUT ?= build/heldout
 FALSIFICATION_OUT ?= build/falsification
 REACHABILITY_OUT ?= build/reachability
 GUIDANCE_OUT ?= build/guidance
@@ -238,6 +239,18 @@ bench-falsification-audit: falsification-manifest
 	$(PYTHON) -m evaluation.falsification_report --results benchmarks/falsification --output-dir build/falsification/recheck
 	@set -e; for file in RESULTS.md regression/audit.json dev/audit.json serial/dev/audit.json; do \
 		cmp "benchmarks/falsification/$$file" "build/falsification/recheck/$$file"; \
+	done
+
+.PHONY: bench-heldout bench-heldout-audit
+bench-heldout: golem-setup
+	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)
+	$(PYTHON) -m evaluation.heldout_ice --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)
+	$(PYTHON) -m evaluation.heldout_report --results "$(HELDOUT_OUT)" --include-time-only
+
+bench-heldout-audit:
+	$(PYTHON) -m evaluation.heldout_report --results benchmarks/heldout --output-dir build/heldout/recheck --include-time-only
+	@set -e; for file in RESULTS.md decisions.csv audit.json; do \
+		cmp "benchmarks/heldout/$$file" "build/heldout/recheck/$$file"; \
 	done
 
 .PHONY: bench-generalization bench-generalization-audit
