@@ -1,0 +1,51 @@
+{
+  "suite": "dev",
+  "profiles": {
+    "recover": "LoopInv (Trace Recovery)",
+    "plain": "LoopInv (Trace Recovery + BMC)",
+    "accelerate": "LoopInv (Fixed Acceleration)",
+    "schedule-fixed": "LoopInv (Interleaved, Fixed ICE Budget)",
+    "schedule": "LoopInv (Verification)"
+  },
+  "timeout_ms": 10000,
+  "options": {
+    "mode": "adaptive-linear",
+    "strengthen": true,
+    "progress_per_fit": true,
+    "max_rounds": 128,
+    "linear_limits_ms": [
+      1000,
+      3000,
+      10000
+    ],
+    "linear_templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh",
+    "modular": "gcd-phase",
+    "affine": "both",
+    "phase_equalities": true
+  },
+  "ice_ms": 2000,
+  "extension_ms": 2000,
+  "acceleration": {
+    "max_phases": 6,
+    "max_words": 16,
+    "max_refinements": 12,
+    "max_ms": 1000,
+    "fraction": 0.25
+  },
+  "guide_fraction": 0.3333333333333333,
+  "max_endpoints": 8,
+  "first": 8,
+  "second": 24,
+  "slice_ms": 100,
+  "short_bound": 64,
+  "inputs_sha256": "5cadae3a98eed547f04b1adf29f97d3eec9063f855b1bda41c6dc37bdfebcb4f",
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "workers": 8,
+  "source_sha256": "228b0cda3cd2dc03f2c59c311acf791941c3617f8bacc060ef4df5e1fa9b6c58",
+  "runner_sha256": "8fd675d3faa2dfc25cf198ea1e90f2195a4ae3dde2419d321180e26226d48115",
+  "csv_sha256": "7f4295c706e9aa908a823f929a999dc414542eb63c8ca073bf95f50476361ae2"
+}

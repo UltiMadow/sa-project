@@ -1,0 +1,15 @@
+{
+  "workers": 12,
+  "profiles": {
+    "plain": "LoopInv (Trace Recovery + BMC)",
+    "bidirectional": "LoopInv (Bidirectional Guidance)",
+    "depth-symbolic": "LoopInv (Depth Guidance, Symbolic)",
+    "depth": "LoopInv (Depth Guidance)"
+  },
+  "budget_ms": 10000,
+  "max_endpoints": 8,
+  "guide_fraction": 0.3333333333333333,
+  "source_sha256": "4438070c39646882a847e8979979cef7e034d57f6ee2dbe67fb64101efcacfd8",
+  "csv_sha256": "f9bf30a446808cdda9eb53768edc9f5131ee0b9b6b1f679396dce6d2c192fa40",
+  "collection_sha256": "a1719f00569b8d3805e3aa1a8d3088063fc4804c105dbece49351c2320b03c09"
+}

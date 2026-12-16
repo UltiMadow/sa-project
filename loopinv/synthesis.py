@@ -19,6 +19,7 @@ from .model import ExpressionParser, Linear, Loop
 from .modular import MODES as MODULAR_MODES, ModularGuide
 from .properties import MODES as PROPERTY_MODES, PropertyCandidate, PropertyGuide
 from .routing import POLICIES, StageRouter
+from .scheduling import Interleaver
 from .stages import LinearBudget
 from .strengthen import StrengtheningSearch
 from .templates import MODES as TEMPLATE_MODES, TemplateGuide
@@ -204,6 +205,7 @@ class Result:
     properties: dict | None = None
     trace: dict | None = None
     replay_ms: float = 0.0
+    history: tuple[Counterexample, ...] = ()
 
 
 def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
@@ -214,7 +216,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                progress_per_fit: bool = False, linear_templates: str = "plain",
                derived_offsets: bool = False, stage_policy: str = "sequential",
                property_candidates: str = "off", modular: str = "off", affine: str = "off",
-               phase_equalities: bool = False, recover_traces: bool = False) -> Result:
+               phase_equalities: bool = False, recover_traces: bool = False,
+               interleave: Interleaver | None = None) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -254,6 +257,10 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     budget = (Budget(timeout_ms) if linear_limits_ms is None
               else LinearBudget(timeout_ms, linear_limits_ms))
     schedule = budget if isinstance(budget, LinearBudget) else None
+    if interleave is not None:
+        if schedule is None or not recover_traces:
+            raise ValueError("interleaving requires staged ICE with trace recovery")
+        schedule.exclude_probe(0, interleave.wall.deadline)
     counts = {"fixed": 0, "updates": 0, "guard": 0}
     rounds = 0
     selection_ms = 0.0
@@ -286,7 +293,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                       budget.queries, (monotonic() - budget.started) * 1000, selection_ms,
                       ice.statistics() if isinstance(ice, AdaptiveIceSearch) else None, linear,
                       schedule.statistics() if schedule else None,
-                      properties.stats if properties else None, trace, replay_ms)
+                      properties.stats if properties else None, trace, replay_ms,
+                      tuple(ice.history) if isinstance(ice, AdaptiveIceSearch) else ())
 
     pool: dict[Candidate, None] = {}
 
@@ -368,6 +376,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                 schedule.observe(example, continued=continued)
             if ice is not None:
                 ice.refine(example)
+                if interleave and interleave.after_refine(loop, tuple(ice.history), schedule):
+                    return result("proof suspended after verified probe")
         return result("candidate round budget exhausted")
     except SearchStopped as stop:
         if recover_traces and isinstance(stop, TraceFound):

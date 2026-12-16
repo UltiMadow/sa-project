@@ -19,6 +19,12 @@ M63_OUT ?= build/m63
 GENERALIZATION_OUT ?= build/generalization
 FALSIFICATION_OUT ?= build/falsification
 REACHABILITY_OUT ?= build/reachability
+GUIDANCE_OUT ?= build/guidance
+DEPTH_OUT ?= build/depth
+RELATION_OUT ?= build/relation
+ACCEL_OUT ?= build/acceleration
+SCHEDULING_OUT ?= build/scheduling
+GUIDANCE_WORKERS ?= 12
 M5_FLAGS ?=
 M5_SUBDIR = $(if $(filter --phase,$(M5_FLAGS)),/phase,$(if $(filter --followup,$(M5_FLAGS)),/followup))
 M44_FLAGS ?=
@@ -45,6 +51,83 @@ bench-b2:
 
 bench-b2-audit:
 	$(PYTHON) -m loopinv.b1_audit --manifest $(B2_MANIFEST) --results "$(B2_OUT)" --output build/b2/audit.json
+
+.PHONY: bench-guidance bench-guidance-audit
+bench-guidance:
+	$(PYTHON) -m evaluation.history_run --workers $(WORKERS) --output-dir "$(GUIDANCE_OUT)"
+	$(PYTHON) -m evaluation.guidance --workers $(GUIDANCE_WORKERS) --output-dir "$(GUIDANCE_OUT)"
+	$(PYTHON) -m evaluation.guidance_report --results "$(GUIDANCE_OUT)"
+
+bench-guidance-audit:
+	$(PYTHON) -m evaluation.guidance_report --results benchmarks/guidance --output-dir build/guidance/recheck
+	@set -e; for file in RESULTS.md graphs.csv audit.json; do \
+		cmp "benchmarks/guidance/$$file" "build/guidance/recheck/$$file"; \
+	done
+
+.PHONY: bench-depth bench-depth-audit bench-depth-serial
+bench-depth:
+	$(PYTHON) -m evaluation.guidance --depth --workers $(GUIDANCE_WORKERS) --output-dir "$(DEPTH_OUT)"
+	$(PYTHON) -m evaluation.guidance_report --results "$(DEPTH_OUT)"
+
+bench-depth-audit:
+	$(PYTHON) -m evaluation.guidance_report --results benchmarks/depth --output-dir build/depth/recheck
+	@set -e; for file in RESULTS.md graphs.csv audit.json; do \
+		cmp "benchmarks/depth/$$file" "build/depth/recheck/$$file"; \
+	done
+
+bench-depth-serial:
+	$(PYTHON) -m evaluation.guidance_probe --depth --fallback --workers 1 --output "$(DEPTH_OUT)/probe-serial.json" \
+		aeval/split_47_b aeval/split_49_b
+
+.PHONY: bench-relation bench-relation-audit bench-relation-serial
+bench-relation:
+	$(PYTHON) -m evaluation.guidance --relation --workers $(GUIDANCE_WORKERS) --output-dir "$(RELATION_OUT)"
+	$(PYTHON) -m evaluation.guidance_report --results "$(RELATION_OUT)"
+
+bench-relation-audit:
+	$(PYTHON) -m evaluation.guidance_report --results benchmarks/relation --output-dir build/relation/recheck
+	@set -e; for file in RESULTS.md graphs.csv audit.json; do \
+		cmp "benchmarks/relation/$$file" "build/relation/recheck/$$file"; \
+	done
+
+bench-relation-serial:
+	$(PYTHON) -m evaluation.guidance_probe --relation --fallback --workers 1 --output "$(RELATION_OUT)/probe-serial.json" \
+		deep/reset_1000_b deep/reset_5000_b deep/reset_10000_b aeval/split_24_b aeval/split_49_b
+
+.PHONY: bench-acceleration bench-acceleration-audit bench-acceleration-serial
+bench-acceleration:
+	$(PYTHON) -m evaluation.guidance --acceleration --workers $(GUIDANCE_WORKERS) --output-dir "$(ACCEL_OUT)"
+	$(PYTHON) -m evaluation.guidance_report --results "$(ACCEL_OUT)"
+
+bench-acceleration-audit:
+	$(PYTHON) -m evaluation.guidance_report --results benchmarks/acceleration --output-dir build/acceleration/recheck
+	@set -e; for file in RESULTS.md graphs.csv audit.json; do \
+		cmp "benchmarks/acceleration/$$file" "build/acceleration/recheck/$$file"; \
+	done
+
+bench-acceleration-serial:
+	$(PYTHON) -m evaluation.guidance_probe --acceleration --fallback --workers 1 --output "$(ACCEL_OUT)/probe-serial.json" \
+		deep/linear_100000_b deep/phases_100000_b deep/reset_100000_b deep/stride_100000_b \
+		aeval/split_04_b aeval/split_36_b aeval/split_43_b aeval/split_47_b aeval/split_48_b aeval/split_49_b aeval/split_52_b
+
+.PHONY: bench-scheduling bench-scheduling-regression bench-scheduling-audit bench-scheduling-serial
+bench-scheduling: SUITE = dev
+bench-scheduling-regression: SUITE = regression
+bench-scheduling bench-scheduling-regression:
+	$(PYTHON) -m evaluation.scheduling $(SUITE) --workers $(WORKERS) --output-dir "$(SCHEDULING_OUT)"
+	$(PYTHON) -m evaluation.scheduling_report --results "$(SCHEDULING_OUT)/$(SUITE)"
+
+bench-scheduling-serial:
+	$(PYTHON) -m evaluation.scheduling_probe --output "$(SCHEDULING_OUT)/serial.json"
+
+bench-scheduling-audit:
+	@set -e; for suite in dev regression; do \
+		$(PYTHON) -m evaluation.scheduling_report --results "benchmarks/scheduling/$$suite" --output-dir "build/scheduling/recheck/$$suite"; \
+		for file in RESULTS.md audit.json; do \
+			cmp "benchmarks/scheduling/$$suite/$$file" "build/scheduling/recheck/$$suite/$$file"; \
+		done; \
+	done
+	$(PYTHON) -m evaluation.scheduling_probe --check benchmarks/scheduling/serial.json
 
 .PHONY: reachability-manifests bench-reachability bench-reachability-audit
 reachability-manifests:

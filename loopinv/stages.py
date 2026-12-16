@@ -42,6 +42,14 @@ class LinearBudget(Budget):
             # Keep every failed check in the feedback count and in ICE history.
             self.inductive += int(example.phase == "exit" and not continued)
 
+    def exclude_probe(self, seconds: float, wall_deadline: float, extra_ms: int = 0) -> None:
+        """Charge an interleaved search to wall time, never to active proof time."""
+        self.global_deadline = min(wall_deadline, self.global_deadline + seconds + extra_ms/1000)
+        self.deadline = self.global_deadline
+        if self.linear_start is not None:
+            self.linear_start += seconds
+            self.deadline = min(self.global_deadline, self.linear_start + self.limits[-1]/1000)
+
     def before_selection(self) -> None:
         """Soft gates apply only between rounds, never partway through a proof."""
         if self.linear_start is None:

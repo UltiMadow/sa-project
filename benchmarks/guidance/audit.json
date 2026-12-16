@@ -1,0 +1,490 @@
+{
+  "csv_sha256": "e47288a563965bc1dcb4410a7c0ce3a89354c0a0b9ac35df1a3ae045d1fc32d9",
+  "checked": {
+    "examples": 5458,
+    "snapshots": 164,
+    "completion_traces": 193,
+    "ice_traces": 22,
+    "proofs": 41
+  },
+  "results": {
+    "all": {
+      "plain": {
+        "proved": 41,
+        "violated": 73,
+        "unknown": 50,
+        "errors": 1,
+        "via": {
+          "plain": 51,
+          "ice": 64,
+          "none": 50
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 616.261,
+        "median_ms": 1158.791,
+        "p95_ms": 10003.686,
+        "guide_seconds": 0.0,
+        "search_seconds": 486.728,
+        "positive_reuse": 0,
+        "reused_steps": 0,
+        "joined_steps": 0,
+        "guided_queries": 0,
+        "plain_queries": 690696,
+        "stops": {}
+      },
+      "prefix": {
+        "proved": 41,
+        "violated": 69,
+        "unknown": 54,
+        "errors": 1,
+        "via": {
+          "guided": 40,
+          "fallback": 7,
+          "ice": 64,
+          "none": 54
+        },
+        "gains": [],
+        "losses": [
+          "deep/phases_10000_b",
+          "aeval/split_01_b",
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 644.068,
+        "median_ms": 1191.347,
+        "p95_ms": 10002.553,
+        "guide_seconds": 196.401,
+        "search_seconds": 514.535,
+        "positive_reuse": 40,
+        "reused_steps": 314,
+        "joined_steps": 53979,
+        "guided_queries": 323106,
+        "plain_queries": 463128,
+        "stops": {
+          "sat": 40,
+          "verification: Z3 returned unknown (canceled)": 16,
+          "time budget exhausted": 45
+        }
+      },
+      "suffix": {
+        "proved": 41,
+        "violated": 70,
+        "unknown": 53,
+        "errors": 1,
+        "via": {
+          "guided": 39,
+          "fallback": 9,
+          "ice": 64,
+          "none": 53
+        },
+        "gains": [],
+        "losses": [
+          "aeval/split_01_b",
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 648.233,
+        "median_ms": 1178.842,
+        "p95_ms": 10005.407,
+        "guide_seconds": 200.414,
+        "search_seconds": 518.7,
+        "positive_reuse": 34,
+        "reused_steps": 134,
+        "joined_steps": 60049,
+        "guided_queries": 338284,
+        "plain_queries": 458811,
+        "stops": {
+          "sat": 39,
+          "verification: Z3 returned unknown (canceled)": 13,
+          "time budget exhausted": 49
+        }
+      },
+      "bidirectional": {
+        "proved": 41,
+        "violated": 69,
+        "unknown": 54,
+        "errors": 1,
+        "via": {
+          "guided": 33,
+          "fallback": 14,
+          "ice": 64,
+          "none": 54
+        },
+        "gains": [],
+        "losses": [
+          "deep/phases_10000_b",
+          "aeval/split_01_b",
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 666.459,
+        "median_ms": 1240.764,
+        "p95_ms": 10005.222,
+        "guide_seconds": 218.093,
+        "search_seconds": 536.926,
+        "positive_reuse": 33,
+        "reused_steps": 428,
+        "joined_steps": 58403,
+        "guided_queries": 368202,
+        "plain_queries": 461105,
+        "stops": {
+          "sat": 33,
+          "time budget exhausted": 53,
+          "verification: Z3 returned unknown (canceled)": 15
+        }
+      }
+    },
+    "synthetic": {
+      "plain": {
+        "proved": 7,
+        "violated": 38,
+        "unknown": 0,
+        "errors": 0,
+        "via": {
+          "plain": 19,
+          "ice": 26
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 22.763,
+        "median_ms": 335.167,
+        "p95_ms": 1195.151,
+        "guide_seconds": 0.0,
+        "search_seconds": 0.333,
+        "positive_reuse": 0,
+        "reused_steps": 0,
+        "joined_steps": 0,
+        "guided_queries": 0,
+        "plain_queries": 611,
+        "stops": {}
+      },
+      "prefix": {
+        "proved": 7,
+        "violated": 38,
+        "unknown": 0,
+        "errors": 0,
+        "via": {
+          "guided": 15,
+          "fallback": 4,
+          "ice": 26
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 35.078,
+        "median_ms": 339.164,
+        "p95_ms": 4171.755,
+        "guide_seconds": 12.499,
+        "search_seconds": 12.648,
+        "positive_reuse": 15,
+        "reused_steps": 37,
+        "joined_steps": 503,
+        "guided_queries": 22268,
+        "plain_queries": 56,
+        "stops": {
+          "sat": 15,
+          "verification: Z3 returned unknown (canceled)": 1,
+          "time budget exhausted": 3
+        }
+      },
+      "suffix": {
+        "proved": 7,
+        "violated": 38,
+        "unknown": 0,
+        "errors": 0,
+        "via": {
+          "guided": 17,
+          "fallback": 2,
+          "ice": 26
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 29.009,
+        "median_ms": 331.519,
+        "p95_ms": 1274.685,
+        "guide_seconds": 6.465,
+        "search_seconds": 6.579,
+        "positive_reuse": 15,
+        "reused_steps": 114,
+        "joined_steps": 470,
+        "guided_queries": 5237,
+        "plain_queries": 10,
+        "stops": {
+          "sat": 17,
+          "verification: Z3 returned unknown (canceled)": 1,
+          "time budget exhausted": 1
+        }
+      },
+      "bidirectional": {
+        "proved": 7,
+        "violated": 38,
+        "unknown": 0,
+        "errors": 0,
+        "via": {
+          "guided": 13,
+          "fallback": 6,
+          "ice": 26
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 41.376,
+        "median_ms": 331.519,
+        "p95_ms": 4197.17,
+        "guide_seconds": 18.769,
+        "search_seconds": 18.946,
+        "positive_reuse": 13,
+        "reused_steps": 144,
+        "joined_steps": 388,
+        "guided_queries": 26163,
+        "plain_queries": 66,
+        "stops": {
+          "sat": 13,
+          "time budget exhausted": 4,
+          "verification: Z3 returned unknown (canceled)": 2
+        }
+      }
+    },
+    "deep": {
+      "plain": {
+        "proved": 24,
+        "violated": 17,
+        "unknown": 7,
+        "errors": 0,
+        "via": {
+          "ice": 24,
+          "plain": 17,
+          "none": 7
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 107.074,
+        "median_ms": 296.637,
+        "p95_ms": 10001.923,
+        "guide_seconds": 0.0,
+        "search_seconds": 86.767,
+        "positive_reuse": 0,
+        "reused_steps": 0,
+        "joined_steps": 0,
+        "guided_queries": 0,
+        "plain_queries": 142304,
+        "stops": {}
+      },
+      "prefix": {
+        "proved": 24,
+        "violated": 16,
+        "unknown": 8,
+        "errors": 0,
+        "via": {
+          "ice": 24,
+          "guided": 14,
+          "fallback": 2,
+          "none": 8
+        },
+        "gains": [],
+        "losses": [
+          "deep/phases_10000_b"
+        ],
+        "seconds": 116.215,
+        "median_ms": 291.066,
+        "p95_ms": 10002.296,
+        "guide_seconds": 42.044,
+        "search_seconds": 95.908,
+        "positive_reuse": 14,
+        "reused_steps": 206,
+        "joined_steps": 39594,
+        "guided_queries": 95081,
+        "plain_queries": 75508,
+        "stops": {
+          "sat": 14,
+          "time budget exhausted": 9,
+          "verification: Z3 returned unknown (canceled)": 1
+        }
+      },
+      "suffix": {
+        "proved": 24,
+        "violated": 17,
+        "unknown": 7,
+        "errors": 0,
+        "via": {
+          "ice": 24,
+          "guided": 15,
+          "fallback": 2,
+          "none": 7
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 112.936,
+        "median_ms": 293.998,
+        "p95_ms": 10002.029,
+        "guide_seconds": 39.283,
+        "search_seconds": 92.629,
+        "positive_reuse": 15,
+        "reused_steps": 15,
+        "joined_steps": 39885,
+        "guided_queries": 86944,
+        "plain_queries": 74883,
+        "stops": {
+          "sat": 15,
+          "verification: Z3 returned unknown (canceled)": 2,
+          "time budget exhausted": 7
+        }
+      },
+      "bidirectional": {
+        "proved": 24,
+        "violated": 16,
+        "unknown": 8,
+        "errors": 0,
+        "via": {
+          "ice": 24,
+          "guided": 14,
+          "fallback": 2,
+          "none": 8
+        },
+        "gains": [],
+        "losses": [
+          "deep/phases_10000_b"
+        ],
+        "seconds": 116.133,
+        "median_ms": 292.726,
+        "p95_ms": 10001.729,
+        "guide_seconds": 42.256,
+        "search_seconds": 95.826,
+        "positive_reuse": 14,
+        "reused_steps": 220,
+        "joined_steps": 39580,
+        "guided_queries": 97932,
+        "plain_queries": 76756,
+        "stops": {
+          "sat": 14,
+          "time budget exhausted": 9,
+          "verification: Z3 returned unknown (canceled)": 1
+        }
+      }
+    },
+    "aeval": {
+      "plain": {
+        "proved": 10,
+        "violated": 18,
+        "unknown": 43,
+        "errors": 1,
+        "via": {
+          "ice": 14,
+          "plain": 15,
+          "none": 43
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 486.424,
+        "median_ms": 9999.631,
+        "p95_ms": 10013.94,
+        "guide_seconds": 0.0,
+        "search_seconds": 399.628,
+        "positive_reuse": 0,
+        "reused_steps": 0,
+        "joined_steps": 0,
+        "guided_queries": 0,
+        "plain_queries": 547781,
+        "stops": {}
+      },
+      "prefix": {
+        "proved": 10,
+        "violated": 15,
+        "unknown": 46,
+        "errors": 1,
+        "via": {
+          "ice": 14,
+          "none": 46,
+          "guided": 11,
+          "fallback": 1
+        },
+        "gains": [],
+        "losses": [
+          "aeval/split_01_b",
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 492.776,
+        "median_ms": 9999.612,
+        "p95_ms": 10005.506,
+        "guide_seconds": 141.858,
+        "search_seconds": 405.979,
+        "positive_reuse": 11,
+        "reused_steps": 71,
+        "joined_steps": 13882,
+        "guided_queries": 205757,
+        "plain_queries": 387564,
+        "stops": {
+          "time budget exhausted": 33,
+          "sat": 11,
+          "verification: Z3 returned unknown (canceled)": 14
+        }
+      },
+      "suffix": {
+        "proved": 10,
+        "violated": 15,
+        "unknown": 46,
+        "errors": 1,
+        "via": {
+          "ice": 14,
+          "none": 46,
+          "guided": 7,
+          "fallback": 5
+        },
+        "gains": [],
+        "losses": [
+          "aeval/split_01_b",
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 506.288,
+        "median_ms": 9999.855,
+        "p95_ms": 10011.559,
+        "guide_seconds": 154.666,
+        "search_seconds": 419.491,
+        "positive_reuse": 4,
+        "reused_steps": 5,
+        "joined_steps": 19694,
+        "guided_queries": 246103,
+        "plain_queries": 383918,
+        "stops": {
+          "time budget exhausted": 41,
+          "sat": 7,
+          "verification: Z3 returned unknown (canceled)": 10
+        }
+      },
+      "bidirectional": {
+        "proved": 10,
+        "violated": 15,
+        "unknown": 46,
+        "errors": 1,
+        "via": {
+          "ice": 14,
+          "none": 46,
+          "guided": 6,
+          "fallback": 6
+        },
+        "gains": [],
+        "losses": [
+          "aeval/split_01_b",
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 508.951,
+        "median_ms": 9999.595,
+        "p95_ms": 10033.746,
+        "guide_seconds": 157.068,
+        "search_seconds": 422.154,
+        "positive_reuse": 6,
+        "reused_steps": 64,
+        "joined_steps": 18435,
+        "guided_queries": 244107,
+        "plain_queries": 384283,
+        "stops": {
+          "time budget exhausted": 40,
+          "sat": 6,
+          "verification: Z3 returned unknown (canceled)": 12
+        }
+      }
+    }
+  }
+}

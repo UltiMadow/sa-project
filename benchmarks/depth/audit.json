@@ -1,0 +1,519 @@
+{
+  "csv_sha256": "f9bf30a446808cdda9eb53768edc9f5131ee0b9b6b1f679396dce6d2c192fa40",
+  "checked": {
+    "examples": 5458,
+    "snapshots": 164,
+    "completion_traces": 203,
+    "predictions": 168,
+    "progress_checks": 228,
+    "ice_traces": 22,
+    "proofs": 41
+  },
+  "results": {
+    "all": {
+      "plain": {
+        "proved": 41,
+        "violated": 74,
+        "unknown": 49,
+        "errors": 1,
+        "via": {
+          "plain": 52,
+          "ice": 64,
+          "none": 49
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 610.166,
+        "median_ms": 1159.693,
+        "p95_ms": 10003.529,
+        "guide_seconds": 0.0,
+        "search_seconds": 480.633,
+        "positive_reuse": 0,
+        "reused_steps": 0,
+        "joined_steps": 0,
+        "guided_queries": 0,
+        "plain_queries": 788730,
+        "stops": {}
+      },
+      "bidirectional": {
+        "proved": 41,
+        "violated": 70,
+        "unknown": 53,
+        "errors": 1,
+        "via": {
+          "guided": 33,
+          "fallback": 15,
+          "ice": 64,
+          "none": 53
+        },
+        "gains": [],
+        "losses": [
+          "deep/phases_10000_b",
+          "aeval/split_36_b",
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 665.49,
+        "median_ms": 1221.505,
+        "p95_ms": 10002.222,
+        "guide_seconds": 218.159,
+        "search_seconds": 535.957,
+        "positive_reuse": 33,
+        "reused_steps": 428,
+        "joined_steps": 58403,
+        "guided_queries": 427309,
+        "plain_queries": 543138,
+        "stops": {
+          "sat": 33,
+          "time budget exhausted": 54,
+          "verification: Z3 returned unknown (canceled)": 14
+        }
+      },
+      "depth-symbolic": {
+        "proved": 41,
+        "violated": 71,
+        "unknown": 52,
+        "errors": 1,
+        "via": {
+          "guided": 28,
+          "fallback": 21,
+          "ice": 64,
+          "none": 52
+        },
+        "gains": [],
+        "losses": [
+          "deep/phases_10000_b",
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 623.048,
+        "median_ms": 1158.155,
+        "p95_ms": 10003.663,
+        "guide_seconds": 127.536,
+        "search_seconds": 493.515,
+        "positive_reuse": 28,
+        "reused_steps": 368,
+        "joined_steps": 35265,
+        "guided_queries": 72,
+        "plain_queries": 614084,
+        "stops": {
+          "sat": 28,
+          "predicted gaps exhausted": 16,
+          "verification: Z3 returned unknown (timeout)": 19,
+          "time budget exhausted": 21,
+          "no feasible gap": 4,
+          "no common affine progress": 13
+        },
+        "scheduled": 84,
+        "attempted": 63,
+        "one_shot": 26,
+        "vs_bidir_gains": [
+          "aeval/split_36_b"
+        ],
+        "vs_bidir_losses": []
+      },
+      "depth": {
+        "proved": 41,
+        "violated": 76,
+        "unknown": 47,
+        "errors": 1,
+        "via": {
+          "guided": 36,
+          "fallback": 18,
+          "ice": 64,
+          "none": 47
+        },
+        "gains": [
+          "aeval/split_47_b",
+          "aeval/split_49_b"
+        ],
+        "losses": [],
+        "seconds": 592.629,
+        "median_ms": 1162.818,
+        "p95_ms": 10001.214,
+        "guide_seconds": 108.115,
+        "search_seconds": 463.096,
+        "positive_reuse": 36,
+        "reused_steps": 392,
+        "joined_steps": 105011,
+        "guided_queries": 76,
+        "plain_queries": 569351,
+        "stops": {
+          "sat": 36,
+          "predicted gaps exhausted": 21,
+          "verification: Z3 returned unknown (timeout)": 6,
+          "time budget exhausted": 21,
+          "no feasible gap": 4,
+          "no common affine progress": 13
+        },
+        "scheduled": 84,
+        "attempted": 63,
+        "one_shot": 33,
+        "vs_bidir_gains": [
+          "deep/phases_10000_b",
+          "aeval/split_36_b",
+          "aeval/split_47_b",
+          "aeval/split_48_b",
+          "aeval/split_49_b",
+          "aeval/split_52_b"
+        ],
+        "vs_bidir_losses": []
+      }
+    },
+    "synthetic": {
+      "plain": {
+        "proved": 7,
+        "violated": 38,
+        "unknown": 0,
+        "errors": 0,
+        "via": {
+          "plain": 19,
+          "ice": 26
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 22.773,
+        "median_ms": 335.675,
+        "p95_ms": 1196.85,
+        "guide_seconds": 0.0,
+        "search_seconds": 0.343,
+        "positive_reuse": 0,
+        "reused_steps": 0,
+        "joined_steps": 0,
+        "guided_queries": 0,
+        "plain_queries": 611,
+        "stops": {}
+      },
+      "bidirectional": {
+        "proved": 7,
+        "violated": 38,
+        "unknown": 0,
+        "errors": 0,
+        "via": {
+          "guided": 13,
+          "fallback": 6,
+          "ice": 26
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 41.305,
+        "median_ms": 331.519,
+        "p95_ms": 4193.946,
+        "guide_seconds": 18.701,
+        "search_seconds": 18.876,
+        "positive_reuse": 13,
+        "reused_steps": 144,
+        "joined_steps": 388,
+        "guided_queries": 28266,
+        "plain_queries": 66,
+        "stops": {
+          "sat": 13,
+          "time budget exhausted": 5,
+          "verification: Z3 returned unknown (canceled)": 1
+        }
+      },
+      "depth-symbolic": {
+        "proved": 7,
+        "violated": 38,
+        "unknown": 0,
+        "errors": 0,
+        "via": {
+          "guided": 13,
+          "fallback": 6,
+          "ice": 26
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 22.747,
+        "median_ms": 331.519,
+        "p95_ms": 1195.444,
+        "guide_seconds": 0.167,
+        "search_seconds": 0.318,
+        "positive_reuse": 13,
+        "reused_steps": 144,
+        "joined_steps": 388,
+        "guided_queries": 23,
+        "plain_queries": 66,
+        "stops": {
+          "sat": 13,
+          "predicted gaps exhausted": 6
+        }
+      },
+      "depth": {
+        "proved": 7,
+        "violated": 38,
+        "unknown": 0,
+        "errors": 0,
+        "via": {
+          "guided": 13,
+          "fallback": 6,
+          "ice": 26
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 22.71,
+        "median_ms": 331.519,
+        "p95_ms": 1195.272,
+        "guide_seconds": 0.133,
+        "search_seconds": 0.281,
+        "positive_reuse": 13,
+        "reused_steps": 144,
+        "joined_steps": 388,
+        "guided_queries": 23,
+        "plain_queries": 66,
+        "stops": {
+          "sat": 13,
+          "predicted gaps exhausted": 6
+        }
+      }
+    },
+    "deep": {
+      "plain": {
+        "proved": 24,
+        "violated": 17,
+        "unknown": 7,
+        "errors": 0,
+        "via": {
+          "ice": 24,
+          "plain": 17,
+          "none": 7
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 106.393,
+        "median_ms": 297.068,
+        "p95_ms": 10001.338,
+        "guide_seconds": 0.0,
+        "search_seconds": 86.086,
+        "positive_reuse": 0,
+        "reused_steps": 0,
+        "joined_steps": 0,
+        "guided_queries": 0,
+        "plain_queries": 154045,
+        "stops": {}
+      },
+      "bidirectional": {
+        "proved": 24,
+        "violated": 16,
+        "unknown": 8,
+        "errors": 0,
+        "via": {
+          "ice": 24,
+          "guided": 14,
+          "fallback": 2,
+          "none": 8
+        },
+        "gains": [],
+        "losses": [
+          "deep/phases_10000_b"
+        ],
+        "seconds": 116.086,
+        "median_ms": 291.406,
+        "p95_ms": 10000.88,
+        "guide_seconds": 42.371,
+        "search_seconds": 95.779,
+        "positive_reuse": 14,
+        "reused_steps": 220,
+        "joined_steps": 39580,
+        "guided_queries": 98422,
+        "plain_queries": 82808,
+        "stops": {
+          "sat": 14,
+          "time budget exhausted": 9,
+          "verification: Z3 returned unknown (canceled)": 1
+        }
+      },
+      "depth-symbolic": {
+        "proved": 24,
+        "violated": 16,
+        "unknown": 8,
+        "errors": 0,
+        "via": {
+          "ice": 24,
+          "guided": 13,
+          "fallback": 3,
+          "none": 8
+        },
+        "gains": [],
+        "losses": [
+          "deep/phases_10000_b"
+        ],
+        "seconds": 109.894,
+        "median_ms": 287.599,
+        "p95_ms": 10002.183,
+        "guide_seconds": 35.778,
+        "search_seconds": 89.587,
+        "positive_reuse": 13,
+        "reused_steps": 216,
+        "joined_steps": 34584,
+        "guided_queries": 21,
+        "plain_queries": 87266,
+        "stops": {
+          "sat": 13,
+          "predicted gaps exhausted": 2,
+          "verification: Z3 returned unknown (timeout)": 5,
+          "time budget exhausted": 4
+        }
+      },
+      "depth": {
+        "proved": 24,
+        "violated": 17,
+        "unknown": 7,
+        "errors": 0,
+        "via": {
+          "ice": 24,
+          "guided": 15,
+          "fallback": 2,
+          "none": 7
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 98.544,
+        "median_ms": 288.411,
+        "p95_ms": 10000.869,
+        "guide_seconds": 24.603,
+        "search_seconds": 78.237,
+        "positive_reuse": 15,
+        "reused_steps": 224,
+        "joined_steps": 49576,
+        "guided_queries": 21,
+        "plain_queries": 74724,
+        "stops": {
+          "sat": 15,
+          "predicted gaps exhausted": 4,
+          "verification: Z3 returned unknown (timeout)": 1,
+          "time budget exhausted": 4
+        }
+      }
+    },
+    "aeval": {
+      "plain": {
+        "proved": 10,
+        "violated": 19,
+        "unknown": 42,
+        "errors": 1,
+        "via": {
+          "ice": 14,
+          "plain": 16,
+          "none": 42
+        },
+        "gains": [],
+        "losses": [],
+        "seconds": 481.0,
+        "median_ms": 9999.493,
+        "p95_ms": 10009.246,
+        "guide_seconds": 0.0,
+        "search_seconds": 394.204,
+        "positive_reuse": 0,
+        "reused_steps": 0,
+        "joined_steps": 0,
+        "guided_queries": 0,
+        "plain_queries": 634074,
+        "stops": {}
+      },
+      "bidirectional": {
+        "proved": 10,
+        "violated": 16,
+        "unknown": 45,
+        "errors": 1,
+        "via": {
+          "ice": 14,
+          "fallback": 7,
+          "guided": 6,
+          "none": 45
+        },
+        "gains": [],
+        "losses": [
+          "aeval/split_36_b",
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 508.099,
+        "median_ms": 9999.699,
+        "p95_ms": 10004.309,
+        "guide_seconds": 157.087,
+        "search_seconds": 421.302,
+        "positive_reuse": 6,
+        "reused_steps": 64,
+        "joined_steps": 18435,
+        "guided_queries": 300621,
+        "plain_queries": 460264,
+        "stops": {
+          "time budget exhausted": 40,
+          "sat": 6,
+          "verification: Z3 returned unknown (canceled)": 12
+        }
+      },
+      "depth-symbolic": {
+        "proved": 10,
+        "violated": 17,
+        "unknown": 44,
+        "errors": 1,
+        "via": {
+          "ice": 14,
+          "fallback": 12,
+          "guided": 2,
+          "none": 44
+        },
+        "gains": [],
+        "losses": [
+          "aeval/split_48_b",
+          "aeval/split_52_b"
+        ],
+        "seconds": 490.406,
+        "median_ms": 9999.508,
+        "p95_ms": 10008.113,
+        "guide_seconds": 91.59,
+        "search_seconds": 403.61,
+        "positive_reuse": 2,
+        "reused_steps": 8,
+        "joined_steps": 293,
+        "guided_queries": 28,
+        "plain_queries": 526752,
+        "stops": {
+          "verification: Z3 returned unknown (timeout)": 14,
+          "sat": 2,
+          "predicted gaps exhausted": 8,
+          "time budget exhausted": 17,
+          "no feasible gap": 4,
+          "no common affine progress": 13
+        }
+      },
+      "depth": {
+        "proved": 10,
+        "violated": 21,
+        "unknown": 40,
+        "errors": 1,
+        "via": {
+          "ice": 14,
+          "guided": 8,
+          "none": 40,
+          "fallback": 10
+        },
+        "gains": [
+          "aeval/split_47_b",
+          "aeval/split_49_b"
+        ],
+        "losses": [],
+        "seconds": 471.375,
+        "median_ms": 9999.472,
+        "p95_ms": 10004.194,
+        "guide_seconds": 83.379,
+        "search_seconds": 384.578,
+        "positive_reuse": 8,
+        "reused_steps": 24,
+        "joined_steps": 55047,
+        "guided_queries": 32,
+        "plain_queries": 494561,
+        "stops": {
+          "sat": 8,
+          "predicted gaps exhausted": 11,
+          "time budget exhausted": 17,
+          "no feasible gap": 4,
+          "no common affine progress": 13,
+          "verification: Z3 returned unknown (timeout)": 5
+        }
+      }
+    }
+  }
+}

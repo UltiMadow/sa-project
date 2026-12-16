@@ -242,6 +242,7 @@ class LinearIceSearch(AdaptiveIceSearch):
 
     def linear_statistics(self, budget: Budget) -> dict:
         active = self.started is not None
+        start = budget.linear_start if isinstance(budget, LinearBudget) else self.started
         return {
             **(self.guide.statistics() if self.guide else {}),
             **({"routing": self.router.statistics()} if self.router else {}),
@@ -251,6 +252,6 @@ class LinearIceSearch(AdaptiveIceSearch):
             "linear_slots": len(self.atoms),
             "linear_rounds": self.linear_rounds,
             "linear_queries": sum(budget.queries.values()) - self.initial_queries if active else 0,
-            "linear_ms": round((monotonic() - self.started) * 1000, 3) if active else 0,
+            "linear_ms": round((monotonic() - start) * 1000, 3) if active else 0,
             "prior_expansions": self.initial_expansions if active else len(self.clauses),
         }

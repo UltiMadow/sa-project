@@ -1,0 +1,15 @@
+{
+  "workers": 12,
+  "profiles": {
+    "plain": "LoopInv (Trace Recovery + BMC)",
+    "depth": "LoopInv (Depth Guidance)",
+    "relation-prune": "LoopInv (Relation Pruning)",
+    "relation": "LoopInv (Relation Guidance)"
+  },
+  "budget_ms": 10000,
+  "max_endpoints": 8,
+  "guide_fraction": 0.3333333333333333,
+  "source_sha256": "476f5b80542640a13bb852ab701051e1baf086cd65daf8bb875f367701ed415b",
+  "csv_sha256": "55c2c0b537a35a997aa55c04b22f706f5b887166af6e53d785143e62f444ce19",
+  "collection_sha256": "a1719f00569b8d3805e3aa1a8d3088063fc4804c105dbece49351c2320b03c09"
+}

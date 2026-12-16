@@ -15,35 +15,57 @@ from .trace import State, certify
 class Unrolling:
     """Maintain one prefix. The exit goal is scoped to the current depth."""
 
-    def __init__(self, loop: Loop):
+    def __init__(self, loop: Loop, start: z3.BoolRef | None = None):
         self.loop = loop
         self.states = [loop.state]
-        self.solver = z3.Solver()
-        self.solver.add(loop.precondition)
+        self.solver = z3.Solver(ctx=loop.guard.ctx)
+        self.solver.add(loop.precondition if start is None else start)
         self.bad = z3.And(loop.exit_condition, z3.Not(loop.postcondition))
         self.last_unsat = -1
 
-    def extend(self) -> None:
+    def extend(self, after=None) -> None:
         loop = self.loop
-        after = tuple(z3.FreshInt("trace") for _ in loop.names)
+        if after is None:
+            after = tuple(z3.FreshInt("trace", ctx=loop.guard.ctx) for _ in loop.names)
         self.solver.add(z3.substitute(z3.And(loop.guard, loop.transition),
                                       *zip(loop.state + loop.next_state, self.states[-1] + after)))
         self.states.append(after)
+
+    def probe(self, budget: Budget, phase: str = "verification", *,
+              target: z3.BoolRef | None = None, deadline: float | None = None,
+              final: bool = False) -> list[State] | None:
+        """One exact-depth query. UNSAT for a restricted target says nothing about ordinary BMC."""
+        # Before a single large check, push() itself can trigger unbounded Z3 preprocessing.
+        # For the last query the goal can stay in the solver until it is discarded.
+        if not final:
+            self.solver.push()
+        try:
+            goal = self.bad if target is None else target
+            self.solver.add(z3.substitute(goal, *zip(self.loop.state, self.states[-1])))
+            if budget.check(self.solver, phase, deadline=deadline) != z3.sat:
+                return None
+            model = self.solver.model()
+            if not final:
+                return [tuple(model.eval(x, model_completion=True).as_long() for x in state)
+                        for state in self.states]
+            points = []
+            for state in self.states:
+                budget.remaining_ms()
+                points.append(tuple(x.as_long() if z3.is_int_value(x)
+                                    else model.eval(x, model_completion=True).as_long() for x in state))
+            return points
+        finally:
+            if not final:
+                self.solver.pop()
 
     def search(self, max_depth: int, budget: Budget, phase: str = "verification") -> list[State] | None:
         for depth in range(max_depth + 1):
             if depth:
                 self.extend()
-            self.solver.push()
-            try:
-                self.solver.add(z3.substitute(self.bad, *zip(self.loop.state, self.states[-1])))
-                if budget.check(self.solver, phase) == z3.sat:
-                    model = self.solver.model()
-                    return [tuple(model.eval(x, model_completion=True).as_long() for x in state)
-                            for state in self.states]
-                self.last_unsat = depth
-            finally:
-                self.solver.pop()
+            points = self.probe(budget, phase)
+            if points is not None:
+                return points
+            self.last_unsat = depth
         return None
 
 

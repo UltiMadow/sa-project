@@ -1,0 +1,15 @@
+{
+  "workers": 12,
+  "profiles": {
+    "plain": "LoopInv (Trace Recovery + BMC)",
+    "prefix": "LoopInv (Prefix Guidance)",
+    "suffix": "LoopInv (Suffix Guidance)",
+    "bidirectional": "LoopInv (Bidirectional Guidance)"
+  },
+  "budget_ms": 10000,
+  "max_endpoints": 8,
+  "guide_fraction": 0.3333333333333333,
+  "source_sha256": "ef7904354d64350118ecff9081f8c0257f5022d95f80d673091652462c0d9e8c",
+  "csv_sha256": "e47288a563965bc1dcb4410a7c0ce3a89354c0a0b9ac35df1a3ae045d1fc32d9",
+  "collection_sha256": "a1719f00569b8d3805e3aa1a8d3088063fc4804c105dbece49351c2320b03c09"
+}

@@ -5,12 +5,20 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from time import monotonic
 
 from . import bmc
+from .acceleration import accelerated_bmc
+from .graph import CounterexampleGraph
+from .guided import STRATEGIES as GUIDANCE_MODES, guided_bmc
+from .history import Snapshot
 from .ice import Budget, SearchStopped
 from .model import load_loop
+from .scheduling import POLICIES, Interleaver, proof_limit
 from .synthesis import synthesize
-from .trace import check_trace
+from .trace import ACCEL_MODES, check_trace
+
+STRATEGIES = GUIDANCE_MODES + ACCEL_MODES + POLICIES
 
 BASE = "LoopInv"
 RECOVER = "LoopInv (Trace Recovery)"
@@ -31,9 +39,67 @@ def summarize(loop, result) -> dict:
                 last_unsat=getattr(result, "last_unsat", None))
 
 
-def solve(loop, method=RECOVER, *, timeout_ms=10000, max_depth=100):
+def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=True, snapshot=None):
+    """Return a decision and the exact history available when ICE stopped."""
+    if (strategy not in STRATEGIES or timeout_ms <= 0 or
+            (max_depth is not None and (type(max_depth) is not int or max_depth < 0))):
+        raise ValueError("invalid strategy, depth or timeout")
+    if strategy in POLICIES and (snapshot is not None or not fallback):
+        raise ValueError("scheduling requires live ICE and the fallback portfolio")
+    budget = Budget(timeout_ms)
+    policy = (Interleaver(budget, timeout_ms, max_depth, elastic=strategy == "schedule")
+              if strategy in POLICIES else None)
+    first = None
+    answer = None
+    phase = "completion"
+    if snapshot is None:
+        first = synthesize(loop, **OPTIONS, recover_traces=True, timeout_ms=proof_limit(timeout_ms),
+                           interleave=policy)
+        snapshot = Snapshot.capture(loop, first.history)
+        within_bound = first.trace is None or max_depth is None or first.trace["depth"] <= max_depth
+        if policy and policy.winner:
+            phase, answer = "probe", policy.winner
+        elif first.status != "UNKNOWN" and within_bound:
+            phase, answer = "ice", summarize(loop, first)
+            answer.update(via="ice", graph=CounterexampleGraph(first.history).statistics(),
+                          depth=first.trace["depth"] if first.trace else None)
+    else:
+        snapshot.validate(loop)
+    if answer is None:
+        mode = "accelerate" if policy else strategy
+        complete = accelerated_bmc if mode in ACCEL_MODES else guided_bmc
+        answer = complete(loop, snapshot, mode, max_depth=max_depth, fallback=fallback, budget=budget)
+
+    events = policy.events if policy else []
+    ice_queries = sum(first.queries.values()) if first else 0
+    probe_queries = sum(e["queries"] for e in events)
+    search_queries = sum(budget.queries.values())
+    paused_ms = policy.paused*1000 if policy else 0
+    replay_ms = (first.replay_ms if first else 0) + sum(e["replay_ms"] for e in events)
+    if phase == "completion":
+        replay_ms += answer["replay_ms"]
+    answer.update(strategy=strategy, phase=phase, events=events, invariant=answer.get("invariant", ""),
+                  extra_ice_ms=sum(e["extra_ice_ms"] for e in events),
+                  ice_ms=round(first.elapsed_ms-paused_ms, 3) if first else 0,
+                  ice_queries=ice_queries, ice_reason=first.reason if first else "provided snapshot",
+                  rounds=first.rounds if first else 0, samples=len(snapshot.examples),
+                  probe_ms=round(paused_ms, 3), probe_queries=probe_queries,
+                  search_ms=answer["elapsed_ms"] if phase == "completion" else 0,
+                  search_queries=search_queries, queries=ice_queries+probe_queries+search_queries,
+                  replay_ms=round(replay_ms, 3))
+    end = monotonic()
+    answer["elapsed_ms"] = round((end-budget.started)*1000, 3)
+    if end > budget.deadline and answer["status"] != "UNKNOWN":
+        answer.update(status="UNKNOWN", reason="time budget exhausted", via="none",
+                      trace=None, invariant="", depth=None)
+    return answer, snapshot
+
+
+def solve(loop, method=RECOVER, *, timeout_ms=10000, max_depth=None):
+    if method in STRATEGIES:
+        return run_guided(loop, method, timeout_ms=timeout_ms, max_depth=max_depth)[0]
     if method == BMC:
-        result = bmc.check(loop, max_depth=max_depth, timeout_ms=timeout_ms)
+        result = bmc.check(loop, max_depth=100 if max_depth is None else max_depth, timeout_ms=timeout_ms)
     elif method in (BASE, RECOVER):
         result = synthesize(loop, **OPTIONS, timeout_ms=timeout_ms, recover_traces=method == RECOVER)
     else:
@@ -45,16 +111,25 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("--timeout-ms", type=int, default=10000)
-    parser.add_argument("--max-depth", type=int, default=100, help="inclusive BMC depth bound")
+    parser.add_argument("--max-depth", type=int, help="inclusive full trace bound (BMC default 100)")
     action = parser.add_mutually_exclusive_group()
-    action.add_argument("--method", choices=("recover", "bmc", "proof"), default="recover")
+    action.add_argument("--method", choices=("recover", "bmc", "proof", *STRATEGIES), default="recover")
     action.add_argument("--check-trace", type=Path)
     parser.add_argument("--trace-out", type=Path, help="write only a verified error certificate")
+    parser.add_argument("--snapshot-out", type=Path, help="export ICE history before guidance")
+    parser.add_argument("--snapshot-in", type=Path, help="use a recorded history instead of running ICE")
+    parser.add_argument("--history-limit", type=int, help="read only this many examples from --snapshot-in")
+    parser.add_argument("--no-fallback", action="store_true", help="measure only the guided component")
     args = parser.parse_args(argv)
-    if args.timeout_ms <= 0 or args.max_depth < 0:
+    if args.timeout_ms <= 0 or (args.max_depth is not None and args.max_depth < 0):
         parser.error("invalid timeout or depth")
-    if args.trace_out and (args.check_trace or args.trace_out.resolve() == args.input.resolve()):
-        parser.error("choose a separate --trace-out for a search")
+    if args.history_limit is not None and (not args.snapshot_in or args.history_limit < 0):
+        parser.error("use --history-limit with --snapshot-in and a nonnegative count")
+    if (args.snapshot_in or args.snapshot_out or args.no_fallback) and args.method not in STRATEGIES:
+        parser.error("snapshot and fallback options require a guidance strategy")
+    paths = [p.resolve() for p in (args.input, args.trace_out, args.snapshot_in, args.snapshot_out) if p]
+    if len(paths) != len(set(paths)) or (args.check_trace and args.trace_out):
+        parser.error("choose separate input and output paths")
     try:
         loop = load_loop(args.input)
         if args.check_trace:
@@ -62,8 +137,19 @@ def main(argv=None):
             check_trace(loop, trace, Budget(args.timeout_ms))
             output = dict(status="VIOLATED", reason="verified error trace", depth=trace["depth"])
         else:
-            method = {"recover": RECOVER, "bmc": BMC, "proof": BASE}[args.method]
-            output = solve(loop, method, timeout_ms=args.timeout_ms, max_depth=args.max_depth)
+            if args.method in STRATEGIES:
+                snapshot = None
+                if args.snapshot_in:
+                    data = json.loads(args.snapshot_in.read_text(encoding="utf-8"))
+                    snapshot = Snapshot.load(loop, data, args.history_limit)
+                output, snapshot = run_guided(loop, args.method, timeout_ms=args.timeout_ms,
+                                              max_depth=args.max_depth, fallback=not args.no_fallback,
+                                              snapshot=snapshot)
+                if args.snapshot_out:
+                    args.snapshot_out.write_text(json.dumps(snapshot.export()) + "\n", encoding="utf-8")
+            else:
+                method = {"recover": RECOVER, "bmc": BMC, "proof": BASE}[args.method]
+                output = solve(loop, method, timeout_ms=args.timeout_ms, max_depth=args.max_depth)
             if args.trace_out and output["trace"] is not None:
                 args.trace_out.write_text(json.dumps(output["trace"], indent=2) + "\n", encoding="utf-8")
     except (ValueError, OSError, SearchStopped) as exc:

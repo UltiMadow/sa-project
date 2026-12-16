@@ -42,11 +42,12 @@ build/venv/bin/python -m loopinv.verify examples/sheared_counter.json
 | `--method recover`（默认） | LoopInv (Trace Recovery) 保留完整证明搜索，复用 ICE 图与已有的 0 至 2 步查询 |
 | `--method proof` | 仅搜索证明，保持原有的两态输出。原命令 `python -m loopinv` 也继续使用两态输出 |
 | `--method bmc` | Incremental BMC 从 0 步逐层展开，包含 `--max-depth` 指定的最后一层，默认 100 |
+| `--method schedule` | LoopInv (Verification) 在 ICE 轮次之间插入短证伪查询，按结果调度余下预算，见[调度与复现](#证明与证伪调度) |
 | `--timeout-ms 10000` | 单输入预算，包含在线路径检查。ICE 最多搜索 128 轮 |
 | `--trace-out PATH` | 仅在得到 `VIOLATED` 时写入证书。文件包含输入摘要、变量顺序、整数状态、从 1 开始的分支编号、来源与深度 |
 | `--check-trace PATH` | 根据原程序和证书独立核验。无效输入、证书不符或检查超时均以非零退出码结束 |
 
-`PROVED` 表示不变量通过初始化、保持性与退出安全性三项检查。`VIOLATED` 表示存在一条已核验的执行路径。以 `wrong_assertion` 为例，按 `(x,y,n)` 排列的状态可以从 `(0,0,1)` 经分支 1 到达 `(1,2,1)`，此时退出且 `2 != 3*1`。`UNKNOWN` 表示预算内未获得证据。BMC 达到深度上限也只返回 `UNKNOWN`。两种方法当前独立运行。
+`PROVED` 表示不变量通过初始化、保持性与退出安全性三项检查。`VIOLATED` 表示存在一条已核验的执行路径。以 `wrong_assertion` 为例，按 `(x,y,n)` 排列的状态可以从 `(0,0,1)` 经分支 1 到达 `(1,2,1)`，此时退出且 `2 != 3*1`。`UNKNOWN` 表示预算内未获得证据。BMC 达到深度上限也只返回 `UNKNOWN`。`recover` 和 `bmc` 可以分别运行，下面的补全模式把 ICE 和 BMC 串联起来。
 
 ### 证伪评测
 
@@ -59,6 +60,113 @@ build/venv/bin/python -m loopinv.verify examples/sheared_counter.json
 | `make bench-falsification WORKERS=8` | 对 858 个回归输入重跑冻结版与路径恢复，对 45 个专项开发输入额外运行 BMC，并单进程复测专项集，输出到 `build/falsification/` |
 
 完整对照从本地 Git 提交 `154acbc` 导出冻结包到临时目录并核验 SHA-256，需保留该提交的历史。清单复核、归档复核与单程序分析只使用仓库文件。专项集中另有 25 个按生成模板留出的原版，开发评测不会调用求解方法评测它们。
+
+## ICE 反例引导的路径补全
+
+[路径引导对照](benchmarks/guidance/RESULTS.md) · [定深搜索对照](benchmarks/depth/RESULTS.md) · [关系剪枝对照](benchmarks/relation/RESULTS.md) · [加速对照](benchmarks/acceleration/RESULTS.md) · [算法](docs/M7.md)
+
+下面的程序从 `x = 0` 开始，每步加一，到 `x = 100` 时违反断言。先导出 ICE 历史和双向补全的证书，独立回放，再让普通 BMC 读取同一份历史。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/guided_counter.json --method bidirectional --snapshot-out build/guided-counter-ice.json --trace-out build/guided-counter-trace.json
+build/venv/bin/python -m loopinv.verify examples/guided_counter.json --check-trace build/guided-counter-trace.json
+build/venv/bin/python -m loopinv.verify examples/guided_counter.json --method plain --snapshot-in build/guided-counter-ice.json
+build/venv/bin/python -m loopinv.verify examples/guided_counter.json --method depth --snapshot-in build/guided-counter-ice.json --no-fallback
+```
+
+| `--method` | ICE 结束时仍未判定的程序如何搜索 |
+| --- | --- |
+| `plain` | 从任意合法入口展开到任意错误出口，作为同预算对照 |
+| `prefix` | 从已知可达状态出发，向前搜索错误出口 |
+| `suffix` | 从任意合法入口出发，搜索能接上已知错误后缀的状态 |
+| `bidirectional` | 从已知前缀末端出发，搜索通向已知后缀起点的连接段 |
+| `depth-symbolic` | 从双向端点和每步固定变化的线性表达式推导候选深度，每个候选做一次完整的符号展开与查询 |
+| `depth` | 在上述定深查询中，代入已知初值且增量固定的变量，保留所有守卫和转移 |
+| `relation-prune` | 为每个深度保留具体的起点与终点配对，用区间和同余条件排除不可连接的组合 |
+| `relation` | 进一步利用端点强制要求的增量。若所有原始配对都被排除，尝试缩短已知前缀或后缀重新配对 |
+
+以上模式默认总预算 10 秒，ICE 最多用 2 秒且不超过总预算的四分之一，最多 128 轮。引导模式默认给受限查询分配剩余时间的三分之一。若没有适用的进度等式、未找到连接段或引导超时，普通 BMC 从零步重新搜索。即使已得到模型，完整路径未能在总预算内通过检查时仍返回 `UNKNOWN`。
+
+- `--snapshot-in` 跳过 ICE，核对程序摘要、变量顺序和样本语义。此时 `--timeout-ms` 用于快照核验和补全，可加 `--history-limit 10` 只使用前 10 条记录。正式对照会另外扣除生成快照的实测成本。
+- `--no-fallback` 让受限搜索使用全部剩余时间。`--max-depth` 限制拼接后的完整路径长度，所有补全模式默认只限时。
+- 定深模式的 `progress` 按变量顺序列出每个线性表达式的系数和单步增量，`predicted_gaps` 给出候选连接步数。例如本次归档的 `linear_100_b` 得到 `[[[1],1]]` 和 `[66]`，已知前缀 33 步、后缀 1 步，完整路径 100 步。
+- 输出的 `via` 区分 ICE 直接判定、图恢复、引导命中、普通搜索、回退和未判定。对引导命中，`prefix + gap + suffix = depth`。`guided_queries`、`plain_queries` 和 `ice_queries` 分开计数。
+
+### 复现关系剪枝
+
+以下样例取自 `deep/reset_1000_b`。`relation_reset.ice` 摘录了归档中形成两个前缀和一个错误后缀的 7 条样本，方便单独观察剪枝。正式对照使用完整归档。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relation_reset.json --method relation --snapshot-in examples/relation_reset.ice --no-fallback --trace-out build/relation-trace.json
+build/venv/bin/python -m loopinv.verify examples/relation_reset.json --check-trace build/relation-trace.json
+```
+
+`relations.rejected` 中应看到从 (3, 1) 到 (999, 999) 的 996 步候选被排除。`relations.pairs` 中，从 (2, 2) 开始的 997 步连接要求 y 每步加一。输出的 `slopes` 按变量下标从 0 计数，`retreat` 表示比原先两个片段合计少复用多少步。一次引导查询即可拼接并核验 2 + 997 + 1 = 1,000 步。
+
+### 补全评测与复核
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-guidance-audit` | 离线重验归档快照、不变量、错误路径和复用的前后缀，逐字节比较主表与统计 |
+| `make bench-guidance WORKERS=8 GUIDANCE_WORKERS=12` | 在三个开发集上重新收集 ICE 历史、运行四组对照并核验证据，输出至 `build/guidance/` |
+| `make bench-depth GUIDANCE_WORKERS=12` | 使用 `benchmarks/guidance/` 归档的相同历史和 ICE 耗时，重跑普通、双向、仅定深和定深代入，输出至 `build/depth/` |
+| `make bench-depth-audit` | 重算候选深度，用 Z3 检查进度等式，复核所有主表证据并比较表格 |
+| `make bench-depth-serial` | 对主表中相较普通补全新增的两个 AE-VAL 输入进行串行复测 |
+| `make bench-relation GUIDANCE_WORKERS=12` | 沿用相同归档，重跑普通、定深、仅关系剪枝和完整版四组，输出至 `build/relation/` |
+| `make bench-relation-audit` | 重算配对，用 Z3 核验投影转移、排除条件、极值增量以及所有主表证据，逐字节比较归档统计 |
+| `make bench-relation-serial` | 串行复测三个重置样例与 `split_24_b`、`split_49_b`，结果单独保存 |
+
+## 循环加速与压缩证书
+
+[四组开发集对照](benchmarks/acceleration/RESULTS.md) · [复测与样例分析](benchmarks/acceleration/NOTES.md) · [算法与正确性](docs/M7.md)
+
+以下程序先执行 50,000 步 `y += 1`，再执行 50,000 步 `y -= 1`。退出时 `y == 0` 违反断言。第一条命令运行多段加速，第二条独立核验 100,000 步的压缩证书。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/accelerated_phases.json --method accelerate --trace-out build/accelerated-trace.json
+build/venv/bin/python -m loopinv.verify examples/accelerated_phases.json --check-trace build/accelerated-trace.json
+```
+
+- `--method accelerate-single` 尝试用单个重复分支连接路径。已知 ICE 前后缀不占用这一段。
+- `--method accelerate` 最多合成 6 段，允许多个阶段以及带模运算守卫的短周期。输出 `via=accelerated` 表示压缩证书已通过原程序检查，`acceleration.phases` 是合成段数，`acceleration.anchored` 表示是否使用已知 ICE 端点。
+- 两种模式沿用 10 秒总预算和 ICE 阶段。默认给加速器至多 1 秒且不超过剩余时间的四分之一，失败后在同一截止时间内运行 `relation` 及其普通 BMC 回退。`--no-fallback` 将全部剩余时间用于加速搜索并关闭后续回退。`--max-depth` 限制包含前后缀的总步数。
+- `--check-trace` 自动识别原逐步证书和 `loopinv-segments-v1` 压缩证书。压缩证书记录初态与每段的重复次数、分支编号和增量。检查器直接在原始转移上查找任意中间步的违规情况，并检查入口、总步数和错误出口。所有阶段均通过才能返回 `VIOLATED`。证书不保证最短。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-acceleration GUIDANCE_WORKERS=12` | 复用归档历史，重跑普通补全、关系剪枝、单段和多段加速，结果写入 `build/acceleration/` |
+| `make bench-acceleration-audit` | 无需重新搜索，离线核验主表全部证据，检查所用 ICE 路径并比较重建的表格 |
+| `make bench-acceleration-serial` | 对 11 个长路径或计时敏感的开发输入串行复测关系剪枝和多段加速 |
+
+## 证明与证伪调度
+
+[开发集对照](benchmarks/scheduling/dev/RESULTS.md) · [回归集对照](benchmarks/scheduling/regression/RESULTS.md) · [分析与串行复测](benchmarks/scheduling/NOTES.md) · [算法](docs/M7.md)
+
+在同一总时限内搜索安全不变量和错误路径。默认执行方式仍为 `recover`。以下命令可在同一程序上比较三种调度，并独立核验证书。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/accelerated_phases.json --method accelerate
+build/venv/bin/python -m loopinv.verify examples/accelerated_phases.json --method schedule-fixed
+build/venv/bin/python -m loopinv.verify examples/accelerated_phases.json --method schedule --timeout-ms 10000 --trace-out build/scheduled-trace.json --snapshot-out build/scheduled.ice
+build/venv/bin/python -m loopinv.verify examples/accelerated_phases.json --check-trace build/scheduled-trace.json
+```
+
+| 方法 | 默认 10 秒下的行为 |
+| --- | --- |
+| `accelerate` | 先做最多 2 秒证明，未解决再尝试多段加速、关系引导和普通 BMC |
+| `schedule-fixed` | 保留 2 秒有效证明预算。存在可复用的前缀或后缀时，在 ICE 轮次间插入至多两次短查询，每次最多 100 毫秒 |
+| `schedule` | 沿用上述交替调度。两次短查询都未命中时，证明预算可再增加 2 秒。无论是否延期，最终补全都沿用原总截止时间 |
+
+`phase` 表示判定来自 ICE、短查询或最终补全，依次记为 `ice`、`probe`、`completion`。结合 `via` 查看具体证据来源。`events` 记录插入短查询时的样本数、可用前后缀长度、查询次数、耗时和追加时间。`ice_ms`、`probe_ms`、`search_ms` 分别统计有效证明时间、短查询时间与最终补全时间。`replay_ms` 已计入相应阶段。
+
+两种交替调度都需要现场运行 ICE，可用 `--snapshot-out` 导出停止时的实际历史。要用已有快照或关闭回退做单独实验，请使用 `accelerate` 等补全模式。`--max-depth` 约束整条错误路径。未能找到指定深度以内的证书时仍需通过三项验证才能输出 `PROVED`。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make bench-scheduling WORKERS=8` | 在 165 个开发输入上重跑路径恢复、普通补全、固定加速和两种交替调度，输出到 `build/scheduling/dev/` |
+| `make bench-scheduling-regression WORKERS=8` | 在 858 个回归输入上比较路径恢复、固定加速和两种交替调度，输出到 `build/scheduling/regression/` |
+| `make bench-scheduling-serial` | 对 5 个诊断样例按正序、反序各运行一次，输出到 `build/scheduling/serial.json` |
+| `make bench-scheduling-audit` | 离线复核主表与串行记录中的证据，逐字节比较两套主表及统计 |
 
 ## 多阶段循环与深层错误评测
 

@@ -1,0 +1,7 @@
+{
+  "variables": ["x"],
+  "pre": "x == 0",
+  "guard": "x < 100",
+  "branches": [{"updates": {"x": "x+1"}}],
+  "post": "x < 100"
+}

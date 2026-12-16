@@ -1,0 +1,33 @@
+{
+  "ice_ms": 2000,
+  "options": {
+    "mode": "adaptive-linear",
+    "strengthen": true,
+    "progress_per_fit": true,
+    "max_rounds": 128,
+    "linear_limits_ms": [
+      1000,
+      3000,
+      10000
+    ],
+    "linear_templates": "both",
+    "derived_offsets": true,
+    "stage_policy": "adaptive",
+    "property_candidates": "both-fresh",
+    "modular": "gcd-phase",
+    "affine": "both",
+    "phase_equalities": true
+  },
+  "workers": 8,
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "source_sha256": {
+    "synthesis.py": "99826e5c88151bede054acedd4c39010e30f8b43b3e3d01365f1a0cd66922c53",
+    "trace.py": "d38c804ab50b7c9c3de492ebaa9e11a2161f678166aa657b7ea04465ec9d4226",
+    "graph.py": "78db80614e5aea38a3e0f554e345de0d95781f49c86e4887ce889e7d42d86c15",
+    "history.py": "197ba0043f292c64970ed71a71f9477b6253f098f1225407b63113408757875d",
+    "adaptive.py": "9e910a81b9b3b2840af11339abe8775fb0818ecb9e67f7768d77cacaeaa1e9e8",
+    "linear.py": "4342afc2535086bab24b1c60b6b3aec26745465f711b937a7a7df4314d1256cc"
+  },
+  "histories_sha256": "43861554f6926fc046a762ea91614be4c6dc43adfbd7d22e1b7f94395879d1c8"
+}

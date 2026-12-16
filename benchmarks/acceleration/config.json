@@ -1,0 +1,22 @@
+{
+  "workers": 12,
+  "profiles": {
+    "plain": "LoopInv (Trace Recovery + BMC)",
+    "relation": "LoopInv (Relation Guidance)",
+    "accelerate-single": "LoopInv (Single-Phase Acceleration)",
+    "accelerate": "LoopInv (Multi-Phase Acceleration)"
+  },
+  "budget_ms": 10000,
+  "acceleration": {
+    "max_phases": 6,
+    "max_words": 16,
+    "max_refinements": 12,
+    "max_ms": 1000,
+    "fraction": 0.25
+  },
+  "max_endpoints": 8,
+  "guide_fraction": 0.3333333333333333,
+  "source_sha256": "a52071648ea0aa67014b54ff084b5b8ec4f47f9e4724e8a7f598828d0fc9b121",
+  "csv_sha256": "2259b15ad4695dbfac982d91a7e12b11b1e9abaf24de7412225963f28eb2ef61",
+  "collection_sha256": "a1719f00569b8d3805e3aa1a8d3088063fc4804c105dbece49351c2320b03c09"
+}

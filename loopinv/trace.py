@@ -4,17 +4,20 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections import defaultdict, deque
 from typing import Iterable
 
 import z3
 
+from .depth import SCHEDULED_MODES
+from .graph import CounterexampleGraph, State
 from .ice import Budget, Counterexample, SearchStopped
 from .model import Loop
 
-State = tuple[int, ...]
 SCHEMA = "loopinv-trace-v1"
-SOURCES = ("ice-graph", "short-trace", "bmc", "reference")
+SEGMENT_SCHEMA = "loopinv-segments-v1"
+ACCEL_MODES = ("accelerate-single", "accelerate")
+GUIDED = ("prefix", "suffix", "bidirectional", *SCHEDULED_MODES)
+SOURCES = ("ice-graph", "short-trace", "bmc", "reference", *GUIDED)
 
 
 class TraceFound(SearchStopped):
@@ -27,30 +30,7 @@ class TraceFound(SearchStopped):
 
 
 def find_path(history: Iterable[Counterexample]) -> list[State] | None:
-    """Multi-source BFS. Never merge states by their predicate valuations."""
-    edges = defaultdict(list)
-    parent: dict[State, State | None] = {}
-    goals = set()
-    for item in history:
-        if item.phase == "initialization":
-            parent[item.state] = None
-        elif item.phase == "preservation" and item.next_state is not None:
-            edges[item.state].append(item.next_state)
-        elif item.phase == "exit":
-            goals.add(item.state)
-    queue = deque(parent)
-    while queue:
-        state = queue.popleft()
-        if state in goals:
-            path = [state]
-            while (previous := parent[path[-1]]) is not None:
-                path.append(previous)
-            return path[::-1]
-        for successor in edges[state]:
-            if successor not in parent:
-                parent[successor] = state
-                queue.append(successor)
-    return None
+    return CounterexampleGraph(history).complete()
 
 
 def program_digest(loop: Loop) -> str:
@@ -61,7 +41,7 @@ def program_digest(loop: Loop) -> str:
 
 
 def _holds(formula, variables, values) -> bool:
-    pairs = zip(variables, map(z3.IntVal, values), strict=True)
+    pairs = zip(variables, (z3.IntVal(value, ctx=formula.ctx) for value in values), strict=True)
     return z3.is_true(z3.simplify(z3.substitute(formula, *pairs)))
 
 
@@ -104,10 +84,76 @@ def certify(loop: Loop, points: list[State], source: str, budget: Budget) -> dic
                 branches=branches, depth=len(branches), source=source)
 
 
-def check_trace(loop: Loop, trace: dict, budget: Budget | None = None) -> None:
+class InvalidSegment(ValueError):
+    """A concrete counterexample to repeating the indicated word."""
+
+    def __init__(self, segment, iteration):
+        super().__init__(f"invalid transition in segment {segment} at repetition {iteration}")
+        self.segment = segment
+        self.iteration = iteration
+
+
+def _check_segments(loop, trace, budget, deadline):
+    # Deliberately use only the original SMT program, never the generator's
+    # affine metadata, chosen endpoints or benchmark reference segments.
+    if (set(trace) != {"schema", "source", "variables", "program_sha256", "depth", "initial", "segments"}
+            or trace["source"] not in ACCEL_MODES or trace["variables"] != list(loop.names)
+            or trace["program_sha256"] != program_digest(loop)):
+        raise ValueError("invalid segmented certificate header")
+
+    def vector(v):
+        return type(v) is list and len(v) == len(loop.names) and all(type(x) is int for x in v)
+
+    point, depth, segments = trace["initial"], trace["depth"], trace["segments"]
+    if (type(depth) is not int or depth < 0 or not vector(point) or type(segments) is not list
+            or not _holds(loop.precondition, loop.state, point)):
+        raise ValueError("invalid depth or initial state")
+    total = 0
+    for index, segment in enumerate(segments):
+        budget.remaining_ms(deadline)
+        if type(segment) is not dict or set(segment) not in ({"repeat", "steps"}, {"repeat", "steps", "drift"}):
+            raise ValueError("invalid segment")
+        n, steps = segment["repeat"], segment["steps"]
+        if type(n) is not int or n <= 0 or type(steps) is not list or not steps:
+            raise ValueError("invalid repetition count or empty word")
+        drift = segment.get("drift", [0]*len(point))
+        if not vector(drift) or ("drift" in segment and len(steps) != 1):
+            raise ValueError("invalid second difference")
+        total += n * len(steps)
+        if total > depth:
+            raise ValueError("segment exceeds declared depth")
+        stride = [0] * len(point)
+        for step in steps:
+            if (type(step) is not list or len(step) != 2 or type(step[0]) is not int
+                    or not 1 <= step[0] <= loop.transition.num_args() or not vector(step[1])):
+                raise ValueError("invalid branch or displacement")
+            stride = [x+y for x, y in zip(stride, step[1])]
+        i = z3.FreshInt("iteration", ctx=loop.guard.ctx)
+        here = [a+i*d+(i*(i-1)/2)*q if q else a+i*d for a, d, q in zip(point, stride, drift)]
+        failures = []
+        for branch, delta in steps:
+            budget.remaining_ms(deadline)
+            after = [x+d+i*q if q else x+d for x, d, q in zip(here, delta, drift)]
+            original = z3.And(loop.guard, loop.transition.arg(branch-1))
+            valid = z3.substitute(original, *zip(loop.state + loop.next_state, here + after))
+            failures.append(z3.Not(valid))
+            here = after
+        solver = z3.Solver(ctx=loop.guard.ctx)
+        solver.add(i >= 0, i < n, z3.Or(*failures))
+        if budget.check(solver, "verification", deadline=deadline) == z3.sat:
+            raise InvalidSegment(index, solver.model().eval(i).as_long())
+        point = [a+n*d+n*(n-1)//2*q for a, d, q in zip(point, stride, drift)]
+    if total != depth or not _holds(z3.And(loop.exit_condition, z3.Not(loop.postcondition)), loop.state, point):
+        raise ValueError("inconsistent depth or non-erroneous exit")
+    budget.remaining_ms(deadline)
+
+
+def check_trace(loop: Loop, trace: dict, budget: Budget | None = None, *, deadline=None) -> None:
     """Raise ValueError on invalid evidence and SearchStopped on timeout."""
     budget = budget or Budget(10000)
     budget.remaining_ms()
+    if type(trace) is dict and trace.get("schema") == SEGMENT_SCHEMA:
+        return _check_segments(loop, trace, budget, deadline)
     if (type(trace) is not dict or trace.get("schema") != SCHEMA or trace.get("source") not in SOURCES
             or trace.get("variables") != list(loop.names) or trace.get("program_sha256") != program_digest(loop)):
         raise ValueError("certificate header does not match the program")
