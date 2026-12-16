@@ -1,0 +1,15 @@
+{
+  "solver_sha256": "9fa0055d61044b2dfb4f2fb8c3a2d27f6e067e51232a87442b1c5cb064861840",
+  "commit": "3ccf16889587e2351b7a2ba9a7269b09cd867780",
+  "workers": 14,
+  "memory": 1073741824,
+  "timeout_ms": 10000,
+  "modes": [
+    "original",
+    "unary",
+    "extended",
+    "post"
+  ],
+  "baseline_sha256": "9ee4342cc415474c7e93700f2e020ad482545cdd433dfdadf6b03a6a97571a54",
+  "runner_sha256": "af9ab2d6ff5269610777be13b26577f80efd5fc4ac390455330090f7c503a4f4"
+}

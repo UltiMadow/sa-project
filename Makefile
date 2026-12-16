@@ -280,6 +280,19 @@ chc26-baseline-replay:
 chc26-diagnose: golem-setup
 	$(PYTHON) -m evaluation.chc_diagnostics --run "$(CHC_DEV_OUT)" --output "$(CHC_DEV_OUT)/diagnostics.csv"
 
+CHC_GAP_OUT ?= build/chc26/ice-gap-rerun
+
+.PHONY: chc26-gap-dev chc26-gap-audit chc26-gap-replay
+chc26-gap-dev:
+	$(PYTHON) -m evaluation.chc_gap --workers $(CHC_DEV_WORKERS) --output "$(CHC_GAP_OUT)"
+	$(PYTHON) -m evaluation.chc_gap_report --from-run "$(CHC_GAP_OUT)" --archive "$(CHC_GAP_OUT)/report" --workers $(WORKERS)
+
+chc26-gap-audit:
+	$(PYTHON) -m evaluation.chc_gap_report
+
+chc26-gap-replay:
+	$(PYTHON) -m evaluation.chc_gap_report --replay --workers $(WORKERS)
+
 .PHONY: bench-heldout bench-heldout-audit
 bench-heldout: golem-setup
 	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)

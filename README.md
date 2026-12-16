@@ -431,6 +431,36 @@ ICE-DT 另有 259 项主动返回未定。LoopInv 对 265 项参考错误输入�
 
 LoopInv 使用 `quadratic` 组合方法。ICE-DT 为本项目复现的 ICE-DT-penalty，最多 128 轮。两者使用同一个 CHC 前端，输出的证明或错误轨迹在预算内复核。Spacer 和 Golem 直接读取原始 CHC，Golem 启用见证验证。参考标签只在事后读取，明确标注占位的 9 项不计入方向一致率。该表用于项目内开发比较，未测最终留出集。
 
+## ICE-DT 证明差集诊断
+
+[实验结果与瓶颈分析](benchmarks/chc26/ice-gap/RESULTS.md) · [109 项逐例诊断](benchmarks/chc26/ice-gap/cases.csv) · [436 次计时及证书](benchmarks/chc26/ice-gap/probes.csv)
+
+从上述开发集基线按输入 SHA-256 筛出 ICE-DT 证明、LoopInv 超时的 109 项。计时进程仅读取匿名 SMT-LIB。全部实验使用 `3ccf168` 的冻结求解器，诊断开关只在独立进程内生效。项目最终留出分区和历史隔离分区均未参与。
+
+| 限时诊断 | 证明 | 主要变化 |
+| --- | ---: | --- |
+| 原策略复跑 | 1/109 | 记录各阶段耗时，保留末尾 BMC |
+| 增加证明时间 | 12/109 | 证明初始预算上限由 2 秒增至 8 秒 |
+| 缩小固定池 | 96/109 | 在固定池中仅保留假谓词和一元边界，保留其他候选来源 |
+| 直接检查 Q | 97/109 | 把错误条件的否定作为不变量，用完整验证条件和原始规则核验 |
+
+增加证明时间和缩小固定池两组在末尾 BMC 前停止。直接检查 Q 不进入 ICE 搜索。每项外层限时 10 秒、地址空间 1 GiB。不同停止条件下的进程耗时只用于诊断。原始基线仍保留 109 项超时。
+
+97 份证书只需一个布尔位。这些程序的入口公式无法完整转成候选语法，[关系式前端](loopinv/relational.py) 把入口和安全性质的转换标记合并，导致 [候选生成](loopinv/synthesis.py) 连可直接证明的 Q 也跳过了。
+
+[ICE-DT](loopinv/ice_dt.py) 在样本上计算变量、和与差的取值，从实际出现的取值中选择分裂阈值。[LoopInv 的 ICE 搜索](loopinv/ice.py) 预先为每个候选建立选择变量和优化目标。原策略复跑中 76 项没有发起选择查询，状态宽度至少为 97 的 36 项全部未完成搜索器初始化。
+
+离线逐条回放并用 Houdini 消去不满足入口或归纳条件的原子，确认 102 项仅用固定池中的一元边界就能合取证明。直接检查 Q 和缩小固定池的成功集合并集也有 102 项，两组集合相差各 1 项。组合方法的实际收益需要在完整开发集另测。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-gap-audit` | 离线核对开发集来源、各组覆盖、配置、摘要及报告，不启动求解器 |
+| `make chc26-gap-replay WORKERS=4` | 从开发集缓存重新导入程序，复核 ICE-DT 与诊断证书、有限合取结论及非凸见证 |
+| `make chc26-gap-dev CHC_GAP_OUT=build/chc26/ice-gap-new CHC_DEV_WORKERS=14 WORKERS=4` | 在新目录按模式分批计时，随后离线分析，并写出 `report/RESULTS.md` |
+| `build/venv/bin/python -m unittest discover -s tests -p test_chc_gap.py -v` | 运行专项测试，无需上游缓存 |
+
+重新运行与回放需要本地 Git 历史含冻结提交，并已运行 `make chc26-fetch`。计时并发数由 `CHC_DEV_WORKERS` 控制，离线并发数由 `WORKERS` 控制。Z3 选取的消去反例可能不同，回放检查各池结论，允许消去轮数变化。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
