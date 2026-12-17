@@ -20,7 +20,8 @@ from .synthesis import synthesize
 from .trace import ACCEL_MODES, check_trace
 
 GUIDES = ("piecewise", "periodic", "stride", "quadratic")
-LOCATION_PROFILES = ("location-ice", "location-masks")
+PAIR_PROFILES = ("boolean-pairs", "arithmetic-or")
+LOCATION_PROFILES = ("location-ice", "location-masks", *PAIR_PROFILES)
 ATOM_PROFILES = ("partial-atoms", "guarded-linear", *LOCATION_PROFILES)
 PORTFOLIO = ("hybrid-pool", "probe-first", *ATOM_PROFILES)
 CHC_PROFILES = ("independent-q", "layered", *PORTFOLIO)
@@ -87,6 +88,7 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
     for key, value in result.queries.items():
         retry.queries[key] += value
     retry.properties = result.properties
+    retry.guard_basis = result.guard_basis
     retry.candidate_counts["fixed"] = result.candidate_counts["fixed"]
     retry.candidate_counts.update({k: v for k, v in result.candidate_counts.items()
                                    if k.startswith("guarded_")})
@@ -128,12 +130,24 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     location = {}
     if answer is None and strategy in LOCATION_PROFILES:
         from .locations import attempt
-        proof, location = attempt(loop, strategy == "location-masks", budget)
+        proof, location = attempt(loop, strategy != "location-ice", budget)
         if proof is not None:
             reason, formula = proof
             phase = "location"
             answer = dict(status="PROVED", reason=reason, invariant=formula, via="ice",
                           graph=CounterexampleGraph(first.history).statistics(), depth=None,
+                          trace=None, replay_ms=0.0)
+    pairs = {}
+    if answer is None and strategy in PAIR_PROFILES:
+        from . import disjunctions
+        proof, pairs, new = disjunctions.attempt(loop, first, strategy == "arithmetic-or", budget)
+        if new:
+            snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
+        if proof is not None:
+            reason, formula = proof
+            phase = "pairs"
+            answer = dict(status="PROVED", reason=reason, invariant=formula, via="ice",
+                          graph=CounterexampleGraph(snapshot.examples).statistics(), depth=None,
                           trace=None, replay_ms=0.0)
     if answer is None:
         mode = "accelerate" if policy else strategy
@@ -162,6 +176,9 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     if strategy in LOCATION_PROFILES:
         answer["location_stats"] = location
         ice_queries += location.get("queries", 0)
+    if strategy in PAIR_PROFILES:
+        answer["pair_stats"] = pairs
+        ice_queries += pairs.get("queries", 0)
     probe_queries = sum(e["queries"] for e in events)
     search_queries = sum(budget.queries.values())
     paused_ms = policy.paused*1000 if policy else 0
@@ -182,6 +199,11 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         answer["rounds"] += location["backward_rounds"] + location["mask_rounds"]
         answer["samples"] += location["mask_samples"]
         if phase == "location":
+            answer["ice_reason"] = reason
+    if pairs:
+        answer["ice_ms"] = round(answer["ice_ms"] + pairs["elapsed_ms"], 3)
+        answer["rounds"] += pairs["rounds"]
+        if phase == "pairs":
             answer["ice_reason"] = reason
     end = monotonic()
     answer["elapsed_ms"] = round((end-budget.started)*1000, 3)

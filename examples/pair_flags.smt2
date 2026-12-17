@@ -1,0 +1,10 @@
+(set-logic HORN)
+; All four Boolean modes are possible. Only the last requires a positive counter.
+(declare-fun R (Bool Bool Int) Bool)
+(assert (forall ((x Int)) (R false false x)))
+(assert (forall ((x Int)) (R false true x)))
+(assert (forall ((x Int)) (R true false x)))
+(assert (R true true 1))
+(assert (forall ((b Bool) (c Bool) (x Int)) (=> (R b c x) (R b c (+ x 1)))))
+(assert (=> (R true true 0) false))
+(check-sat)

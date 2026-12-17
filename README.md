@@ -646,6 +646,37 @@ D 只消去没有自环且入度乘出度不超过 4 的位置，合成时存在
 
 复跑与重放需要项目虚拟环境、开发集缓存及含上述提交的 Git 历史。每次运行独立限时 10 秒、1 GiB。默认与只增加证明时间的实验覆盖 141 项，放宽轮数的两组覆盖 97 项，双守卫实验仅覆盖本次默认复跑产生守卫库冲突的程序。时间和样本会随运行环境波动。各次诊断的证明数分别报告，主评测成绩沿用原归档。
 
+## 按需生成布尔组合与算术析取
+
+[开发集报告](benchmarks/chc26/disjunctions/RESULTS.md) · [805 项逐程序对照](benchmarks/chc26/disjunctions/comparison.csv) · [删除子句实验](benchmarks/chc26/disjunctions/clauses.csv) · [复测与禁用扩展对照](benchmarks/chc26/disjunctions/checks.csv)
+
+| 方法 | 功能 |
+| --- | --- |
+| `location-masks` | 主对照 E，冻结于 `d7ec3c9` |
+| `boolean-pairs` | A。允许两个布尔文字的析取，或两个布尔位共同守卫一个整数界 |
+| `arithmetic-or` | A+B。还能选择两个整数线性界的析取，也用于纯整数单关系程序 |
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/pair_flags.smt2 --method boolean-pairs
+build/venv/bin/python -m loopinv.verify examples/pair_regions.smt2 --method arithmetic-or
+build/venv/bin/python -m unittest discover -s tests -p 'test*disjunctions*.py' -v
+```
+
+第一个样例只有两个开关都打开时才要求计数器至少为 1。第二个样例从任一坐标轴出发，每步将两个坐标各减 1。`x0 <= 0 or x1 <= 0` 是归纳不变量，能排除错误状态 (1, 1)。
+
+两个模式沿用 E 的原有搜索，未判定时复用原状态空间的 ICE 样本。含布尔的单关系程序优先继续原守卫搜索，需要时引入布尔组合。A+B 可进一步引入算术析取。多关系继续使用 E。额外阶段最多 384 轮，使用剩余时间的 70% 且最多 5.5 秒，最后仍可进入错误路径搜索。
+
+析取在一个点上为假当且仅当两侧都为假。遇到尚未排除的负例或蕴含前件时，按需查询能排除该点的左侧原子及右侧候选。剔除会拒绝已知必收点的组合，再沿蕴含传播。选择器贪心取至多 24 个子句，Z3 核验全部验证条件和原始 Horn 规则。CLI 的 `phase`、`reason` 与 `pair_stats` 记录证明来源、搜索轮数和所选子句。原流程已判定时不启动追加阶段。位置搜索使用的压缩图样本单独计数。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-disjunctions-audit` | 从原始记录核对配对、证明来源、报告与摘要 |
+| `make chc26-disjunctions-replay WORKERS=8` | 用冻结 E 的验证器重放判定和子句删除实验 |
+| `make chc26-disjunctions-dev CHC_DISJUNCTIONS_OUT=build/chc26/new-disjunctions CHC_DEV_WORKERS=14` | 仅使用开发集，依次跑 E、A、A+B 各 805 项，复测回退，禁用新子句对照并生成 `report/` |
+| `make chc26-disjunctions-resume CHC_DISJUNCTIONS_OUT=build/chc26/new-disjunctions CHC_DEV_WORKERS=14` | 在版本与参数相同时继续计时任务 |
+
+复跑和重放需要项目虚拟环境、开发集缓存及含提交 `d7ec3c9` 的历史记录。每项 10 秒、1 GiB，补充复测不替换正式结果。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

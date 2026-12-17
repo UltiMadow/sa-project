@@ -217,6 +217,7 @@ class Result:
     periodic: dict | None = None
     stride: dict | None = None
     quadratic: dict | None = None
+    guard_basis: tuple = ((), ())
 
 
 def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
@@ -286,6 +287,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     selection_ms = 0.0
     ice = None
     guarded = None
+    guard_basis = ((), ())
     # Q does not need a printable P. Both checks still use the native entry.
     kinds = PROPERTY_MODES[property_candidates]
     if kinds and not loop.syntax.property_exact:
@@ -333,7 +335,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                       segments.stats if segments else None,
                       cycles.stats if cycles else None,
                       strides.stats if strides else None,
-                      coupled.stats if coupled else None)
+                      coupled.stats if coupled else None, guard_basis)
 
     pool: dict[Candidate, None] = {}
 
@@ -412,7 +414,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                      and max_disjunctions > 0)
         if use_masks:
             from .guarded import GuardedSearch
-            guarded = GuardedSearch(loop, entry + conditions + exit_atoms, budget, exit_atoms)
+            guard_basis = (entry + conditions + exit_atoms, exit_atoms)
+            guarded = GuardedSearch(loop, guard_basis[0], budget, guard_basis[1])
         enumeration = (candidate for size in range(len(items) + 1)
                        for candidate in combinations(items, size))
         while rounds < max_rounds:

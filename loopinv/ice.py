@@ -43,7 +43,7 @@ class Predicate:
 @dataclass(frozen=True)
 class Disjunction:
     left: Predicate
-    right: Predicate | Congruence
+    right: Predicate | Congruence | Disjunction
 
     def encode(self, state: Sequence[z3.ArithRef]) -> z3.BoolRef:
         return z3.Or(self.left.encode(state), self.right.encode(state))

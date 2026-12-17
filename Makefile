@@ -361,6 +361,19 @@ chc26-locations-audit:
 chc26-locations-replay:
 	$(PYTHON) -m evaluation.chc_locations_report --replay --workers $(WORKERS)
 
+CHC_DISJUNCTIONS_OUT ?= build/chc26/disjunctions-rerun
+.PHONY: chc26-disjunctions-dev chc26-disjunctions-resume chc26-disjunctions-audit chc26-disjunctions-replay
+chc26-disjunctions-resume: DISJUNCTIONS_FLAGS = --resume
+chc26-disjunctions-dev chc26-disjunctions-resume:
+	$(PYTHON) -m evaluation.chc_disjunctions --output "$(CHC_DISJUNCTIONS_OUT)" --workers $(CHC_DEV_WORKERS) $(DISJUNCTIONS_FLAGS)
+	$(PYTHON) -m evaluation.chc_disjunctions_report --from-run "$(CHC_DISJUNCTIONS_OUT)" --archive "$(CHC_DISJUNCTIONS_OUT)/report" --workers $(WORKERS)
+
+chc26-disjunctions-audit:
+	$(PYTHON) -m evaluation.chc_disjunctions_report
+
+chc26-disjunctions-replay:
+	$(PYTHON) -m evaluation.chc_disjunctions_report --replay --workers $(WORKERS)
+
 CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
 .PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
 chc26-residual-dev:

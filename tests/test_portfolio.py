@@ -1,6 +1,5 @@
 """Regression tests for the hybrid pool and early bounded refutation."""
 
-from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -9,7 +8,7 @@ from loopinv.ice import Budget, SearchStopped
 from loopinv.layers import EAGER_LIMIT, pool_size
 from loopinv.scheduling import EARLY_BOUND, EARLY_CAP_MS, Interleaver
 from loopinv.stages import LinearBudget
-from loopinv.synthesis import fixed_predicates
+from loopinv.synthesis import Result, fixed_predicates
 from loopinv.verify import GUIDES, _live_search, solve
 
 
@@ -54,9 +53,21 @@ class PoolTests(TestCase):
 
     @staticmethod
     def attempt(ms, rounds=5):
-        return SimpleNamespace(status="UNKNOWN", elapsed_ms=ms, rounds=rounds,
-                               queries={"selection": 7}, properties=None, history=(),
-                               candidate_counts={"fixed": 10}, replay_ms=0)
+        return Result(status="UNKNOWN", reason="test", invariant=None, checks={},
+                      candidate_counts={"fixed": 10}, rounds=rounds,
+                      queries={"selection": 7}, elapsed_ms=ms)
+
+    def test_retry_preserves_initial_guard_basis_for_extension(self):
+        loop = sample(3).loop
+        policy = Interleaver(Budget(10000), 10000, None, elastic=False)
+        first = self.attempt(1200)
+        first.guard_basis = (tuple(fixed_predicates(loop, Budget(1000))), ())
+        with patch("loopinv.verify.synthesize", side_effect=[first, self.attempt(100)]) as call:
+            result, retried = _live_search(loop, "arithmetic-or", 10000, policy, GUIDES)
+        self.assertTrue(retried)
+        self.assertTrue(call.call_args_list[0].kwargs["guarded_linear"])
+        self.assertFalse(call.call_args_list[1].kwargs["guarded_linear"])
+        self.assertIs(result.guard_basis, first.guard_basis)
 
     def test_retry_shares_time_rounds_and_counts(self):
         policy = Interleaver(Budget(10000), 10000, None, elastic=False)

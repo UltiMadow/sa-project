@@ -145,7 +145,7 @@ class GuardedSearch:
         self.cache[index] = atom
         return atom
 
-    def select(self, history, budget):
+    def observe(self, history, budget):
         for example in history[len(self.history):]:
             budget.remaining_ms()
             before = self.reject(example.state)
@@ -156,6 +156,9 @@ class GuardedSearch:
             else:
                 self.negatives.append(before)
             self.history.append(example)
+
+    def select(self, history, budget):
+        self.observe(history, budget)
         for size in self.levels:
             viable = viable_mask((1 << size)-1, self.positives, self.negatives, self.edges, budget)
             if viable is None:
