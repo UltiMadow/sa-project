@@ -1,0 +1,14 @@
+{
+  "commit": "d7ec3c99debc41e6d0a68721a4a23d10b8dc678a",
+  "inputs": {
+    "benchmarks/chc26/native-gap/checks.json": "8c6ab1201d4165e5981a6067eaa566ddf475ce439022c195602ecd2bf91f162f",
+    "benchmarks/chc26/native-gap/comparison.csv": "5adb151f21e28d931c6f039069cceccf34a5dddbc1487145a76c53f8625ce031",
+    "benchmarks/chc26/native-gap/models.jsonl": "d43acf4203974640371bf7868393d0a88adcc12c02eb7f855a41c7632319c923",
+    "evaluation/chc_residual.py": "716a0978d44e131f3fa8128253ba04485ad8998d2cee730e2344de5f78405de5",
+    "evaluation/chc_residual_limits.py": "e4f9c86b125a61ae517dc1efa9d7802cb3b9057b9867d7ea21fd102012fb40ab",
+    "evaluation/chc_residual_models.py": "888bd5f47a82130e82de2e394232fc1ceaac5be2176dff2447580377a7b4d50b",
+    "evaluation/chc_residual_pairs.py": "23b069571ca47a0d374f672e880f72be23f03a3645d8768a8a29493fa9cd885f",
+    "evaluation/chc_residual_samples.py": "f7d1226e25c2ebbcf1638a679437d5bc9d469d996c5740a7332e97867291bb05"
+  },
+  "solver_sha256": "5f2c623d696981dd35c781bc4142fdbe0e85961d326ddff08893bfeaba93e9ce"
+}

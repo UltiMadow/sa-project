@@ -631,6 +631,21 @@ D 只消去没有自环且入度乘出度不超过 4 的位置，合成时存在
 
 复跑和重放需要项目虚拟环境、开发集缓存及含提交 `1f4e7ba` 的 Git 历史。每项独立限时 10 秒、内存 1 GiB。补充实验单独将冻结 C 的首轮 ICE 上限从 2 秒放宽至 6 秒，结果不并入主表。评测入口仅读取开发集。
 
+## 分析位置搜索后的剩余安全证明
+
+[141 项诊断报告](benchmarks/chc26/residual/RESULTS.md) · [逐程序表](benchmarks/chc26/residual/comparison.csv) · [证书子句删除实验](benchmarks/chc26/residual/ablations.json)
+
+主版本 `location-masks` 冻结于 `d7ec3c9`。从开发集的 805 项原始记录按输入摘要重新筛选 Spacer 或 Golem 已证明而主版本未证明的程序。仅读取开发集。分析脚本从 Git 提取求解器副本，实验参数只在独立子进程里生效。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-residual-audit` | 使用归档记录还原差集，复算样本可分性、配对表和报告 |
+| `make chc26-residual-replay WORKERS=8` | 另用冻结 E 重放诊断证书、原生模型和按子句类别删除实验 |
+| `make chc26-residual-dev CHC_RESIDUAL_OUT=build/chc26/new-residual CHC_DEV_WORKERS=14` | 在新目录依次复跑时间、轮数与双布尔守卫探针，在 `report/` 下生成报告 |
+| `build/venv/bin/python -m unittest discover -s tests -p 'test_chc_residual.py' -v` | 检查位集、凸包、双守卫、证书分类与归档一致性 |
+
+复跑与重放需要项目虚拟环境、开发集缓存及含上述提交的 Git 历史。每次运行独立限时 10 秒、1 GiB。默认与只增加证明时间的实验覆盖 141 项，放宽轮数的两组覆盖 97 项，双守卫实验仅覆盖本次默认复跑产生守卫库冲突的程序。时间和样本会随运行环境波动。各次诊断的证明数分别报告，主评测成绩沿用原归档。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

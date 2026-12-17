@@ -361,6 +361,20 @@ chc26-locations-audit:
 chc26-locations-replay:
 	$(PYTHON) -m evaluation.chc_locations_report --replay --workers $(WORKERS)
 
+CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
+.PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
+chc26-residual-dev:
+	$(PYTHON) -m evaluation.chc_residual --output "$(CHC_RESIDUAL_OUT)" --workers $(CHC_DEV_WORKERS)
+	$(PYTHON) -m evaluation.chc_residual_limits --output "$(CHC_RESIDUAL_OUT)" --workers $(CHC_DEV_WORKERS)
+	$(PYTHON) -m evaluation.chc_residual_pairs --output "$(CHC_RESIDUAL_OUT)"
+	$(PYTHON) -m evaluation.chc_residual_report --from-run "$(CHC_RESIDUAL_OUT)" --archive "$(CHC_RESIDUAL_OUT)/report" --workers $(WORKERS)
+
+chc26-residual-audit:
+	$(PYTHON) -m evaluation.chc_residual_report
+
+chc26-residual-replay:
+	$(PYTHON) -m evaluation.chc_residual_report --replay --workers $(WORKERS)
+
 .PHONY: bench-heldout bench-heldout-audit
 bench-heldout: golem-setup
 	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)
