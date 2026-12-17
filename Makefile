@@ -400,6 +400,21 @@ chc26-stability-audit:
 chc26-stability-replay:
 	$(PYTHON) -m evaluation.chc_stability_report --replay --workers $(WORKERS)
 
+CHC_STABLE_GAP_OUT ?= build/chc26/stable-gap-rerun
+.PHONY: chc26-stable-gap-dev chc26-stable-gap-audit chc26-stable-gap-replay
+chc26-stable-gap-dev:
+	$(PYTHON) -m evaluation.chc_stable_gap --output "$(CHC_STABLE_GAP_OUT)" --workers $(CHC_DEV_WORKERS)
+	$(PYTHON) -m evaluation.chc_stable_choices --output "$(CHC_STABLE_GAP_OUT)" --workers $(CHC_DEV_WORKERS)
+	$(PYTHON) -m evaluation.chc_stable_routes --output "$(CHC_STABLE_GAP_OUT)" --workers $(CHC_DEV_WORKERS)
+	$(PYTHON) -m evaluation.chc_stable_evidence --output "$(CHC_STABLE_GAP_OUT)" --workers $(WORKERS)
+	$(PYTHON) -m evaluation.chc_stable_gap_report --from-run "$(CHC_STABLE_GAP_OUT)" --archive "$(CHC_STABLE_GAP_OUT)/report"
+
+chc26-stable-gap-audit:
+	$(PYTHON) -m evaluation.chc_stable_gap_report
+
+chc26-stable-gap-replay:
+	$(PYTHON) -m evaluation.chc_stable_gap_report --replay --workers $(WORKERS)
+
 CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
 .PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
 chc26-residual-dev:

@@ -731,6 +731,22 @@ make chc26-stability-replay WORKERS=8
 
 位置掩码搜索在 128 轮后会估算每轮平均耗时。如果仍有候选且本阶段剩余时间超过一次迭代的估算耗时加 100 毫秒，则最多再尝试 64 轮，总时限保持不变。[固定 128 轮的对照](benchmarks/chc26/stability-128/RESULTS.md)保留了追加轮数优化前的全部记录。复现该版本时，可在本版本的独立副本中应用 [fixed-rounds.patch](benchmarks/chc26/stability-128/fixed-rounds.patch)，再用不同的输出目录运行同一评测命令。
 
+## 稳定调度版本与 Spacer、Golem 的证明差集
+
+[诊断报告](benchmarks/chc26/stable-gap/RESULTS.md) · [87 项逐程序证据](benchmarks/chc26/stable-gap/comparison.csv) · [配对复测](benchmarks/chc26/stable-gap/rechecks.jsonl) · [样本与证书检查](benchmarks/chc26/stable-gap/evidence.json)
+
+以提交 `b3b9d36` 的 `stable-or` 为主版本。按 SHA-256 配对既有 805 项开发集正式判定，取 Spacer 或 Golem 已证明且 E 未证明的输入。单独记录两者共同获证与独自获证的程序。部分输入属于同一划分组，报告也列出组数。
+
+```bash
+make chc26-stable-gap-audit
+make chc26-stable-gap-replay WORKERS=8
+make chc26-stable-gap-dev CHC_STABLE_GAP_OUT=build/chc26/new-stable-gap CHC_DEV_WORKERS=14 WORKERS=8
+```
+
+第一条命令从本地归档重新生成结果表并核对摘要。第二条命令还会重建有限 ICE 样本检验、复查原生模型和重放诊断证明。第三条命令需使用新的输出目录，依次执行时间与轮数对照、子句上限与冗余删除、位置内析取和提前切换选择器等专项试验，再配对复测首轮成功项。诊断使用独立进程和临时源码副本，单例仍限 10 秒及 1 GiB。请使用项目虚拟环境、含冻结提交的 Git 历史和开发集缓存。
+
+这些试验针对开发集漏证。样本可分性、诊断获证、正式评测分别统计。正式求解器保持冻结，最终留出集未参与。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
