@@ -374,6 +374,19 @@ chc26-disjunctions-audit:
 chc26-disjunctions-replay:
 	$(PYTHON) -m evaluation.chc_disjunctions_report --replay --workers $(WORKERS)
 
+CHC_RANKED_OUT ?= build/chc26/ranked-rerun
+.PHONY: chc26-ranked-dev chc26-ranked-resume chc26-ranked-audit chc26-ranked-replay
+chc26-ranked-resume: RANKED_FLAGS = --resume
+chc26-ranked-dev chc26-ranked-resume:
+	$(PYTHON) -m evaluation.chc_ranked --output "$(CHC_RANKED_OUT)" --workers $(CHC_DEV_WORKERS) $(RANKED_FLAGS)
+	$(PYTHON) -m evaluation.chc_ranked_report --from-run "$(CHC_RANKED_OUT)" --archive "$(CHC_RANKED_OUT)/report" --workers $(WORKERS)
+
+chc26-ranked-audit:
+	$(PYTHON) -m evaluation.chc_ranked_report
+
+chc26-ranked-replay:
+	$(PYTHON) -m evaluation.chc_ranked_report --replay --workers $(WORKERS)
+
 CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
 .PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
 chc26-residual-dev:

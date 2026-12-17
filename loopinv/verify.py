@@ -21,7 +21,8 @@ from .trace import ACCEL_MODES, check_trace
 
 GUIDES = ("piecewise", "periodic", "stride", "quadratic")
 PAIR_PROFILES = ("boolean-pairs", "arithmetic-or")
-LOCATION_PROFILES = ("location-ice", "location-masks", *PAIR_PROFILES)
+RANK_PROFILES = ("guarded-or", "ranked-or")
+LOCATION_PROFILES = ("location-ice", "location-masks", *PAIR_PROFILES, *RANK_PROFILES)
 ATOM_PROFILES = ("partial-atoms", "guarded-linear", *LOCATION_PROFILES)
 PORTFOLIO = ("hybrid-pool", "probe-first", *ATOM_PROFILES)
 CHC_PROFILES = ("independent-q", "layered", *PORTFOLIO)
@@ -138,9 +139,11 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                           graph=CounterexampleGraph(first.history).statistics(), depth=None,
                           trace=None, replay_ms=0.0)
     pairs = {}
-    if answer is None and strategy in PAIR_PROFILES:
+    if answer is None and strategy in PAIR_PROFILES + RANK_PROFILES:
         from . import disjunctions
-        proof, pairs, new = disjunctions.attempt(loop, first, strategy == "arithmetic-or", budget)
+        ranked = strategy == "ranked-or" if strategy in RANK_PROFILES else None
+        proof, pairs, new = disjunctions.attempt(loop, first, strategy != "boolean-pairs", budget,
+                                                 ranked=ranked)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:
@@ -176,7 +179,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     if strategy in LOCATION_PROFILES:
         answer["location_stats"] = location
         ice_queries += location.get("queries", 0)
-    if strategy in PAIR_PROFILES:
+    if strategy in PAIR_PROFILES + RANK_PROFILES:
         answer["pair_stats"] = pairs
         ice_queries += pairs.get("queries", 0)
     probe_queries = sum(e["queries"] for e in events)

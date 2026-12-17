@@ -178,7 +178,7 @@ def learn(loop, bank, history, arithmetic, budget, stats):
     return None
 
 
-def attempt(loop, first, arithmetic, wall):
+def attempt(loop, first, arithmetic, wall, *, ranked=None):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -194,9 +194,15 @@ def attempt(loop, first, arithmetic, wall):
                  double_guards=0, arithmetic_pairs=0, seed_samples=len(history))
     result = None
     try:
-        atoms, post = first.guard_basis
-        bank = GuardedSearch(loop, atoms, budget, post)
-        result = learn(loop, bank, history, arithmetic, budget, stats)
+        if ranked is not None and loop.bool_slots:
+            from .ranked import attempt as focus
+            stats["focus"] = {}
+            result = focus(loop, history, ranked, budget, stats["focus"])
+            stats["rounds"] += stats["focus"].get("rounds", 0)
+        if result is None:
+            atoms, post = first.guard_basis
+            bank = GuardedSearch(loop, atoms, budget, post)
+            result = learn(loop, bank, history, arithmetic, budget, stats)
         stats["stop"] = "proved" if result else "no hypothesis or round limit"
     except (SearchStopped, ValueError, z3.Z3Exception) as exc:
         stats["stop"] = str(exc)[:120]

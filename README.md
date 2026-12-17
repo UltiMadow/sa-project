@@ -677,6 +677,37 @@ build/venv/bin/python -m unittest discover -s tests -p 'test*disjunctions*.py' -
 
 复跑和重放需要项目虚拟环境、开发集缓存及含提交 `d7ec3c9` 的历史记录。每项 10 秒、1 GiB，补充复测不替换正式结果。
 
+## 布尔守卫下的算术析取与反例排序
+
+[开发集报告](benchmarks/chc26/ranked/RESULTS.md) · [805 项逐程序对照](benchmarks/chc26/ranked/comparison.csv) · [子句删除重放](benchmarks/chc26/ranked/clauses.csv) · [结构排序对照与回退复测](benchmarks/chc26/ranked/checks.csv)
+
+| 方法 | 搜索策略 |
+| --- | --- |
+| `arithmetic-or` | 主对照 B，评测从提交 `de2ebdd` 提取冻结代码 |
+| `guarded-or` | C。在同一转移合取项中寻找与后态共同出现的变量，按编号选一个布尔位和最多八个整数变量 |
+| `ranked-or` | D。优先选跨步使用多次、反例中经常改变或能分开初始和出口样本的变量。为单次使用的变量另留最多八个位置，尝试两两相等 |
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/guarded_regions.smt2 --method guarded-or
+build/venv/bin/python -m loopinv.verify examples/guarded_regions.smt2 --method ranked-or
+build/venv/bin/python -m unittest discover -s tests -p 'test*ranked*.py' -v
+```
+
+样例的开关为真时，两个整数至少有一个非正。开关为假时，两个整数可以同时为正。新阶段能学到 `x3 == 1 and (not x0 == 1 or x1 <= 0 or x2 <= 0)`。其中 `x3` 记录安全检查的结果，`x0` 是开关。
+
+两个模式在单关系布尔混合输入上复用 B 的前置搜索。若仍未判定，尝试用 `x <= c` 和 `1 - x <= c` 构造单界或双界析取，`c` 取 −1、0、1。固定守卫后，从最强候选开始。初始反例和已接纳前件的后继都必须接纳。对每个左界，只在违反它的样本上计算满足所有这些点的最紧右界。随着新点加入，整组候选逐步放宽。若需去掉守卫，则清空这些点重新学习。历史反例只参与 D 的方向排序。
+
+每次尝试最多 128 轮。新阶段共用 B 原有的追加预算，最多占其中 45%，且不超过 1.8 秒。若失败，剩余时间可供原析取搜索和错误检出使用。CLI 的 `pair_stats.focus` 记录所选变量、轮数、守卫和耗时。打印的候选重新解析后须通过初始化、归纳保持和安全检查，最终在输入的原始 Horn 规则上重放。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-ranked-audit` | 离线核对归档、逐项配对、归因与结果摘要 |
+| `make chc26-ranked-replay WORKERS=8` | 用冻结 B 重放证明、错误路径与子句删除实验 |
+| `make chc26-ranked-dev CHC_RANKED_OUT=build/chc26/new-ranked CHC_DEV_WORKERS=14` | 仅对开发集各跑 805 项，随后进行结构排序对照和配对复测，生成 `report/` |
+| `make chc26-ranked-resume CHC_RANKED_OUT=build/chc26/new-ranked CHC_DEV_WORKERS=14` | 版本与参数一致时续跑 |
+
+复跑及证书重放需要虚拟环境、开发集缓存和含 `de2ebdd` 的 Git 历史。主评测每个程序 10 秒、1 GiB。35 个重点程序按 B 归档和既有外部基线结果预先确定。复测与消融均单列，最终留出集保持封存。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
