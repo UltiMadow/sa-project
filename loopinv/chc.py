@@ -446,7 +446,11 @@ def parse_chc(text: str, timeout_ms=10000, *, budget=None) -> Program:
                            allow_existential_steps=True)
     checks = check_equivalence(loop, rules, budget)
     digest = hashlib.sha256(b"loopinv-chc-v1\0" + text.encode("utf-8")).hexdigest()
-    loop = replace(loop, source_digest=digest)
+    # A shared register can hold different sorts at different locations.
+    # Only attach unconditional bit metadata for a single untagged relation.
+    bits = () if layout.tagged else tuple(i for i in range(layout.width)
+                                          if layout.relations[0].domain(i).kind() == z3.Z3_BOOL_SORT)
+    loop = replace(loop, source_digest=digest, bool_slots=bits)
     budget.remaining_ms()
     return Program(layout, rules, sinks, loop, checks)
 

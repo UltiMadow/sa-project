@@ -1,0 +1,18 @@
+{
+  "method": "guarded-linear",
+  "solver_sha256": "106a9996dc50f1e81a78e3d539b4101edd36ff0441a37cb9e2d381d60fdd6cda",
+  "runner_sha256": "ca142c43b41128a7f591dff12577c43669b94fe5ccdd8ecbccc49aa52109429c",
+  "worker_sha256": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+  "timer_sha256": "50d31356c2a1b224f0687f37f1931e01b5c168e30772c8752f56850448b3d5fa",
+  "dev_sha256": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+  "upstream": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+  "timeout_ms": 10000,
+  "address_space": 1073741824,
+  "workers": 14,
+  "cpus": 16,
+  "python": "3.13.12",
+  "system": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "z3": "4.15.4",
+  "z3_sha256": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5",
+  "settings_sha256": "dbdd14b99176cfa52e1911159bca3cd0f9d7702871841bef1b2267eb22600223"
+}

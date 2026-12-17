@@ -230,7 +230,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                phase_equalities: bool = False, recover_traces: bool = False,
                interleave: Interleaver | None = None, piecewise: bool = False,
                periodic: bool = False, stride: bool = False, quadratic: bool = False,
-               independent_q: bool = False, layered: bool = False) -> Result:
+               independent_q: bool = False, layered: bool = False,
+               partial_atoms: bool = False, guarded_linear: bool = False) -> Result:
     if mode not in MODES or search not in SEARCHES:
         raise ValueError("Unsupported synthesis mode or search")
     if max_rounds <= 0 or timeout_ms <= 0:
@@ -238,6 +239,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
 
     if mode in ("adaptive", "adaptive-linear") and search != "ice":
         raise ValueError(f"{mode} mode requires --search ice")
+    if guarded_linear and (not partial_atoms or mode != "adaptive-linear" or not loop.syntax):
+        raise ValueError("guarded linear ICE requires partial atoms and adaptive-linear syntax")
     if layered and mode != "adaptive-linear":
         raise ValueError("layered candidates require adaptive-linear ICE")
     if recover_traces and mode not in ("adaptive", "adaptive-linear"):
@@ -282,6 +285,7 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
     rounds = 0
     selection_ms = 0.0
     ice = None
+    guarded = None
     # Q does not need a printable P. Both checks still use the native entry.
     kinds = PROPERTY_MODES[property_candidates]
     if kinds and not loop.syntax.property_exact:
@@ -298,6 +302,8 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                checks: dict[str, z3.BoolRef] | None = None, *,
                trace: dict | None = None, replay_ms: float = 0.0) -> Result:
         linear = None
+        if guarded is not None:
+            counts.update(guarded.stats)
         if isinstance(ice, LinearIceSearch):
             if layered:
                 counts["pairs"] = ice.added_pairs
@@ -367,6 +373,21 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             entry = syntax_atoms(parser, (loop.syntax.entry,), budget)
             exit_atoms = syntax_atoms(parser, (loop.syntax.exit,), budget)
             conditions = syntax_atoms(parser, loop.syntax.conditions, budget)
+            if partial_atoms:
+                from .relational import partial_comparisons
+
+                def recover(roots):
+                    fragments = partial_comparisons(roots, loop.state, parser, budget)
+                    return syntax_atoms(parser, fragments, budget)
+
+                extra_entry = recover((loop.precondition,)) if not loop.syntax.entry_exact else ()
+                extra_exit = recover((loop.postcondition,)) if not loop.syntax.post_exact else ()
+                extra_guards = recover(loop.syntax.missed_guards)
+                counts.update(partial_entry=len(extra_entry), partial_exit=len(extra_exit),
+                              partial_guards=len(extra_guards))
+                entry += extra_entry
+                exit_atoms += extra_exit
+                conditions += extra_guards
             add_candidates("syntax", entry + exit_atoms + conditions)
             if mode == "disjunctive":
                 add_candidates("disjunctive", restricted_disjunctions(entry, exit_atoms, budget))
@@ -380,13 +401,18 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             ice = learner(items, entry, exit_atoms, max_disjunctions, loop, max_linear,
                           coefficient_bound, guide, router, ModularGuide(modular) if modular != "off" else None,
                           AffineGuide(affine) if affine != "off" and loop.syntax.updates else None,
-                          phase_equalities, budget=budget, layered=layered)
+                          phase_equalities, budget=budget, layered=layered, partial_atoms=partial_atoms)
         elif mode == "adaptive":
             ice = AdaptiveIceSearch(items, entry, exit_atoms, max_disjunctions, budget=budget)
         elif search == "ice":
             ice = IceSearch(items, budget=budget)
         if properties:
             properties.seed(ice, budget)
+        use_masks = (guarded_linear and loop.bool_slots and len(loop.bool_slots) < len(loop.names)
+                     and max_disjunctions > 0)
+        if use_masks:
+            from .guarded import GuardedSearch
+            guarded = GuardedSearch(loop, entry + conditions + exit_atoms, budget, exit_atoms)
         enumeration = (candidate for size in range(len(items) + 1)
                        for candidate in combinations(items, size))
         while rounds < max_rounds:
@@ -398,13 +424,21 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
                     schedule.before_selection()
                 started = monotonic()
                 try:
-                    for generator in guides:
-                        candidate = generator.probe(ice, budget)
-                        if candidate is not None:
-                            source = generator
-                            break
-                    else:
-                        candidate = ice.select(budget)
+                    if use_masks:
+                        candidate = guarded.select(ice.history, budget)
+                        if candidate is None:
+                            # Rebuild ordinary ICE with *all* recorded examples.
+                            # This also restores the normal stage/trace handling.
+                            use_masks = False
+                            ice.rebuild(budget)
+                    if not use_masks:
+                        for generator in guides:
+                            candidate = generator.probe(ice, budget)
+                            if candidate is not None:
+                                source = generator
+                                break
+                        else:
+                            candidate = ice.select(budget)
                 finally:
                     selection_ms += (monotonic() - started) * 1000
             if candidate is None:
@@ -417,14 +451,23 @@ def synthesize(loop: Loop, *, mode: str = "guard", search: str = "ice",
             if schedule:
                 schedule.remaining_ms()
             if example is None:
+                if use_masks:
+                    guarded.stats["guarded_proof"] = 1
+                    guarded.stats["guarded_clauses"] = sum(isinstance(p, Disjunction) for p in candidate)
                 if source is not None:
                     source.stats.update(proved=True, stop="verified")
-                return result("all three verification conditions are unsatisfiable", candidate, checks)
+                reason = ("guarded ICE verified all three conditions" if use_masks
+                          else "all three verification conditions are unsatisfiable")
+                return result(reason, candidate, checks)
             if schedule:
                 continued = progress_per_fit and isinstance(ice, StrengtheningSearch) and bool(ice.base)
                 schedule.observe(example, continued=continued)
             if ice is not None:
-                ice.refine(example)
+                if use_masks:
+                    # During mask selection no optimizer constraints are read.
+                    ice.history.append(example)
+                else:
+                    ice.refine(example)
                 if interleave and interleave.after_refine(loop, tuple(ice.history), schedule):
                     return result("proof suspended after verified probe")
         return result("candidate round budget exhausted")

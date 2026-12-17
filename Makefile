@@ -335,6 +335,19 @@ chc26-native-gap-audit:
 chc26-native-gap-replay:
 	$(PYTHON) -m evaluation.chc_native_report --replay --workers $(WORKERS)
 
+CHC_GUARDED_OUT ?= build/chc26/guarded-rerun
+.PHONY: chc26-guarded-dev chc26-guarded-resume chc26-guarded-audit chc26-guarded-replay
+chc26-guarded-resume: GUARDED_FLAGS = --resume
+chc26-guarded-dev chc26-guarded-resume:
+	$(PYTHON) -m evaluation.chc_guarded --output "$(CHC_GUARDED_OUT)" --workers $(CHC_DEV_WORKERS) $(GUARDED_FLAGS)
+	$(PYTHON) -m evaluation.chc_guarded_report --from-run "$(CHC_GUARDED_OUT)" --archive "$(CHC_GUARDED_OUT)/report" --workers $(WORKERS)
+
+chc26-guarded-audit:
+	$(PYTHON) -m evaluation.chc_guarded_report
+
+chc26-guarded-replay:
+	$(PYTHON) -m evaluation.chc_guarded_report --replay --workers $(WORKERS)
+
 .PHONY: bench-heldout bench-heldout-audit
 bench-heldout: golem-setup
 	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)

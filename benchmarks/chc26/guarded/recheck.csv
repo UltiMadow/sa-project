@@ -1,0 +1,12 @@
+sha256,method,status,elapsed_ms,import_ms,reason,evidence,certificate,phase,ice_ms,queries,rounds,samples,property_hit,initial_fixed,added_pairs
+4bed1e6d6416230d69f827b3d837f02a64e45a136dba181acb3e03067aa8394e,partial-atoms,PROVED,3033.868,488.58,all three verification conditions are unsatisfiable,rule-model,-x25 <= 0 and -x69 <= 0 and -x70 <= -1,ice,1903.877,124,46,44,,1101,0
+59566bba8abfeddf89814fda312e895e58f822df2180eb4dab1aae918ae35ab9,partial-atoms,PROVED,2463.475,284.088,all three verification conditions are unsatisfiable,rule-model,x28 <= 3 and -x28 <= 0 and -x65 <= -1,ice,1543.578,106,37,35,,1261,0
+6111948f0872e20e6a0e02ac24770ef937a13091799ed75ad8e5b3d8e1bccb69,partial-atoms,PROVED,1228.84,76.91,all three verification conditions are unsatisfiable,rule-model,-x0 - x1 + x2 + x3 == 0,ice,946.196,205,36,33,,151,0
+7bb56d09944869a60be2a13d9eed6544c5eb4f3c543df6a6fea9ddc2fc84efdd,partial-atoms,PROVED,2792.766,300.879,all three verification conditions are unsatisfiable,rule-model,-x17 <= 0 and -x19 <= 0 and -x27 <= -1,ice,1858.374,154,59,57,,811,0
+8714ac97db73df7da91ac346129cb4d6d6044d1651b1387c487ba703d3d88f61,partial-atoms,PROVED,2163.305,195.715,all three verification conditions are unsatisfiable,rule-model,x39 <= 0 and -x12 <= 0 and x48 == 1,ice,1331.884,130,46,44,,799,0
+8b634641db1327e8bac7e6c38ec47e00ffca065df494aa7ebeb4079e1f0ad706,partial-atoms,PROVED,2963.494,423.284,all three verification conditions are unsatisfiable,rule-model,-x22 <= 0 and -x24 <= 0 and x70 == 1,ice,1901.214,115,45,43,,1101,0
+8eb9dfdeaa9bb90b32dfea0f8bfe25e00194e01d6794ae491745a303311d3bbf,partial-atoms,TIMEOUT,10000,64.12,wall time limit,,,,,,,,,,
+99b1f77958ae4adb6b3f199d8746d152b18ebf3ada6904f0725e4d977908f5c9,partial-atoms,PROVED,2117.603,425.156,all three verification conditions are unsatisfiable,rule-model,x65 <= 0 and -x73 <= -1,ice,1053.881,61,22,20,,1527,0
+cbe11929a534d335f5f86c5a0de076853ee73ac267e773e6ce1747d151e727b3,partial-atoms,PROVED,2678.447,266.487,all three verification conditions are unsatisfiable,rule-model,-x24 <= 0 and x65 == 1 and not (x12 == 1),ice,1804.933,115,41,39,,1261,0
+d9f62b5b6c182c0a896faa7687cc62c7f9b7adc1b6db4bf404b1cbd31d9e9030,partial-atoms,PROVED,2938.246,488.017,all three verification conditions are unsatisfiable,rule-model,-x21 <= 0 and -x67 <= 0 and x70 == 1,ice,1800.506,109,42,40,,1101,0
+f9adb343ab4ac35865a72c8915efa3b2c38c21b3025c5088f7cf216e4460ac1e,partial-atoms,TIMEOUT,10000,290.943,wall time limit,,,,,,,,,,

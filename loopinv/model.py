@@ -53,6 +53,7 @@ class LoopSyntax:
     updates: tuple[tuple[Linear, ...], ...] = ()
     entry_exact: bool = True
     post_exact: bool = True
+    missed_guards: tuple[z3.BoolRef, ...] = ()
 
     @property
     def property_exact(self) -> bool:
@@ -75,6 +76,7 @@ class Loop:
     syntax: LoopSyntax | None = None
     explicit_exit: z3.BoolRef | None = None
     source_digest: str | None = None
+    bool_slots: tuple[int, ...] = ()
 
     @property
     def exit_condition(self) -> z3.BoolRef:

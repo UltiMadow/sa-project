@@ -77,6 +77,44 @@ def _hint(expr, state, parser):
         return ast.Constant(True), False
 
 
+def partial_comparisons(roots, state, parser, budget, limit=128):
+    """Recover individual affine comparisons, never a replacement for a formula.
+
+    Visit both sides of Boolean equivalences and nested logic. Unsupported
+    arithmetic and quantified witnesses are skipped. A comparison occurring
+    in either polarity of an equivalence may be useful in both orientations.
+    """
+    variables = set(state)
+    seen, result = set(), []
+    todo = [(expr, False) for expr in reversed(roots)]
+    while todo and len(result) < limit:
+        budget.remaining_ms()
+        node, negative = todo.pop()
+        key = node.get_id(), negative
+        if key in seen or not z3.is_app(node):
+            continue
+        seen.add(key)
+        if z3.is_not(node):
+            todo.append((node.arg(0), not negative))
+        elif (z3.is_eq(node) or z3.is_distinct(node)) and z3.is_bool(node.arg(0)):
+            for child in reversed(node.children()):
+                todo.extend(((child, True), (child, False)))
+        elif z3.is_bool(node) and node.num_args() == 2 and z3.is_int(node.arg(0)):
+            try:
+                hint = _syntax(node, variables)
+                if negative:
+                    hint = ast.UnaryOp(ast.Not(), hint)
+                parser.boolean(hint, state)
+                result.append(hint)
+            except ValueError:
+                # Keep walking so that a condition inside an unsupported ITE
+                # can contribute a candidate without exposing a local binder.
+                todo.extend((child, False) for child in reversed(node.children()))
+        else:
+            todo.extend((child, negative) for child in reversed(node.children()))
+    return tuple(result)
+
+
 def _updates(equations, state, after, parser):
     """All or nothing. Accelerators assume a complete parallel assignment per branch."""
     if len(equations) != len(after):
@@ -125,7 +163,7 @@ def relational_loop(state, after, initial, steps: Iterable[z3.BoolRef], bad, *,
     entry_hint, p_ok = _hint(initial, state, parser)
     post_hint, q_ok = _hint(post, state, parser)
     conditions = [ast.Constant(True), ast.Constant(True)]
-    transitions, updates = [], []
+    transitions, updates, missed = [], [], []
     for step in steps:
         if z3.is_quantifier(step):
             conditions.append(ast.Constant(True))
@@ -136,7 +174,10 @@ def relational_loop(state, after, initial, steps: Iterable[z3.BoolRef], bad, *,
         for term in conjuncts(step):
             (constraints if symbols(term) & later else guards).append(term)
         guard = z3.And(*guards) if guards else z3.BoolVal(True)
-        conditions.append(_hint(guard, state, parser)[0])
+        hint, ok = _hint(guard, state, parser)
+        conditions.append(hint)
+        if not ok:
+            missed.append(guard)
         # Do not simplify away the outer Or or And. Branch numbers are certificate data.
         transitions.append(z3.And(guard, *constraints))
         updates.append(_updates(constraints, here, after, parser))
@@ -148,6 +189,6 @@ def relational_loop(state, after, initial, steps: Iterable[z3.BoolRef], bad, *,
     for e in nodes([initial, post, *steps]):
         if z3.is_int_value(e):
             parser.constants.update((e.as_long(), -e.as_long()))
-    syntax = LoopSyntax(entry_hint, post_hint, tuple(conditions), complete, p_ok, q_ok)
+    syntax = LoopSyntax(entry_hint, post_hint, tuple(conditions), complete, p_ok, q_ok, tuple(missed))
     return Loop(names, state, after, initial, z3.BoolVal(True), z3.Or(*transitions), post,
                 (), deltas, tuple(sorted(parser.constants)), syntax, z3.BoolVal(True))

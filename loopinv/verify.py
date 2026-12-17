@@ -20,7 +20,8 @@ from .synthesis import synthesize
 from .trace import ACCEL_MODES, check_trace
 
 GUIDES = ("piecewise", "periodic", "stride", "quadratic")
-PORTFOLIO = ("hybrid-pool", "probe-first")
+ATOM_PROFILES = ("partial-atoms", "guarded-linear")
+PORTFOLIO = ("hybrid-pool", "probe-first", *ATOM_PROFILES)
 CHC_PROFILES = ("independent-q", "layered", *PORTFOLIO)
 LIVE_METHODS = POLICIES + GUIDES + CHC_PROFILES
 STRATEGIES = GUIDANCE_MODES + ACCEL_MODES + LIVE_METHODS
@@ -51,6 +52,8 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
     eager = hybrid and pool_size(loop) <= EAGER_LIMIT
     if strategy in CHC_PROFILES:
         options.update(independent_q=True, layered=strategy == "layered" or (hybrid and not eager))
+    if strategy in ATOM_PROFILES:
+        options.update(partial_atoms=True, guarded_linear=strategy == "guarded-linear")
     limit = proof_limit(timeout_ms)
     result = synthesize(loop, **options, timeout_ms=limit)
     if not eager or result.status != "UNKNOWN" or policy.winner:
@@ -73,6 +76,9 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
         early["extra_ice_ms"] = grant
         left += grant
     options.update(layered=True, property_candidates="off", max_rounds=rounds)
+    if strategy == "guarded-linear":
+        # A fresh pass must not spend its grant replaying the same mask choices.
+        options["guarded_linear"] = False
     retry = synthesize(loop, **options, timeout_ms=left)
     retry.elapsed_ms += result.elapsed_ms
     retry.rounds += result.rounds
@@ -81,6 +87,8 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
         retry.queries[key] += value
     retry.properties = result.properties
     retry.candidate_counts["fixed"] = result.candidate_counts["fixed"]
+    retry.candidate_counts.update({k: v for k, v in result.candidate_counts.items()
+                                   if k.startswith("guarded_")})
     retry.history = result.history + retry.history
     return retry, True
 
@@ -95,7 +103,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     budget = Budget(timeout_ms)
     policy = (Interleaver(budget, timeout_ms, max_depth, elastic=strategy == "schedule")
               if strategy in LIVE_METHODS else None)
-    if strategy == "probe-first":
+    if strategy == "probe-first" or strategy in ATOM_PROFILES:
         policy.enable_early(timeout_ms)
     first = None
     answer = None
@@ -136,6 +144,9 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         answer.update(property_hit=(first.properties or {}).get("hit", ""),
                       initial_fixed=first.candidate_counts["fixed"],
                       added_pairs=first.candidate_counts.get("pairs", 0))
+    if strategy in ATOM_PROFILES:
+        answer["atom_stats"] = {k: n for k, n in first.candidate_counts.items()
+                                if k.startswith(("partial_", "guarded_"))}
     ice_queries = sum(first.queries.values()) if first else 0
     probe_queries = sum(e["queries"] for e in events)
     search_queries = sum(budget.queries.values())

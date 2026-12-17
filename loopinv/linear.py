@@ -83,10 +83,11 @@ class LinearIceSearch(AdaptiveIceSearch):
                  max_linear: int, coefficient_bound: int, guide: TemplateGuide | None = None,
                  router: StageRouter | None = None, modular: ModularGuide | None = None,
                  affine: AffineGuide | None = None, phase_equalities: bool = False, *,
-                 budget: Budget | None = None, layered: bool = False):
+                 budget: Budget | None = None, layered: bool = False, partial_atoms: bool = False):
         super().__init__(pool, entry, exit_atoms, max_disjunctions, budget=budget)
         self.loop = loop
         self.layered = layered
+        self.partial_atoms = partial_atoms
         self.added_pairs = 0
         self.max_linear = max_linear
         self.bound = coefficient_bound
@@ -176,7 +177,9 @@ class LinearIceSearch(AdaptiveIceSearch):
             self.initial_expansions = len(self.clauses)
             self.check_short_traces(budget)
             self.arms = branch_arms(self.loop) if self.limit else ()
-            if self.loop.syntax:
+            # A fallback True is not the entry set. Its apparent translation
+            # invariance would force every unconditional coefficient to zero.
+            if self.loop.syntax and (not self.partial_atoms or self.loop.syntax.entry_exact):
                 parser = ExpressionParser(self.loop.names)
                 rows = [expr.coefficients for expr, _ in parser.comparisons(self.loop.syntax.entry)]
                 self.free_directions = nullspace(rows, len(self.loop.names))

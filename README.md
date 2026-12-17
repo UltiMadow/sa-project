@@ -572,6 +572,35 @@ build/venv/bin/python -m loopinv.verify examples/relational_safe.smt2 --method p
 
 本轮导出的 334 份模型中，331 份通过双重复核。3 份 Spacer 模型未通过，报告列出了原始断言编号。删除实验仅对通过复核的模型统计。模型失效只说明该证书依赖被删项。有限语言的 `NO` 只排除该集合内的归纳合取，遇到超时则保留未定。
 
+## 部分谓词提取与守卫线性 ICE
+
+[开发集结果](benchmarks/chc26/guarded/RESULTS.md) · [逐程序对照](benchmarks/chc26/guarded/comparison.csv) · [守卫删除实验](benchmarks/chc26/guarded/guards.csv) · [回退项复测](benchmarks/chc26/guarded/recheck.csv)
+
+| 方法 | 候选和搜索策略 |
+| --- | --- |
+| `probe-first` | 冻结主对照 E。先尝试性质和短路径，按规模选择初始谓词池 |
+| `partial-atoms` | B。在完整入口、出口或守卫转换失败时，分别最多拾取 128 个可解析的比较式，保留嵌套布尔结构中的比较和相反极性 |
+| `guarded-linear` | B+C。在 B 的基础上对同时含布尔与整数参数的单关系 CHC 启用位集选择器 |
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/guarded_switch.smt2 --method partial-atoms
+build/venv/bin/python -m loopinv.verify examples/guarded_switch.smt2 --method guarded-linear
+```
+
+`atom_stats` 列出恢复的原子、位集搜索轮数和最终守卫数量等信息。示例中的布尔位和整数交替变化，必须排除布尔位与整数值不匹配的组合。部分提取只补充候选。验证始终使用原始公式，成功后还需重放各条 Horn 规则。
+
+C 在有限模板内用 ICE 样本选择全局界和形如 `b = v ⇒ a·x ≤ c` 的子句。方向来自一元界、程序比较式和带小整数系数的二元线性组合。阈值取自程序常数及部分相邻整数。每个点记录其排斥的候选，正例删除冲突列，蕴含样本迭代传播，负例要求至少一个所选子句排斥它。搜索优先使用一元界，再尝试多变量界和守卫子句。它仅将选中的列转成 Z3 公式。有限模板找不到一致组合时，将样本重放到原有学习器。程序位置共用寄存器时，C 不假定寄存器在所有位置都是布尔位。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-guarded-audit` | 从已保存的逐项记录核对配置、配对、摘要和报告 |
+| `make chc26-guarded-replay WORKERS=8` | 用冻结 E 的验证器重放成功证书、错误路径和删除守卫的实验 |
+| `make chc26-guarded-dev CHC_GUARDED_OUT=build/chc26/new-guarded CHC_DEV_WORKERS=14` | 按 E、B、B+C 顺序各运行完整 805 项开发集，复测回退项并在 `report/` 生成报告 |
+| `make chc26-guarded-resume CHC_GUARDED_OUT=build/chc26/new-guarded CHC_DEV_WORKERS=14` | 相同代码和设置下续跑中断的计时任务 |
+| `build/venv/bin/python -m unittest discover -s tests -p 'test*guarded*.py' -v` | 运行算法、配对统计和归档测试 |
+
+复跑与重放需要项目虚拟环境、开发集缓存和含提交 `2aaa7e5` 的 Git 历史。每项 10 秒、1 GiB，三轮共享外部计时器。历史差集仅用于事后分析。运行脚本没有切换至最终留出集的参数。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
