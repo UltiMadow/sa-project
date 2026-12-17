@@ -387,6 +387,19 @@ chc26-ranked-audit:
 chc26-ranked-replay:
 	$(PYTHON) -m evaluation.chc_ranked_report --replay --workers $(WORKERS)
 
+CHC_STABILITY_OUT ?= build/chc26/stability-rerun
+.PHONY: chc26-stability-dev chc26-stability-resume chc26-stability-audit chc26-stability-replay
+chc26-stability-resume: STABILITY_FLAGS = --resume
+chc26-stability-dev chc26-stability-resume:
+	$(PYTHON) -m evaluation.chc_stability --output "$(CHC_STABILITY_OUT)" --workers $(CHC_DEV_WORKERS) $(STABILITY_FLAGS)
+	$(PYTHON) -m evaluation.chc_stability_report --from-run "$(CHC_STABILITY_OUT)" --archive "$(CHC_STABILITY_OUT)/report" --workers $(WORKERS)
+
+chc26-stability-audit:
+	$(PYTHON) -m evaluation.chc_stability_report
+
+chc26-stability-replay:
+	$(PYTHON) -m evaluation.chc_stability_report --replay --workers $(WORKERS)
+
 CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
 .PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
 chc26-residual-dev:

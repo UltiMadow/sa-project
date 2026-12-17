@@ -35,7 +35,7 @@ def directions(loop, atoms):
                     yield ((i, a), (j, weight*b))
 
 
-def repair(available, negatives, edges, budget):
+def repair(available, negatives, edges, budget, *, conflicts=None):
     """Extract a small consistent conjunction, with deterministic tie breaking.
 
     A point's mask contains the hypotheses it falsifies. If a selected bound
@@ -52,9 +52,12 @@ def repair(available, negatives, edges, budget):
         choices = available & missing[0]
         for m in missing[1:]:
             choices = choices & m or choices
-        for p, q in edges:
+        for i, (p, q) in enumerate(edges):
             if not p & selected:
-                choices = choices & (p | ~q) or choices
+                if conflicts is None:
+                    choices = choices & (p | ~q) or choices
+                else:
+                    choices = (choices ^ (choices & conflicts[i])) or choices
         if not choices:
             return None
         selected |= choices & -choices
@@ -157,13 +160,14 @@ class GuardedSearch:
                 self.negatives.append(before)
             self.history.append(example)
 
+    def fit(self, size, budget):
+        live = viable_mask((1 << size)-1, self.positives, self.negatives, self.edges, budget)
+        return None if live is None else repair(live, self.negatives, self.edges, budget)
+
     def select(self, history, budget):
         self.observe(history, budget)
         for size in self.levels:
-            viable = viable_mask((1 << size)-1, self.positives, self.negatives, self.edges, budget)
-            if viable is None:
-                continue
-            selected = repair(viable, self.negatives, self.edges, budget)
+            selected = self.fit(size, budget)
             if selected is None:
                 continue
             items = []

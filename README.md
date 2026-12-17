@@ -708,6 +708,29 @@ build/venv/bin/python -m unittest discover -s tests -p 'test*ranked*.py' -v
 
 复跑及证书重放需要虚拟环境、开发集缓存和含 `de2ebdd` 的 Git 历史。主评测每个程序 10 秒、1 GiB。35 个重点程序按 B 归档和既有外部基线结果预先确定。复测与消融均单列，最终留出集保持封存。
 
+## 证明稳定性与预算分配
+
+[开发集报告](benchmarks/chc26/stability/RESULTS.md) · [805 项逐程序对照](benchmarks/chc26/stability/comparison.csv) · [五轮复测和阶段计时](benchmarks/chc26/stability/checks.csv)
+
+主对照 D 为冻结提交 `d69e05b` 中的 `ranked-or`。E 使用 `stable-or`，保留 D 的方向选择和判定流程，改动集中在以下三处。
+
+- **位置证书导出**。量词消去可能生成 `0 == (1 + x) % 2`。导出时把模表达式置于等式左侧，仅允许固定正模数和合法余数。打印后的证书由已有解析器重新读取，并用原始 Horn 规则核验。
+- **位置预算**。逆向搜索仍最多使用 1.5 秒。已有归纳候选时，位置恢复和验证可继续使用本阶段剩余时间。整个位置阶段最多用剩余时间的三分之二且不超过 4 秒。若候选失败，后续搜索只能使用剩下的时间。
+- **增量守卫搜索**。单关系布尔混合程序在继续拟合既有守卫时，分层维护仍可使用的候选。剪掉候选后重新检查旧蕴含边，防止漏掉新激活的前件。初始化、归纳和安全检查分别复用独立的求解器，每个候选单独压栈和出栈。该阶段仍与末段错误检出共享原有墙钟上限。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/guarded_regions.smt2 --method stable-or
+build/venv/bin/python -m unittest discover -s tests -p 'test*stability*.py' -v
+make chc26-stability-audit
+make chc26-stability-replay WORKERS=8
+```
+
+用 `make chc26-stability-dev CHC_STABILITY_OUT=build/chc26/new-stability CHC_DEV_WORKERS=14` 依次运行 D 和 E。中断后使用相同参数和目标 `chc26-stability-resume` 续跑。运行与重放需要项目虚拟环境、开发集缓存和含冻结提交的 Git 历史。
+
+主测只使用 805 个开发集输入，每项 10 秒、1 GiB。固定上轮 B 获证而 D 超时的三个程序，再加同批判定发生变化的程序和相对 D 归档的回退，分别复测五轮。诊断数据在 `checks.csv`，包括证书剩余预算、实际用时与失败原因。补充结果不覆盖主测。最终留出集不参与本实验。
+
+位置掩码搜索在 128 轮后会估算每轮平均耗时。如果仍有候选且本阶段剩余时间超过一次迭代的估算耗时加 100 毫秒，则最多再尝试 64 轮，总时限保持不变。[固定 128 轮的对照](benchmarks/chc26/stability-128/RESULTS.md)保留了追加轮数优化前的全部记录。复现该版本时，可在本版本的独立副本中应用 [fixed-rounds.patch](benchmarks/chc26/stability-128/fixed-rounds.patch)，再用不同的输出目录运行同一评测命令。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

@@ -36,7 +36,7 @@ def symbols(expr):
     return {e for e in nodes([expr]) if z3.is_app(e) and e.decl().kind() == z3.Z3_OP_UNINTERPRETED}
 
 
-def _syntax(expr, variables):
+def _syntax(expr, variables, *, congruences=False):
     """Only serialize operators expressible by the existing candidate parser."""
     if z3.is_true(expr) or z3.is_false(expr):
         return ast.Constant(z3.is_true(expr))
@@ -44,7 +44,18 @@ def _syntax(expr, variables):
         return ast.Constant(expr.as_long())
     if expr in variables:
         return ast.Name(str(expr), ast.Load())
-    args = [_syntax(e, variables) for e in expr.children()]
+    if congruences and z3.is_eq(expr):
+        # QE can print the integer residue on either side. The independent
+        # invariant reader only accepts (affine % positive_modulus) == residue.
+        term, value = expr.children()
+        if z3.is_int_value(term):
+            term, value = value, term
+        if (z3.is_app_of(term, z3.Z3_OP_MOD) and z3.is_int_value(value)
+                and z3.is_int_value(term.arg(1)) and term.arg(1).as_long() >= 2
+                and 0 <= value.as_long() < term.arg(1).as_long()):
+            lhs = ast.BinOp(_syntax(term.arg(0), variables), ast.Mod(), ast.Constant(term.arg(1).as_long()))
+            return ast.Compare(lhs, [ast.Eq()], [ast.Constant(value.as_long())])
+    args = [_syntax(e, variables, congruences=congruences) for e in expr.children()]
     if z3.is_not(expr):
         return ast.UnaryOp(ast.Not(), args[0])
     if z3.is_and(expr) or z3.is_or(expr):

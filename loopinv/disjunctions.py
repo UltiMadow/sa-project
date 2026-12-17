@@ -138,7 +138,7 @@ class Separators:
         return item if left == -1 else Disjunction(self.bank.decode(left), item)
 
 
-def learn(loop, bank, history, arithmetic, budget, stats):
+def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None):
     """Resume E's masks, escalating only when the previous tier cannot fit."""
     expanded = False
     numeric = not bank.bits
@@ -171,14 +171,17 @@ def learn(loop, bank, history, arithmetic, budget, stats):
                 reason = BOOLEAN
             candidate = tuple(engine.decode(pair) for pair in selected)
         stats["rounds"] += 1
-        example = verify(loop, obligations(loop, candidate), budget)
+        if incremental is not None and not expanded:
+            example = incremental.verify(candidate, budget)
+        else:
+            example = verify(loop, obligations(loop, candidate), budget)
         if example is None:
             return reason, " and ".join(c.display(loop.names) for c in candidate) or "True"
         history.append(example)
     return None
 
 
-def attempt(loop, first, arithmetic, wall, *, ranked=None):
+def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -201,8 +204,14 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None):
             stats["rounds"] += stats["focus"].get("rounds", 0)
         if result is None:
             atoms, post = first.guard_basis
-            bank = GuardedSearch(loop, atoms, budget, post)
-            result = learn(loop, bank, history, arithmetic, budget, stats)
+            if stable and loop.bool_slots:
+                from .stability import GrowingSearch, IncrementalChecks
+                bank = GrowingSearch(loop, atoms, budget, post)
+                result = learn(loop, bank, history, arithmetic, budget, stats,
+                               incremental=IncrementalChecks(loop))
+            else:
+                bank = GuardedSearch(loop, atoms, budget, post)
+                result = learn(loop, bank, history, arithmetic, budget, stats)
         stats["stop"] = "proved" if result else "no hypothesis or round limit"
     except (SearchStopped, ValueError, z3.Z3Exception) as exc:
         stats["stop"] = str(exc)[:120]

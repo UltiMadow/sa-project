@@ -1,0 +1,23 @@
+--- a/loopinv/locations.py
++++ b/loopinv/locations.py
+@@ -273,13 +273,4 @@
+
+-    def learn(self, budget, stats, *, elastic=False):
+-        start = monotonic()
+-        limit = MAX_ROUNDS + (MAX_ROUNDS//2 if elastic else 0)
+-        for i in range(limit):
+-            if i >= MAX_ROUNDS:
+-                # Reuse spare time only if this tier is still refining.
+-                # Estimate one round and leave a margin for the certificate.
+-                now = monotonic()
+-                if budget.deadline - now <= .100 + (now-start)/i:
+-                    break
+-                stats["extra_mask_rounds"] = i + 1 - MAX_ROUNDS
++    def learn(self, budget, stats):
++        for _ in range(MAX_ROUNDS):
+             stats["mask_rounds"] += 1
+@@ -331,3 +322,3 @@
+                 stats["mask_columns"] = learner.size
+-                inv = learner.learn(budget, stats, elastic=stable)
++                inv = learner.learn(budget, stats)
+             if inv is not None:

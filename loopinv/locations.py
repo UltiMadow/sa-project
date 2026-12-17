@@ -126,7 +126,7 @@ class Graph:
                 return inv
         return None
 
-    def certificate(self, inv, budget):
+    def certificate(self, inv, budget, *, congruences=False):
         """Restore removed locations in reverse order, then validate the printed text."""
         inv = dict(inv)
         for i, right in reversed(self.removed):
@@ -145,7 +145,7 @@ class Graph:
                 pending.extend(pending.pop().children())
             if pending:
                 raise SearchStopped("large location formula")
-            expr = ast.unparse(_syntax(inv[i], set(self.x)))
+            expr = ast.unparse(_syntax(inv[i], set(self.x), congruences=congruences))
             if len(expr) > 32000:
                 raise SearchStopped("large certificate")
             parts.append(f"(pc != {i} or ({expr}))" if self.tagged else f"({expr})")
@@ -271,8 +271,17 @@ class LocationMasks:
             inv[i] = z3.simplify(z3.And(*clauses)) if clauses else z3.BoolVal(True)
         return inv
 
-    def learn(self, budget, stats):
-        for _ in range(MAX_ROUNDS):
+    def learn(self, budget, stats, *, elastic=False):
+        start = monotonic()
+        limit = MAX_ROUNDS + (MAX_ROUNDS//2 if elastic else 0)
+        for i in range(limit):
+            if i >= MAX_ROUNDS:
+                # Reuse spare time only if this tier is still refining.
+                # Estimate one round and leave a margin for the certificate.
+                now = monotonic()
+                if budget.deadline - now <= .100 + (now-start)/i:
+                    break
+                stats["extra_mask_rounds"] = i + 1 - MAX_ROUNDS
             stats["mask_rounds"] += 1
             inv = self.select(budget)
             if inv is None:
@@ -285,7 +294,7 @@ class LocationMasks:
         return None
 
 
-def attempt(loop, masks, wall):
+def attempt(loop, masks, wall, *, stable=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -320,14 +329,21 @@ def attempt(loop, masks, wall):
                 stats["cutpoints"] = len(graph.live)
                 learner = LocationMasks(graph, budget)
                 stats["mask_columns"] = learner.size
-                inv = learner.learn(budget, stats)
+                inv = learner.learn(budget, stats, elastic=stable)
             if inv is not None:
-                result = (stage, graph.certificate(inv, budget))
+                if stable and stage == BACKWARD:
+                    # A concrete candidate can borrow unused mask time for
+                    # restoration and checking. Never extend the shared slice.
+                    stats["candidate_ms"] = round((monotonic()-start)*1000, 3)
+                    budget.deadline = deadline
+                result = (stage, graph.certificate(inv, budget, congruences=stable))
                 stats["stop"] = "proved"
                 break
             stats["stop"] = "no hypothesis"
         except (SearchStopped, ValueError, z3.Z3Exception, RecursionError) as exc:
             stats["stop"] = str(exc)[:100]
+            if stable and stage == BACKWARD:
+                stats["backward_stop"] = stats["stop"]
             # Compression may have been interrupted halfway through a vertex.
             # Retain a completed reduction even if a backward step timed out.
             if stage == BACKWARD and masks and not compressed:
