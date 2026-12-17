@@ -747,6 +747,28 @@ make chc26-stable-gap-dev CHC_STABLE_GAP_OUT=build/chc26/new-stable-gap CHC_DEV_
 
 这些试验针对开发集漏证。样本可分性、诊断获证、正式评测分别统计。正式求解器保持冻结，最终留出集未参与。
 
+## CHC 开发集上的位置内析取与子句重选
+
+[三种配置的结果](benchmarks/chc26/separators/RESULTS.md) · [逐项对照](benchmarks/chc26/separators/comparison.csv) · [变化项配对复测](benchmarks/chc26/separators/checks.csv)
+
+| 配置 | 行为 |
+|---|---|
+| `stable-or` | 以 `b3b9d36` 为冻结主对照，复跑 805 项。 |
+| `local-or` | 多关系 ICE 无法选出位置合取时，按需尝试同一位置、不同线性方向的双界析取，保留已有样本、跨位置蕴含和剩余预算。 |
+| `compact-or` | 在 `local-or` 基础上，当单关系最终析取层超过 24 条时允许暂选至多 96 条。反向删去冗余项，仍超出 24 条时从空集重选，保留较短的一组。 |
+
+子句重选检查正例、负例与全部蕴含边。最终候选仍可超过 24 条。位置搜索还原压缩前的关系并验证原始程序。每个主测输入限 10 秒、1 GiB，包含证书或轨迹检查。三个模式只使用 CHC-COMP 2026 LIA-Lin 开发集，最终留出集不参与。报告单列 E 历史归档，按同批复跑计算增减，补充复测不替换主测。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/location_switch.smt2 --method compact-or
+build/venv/bin/python -m unittest tests.test_separators tests.test_chc_separators
+make chc26-separators-audit
+make chc26-separators-replay WORKERS=8
+make chc26-separators-dev CHC_DEV_WORKERS=14 WORKERS=8
+```
+
+审计使用已归档的 CSV 和摘要。重放还需本地开发集缓存及包含冻结提交的 Git 历史。全量复跑默认写入 `build/chc26/separators-rerun`，可用 `CHC_SEPARATORS_OUT` 指定新目录。主测中断后以相同参数执行 `make chc26-separators-resume`，它会检查配置与已完成的输入顺序。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

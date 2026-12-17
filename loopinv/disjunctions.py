@@ -13,7 +13,9 @@ from .synthesis import obligations, verify
 CONTINUED = "continued guard search verified all three conditions"
 BOOLEAN = "Boolean pairs verified all three conditions"
 ARITHMETIC = "arithmetic disjunctions verified all three conditions"
+COMPACT = "compact separator search verified all three conditions"
 MAX_EXTRA_ROUNDS = 384
+REPAIR_LIMIT = 96
 
 
 def indices(mask):
@@ -21,6 +23,45 @@ def indices(mask):
         bit = mask & -mask
         yield bit.bit_length()-1
         mask ^= bit
+
+
+def compact_selection(bank, clauses, budget):
+    """Re-select from a consistent oversize conjunction using just sample masks.
+
+    A point's new mask names the selected clauses that exclude it. An implication
+    p -> q permits removing the last blocker of p only if q is also accepted.
+    """
+    points = set(bank.positives + bank.negatives)
+    points.update(v for edge in bank.edges for v in edge)
+    blocked = {}
+    for p in points:
+        budget.remaining_ms()
+        blocked[p] = sum(1 << k for k, (i, j) in enumerate(clauses)
+                         if (i == -1 or (p >> i) & 1) and (p >> j) & 1)
+
+    def consistent(mask):
+        return (all(not blocked[p] & mask for p in bank.positives)
+                and all(blocked[p] & mask for p in bank.negatives)
+                and all(blocked[p] & mask or not blocked[q] & mask for p, q in bank.edges))
+
+    full = (1 << len(clauses))-1
+    if not consistent(full):
+        raise ValueError("inconsistent separator")
+    live = full
+    for i in reversed(range(len(clauses))):
+        budget.remaining_ms()
+        if consistent(live ^ (1 << i)):
+            live ^= 1 << i
+
+    if live.bit_count() > MAX_CLAUSES:
+        # Mutually dependent blockers may only be removable as a group.
+        # Start from the empty set and repair outstanding negatives/edges.
+        from .guarded import repair
+        alt = repair(full, [blocked[p] for p in bank.negatives],
+                     [(blocked[p], blocked[q]) for p, q in bank.edges], budget)
+        if alt is not None and alt.bit_count() < live.bit_count() and consistent(alt):
+            live = alt
+    return [clauses[i] for i in indices(live)]
 
 
 class Separators:
@@ -104,7 +145,7 @@ class Separators:
             if not changed:
                 return all(self.options(p)[1] for p in self.bank.negatives)
 
-    def select(self):
+    def select(self, *, repair_stats=None):
         if not self.close():
             return None
         # A selected row is represented by a mask of its selected partners.
@@ -113,12 +154,22 @@ class Separators:
         def rejected(p):
             return any((left == -1 or p >> left & 1) and p & mask for left, mask in selected.items())
 
-        for _ in range(MAX_CLAUSES+1):
+        limit = MAX_CLAUSES if repair_stats is None else REPAIR_LIMIT
+        for count in range(limit+1):
             self.budget.remaining_ms()
             missing = [p for p in self.bank.negatives if not rejected(p)]
             missing.extend(p for p, q in self.bank.edges if not rejected(p) and rejected(q))
             if not missing:
-                return [(left, right) for left, mask in selected.items() for right in indices(mask)]
+                result = [(left, right) for left, mask in selected.items() for right in indices(mask)]
+                if count > MAX_CLAUSES:
+                    kept = compact_selection(self.bank, result, self.budget)
+                    repair_stats["compact_rounds"] = repair_stats.get("compact_rounds", 0) + 1
+                    repair_stats["removed"] = repair_stats.get("removed", 0) + count - len(kept)
+                    repair_stats["max_kept"] = max(repair_stats.get("max_kept", 0), len(kept))
+                    return kept
+                return result
+            if count == limit:
+                return None
             left, choices = self.options(missing[0])
             if not choices:
                 return None
@@ -138,7 +189,7 @@ class Separators:
         return item if left == -1 else Disjunction(self.bank.decode(left), item)
 
 
-def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None):
+def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, compact=False):
     """Resume E's masks, escalating only when the previous tier cannot fit."""
     expanded = False
     numeric = not bank.bits
@@ -153,7 +204,9 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None):
             bank.observe(history, budget)
             while True:
                 engine = Separators(bank, numeric, budget)
-                selected = engine.select()
+                # Preserve the original Boolean -> numeric escalation. Only
+                # the final language can spend time repairing an oversize fit.
+                selected = engine.select(repair_stats=stats) if compact and numeric else engine.select()
                 stats["rows_scanned"] += engine.visited
                 if selected is not None:
                     break
@@ -176,12 +229,14 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None):
         else:
             example = verify(loop, obligations(loop, candidate), budget)
         if example is None:
+            if stats.get("compact_rounds"):
+                reason = COMPACT
             return reason, " and ".join(c.display(loop.names) for c in candidate) or "True"
         history.append(example)
     return None
 
 
-def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False):
+def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -208,10 +263,10 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False):
                 from .stability import GrowingSearch, IncrementalChecks
                 bank = GrowingSearch(loop, atoms, budget, post)
                 result = learn(loop, bank, history, arithmetic, budget, stats,
-                               incremental=IncrementalChecks(loop))
+                               incremental=IncrementalChecks(loop), compact=compact)
             else:
                 bank = GuardedSearch(loop, atoms, budget, post)
-                result = learn(loop, bank, history, arithmetic, budget, stats)
+                result = learn(loop, bank, history, arithmetic, budget, stats, compact=compact)
         stats["stop"] = "proved" if result else "no hypothesis or round limit"
     except (SearchStopped, ValueError, z3.Z3Exception) as exc:
         stats["stop"] = str(exc)[:120]

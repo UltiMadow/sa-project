@@ -18,6 +18,7 @@ from .synthesis import state_values
 
 BACKWARD = "location induction verified all three conditions"
 MASKS = "location masks verified all three conditions"
+LOCAL_OR = "local disjunction search verified all three conditions"
 MAX_PROPAGATIONS = 8
 MAX_ROUNDS = 128
 
@@ -271,7 +272,8 @@ class LocationMasks:
             inv[i] = z3.simplify(z3.And(*clauses)) if clauses else z3.BoolVal(True)
         return inv
 
-    def learn(self, budget, stats, *, elastic=False):
+    def learn(self, budget, stats, *, elastic=False, local_or=False):
+        expanded = False
         start = monotonic()
         limit = MAX_ROUNDS + (MAX_ROUNDS//2 if elastic else 0)
         for i in range(limit):
@@ -283,7 +285,12 @@ class LocationMasks:
                     break
                 stats["extra_mask_rounds"] = i + 1 - MAX_ROUNDS
             stats["mask_rounds"] += 1
-            inv = self.select(budget)
+            inv = None if expanded else self.select(budget)
+            if inv is None and local_or:
+                # Reuse every inter-location implication and the original deadline.
+                from .local_or import select_local
+                expanded = True
+                inv = select_local(self, budget, stats)
             if inv is None:
                 break
             sample = violation(self.graph, inv, budget)
@@ -294,7 +301,7 @@ class LocationMasks:
         return None
 
 
-def attempt(loop, masks, wall, *, stable=False):
+def attempt(loop, masks, wall, *, stable=False, local_or=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -329,14 +336,15 @@ def attempt(loop, masks, wall, *, stable=False):
                 stats["cutpoints"] = len(graph.live)
                 learner = LocationMasks(graph, budget)
                 stats["mask_columns"] = learner.size
-                inv = learner.learn(budget, stats, elastic=stable)
+                inv = learner.learn(budget, stats, elastic=stable, local_or=local_or and tagged)
             if inv is not None:
                 if stable and stage == BACKWARD:
                     # A concrete candidate can borrow unused mask time for
                     # restoration and checking. Never extend the shared slice.
                     stats["candidate_ms"] = round((monotonic()-start)*1000, 3)
                     budget.deadline = deadline
-                result = (stage, graph.certificate(inv, budget, congruences=stable))
+                reason = LOCAL_OR if stats.get("local_rounds") else stage
+                result = (reason, graph.certificate(inv, budget, congruences=stable))
                 stats["stop"] = "proved"
                 break
             stats["stop"] = "no hypothesis"

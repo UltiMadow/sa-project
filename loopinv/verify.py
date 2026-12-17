@@ -21,7 +21,9 @@ from .trace import ACCEL_MODES, check_trace
 
 GUIDES = ("piecewise", "periodic", "stride", "quadratic")
 PAIR_PROFILES = ("boolean-pairs", "arithmetic-or")
-RANK_PROFILES = ("guarded-or", "ranked-or", "stable-or")
+LOCAL_PROFILES = ("local-or", "compact-or")
+STABLE_PROFILES = ("stable-or", *LOCAL_PROFILES)
+RANK_PROFILES = ("guarded-or", "ranked-or", *STABLE_PROFILES)
 LOCATION_PROFILES = ("location-ice", "location-masks", *PAIR_PROFILES, *RANK_PROFILES)
 ATOM_PROFILES = ("partial-atoms", "guarded-linear", *LOCATION_PROFILES)
 PORTFOLIO = ("hybrid-pool", "probe-first", *ATOM_PROFILES)
@@ -131,7 +133,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     location = {}
     if answer is None and strategy in LOCATION_PROFILES:
         from .locations import attempt
-        proof, location = attempt(loop, strategy != "location-ice", budget, stable=strategy == "stable-or")
+        proof, location = attempt(loop, strategy != "location-ice", budget,
+                                  stable=strategy in STABLE_PROFILES, local_or=strategy in LOCAL_PROFILES)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -143,7 +146,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         from . import disjunctions
         ranked = strategy != "guarded-or" if strategy in RANK_PROFILES else None
         proof, pairs, new = disjunctions.attempt(loop, first, strategy != "boolean-pairs", budget,
-                                                 ranked=ranked, stable=strategy == "stable-or")
+                                                 ranked=ranked, stable=strategy in STABLE_PROFILES,
+                                                 compact=strategy == "compact-or")
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:

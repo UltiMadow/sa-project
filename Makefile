@@ -415,6 +415,19 @@ chc26-stable-gap-audit:
 chc26-stable-gap-replay:
 	$(PYTHON) -m evaluation.chc_stable_gap_report --replay --workers $(WORKERS)
 
+CHC_SEPARATORS_OUT ?= build/chc26/separators-rerun
+.PHONY: chc26-separators-dev chc26-separators-resume chc26-separators-audit chc26-separators-replay
+chc26-separators-resume: SEPARATOR_FLAGS = --resume
+chc26-separators-dev chc26-separators-resume:
+	$(PYTHON) -m evaluation.chc_separators --output "$(CHC_SEPARATORS_OUT)" --workers $(CHC_DEV_WORKERS) $(SEPARATOR_FLAGS)
+	$(PYTHON) -m evaluation.chc_separators_report --from-run "$(CHC_SEPARATORS_OUT)" --archive "$(CHC_SEPARATORS_OUT)/report" --workers $(WORKERS)
+
+chc26-separators-audit:
+	$(PYTHON) -m evaluation.chc_separators_report
+
+chc26-separators-replay:
+	$(PYTHON) -m evaluation.chc_separators_report --replay --workers $(WORKERS)
+
 CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
 .PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
 chc26-residual-dev:
