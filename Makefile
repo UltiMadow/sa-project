@@ -348,6 +348,19 @@ chc26-guarded-audit:
 chc26-guarded-replay:
 	$(PYTHON) -m evaluation.chc_guarded_report --replay --workers $(WORKERS)
 
+CHC_LOCATIONS_OUT ?= build/chc26/locations-rerun
+.PHONY: chc26-locations-dev chc26-locations-resume chc26-locations-audit chc26-locations-replay
+chc26-locations-resume: LOCATIONS_FLAGS = --resume
+chc26-locations-dev chc26-locations-resume:
+	$(PYTHON) -m evaluation.chc_locations --output "$(CHC_LOCATIONS_OUT)" --workers $(CHC_DEV_WORKERS) $(LOCATIONS_FLAGS)
+	$(PYTHON) -m evaluation.chc_locations_report --from-run "$(CHC_LOCATIONS_OUT)" --archive "$(CHC_LOCATIONS_OUT)/report" --workers $(WORKERS)
+
+chc26-locations-audit:
+	$(PYTHON) -m evaluation.chc_locations_report
+
+chc26-locations-replay:
+	$(PYTHON) -m evaluation.chc_locations_report --replay --workers $(WORKERS)
+
 .PHONY: bench-heldout bench-heldout-audit
 bench-heldout: golem-setup
 	$(PYTHON) -m evaluation.heldout --output-dir "$(HELDOUT_OUT)" --workers $(WORKERS)

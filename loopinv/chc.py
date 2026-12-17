@@ -439,9 +439,14 @@ def parse_chc(text: str, timeout_ms=10000, *, budget=None) -> Program:
     state = tuple(z3.Int(name) for name in layout.names)
     after = tuple(z3.Int(f"__next_{x}") for x in state)
     parts = {kind: [] for kind in ("init", "step", "bad")}
+    positions = {decl: i for i, decl in enumerate(layout.relations)}
+    edges = []
     for rule in rules:
         budget.remaining_ms()
-        parts[rule.kind].append(rule.lower(layout, state, after, budget))
+        body = rule.lower(layout, state, after, budget)
+        parts[rule.kind].append(body)
+        edges.append((positions[rule.source.decl()] if rule.source is not None else None,
+                      positions[rule.target.decl()] if rule.target is not None else None, body))
     loop = relational_loop(state, after, z3.Or(*parts["init"]), parts["step"], z3.Or(*parts["bad"]),
                            allow_existential_steps=True)
     checks = check_equivalence(loop, rules, budget)
@@ -450,7 +455,8 @@ def parse_chc(text: str, timeout_ms=10000, *, budget=None) -> Program:
     # Only attach unconditional bit metadata for a single untagged relation.
     bits = () if layout.tagged else tuple(i for i in range(layout.width)
                                           if layout.relations[0].domain(i).kind() == z3.Z3_BOOL_SORT)
-    loop = replace(loop, source_digest=digest, bool_slots=bits)
+    loop = replace(loop, source_digest=digest, bool_slots=bits, relation_edges=tuple(edges),
+                   relation_arities=tuple(d.arity() for d in layout.relations))
     budget.remaining_ms()
     return Program(layout, rules, sinks, loop, checks)
 

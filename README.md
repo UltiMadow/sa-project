@@ -601,6 +601,36 @@ C 在有限模板内用 ICE 样本选择全局界和形如 `b = v ⇒ a·x ≤ c
 
 复跑与重放需要项目虚拟环境、开发集缓存和含提交 `2aaa7e5` 的 Git 历史。每项 10 秒、1 GiB，三轮共享外部计时器。历史差集仅用于事后分析。运行脚本没有切换至最终留出集的参数。
 
+## 按关系位置归纳与 ICE 位集搜索
+
+[805 项开发集结果](benchmarks/chc26/locations/RESULTS.md) · [逐项配对与证书来源](benchmarks/chc26/locations/comparison.csv) · [放宽时间的复测](benchmarks/chc26/locations/checks.csv)
+
+| 方法 | 在原有求解流程中增加的步骤 |
+| --- | --- |
+| `guarded-linear` | 主对照 C，冻结于 `1f4e7ba` |
+| `location-ice` | D。在多关系图上合成路径，从错误条件反向传播各关系的安全要求 |
+| `location-masks` | D+E。进一步为每个保留的关系分配独立的谓词位集，也支持单关系纯整数程序 |
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/location_switch.smt2 --method location-masks
+build/venv/bin/python -m unittest discover -s tests -p 'test*locations*.py' -v
+```
+
+样例先在 A 将整数减 5 传给 B，再在 B 加 6 返回 A。A 的值始终非负，B 的值最低为 −5。在两个位置分别维护下界就能证明 A 不可能取 −1。组合模式允许前面的阶段先结束，`phase` 和 `reason` 记录实际判定来源。专项测试也会单独调用位置搜索。
+
+D 只消去没有自环且入度乘出度不超过 4 的位置，合成时存在量化中间状态。若归纳检查失败，就要求相应的前驱状态的所有后继都满足目标位置的条件。重建证书时按消去顺序的逆序还原各位置。E 的每个 ICE 样本携带关系编号，正例和负例只约束本位置的候选，蕴含反例把起点和终点的位集联系起来。仿射等式也只作为候选。求解器会重新解析完整的不变量，检查三个验证条件，再逐条核验原始 Horn 规则。
+
+两个模式保留 C 的性质检查、前置 BMC 和普通 ICE。尚未判定时，位置搜索最多占剩余时间的三分之二且最多 4 秒，其中 D 最多 1.5 秒。无结论时继续搜索错误路径。单关系且含布尔参数的程序沿用 C。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make chc26-locations-audit` | 从原始记录核对配置、配对、补充复测、报告和摘要 |
+| `make chc26-locations-replay WORKERS=8` | 另用冻结 C 的验证器重放三个配置的全部判定 |
+| `make chc26-locations-dev CHC_LOCATIONS_OUT=build/chc26/new-locations CHC_DEV_WORKERS=14` | 依次跑 C、D、D+E 各 805 项，再复测、重放并生成 `report/` |
+| `make chc26-locations-resume CHC_LOCATIONS_OUT=build/chc26/new-locations CHC_DEV_WORKERS=14` | 版本与参数保持不变时，继续中断的计时任务 |
+
+复跑和重放需要项目虚拟环境、开发集缓存及含提交 `1f4e7ba` 的 Git 历史。每项独立限时 10 秒、内存 1 GiB。补充实验单独将冻结 C 的首轮 ICE 上限从 2 秒放宽至 6 秒，结果不并入主表。评测入口仅读取开发集。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

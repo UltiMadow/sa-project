@@ -20,7 +20,8 @@ from .synthesis import synthesize
 from .trace import ACCEL_MODES, check_trace
 
 GUIDES = ("piecewise", "periodic", "stride", "quadratic")
-ATOM_PROFILES = ("partial-atoms", "guarded-linear")
+LOCATION_PROFILES = ("location-ice", "location-masks")
+ATOM_PROFILES = ("partial-atoms", "guarded-linear", *LOCATION_PROFILES)
 PORTFOLIO = ("hybrid-pool", "probe-first", *ATOM_PROFILES)
 CHC_PROFILES = ("independent-q", "layered", *PORTFOLIO)
 LIVE_METHODS = POLICIES + GUIDES + CHC_PROFILES
@@ -53,7 +54,7 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
     if strategy in CHC_PROFILES:
         options.update(independent_q=True, layered=strategy == "layered" or (hybrid and not eager))
     if strategy in ATOM_PROFILES:
-        options.update(partial_atoms=True, guarded_linear=strategy == "guarded-linear")
+        options.update(partial_atoms=True, guarded_linear=strategy != "partial-atoms")
     limit = proof_limit(timeout_ms)
     result = synthesize(loop, **options, timeout_ms=limit)
     if not eager or result.status != "UNKNOWN" or policy.winner:
@@ -76,7 +77,7 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
         early["extra_ice_ms"] = grant
         left += grant
     options.update(layered=True, property_candidates="off", max_rounds=rounds)
-    if strategy == "guarded-linear":
+    if options.get("guarded_linear"):
         # A fresh pass must not spend its grant replaying the same mask choices.
         options["guarded_linear"] = False
     retry = synthesize(loop, **options, timeout_ms=left)
@@ -124,6 +125,16 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                           depth=first.trace["depth"] if first.trace else None)
     else:
         snapshot.validate(loop)
+    location = {}
+    if answer is None and strategy in LOCATION_PROFILES:
+        from .locations import attempt
+        proof, location = attempt(loop, strategy == "location-masks", budget)
+        if proof is not None:
+            reason, formula = proof
+            phase = "location"
+            answer = dict(status="PROVED", reason=reason, invariant=formula, via="ice",
+                          graph=CounterexampleGraph(first.history).statistics(), depth=None,
+                          trace=None, replay_ms=0.0)
     if answer is None:
         mode = "accelerate" if policy else strategy
         complete = accelerated_bmc if mode in ACCEL_MODES else guided_bmc
@@ -148,6 +159,9 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         answer["atom_stats"] = {k: n for k, n in first.candidate_counts.items()
                                 if k.startswith(("partial_", "guarded_"))}
     ice_queries = sum(first.queries.values()) if first else 0
+    if strategy in LOCATION_PROFILES:
+        answer["location_stats"] = location
+        ice_queries += location.get("queries", 0)
     probe_queries = sum(e["queries"] for e in events)
     search_queries = sum(budget.queries.values())
     paused_ms = policy.paused*1000 if policy else 0
@@ -163,6 +177,12 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                   search_ms=answer["elapsed_ms"] if phase == "completion" else 0,
                   search_queries=search_queries, queries=ice_queries+probe_queries+search_queries,
                   replay_ms=round(replay_ms, 3))
+    if location:
+        answer["ice_ms"] = round(answer["ice_ms"] + location["elapsed_ms"], 3)
+        answer["rounds"] += location["backward_rounds"] + location["mask_rounds"]
+        answer["samples"] += location["mask_samples"]
+        if phase == "location":
+            answer["ice_reason"] = reason
     end = monotonic()
     answer["elapsed_ms"] = round((end-budget.started)*1000, 3)
     if end > budget.deadline and answer["status"] != "UNKNOWN":

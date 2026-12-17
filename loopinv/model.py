@@ -77,6 +77,9 @@ class Loop:
     explicit_exit: z3.BoolRef | None = None
     source_digest: str | None = None
     bool_slots: tuple[int, ...] = ()
+    # Normalized CHC edges. None denotes a fact source or a safety goal.
+    relation_arities: tuple[int, ...] = ()
+    relation_edges: tuple[tuple[int | None, int | None, z3.BoolRef], ...] = ()
 
     @property
     def exit_condition(self) -> z3.BoolRef:
