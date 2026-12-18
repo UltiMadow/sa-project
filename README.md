@@ -843,6 +843,37 @@ make chc26-reserve-repeat WORKERS=8
 
 复跑沿用主测 E 的源码、运行环境、并发数及单项限额，按输入摘要升序运行 805 个开发程序。报告位于主测报告的 `repeat/` 子目录。中断后可用 `make chc26-reserve-repeat-resume` 继续。两轮结果单独记录，不逐题取较好结果。
 
+## CHC 开发集 · 动态预算调度后的 60 项证明差集
+
+[瓶颈与改进建议](benchmarks/chc26/reserve-gap/NOTES.md) · [实验表与统计口径](benchmarks/chc26/reserve-gap/RESULTS.md) · [逐程序诊断](benchmarks/chc26/reserve-gap/comparison.csv) · [证书异常与原始表达式](benchmarks/chc26/reserve-gap/certificates.json)
+
+固定 `reserved-or`（`c517570`）在 805 项开发集上的主测结果。逐项取 Spacer 或 Golem 获证而本工具未获证的输入，并按 SHA-256 去重。原始主测、独立整轮复跑和诊断各自统计。实验只读取开发集，诊断开关在临时进程内生效。独立验证候选公式时使用原始 Horn 规则，离线通过不计入限时求解成绩。
+
+```bash
+make chc26-reserve-gap-audit
+make chc26-reserve-gap-replay WORKERS=8
+build/venv/bin/python -m unittest tests.test_chc_reserve_gap
+make chc26-reserve-gap-dev CHC_RESERVE_WORKERS=12 WORKERS=8
+```
+
+`audit` 检查归档、差集成员、实验配置、复测覆盖与表格。重放和重新诊断需要开发集缓存、项目中的外部导出模型及含冻结提交的 Git 历史。重放包括模型删除实验、反例闭包及未能序列化的候选原式。重新诊断默认在 `build/chc26/reserve-gap-rerun` 写入记录和 `report/` 报告，重复实验时用 `CHC_RESERVE_GAP_OUT` 指定空目录。
+
+逐程序表里的 `cause` 是默认诊断最后一个证明阶段的停止类型。`ctx_*` 记录布尔分组，`loc_*` 记录位置搜索，`pair_*` 记录析取搜索。`fit_*` 是固定反例的离线拟合，`aux_*` 是独立多关系复测的记录，空白表示没有相应数据。
+
+## CHC 开发集 · 错误检出对照
+
+[检出率与计时](benchmarks/chc26/violations/RESULTS.md) · [逐程序对照](benchmarks/chc26/violations/comparison.csv) · [独立深度日志](benchmarks/chc26/violations/depth.json)
+
+按开发集原有参考标签选择 265 个 `unsat` 输入，对比提交 `c517570` 的 `reserved-or` 与 Spacer、Golem。主测与同批复测单独统计。复测按输入轮换提交顺序，共享 8 个并发槽，每项 10 秒和 1 GiB。标签只用于选样和汇总。新采集的深度日志与两轮判定分开保存。
+
+```bash
+make chc26-violations-audit
+make chc26-violations-replay
+make chc26-violations-dev
+```
+
+审计可离线核对 795 行配对记录和报告。重放 E 的路径需要开发集缓存和冻结版 Git 历史。完整重跑还需要基线版本的 Z3 与 Golem 二进制，默认写入 `build/chc26/violations-rerun`，可用 `CHC_VIOLATIONS_OUT` 指定空目录。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

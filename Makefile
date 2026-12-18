@@ -481,6 +481,32 @@ chc26-reserve-repeat-audit:
 chc26-reserve-repeat-replay:
 	$(PYTHON) -m evaluation.chc_reserve_report --repeat --replay --workers $(WORKERS)
 
+CHC_RESERVE_GAP_OUT ?= build/chc26/reserve-gap-rerun
+.PHONY: chc26-reserve-gap-dev chc26-reserve-gap-audit chc26-reserve-gap-replay
+chc26-reserve-gap-dev:
+	$(PYTHON) -m evaluation.chc_reserve_gap --output "$(CHC_RESERVE_GAP_OUT)" --workers $(CHC_RESERVE_WORKERS)
+	$(PYTHON) -m evaluation.chc_reserve_routes --output "$(CHC_RESERVE_GAP_OUT)" --workers $(CHC_RESERVE_WORKERS)
+	$(PYTHON) -m evaluation.chc_reserve_evidence --output "$(CHC_RESERVE_GAP_OUT)" --workers $(WORKERS)
+	$(PYTHON) -m evaluation.chc_reserve_certificates --output "$(CHC_RESERVE_GAP_OUT)" --workers $(WORKERS)
+	$(PYTHON) -m evaluation.chc_reserve_gap_report --from-run "$(CHC_RESERVE_GAP_OUT)" --archive "$(CHC_RESERVE_GAP_OUT)/report"
+
+chc26-reserve-gap-audit:
+	$(PYTHON) -m evaluation.chc_reserve_gap_report
+
+chc26-reserve-gap-replay:
+	$(PYTHON) -m evaluation.chc_reserve_gap_report --replay --workers $(WORKERS)
+
+CHC_VIOLATIONS_OUT ?= build/chc26/violations-rerun
+.PHONY: chc26-violations-dev chc26-violations-audit chc26-violations-replay
+chc26-violations-dev:
+	$(PYTHON) -m evaluation.chc_violations --run --archive "$(CHC_VIOLATIONS_OUT)"
+
+chc26-violations-audit:
+	$(PYTHON) -m evaluation.chc_violations
+
+chc26-violations-replay:
+	$(PYTHON) -m evaluation.chc_violations --replay
+
 CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
 .PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
 chc26-residual-dev:

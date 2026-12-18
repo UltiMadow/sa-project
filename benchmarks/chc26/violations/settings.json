@@ -1,0 +1,13 @@
+{
+  "commit": "c517570c7022a94e9fe2ff257cd3b94d94ee6d1f",
+  "solver_sha256": "f38831790c4ad4c22ea58982316d422a21e8ca61149d15e1bb15ceeecf7a6370",
+  "workers": 8,
+  "timeout_ms": 10000,
+  "address_space": 1073741824,
+  "dev_sha256": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+  "z3_sha256": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5",
+  "golem_sha256": "594b6df14e92a47f342b6aede9d0e38bad2b32de207fb0d520f70195a7665d24",
+  "order": "rotate-by-input",
+  "source_sha256": "105dcad47e3b99fdd09312a721064203fbc8aab6a5c19ee091ff92dbd3bdf753",
+  "external_sha256": "9ee4342cc415474c7e93700f2e020ad482545cdd433dfdadf6b03a6a97571a54"
+}
