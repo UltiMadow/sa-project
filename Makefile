@@ -507,6 +507,21 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_NETBSD_OUT ?= build/chc26/netbsd-rerun
+CHC_NETBSD_SLOTS ?= 8
+CHC_NETBSD_LOAD ?= 16
+.PHONY: chc26-netbsd-dev chc26-netbsd-audit chc26-netbsd-replay
+chc26-netbsd-dev:
+	$(PYTHON) -m evaluation.chc_netbsd --workers $(CHC_NETBSD_SLOTS) --output "$(CHC_NETBSD_OUT)"
+	$(PYTHON) -m evaluation.chc_netbsd --workers $(CHC_NETBSD_LOAD) --output "$(CHC_NETBSD_OUT)/loaded"
+	$(PYTHON) -m evaluation.chc_netbsd_report --from-run "$(CHC_NETBSD_OUT)" --archive "$(CHC_NETBSD_OUT)/report" --replay
+
+chc26-netbsd-audit:
+	$(PYTHON) -m evaluation.chc_netbsd_report
+
+chc26-netbsd-replay:
+	$(PYTHON) -m evaluation.chc_netbsd_report --replay
+
 CHC_ELASTIC_OUT ?= build/chc26/elastic-rerun
 CHC_ELASTIC_WORKERS ?= 8
 .PHONY: chc26-elastic-dev chc26-elastic-resume chc26-elastic-audit chc26-elastic-replay

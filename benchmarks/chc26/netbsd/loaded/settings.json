@@ -1,0 +1,41 @@
+{
+  "commit": "9cba7183be68f5e5db36c54955bbc03a8d36d2b1",
+  "source": "09f900e730d067cc846b9be74e51b2e3b060cb4e52cdae54e7ad7eeaa072171c",
+  "strategy": "elastic-refinement",
+  "sha256": "297dc4b9b2656959afdcb9a84834cedac344c2375d60a35088a40e90a105224a",
+  "input": "vmt-chc-benchmarks/ctigar/NetBSD_loop_int.c_000.smt2",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "repeats": 4,
+  "modes": [
+    "plain",
+    "trace",
+    "certificate",
+    "memo"
+  ],
+  "limit_ms": 10000,
+  "address_space": 1073741824,
+  "dev_sha256": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "runner": "afb7dbafff398a071b80a5439b2ce13c7fd9ef4da6e3f954afda40a3f4791d46",
+  "probe": "3c349065b6858700824889904ee4b6ed31fa246df6277e32b680cb87f9de9a81",
+  "worker": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+  "timer": "50d31356c2a1b224f0687f37f1931e01b5c168e30772c8752f56850448b3d5fa"
+}

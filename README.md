@@ -984,6 +984,20 @@ make chc26-elastic-dev CHC_ELASTIC_WORKERS=8 WORKERS=8
 
 默认写入 `build/chc26/elastic-rerun`，也可用 `CHC_ELASTIC_OUT` 指定空目录。代码、环境和资源配置不变且保存了完整的成对记录时可用 `make chc26-elastic-resume` 续跑。脚本只通过开发集接口加载输入。
 
+### NetBSD 上下文搜索的耗时与稳定性
+
+[诊断报告](benchmarks/chc26/netbsd/NOTES.md) · [8 槽逐阶段统计](benchmarks/chc26/netbsd/standard/RESULTS.md) · [16 槽逐阶段统计](benchmarks/chc26/netbsd/loaded/RESULTS.md)
+
+从 Git 提取冻结的弹性精化 D（`9cba718`），只在开发集的 `NetBSD_loop_int.c_000.smt2` 上比较原版、分段计时、单独提高证书预留和单独缓存语法树。每次限 10 秒、1 GiB。两种干预仅在诊断进程生效。8 槽计时组的 13 次超时都发生在候选闭合之后。16 槽下另有 30 次在精化期间因时间不足停止。173 份成功证书通过了冻结 D 对原始规则的再次核验。
+
+```bash
+make chc26-netbsd-audit
+make chc26-netbsd-replay
+make chc26-netbsd-dev CHC_NETBSD_SLOTS=8 CHC_NETBSD_LOAD=16
+```
+
+第一条从日志校验哈希、运行顺序及统计表。第二条额外重放所有获证样本。第三条从开发集缓存重跑并重放，需要 Linux CPU 亲和性接口和冻结提交的 Git 历史。两组槽数均须为正的 4 的倍数，且不能超过可用逻辑 CPU 数。重跑默认写入 `build/chc26/netbsd-rerun`，另一次测量可用 `CHC_NETBSD_OUT` 指定新的空目录。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
