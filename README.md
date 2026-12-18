@@ -952,6 +952,20 @@ make chc26-shared-budget-dev CHC_SHARED_WORKERS=8 WORKERS=8
 
 离线审计只读取已有归档。重跑与重放需要开发集缓存、Git 历史和项目依赖。重跑默认输出至 `build/chc26/shared-budget-rerun`，可通过 `CHC_SHARED_OUT` 指定空目录。代码与配置不变时使用 `make chc26-shared-budget-resume` 续跑主测。报告写入输出目录下的 `report/`。
 
+## CHC 开发集 · 搜索轨迹与稳定性
+
+[三个案例与扩展方向](benchmarks/chc26/search-traces/NOTES.md) · [实验表](benchmarks/chc26/search-traces/RESULTS.md) · [逐次轨迹摘要](benchmarks/chc26/search-traces/trials.csv) · [首处分歧](benchmarks/chc26/search-traces/divergence.csv) · [131 个未决项](benchmarks/chc26/search-traces/unresolved.csv)
+
+主版本使用冻结 A（`c9f41ef`，`relation-cert`）。在上轮出现判定差异或复测波动的 7 个开发程序上对照无探针运行、逐轮记录和定向干预。另按 A 主测结果选择全部 131 个超时输入，单次记录阶段退出原因。每次独立进程，墙钟 10 秒，地址空间 1 GiB。仅使用开发集，不合并不同轮次的最好结果。干预不会修改日常求解器。
+
+```bash
+make chc26-search-traces-audit
+make chc26-search-traces-replay
+make chc26-search-traces-dev
+```
+
+审计从压缩日志重建表格。独立核验和复跑需要 Git 历史、开发集缓存与项目虚拟环境。复跑默认写入新的 `build/chc26/search-traces-rerun`，也可用 `CHC_TRACE_OUT` 指定空目录。CPU 对照需要 Linux 的进程亲和性接口和至少 6 个可用逻辑 CPU。手写案例分析针对本次归档，复跑时的路径与计时可能变化。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

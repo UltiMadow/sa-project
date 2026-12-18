@@ -1,0 +1,16 @@
+{
+  "commit": "c9f41efe5aeda7a50cbd0e0845975d65d0a123e7",
+  "solver_sha256": "35b033afdeb5469f3ea3c94e482fd75bd2bc1b453c6c95795468fc664a99f5a4",
+  "method": "relation-cert",
+  "timeout_ms": 10000,
+  "address_space": 1073741824,
+  "slots": 7,
+  "python": "3.13.12",
+  "z3": "4.15.4",
+  "probe": "6ef529c8f35df4485fcc6e357fb4b3c035d36e3d38686739d418fce2ff69953a",
+  "runner": "fc6fb4d9030c5744943dfd128f88f4bcc1f60d6eb2b3992b9ff94b6b3976edf3",
+  "comparison": "72e255d12d36e6ff8ad971b6658de902f2f2c3ce8df995accf46f4e6b78b4228",
+  "worker": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+  "controls": "ff5fea1bd148dd9f84881d83a2a19c132dc755ebfe824c0278158eb5c1a07fb0",
+  "frontier": "4334e99e58f5b13dffa0994d16213399693696689f542dd9430933a21a6cac66"
+}

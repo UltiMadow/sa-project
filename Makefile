@@ -507,6 +507,20 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_TRACE_OUT ?= build/chc26/search-traces-rerun
+.PHONY: chc26-search-traces-dev chc26-search-traces-audit chc26-search-traces-replay
+chc26-search-traces-dev:
+	$(PYTHON) -m evaluation.chc_search_traces --output "$(CHC_TRACE_OUT)"
+	$(PYTHON) -m evaluation.chc_search_controls --output "$(CHC_TRACE_OUT)"
+	$(PYTHON) -m evaluation.chc_search_frontier --output "$(CHC_TRACE_OUT)"
+	$(PYTHON) -m evaluation.chc_search_report --from-run "$(CHC_TRACE_OUT)" --archive "$(CHC_TRACE_OUT)/report" --replay
+
+chc26-search-traces-audit:
+	$(PYTHON) -m evaluation.chc_search_report
+
+chc26-search-traces-replay:
+	$(PYTHON) -m evaluation.chc_search_report --replay
+
 CHC_SHARED_OUT ?= build/chc26/shared-budget-rerun
 CHC_SHARED_WORKERS ?= 8
 .PHONY: chc26-shared-budget-dev chc26-shared-budget-resume chc26-shared-budget-audit chc26-shared-budget-replay
