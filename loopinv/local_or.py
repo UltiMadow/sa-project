@@ -63,10 +63,53 @@ class LocalSeparators(Separators):
         return result
 
 
+class OrderedSeparators(LocalSeparators):
+    """Skip whole axes without changing the first legal separator.
+
+    Thresholds for a direction are sorted. A target rejects a prefix of them.
+    Moving right in that prefix weakens the left disjunct, so the set of legal
+    right partners can only grow, even after close() adds forced positives.
+    """
+
+    def options(self, target):
+        # Fixed columns and accumulating examples make failed separations
+        # permanent within this learn() call, including across ICE rounds.
+        if target in self.masks.forced:
+            return -1, 0
+        single = self.viable(-1) & target
+        if single:
+            return -1, single
+        for start, end, width in self.ranges:
+            if not target & ((1 << end) - (1 << start)):
+                continue
+            mask = (1 << width)-1
+            for first in range(start, end, width):
+                prefix = (target >> first) & mask
+                if not prefix:
+                    continue
+                last = first + prefix.bit_length()-1
+                if not self.viable(last) & target:
+                    continue
+                while first < last:
+                    mid = (first+last)//2
+                    if self.viable(mid) & target:
+                        last = mid
+                    else:
+                        first = mid+1
+                return first, self.viable(first) & target
+        self.masks.forced.add(target)
+        return -1, 0
+
+
 def select_local(masks, budget, stats):
-    engine = LocalSeparators(masks, budget)
+    elastic = getattr(masks, "forced", None) is not None
+    engine = (OrderedSeparators if elastic else LocalSeparators)(masks, budget)
     stats["local_rounds"] = stats.get("local_rounds", 0) + 1
-    choices = engine.select()
+    if elastic:
+        choices = engine.select(repair_stats=stats)
+        stats["forced_masks"] = len(masks.forced)
+    else:
+        choices = engine.select()
     stats["local_rows"] = stats.get("local_rows", 0) + engine.visited
     if choices is None:
         return None

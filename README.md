@@ -966,6 +966,24 @@ make chc26-search-traces-dev
 
 审计从压缩日志重建表格。独立核验和复跑需要 Git 历史、开发集缓存与项目虚拟环境。复跑默认写入新的 `build/chc26/search-traces-rerun`，也可用 `CHC_TRACE_OUT` 指定空目录。CPU 对照需要 Linux 的进程亲和性接口和至少 6 个可用逻辑 CPU。手写案例分析针对本次归档，复跑时的路径与计时可能变化。
 
+## CHC 开发集 · 弹性精化
+
+[实验分析](benchmarks/chc26/elastic/NOTES.md) · [完整结果表](benchmarks/chc26/elastic/RESULTS.md) · [805 项逐程序对照](benchmarks/chc26/elastic/comparison.csv) · [稳定性统计](benchmarks/chc26/elastic/stability.csv)
+
+新策略 `elastic-refinement` 继承 `relation-cert` 的证明与证伪顺序，使用现有快速前端。它按候选变化、新反例和剩余时间分批开放更多精化轮次，为复杂的关系证书动态预留时间，并利用排好序的阈值加速局部析取。所有证明仍检查原始规则，检错仍须重放轨迹。旧策略继续可用。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relation_flag.smt2 --method elastic-refinement --timeout-ms 10000
+
+make chc26-elastic-audit
+make chc26-elastic-replay WORKERS=8
+make chc26-elastic-dev CHC_ELASTIC_WORKERS=8 WORKERS=8
+```
+
+首条命令验证单个示例。三个 Make 目标依次用于从本地归档重建统计、使用冻结 A 独立检查确定结论、从开发集缓存重跑主测及复测并生成报告和重放证据。重跑与重放依赖 Git 历史和项目虚拟环境。评测需要 Linux CPU 亲和性接口，默认 8 个槽，按可用逻辑 CPU 数调整 `CHC_ELASTIC_WORKERS`。每对在同一槽上轮换版本顺序，进程限时 10 秒、地址空间 1 GiB，记录端到端墙钟和 CPU 时间。每个波动程序另跑 10 对，其他主测变化项另跑 3 对，分别统计。
+
+默认写入 `build/chc26/elastic-rerun`，也可用 `CHC_ELASTIC_OUT` 指定空目录。代码、环境和资源配置不变且保存了完整的成对记录时可用 `make chc26-elastic-resume` 续跑。脚本只通过开发集接口加载输入。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

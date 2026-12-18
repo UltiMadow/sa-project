@@ -507,6 +507,22 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_ELASTIC_OUT ?= build/chc26/elastic-rerun
+CHC_ELASTIC_WORKERS ?= 8
+.PHONY: chc26-elastic-dev chc26-elastic-resume chc26-elastic-audit chc26-elastic-replay
+chc26-elastic-resume: ELASTIC_FLAGS = --resume
+chc26-elastic-dev chc26-elastic-resume:
+	$(PYTHON) -m evaluation.chc_elastic --output "$(CHC_ELASTIC_OUT)" --workers $(CHC_ELASTIC_WORKERS) $(ELASTIC_FLAGS)
+	$(PYTHON) -m evaluation.chc_elastic_slots --output "$(CHC_ELASTIC_OUT)" $(ELASTIC_FLAGS)
+
+	$(PYTHON) -m evaluation.chc_elastic_report --from-run "$(CHC_ELASTIC_OUT)" --archive "$(CHC_ELASTIC_OUT)/report" --workers $(WORKERS)
+
+chc26-elastic-audit:
+	$(PYTHON) -m evaluation.chc_elastic_report
+
+chc26-elastic-replay:
+	$(PYTHON) -m evaluation.chc_elastic_report --workers $(WORKERS)
+
 CHC_TRACE_OUT ?= build/chc26/search-traces-rerun
 .PHONY: chc26-search-traces-dev chc26-search-traces-audit chc26-search-traces-replay
 chc26-search-traces-dev:

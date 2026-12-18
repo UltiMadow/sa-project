@@ -1,0 +1,55 @@
+{
+  "methods": {
+    "relation-cert": {
+      "method": "relation-cert",
+      "solver_sha256": "35b033afdeb5469f3ea3c94e482fd75bd2bc1b453c6c95795468fc664a99f5a4",
+      "runner_sha256": "dbdd14b99176cfa52e1911159bca3cd0f9d7702871841bef1b2267eb22600223",
+      "worker_sha256": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+      "timer_sha256": "50d31356c2a1b224f0687f37f1931e01b5c168e30772c8752f56850448b3d5fa",
+      "dev_sha256": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+      "upstream": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+      "timeout_ms": 10000,
+      "address_space": 1073741824,
+      "workers": 8,
+      "cpus": 16,
+      "python": "3.13.12",
+      "system": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "z3": "4.15.4",
+      "z3_sha256": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5"
+    },
+    "elastic-refinement": {
+      "method": "elastic-refinement",
+      "solver_sha256": "09f900e730d067cc846b9be74e51b2e3b060cb4e52cdae54e7ad7eeaa072171c",
+      "runner_sha256": "dbdd14b99176cfa52e1911159bca3cd0f9d7702871841bef1b2267eb22600223",
+      "worker_sha256": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+      "timer_sha256": "50d31356c2a1b224f0687f37f1931e01b5c168e30772c8752f56850448b3d5fa",
+      "dev_sha256": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+      "upstream": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+      "timeout_ms": 10000,
+      "address_space": 1073741824,
+      "workers": 8,
+      "cpus": 16,
+      "python": "3.13.12",
+      "system": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "z3": "4.15.4",
+      "z3_sha256": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5"
+    }
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "trials": 10,
+  "extra": 3,
+  "order": "same-cpu-alternating",
+  "frozen": "c9f41efe5aeda7a50cbd0e0845975d65d0a123e7",
+  "runner": "e44c7477ad481847c1e66f80c8b1de0cc3a211dea17dde6203c00df002566028",
+  "worker": "c62fe892cc0bba8a07d4333b23fd6d18a9b347e6dda20595cf989bf5a399be17",
+  "prior": "72e255d12d36e6ff8ad971b6658de902f2f2c3ce8df995accf46f4e6b78b4228"
+}

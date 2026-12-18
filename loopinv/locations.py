@@ -286,7 +286,9 @@ class LocationMasks:
         expanded = False
         start = monotonic()
         limit = MAX_ROUNDS + (MAX_ROUNDS//2 if elastic else 0)
-        for i in range(limit if progress is None else 2*limit):
+        extra = getattr(progress, "extra_limit", 0)
+        self.forced = set() if extra else None
+        for i in range(limit if progress is None else 2*limit+extra):
             if i >= MAX_ROUNDS:
                 # Reuse spare time only if this tier is still refining.
                 # Estimate one round and leave a margin for the certificate.
@@ -306,6 +308,8 @@ class LocationMasks:
             sample = violation(self.graph, inv, budget)
             if sample is None:
                 return inv
+            if extra:
+                progress.candidate(tuple(e.hash() for e in inv.values()))
             self.refine(*sample)
             stats["mask_samples"] += 1
             if progress is not None and not progress.record(sample, i+1, limit):
@@ -314,7 +318,7 @@ class LocationMasks:
 
 
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
-            relation_model=False, early=None, shared=None):
+            relation_model=False, early=None, shared=None, extend=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -355,7 +359,10 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                 stats["cutpoints"] = len(graph.live)
                 learner = LocationMasks(graph, budget)
                 stats["mask_columns"] = learner.size
-                if protected:
+                if extend and protected:
+                    from .elastic import ElasticRefinement
+                    progress = ElasticRefinement.location(budget, wall, stats, tagged, len(graph.removed))
+                elif protected:
                     from .reserve import ReservedRefinement
                     progress = ReservedRefinement.location(budget, wall, stats, tagged, shared)
                 elif adaptive and tagged:

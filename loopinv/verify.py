@@ -25,7 +25,8 @@ PROTECTED = "reserved-or"
 RELATION_MODEL = "relation-cert"
 HEADROOM = "prefix-budget"
 SHARED = "shared-budget"
-RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED)
+ELASTIC = "elastic-refinement"
+RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED, ELASTIC)
 CONTEXT_PROFILES = ("multiguard-or", "progress-or", *RESERVED_PROFILES)
 COMPACT_PROFILES = ("compact-or", *CONTEXT_PROFILES)
 LOCAL_PROFILES = ("local-or", *COMPACT_PROFILES)
@@ -161,8 +162,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         proof, location = attempt(loop, strategy != "location-ice", budget,
                                   stable=strategy in STABLE_PROFILES, local_or=strategy in LOCAL_PROFILES,
                                   adaptive=strategy == "progress-or", protected=strategy in RESERVED_PROFILES,
-                                  relation_model=strategy in (RELATION_MODEL, HEADROOM, SHARED),
-                                  early=early, shared=shared)
+                                  relation_model=strategy in (RELATION_MODEL, HEADROOM, SHARED, ELASTIC),
+                                  early=early, shared=shared, extend=strategy == ELASTIC)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -179,7 +180,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  multiguard=strategy in CONTEXT_PROFILES,
                                                  adaptive=strategy == "progress-or",
                                                  protected=strategy in RESERVED_PROFILES,
-                                                 early=early, shared=shared)
+                                                 early=early, shared=shared, extend=strategy == ELASTIC)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:

@@ -123,7 +123,8 @@ def refine(loop, history, budget, stats, progress=None):
     step.add(loop.guard,loop.transition)
     bad.add(loop.exit_condition,z3.Not(loop.postcondition))
     initialized = False
-    for i in range(ROUNDS if progress is None else 2*ROUNDS):
+    extra = getattr(progress, "extra_limit", 0)
+    for i in range(ROUNDS if progress is None else 2*ROUNDS+extra):
         budget.remaining_ms()
         now, later = regions.formulas(budget)
         stats.update(regions=len(regions.levels), rounds=i+1)
@@ -146,20 +147,25 @@ def refine(loop, history, budget, stats, progress=None):
         point = state_values(model,state)
         if not regions.admit(point):
             raise SearchStopped("unchanged region")
+        if extra:
+            progress.candidate(now.hash())
         if progress is not None and not progress.record(point, i+1, ROUNDS):
             break
     stats["stop"] = "round limit"
     return None
 
 
-def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None):
+def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None, extend=False):
     """A bounded trial. Its abstract successors never become global facts."""
     start = monotonic()
     budget = Budget(1350)
     budget.deadline = min(budget.deadline,start+.36*(parent.deadline-start))
     try:
         progress = None
-        if protected_wall is not None:
+        if extend and protected_wall is not None:
+            from .elastic import ElasticRefinement
+            progress = ElasticRefinement.context(budget, parent, stats)
+        elif protected_wall is not None:
             from .reserve import ReservedRefinement
             progress = ReservedRefinement.context(budget, parent, stats, shared)
         elif adaptive:
