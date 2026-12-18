@@ -27,7 +27,8 @@ HEADROOM = "prefix-budget"
 SHARED = "shared-budget"
 ELASTIC = "elastic-refinement"
 CACHED = "cached-certificate"
-ELASTIC_PROFILES = (ELASTIC, CACHED)
+CACHED_REGIONS = "cached-regions"
+ELASTIC_PROFILES = (ELASTIC, CACHED, CACHED_REGIONS)
 RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES)
 CONTEXT_PROFILES = ("multiguard-or", "progress-or", *RESERVED_PROFILES)
 COMPACT_PROFILES = ("compact-or", *CONTEXT_PROFILES)
@@ -183,7 +184,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  adaptive=strategy == "progress-or",
                                                  protected=strategy in RESERVED_PROFILES,
                                                  early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
-                                                 cache_certificate=strategy == CACHED)
+                                                 cache_certificate=strategy in (CACHED, CACHED_REGIONS),
+                                                 cache_atoms=strategy == CACHED_REGIONS)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:

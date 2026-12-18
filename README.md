@@ -1015,6 +1015,23 @@ make chc26-cached-dev CHC_CACHED_WORKERS=8 CHC_CACHED_PRESSURE=16 WORKERS=8
 
 默认重跑写入 `build/chc26/cached-rerun`。可用 `CHC_CACHED_OUT` 指定空目录。保留完整配对及完整专项批次、代码和资源配置相同时，可用相同参数运行 `make chc26-cached-resume` 续跑。
 
+## CHC 开发集 · 区域原子缓存
+
+[实验分析](benchmarks/chc26/regions/NOTES.md) · [完整结果](benchmarks/chc26/regions/RESULTS.md) · [805 个输入的对照](benchmarks/chc26/regions/comparison.csv) · [NetBSD 配对结果](benchmarks/chc26/regions/netbsd.csv) · [HOLA/31 逐次诊断](benchmarks/chc26/regions/hola.csv)
+
+`cached-regions` 保留 `cached-certificate` 的证书缓存。区域更新时，按布尔位与取值复用等式，按带方向的数值轴与截点复用差分约束。每次搜索独立建表，当前态和后继态分开存放，放宽后的区域重新组合有效约束。原始规则核验和调度策略不变。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relation_flag.smt2 --method cached-regions --timeout-ms 10000
+make chc26-regions-audit
+make chc26-regions-replay WORKERS=8
+make chc26-regions-dev CHC_REGIONS_WORKERS=8 CHC_REGIONS_PRESSURE=16 WORKERS=8
+```
+
+第一条命令验证单个输入。三个 Make 目标依次用于从归档重建统计、额外用冻结 E1（`dcef9ff`）独立重放确定结论、从开发集缓存重跑并生成归档。主测每版每项限 10 秒、1 GiB。混合复测、两档 NetBSD 专项、相同输入序列的公式构造重放和 HOLA/31 诊断单独报告。HOLA/31 的续时实验仅影响诊断子进程。
+
+重放依赖冻结提交的 Git 历史，重跑还需要 Linux CPU 亲和性接口，两个并发槽数均不能超过可用逻辑 CPU 数。默认写入 `build/chc26/regions-rerun`，可用 `CHC_REGIONS_OUT` 指定空目录。代码、运行环境和配置不变且已写入完整配对及完整诊断批次时，可使用相同参数运行 `make chc26-regions-resume`。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

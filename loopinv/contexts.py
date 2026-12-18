@@ -40,7 +40,7 @@ class Regions:
     admitted by the current hypothesis stays admitted in this refinement.
     """
 
-    def __init__(self, loop, history):
+    def __init__(self, loop, history, *, cache_atoms=False):
         self.bits = choose_bits(loop.bool_slots, history)
         ints = [i for i in range(len(loop.state)) if i not in loop.bool_slots][:10]
         self.axes = list(combinations([*ints, None], 2))
@@ -53,6 +53,12 @@ class Regions:
         for state in self.frames:
             values = [state[i] if j is None else state[i]-state[j] for i,j in self.axes]
             self.exprs.append([t for v in values for t in (v,-v)])
+
+        # Separate caches for x and x'. The axes, cuts and variables are fixed
+        # for this region bank, and no Z3 objects escape to a later search.
+        self.atoms = None
+        if cache_atoms:
+            self.atoms = [({}, [[None]*len(self.cuts) for _ in xs]) for xs in self.exprs]
 
     def key(self, point):
         return tuple(point[i] for i in self.bits)
@@ -98,22 +104,42 @@ class Regions:
             pending = rest
         return not any(self.includes(e.state) for e in history if e.phase == "exit")
 
+    def _encode(self, frame, key, vector):
+        state, exprs = self.frames[frame], self.exprs[frame]
+        if self.atoms is None:
+            guard = [state[i] == value for i,value in zip(self.bits,key)]
+            body = [x <= self.cuts[k] for x,k in zip(exprs,vector) if k < len(self.cuts)]
+            return z3.And(*guard,*body)
+
+        # Keep the exact order and shape of the uncached conjunction. A
+        # weakened region still rebuilds its conjunction, dropping stale bounds.
+        guards, limits = self.atoms[frame]
+        parts = []
+        for bit in zip(self.bits,key):
+            if bit not in guards:
+                i,value = bit
+                guards[bit] = state[i] == value
+            parts.append(guards[bit])
+        for x,row,k in zip(exprs,limits,vector):
+            if k == len(self.cuts):  # no finite upper bound
+                continue
+            if row[k] is None:
+                row[k] = x <= self.cuts[k]
+            parts.append(row[k])
+        return z3.And(*parts)
+
     def formulas(self, budget):
         for key, vector in self.levels.items():
             if key in self.terms:
                 continue
             budget.remaining_ms()
-            def encode(state, exprs):
-                guard = [state[i] == value for i,value in zip(self.bits,key)]
-                body = [x <= self.cuts[k] for x,k in zip(exprs,vector) if k < len(self.cuts)]
-                return z3.And(*guard,*body)
-            self.terms[key] = tuple(map(encode,self.frames,self.exprs))
+            self.terms[key] = (self._encode(0,key,vector),self._encode(1,key,vector))
         return tuple(z3.Or(*(pair[i] for pair in self.terms.values())) if self.terms
                      else z3.BoolVal(False) for i in (0,1))
 
 
-def refine(loop, history, budget, stats, progress=None, *, cache_certificate=False):
-    regions = Regions(loop,history)
+def refine(loop, history, budget, stats, progress=None, *, cache_certificate=False, cache_atoms=False):
+    regions = Regions(loop,history,cache_atoms=cache_atoms)
     stats.update(bits=regions.bits, rounds=0, regions=0)
     if not regions.seed(history,budget):
         stats["stop"] = "negative included"
@@ -156,7 +182,7 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
 
 
 def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None, extend=False,
-            cache_certificate=False):
+            cache_certificate=False, cache_atoms=False):
     """A bounded trial. Its abstract successors never become global facts."""
     start = monotonic()
     budget = Budget(1350)
@@ -172,7 +198,8 @@ def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None
         elif adaptive:
             from .progress import Refinement
             progress = Refinement(budget, parent.deadline-.8, stats)
-        return refine(loop,history,budget,stats,progress,cache_certificate=cache_certificate)
+        return refine(loop,history,budget,stats,progress,cache_certificate=cache_certificate,
+                      cache_atoms=cache_atoms)
     except (SearchStopped, ValueError, z3.Z3Exception, RecursionError) as exc:
         stats["stop"] = str(exc)[:120]
         return None

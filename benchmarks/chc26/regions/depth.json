@@ -1,0 +1,26 @@
+{
+  "input": "0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9",
+  "commit": "dcef9ff7738ea854602dc39bdaef4772ef057e76",
+  "source": "e3acae05f7486431b9af0092044cd5352a96ae10901378791753eace17d5d0af",
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "arms": [
+    "trace",
+    "short"
+  ],
+  "repeats": 4,
+  "script": "a3312109346e75e09cc120b95ad100989e7f30ff85d7018d01b8d09511cba2be",
+  "extension_ms": 0,
+  "timeout_ms": 10000,
+  "address_space": 1073741824,
+  "cap": 2,
+  "wrapper": "611fb998cd243006b0a54fa78303314133d6ed63dfdab8cd873013424f85cecf"
+}

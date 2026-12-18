@@ -507,6 +507,24 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_REGIONS_OUT ?= build/chc26/regions-rerun
+CHC_REGIONS_WORKERS ?= 8
+CHC_REGIONS_PRESSURE ?= 16
+.PHONY: chc26-regions-dev chc26-regions-resume chc26-regions-audit chc26-regions-replay
+chc26-regions-resume: REGIONS_FLAGS = --resume
+chc26-regions-dev chc26-regions-resume:
+	$(PYTHON) -m evaluation.chc_regions --output "$(CHC_REGIONS_OUT)" --workers $(CHC_REGIONS_WORKERS) --pressure $(CHC_REGIONS_PRESSURE) $(REGIONS_FLAGS)
+	$(PYTHON) -m evaluation.chc_hola31 --output "$(CHC_REGIONS_OUT)" $(REGIONS_FLAGS)
+	$(PYTHON) -m evaluation.chc_hola_depth --output "$(CHC_REGIONS_OUT)" $(REGIONS_FLAGS)
+	$(PYTHON) -m evaluation.chc_region_equivalence --output "$(CHC_REGIONS_OUT)" $(REGIONS_FLAGS)
+	$(PYTHON) -m evaluation.chc_regions_report --from-run "$(CHC_REGIONS_OUT)" --archive "$(CHC_REGIONS_OUT)/report" --workers $(WORKERS)
+
+chc26-regions-audit:
+	$(PYTHON) -m evaluation.chc_regions_report
+
+chc26-regions-replay:
+	$(PYTHON) -m evaluation.chc_regions_report --workers $(WORKERS)
+
 CHC_CACHED_OUT ?= build/chc26/cached-rerun
 CHC_CACHED_WORKERS ?= 8
 CHC_CACHED_PRESSURE ?= 16
