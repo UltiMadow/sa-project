@@ -56,6 +56,7 @@ class Interleaver:
         self.early_ms = 0
         self.reserve_replay = False
         self.prefix_budget = False
+        self.shared = None
         self.early_event = None
 
     def enable_early(self, timeout_ms):
@@ -74,10 +75,14 @@ class Interleaver:
         start = monotonic()
         child = Budget(self.early_ms)
         child.deadline = min(child.deadline, (self.wall.deadline + start)/2)
+        original = child.deadline
         reason, trace, replay = "depth bound exhausted", None, 0.0
         try:
             self.probe_loop = isolated_loop(loop)
-            if self.prefix_budget:
+            if self.shared is not None:
+                from .shared_budget import probe_prefix
+                points = probe_prefix(Unrolling(self.probe_loop), bound, child, self.shared, start)
+            elif self.prefix_budget:
                 from .headroom import early_search
                 points = early_search(Unrolling(self.probe_loop), bound, child, self.wall, start)
             else:
@@ -87,7 +92,11 @@ class Interleaver:
                 if self.reserve_replay and check < child.deadline:
                     # A concrete candidate may finish replay. No extra BMC depths.
                     replay_cap = .40 if self.prefix_budget else .20
-                    child.deadline = max(child.deadline, min(check+replay_cap, (self.wall.deadline+start)/2))
+                    target = min(check+replay_cap, (self.wall.deadline+start)/2)
+                    if self.shared is not None:
+                        self.shared.extend("bmc", child, target, check)
+                    else:
+                        child.deadline = max(child.deadline, target)
                 try:
                     trace = certify(loop, points, "bmc", child)
                 finally:
@@ -98,6 +107,8 @@ class Interleaver:
         end = monotonic()
         if end > child.deadline:
             trace, reason = None, "slice expired"
+        if self.shared is not None:
+            self.shared.finish("bmc", end-original)
         duration = end-start
         self.paused += duration
         proof.exclude_probe(duration, self.wall.deadline)

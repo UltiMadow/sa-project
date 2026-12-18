@@ -507,6 +507,20 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_SHARED_OUT ?= build/chc26/shared-budget-rerun
+CHC_SHARED_WORKERS ?= 8
+.PHONY: chc26-shared-budget-dev chc26-shared-budget-resume chc26-shared-budget-audit chc26-shared-budget-replay
+chc26-shared-budget-resume: SHARED_FLAGS = --resume
+chc26-shared-budget-dev chc26-shared-budget-resume:
+	$(PYTHON) -m evaluation.chc_shared_budget --output "$(CHC_SHARED_OUT)" --workers $(CHC_SHARED_WORKERS) $(SHARED_FLAGS)
+	$(PYTHON) -m evaluation.chc_shared_budget_report --from-run "$(CHC_SHARED_OUT)" --archive "$(CHC_SHARED_OUT)/report" --workers $(WORKERS)
+
+chc26-shared-budget-audit:
+	$(PYTHON) -m evaluation.chc_shared_budget_report
+
+chc26-shared-budget-replay:
+	$(PYTHON) -m evaluation.chc_shared_budget_report --replay --workers $(WORKERS)
+
 CHC_PREFIX_OUT ?= build/chc26/prefix-budget-rerun
 CHC_PREFIX_WORKERS ?= 8
 .PHONY: chc26-prefix-budget-dev chc26-prefix-budget-resume chc26-prefix-budget-audit chc26-prefix-budget-replay

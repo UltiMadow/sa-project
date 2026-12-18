@@ -314,7 +314,7 @@ class LocationMasks:
 
 
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
-            relation_model=False, early=None):
+            relation_model=False, early=None, shared=None):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -344,6 +344,7 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
             continue
         budget = Budget(1)
         budget.deadline = end
+        progress = None
         try:
             if stage == BACKWARD:
                 graph.compress(budget)
@@ -354,10 +355,9 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                 stats["cutpoints"] = len(graph.live)
                 learner = LocationMasks(graph, budget)
                 stats["mask_columns"] = learner.size
-                progress = None
                 if protected:
                     from .reserve import ReservedRefinement
-                    progress = ReservedRefinement.location(budget, wall, stats, tagged)
+                    progress = ReservedRefinement.location(budget, wall, stats, tagged, shared)
                 elif adaptive and tagged:
                     from .progress import Refinement
                     progress = Refinement(budget, wall.deadline-1.25, stats)
@@ -389,6 +389,8 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
             if stage == BACKWARD and masks and not compressed:
                 graph = Graph(loop)
         finally:
+            if protected and progress is not None:
+                progress.finish()
             stats["queries"] += sum(budget.queries.values())
     stats["elapsed_ms"] = round((monotonic()-start)*1000, 3)
     return result, stats

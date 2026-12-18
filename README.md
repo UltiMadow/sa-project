@@ -919,6 +919,39 @@ make chc26-prefix-budget-dev CHC_PREFIX_WORKERS=8 WORKERS=8
 
 离线审计仅使用已有归档。重跑和重放需要开发集缓存及包含两个冻结提交的 Git 历史。重跑默认输出到 `build/chc26/prefix-budget-rerun`，可通过 `CHC_PREFIX_OUT` 指定空目录。配置与代码不变时可用 `make chc26-prefix-budget-resume` 续跑已完整写出的主测记录。报告位于输出目录下的 `report/`。
 
+## CHC 开发集 · 共享额外预算
+
+[评测分析](benchmarks/chc26/shared-budget/NOTES.md) · [汇总表](benchmarks/chc26/shared-budget/RESULTS.md) · [逐项对照](benchmarks/chc26/shared-budget/comparison.csv) · [复测](benchmarks/chc26/shared-budget/checks.csv) · [阶段与预算记录](benchmarks/chc26/shared-budget/stages.csv)
+
+| 名称 | 求解模式 | 评测时使用的代码 |
+| --- | --- | --- |
+| A 主对照 | `relation-cert` | `c9f41ef` |
+| F 仅前端优化 | `relation-cert` | `1e9e8fe` |
+| B 前缀预算 | `prefix-budget` | `1e9e8fe` |
+| C 共享预算 | `shared-budget` | 当前代码，指纹见 [settings.json](benchmarks/chc26/shared-budget/settings.json) |
+
+F 是评测脚本中的对照组名。A 和 F 用相同的调度策略，F 和 B 使用同一份冻结代码。复现实验时由脚本从 Git 读取两个冻结版本。无需切换当前分支。
+
+C 沿用 A 的搜索顺序、证书和反例核验，并采用优化后的前端。进入求解器后，按剩余时限的四分之一、最多 2.5 秒设置额外预算。早期 BMC、ICE 重试、位置掩码和布尔上下文扩展共享这笔额度，只扣除超过原切片的实际使用量。各阶段结束后释放未用额度，外层时限不变。候选路径的重放也计入预算，子阶段用时补偿不重复扣款。
+
+- 早期 BMC 仅在检查到深度 13～15、已用至少 350 ms 且原切片仍有效时考虑一次续跑。按最近三层中最慢的一层估计剩余耗时，留 15% 余量。预计只差最多 80 ms 就能完成深度 16 时才续跑。
+- 只有不足 350 ms 就完整排除深度 0～16 的前缀，才可为 ICE 重试申请额外时间。仍预留后续证明和搜错时间。超过阈值时，重试仍可使用原切片余额。
+- 位置掩码和布尔上下文按已有的反例进度与候选检查需要申请时间。早期有界搜索无解不能作为安全证明。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relation_flag.smt2 --method shared-budget
+build/venv/bin/python -m unittest tests.test_shared_budget tests.test_chc_shared_budget
+make chc26-shared-budget-audit
+make chc26-shared-budget-replay WORKERS=8
+make chc26-shared-budget-dev CHC_SHARED_WORKERS=8 WORKERS=8
+```
+
+四版只运行 805 个开发集程序，轮换提交顺序，共用 8 个并发槽，独立进程限时 10 秒、地址空间 1 GiB。将上轮的 44 项及本轮与历史 A 判定有差异的输入取并集，每项额外复测三次。另对复测程序运行一轮阶段诊断，汇总时只取固定的 44 项。复测和诊断均不回填主测。
+
+本轮 C 证明 413 项，检错 263 项，保留全部 5 个目标证明。与同批 A 相比新增 3 个证明、丢失 1 个，未丢失检错，累计墙钟下降 1.72%。46 项三轮复测中 A 成功 131/138，C 成功 127/138，主测新增的三个证明中只有一个在复测中再次出现。详见[稳定性与额外预算分析](benchmarks/chc26/shared-budget/NOTES.md)。
+
+离线审计只读取已有归档。重跑与重放需要开发集缓存、Git 历史和项目依赖。重跑默认输出至 `build/chc26/shared-budget-rerun`，可通过 `CHC_SHARED_OUT` 指定空目录。代码与配置不变时使用 `make chc26-shared-budget-resume` 续跑主测。报告写入输出目录下的 `report/`。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

@@ -24,7 +24,8 @@ PAIR_PROFILES = ("boolean-pairs", "arithmetic-or")
 PROTECTED = "reserved-or"
 RELATION_MODEL = "relation-cert"
 HEADROOM = "prefix-budget"
-RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM)
+SHARED = "shared-budget"
+RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED)
 CONTEXT_PROFILES = ("multiguard-or", "progress-or", *RESERVED_PROFILES)
 COMPACT_PROFILES = ("compact-or", *CONTEXT_PROFILES)
 LOCAL_PROFILES = ("local-or", *COMPACT_PROFILES)
@@ -81,7 +82,12 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
         # Preserve at least half the remaining wall time for trace completion.
         spare = max(0, int((policy.wall.deadline - monotonic())*500))
         grant = max(0, min(limit, spare) - left)
+    shared = policy.shared if strategy == SHARED else None
+    if shared is not None and grant and rounds > 0:
+        grant = shared.retry_ms(grant, left, early, monotonic(), multiple=len(loop.relation_arities)>1)
     if left + grant < 100 or rounds <= 0:
+        if shared is not None:
+            shared.finish("retry", 0)
         return result, False
     if grant:
         early["extra_ice_ms"] = grant
@@ -90,7 +96,12 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
     if options.get("guarded_linear"):
         # A fresh pass must not spend its grant replaying the same mask choices.
         options["guarded_linear"] = False
+    paused = policy.paused
     retry = synthesize(loop, **options, timeout_ms=left)
+    if shared is not None:
+        # Interleaved probes are already excluded from the retry clock.
+        active = retry.elapsed_ms/1000 - (policy.paused-paused)
+        shared.finish("retry", active - (left-grant)/1000)
     retry.elapsed_ms += result.elapsed_ms
     retry.rounds += result.rounds
     retry.replay_ms += result.replay_ms
@@ -120,6 +131,10 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         if strategy in RESERVED_PROFILES:
             policy.reserve_replay = True
             policy.prefix_budget = strategy == HEADROOM
+    shared = None
+    if strategy == SHARED:
+        from .shared_budget import SharedBudget
+        policy.shared = shared = SharedBudget(budget)
     first = None
     answer = None
     phase = "completion"
@@ -146,7 +161,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         proof, location = attempt(loop, strategy != "location-ice", budget,
                                   stable=strategy in STABLE_PROFILES, local_or=strategy in LOCAL_PROFILES,
                                   adaptive=strategy == "progress-or", protected=strategy in RESERVED_PROFILES,
-                                  relation_model=strategy in (RELATION_MODEL, HEADROOM), early=early)
+                                  relation_model=strategy in (RELATION_MODEL, HEADROOM, SHARED),
+                                  early=early, shared=shared)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -162,7 +178,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  compact=strategy in COMPACT_PROFILES,
                                                  multiguard=strategy in CONTEXT_PROFILES,
                                                  adaptive=strategy == "progress-or",
-                                                 protected=strategy in RESERVED_PROFILES, early=early)
+                                                 protected=strategy in RESERVED_PROFILES,
+                                                 early=early, shared=shared)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:
@@ -227,6 +244,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         answer["rounds"] += pairs["rounds"]
         if phase == "pairs":
             answer["ice_reason"] = reason
+    if shared is not None:
+        answer["shared_budget"] = shared.report()
     end = monotonic()
     answer["elapsed_ms"] = round((end-budget.started)*1000, 3)
     if end > budget.deadline and answer["status"] != "UNKNOWN":

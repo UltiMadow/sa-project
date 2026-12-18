@@ -152,7 +152,7 @@ def refine(loop, history, budget, stats, progress=None):
     return None
 
 
-def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None):
+def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None):
     """A bounded trial. Its abstract successors never become global facts."""
     start = monotonic()
     budget = Budget(1350)
@@ -161,7 +161,7 @@ def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None
         progress = None
         if protected_wall is not None:
             from .reserve import ReservedRefinement
-            progress = ReservedRefinement.context(budget, parent, stats)
+            progress = ReservedRefinement.context(budget, parent, stats, shared)
         elif adaptive:
             from .progress import Refinement
             progress = Refinement(budget, parent.deadline-.8, stats)
@@ -170,8 +170,11 @@ def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None
         stats["stop"] = str(exc)[:120]
         return None
     finally:
-        if protected_wall is not None and progress is not None and stats.get("stop") != "proved":
-            progress.protect_fallback(parent, protected_wall)
+        if protected_wall is not None and progress is not None:
+            if stats.get("stop") != "proved":
+                # The parent only compensates consumed child time, not a second loan.
+                progress.protect_fallback(parent, protected_wall)
+            progress.finish()
         stats["elapsed_ms"] = round(1000*(monotonic()-start),3)
         for phase,count in budget.queries.items():
             parent.queries[phase] += count

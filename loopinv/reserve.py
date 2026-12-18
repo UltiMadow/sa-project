@@ -21,7 +21,9 @@ class ReservedRefinement:
     large payout. A confirmed candidate may request time for its final checks.
     """
 
-    def __init__(self, budget, ceiling, stats):
+    def __init__(self, budget, ceiling, stats, shared=None, phase=None):
+        self.shared = shared
+        self.phase = phase
         self.budget = budget
         self.initial = budget.deadline
         self.ceiling = ceiling
@@ -31,21 +33,28 @@ class ReservedRefinement:
         self.last = monotonic()
 
     @classmethod
-    def context(cls, budget, parent, stats):
-        return cls(budget, min(parent.deadline-FALLBACK, budget.deadline+2.1), stats)
+    def context(cls, budget, parent, stats, shared=None):
+        return cls(budget, min(parent.deadline-FALLBACK, budget.deadline+2.1), stats, shared, "context")
 
     @classmethod
-    def location(cls, budget, wall, stats, multiple):
+    def location(cls, budget, wall, stats, multiple, shared=None):
         # A single-relation graph has a second arithmetic search after masks.
         # Reuse spare rounds there, without extending the location deadline.
         ceiling = min(wall.deadline-TAIL, budget.deadline+1.5) if multiple else budget.deadline
-        return cls(budget, ceiling, stats)
+        return cls(budget, ceiling, stats, shared, "location")
 
     def _ensure(self, now, seconds):
         end = min(self.ceiling, now+seconds)
         if now < self.budget.deadline < end:
-            self.budget.deadline = end
-            self.stats["grant_ms"] = round((end-self.initial)*1000, 3)
+            if self.shared is not None:
+                self.shared.extend(self.phase, self.budget, end, now)
+            else:
+                self.budget.deadline = end
+            self.stats["grant_ms"] = round((self.budget.deadline-self.initial)*1000, 3)
+
+    def finish(self):
+        if self.shared is not None:
+            self.shared.finish(self.phase, monotonic()-self.initial)
 
     def record(self, witness, rounds, cap):
         now = monotonic()
