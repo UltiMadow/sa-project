@@ -55,6 +55,7 @@ class Interleaver:
         self.probe_loop = None
         self.early_ms = 0
         self.reserve_replay = False
+        self.prefix_budget = False
         self.early_event = None
 
     def enable_early(self, timeout_ms):
@@ -76,12 +77,17 @@ class Interleaver:
         reason, trace, replay = "depth bound exhausted", None, 0.0
         try:
             self.probe_loop = isolated_loop(loop)
-            points = Unrolling(self.probe_loop).search(bound, child)
+            if self.prefix_budget:
+                from .headroom import early_search
+                points = early_search(Unrolling(self.probe_loop), bound, child, self.wall, start)
+            else:
+                points = Unrolling(self.probe_loop).search(bound, child)
             if points is not None:
                 check = monotonic()
                 if self.reserve_replay and check < child.deadline:
                     # A concrete candidate may finish replay. No extra BMC depths.
-                    child.deadline = max(child.deadline, min(check+.20, (self.wall.deadline+start)/2))
+                    replay_cap = .40 if self.prefix_budget else .20
+                    child.deadline = max(child.deadline, min(check+replay_cap, (self.wall.deadline+start)/2))
                 try:
                     trace = certify(loop, points, "bmc", child)
                 finally:

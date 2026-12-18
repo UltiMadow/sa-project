@@ -187,8 +187,10 @@ class Rule:
             else:
                 tests.append(value == arg)
         body = z3.substitute(z3.And(*tests), *mapping.items())
+        if len(mapping) == len(bound):
+            return body
         free = symbols(body)
-        local = [v for v in self.variables if v in free]
+        local = [v for v in self.variables if v not in mapping and v in free]
         if not local:
             return body
         # Each occurrence of a transition gets its own witnesses. Eliminate
@@ -225,15 +227,16 @@ def _check_terms(terms, variables):
             raise UnsupportedCHC("nested quantifiers")
         if not (z3.is_int(e) or z3.is_bool(e)):
             raise UnsupportedCHC("only Int and Bool terms are supported")
-        if e.decl().kind() == z3.Z3_OP_UNINTERPRETED and e not in variables:
+        kind = e.decl().kind()
+        if kind == z3.Z3_OP_UNINTERPRETED and e not in variables:
             raise UnsupportedCHC("nested relation or uninterpreted function")
-        if z3.is_mul(e) and sum(not z3.is_int_value(z3.simplify(x)) for x in e.children()) > 1:
+        if kind == z3.Z3_OP_MUL and sum(not z3.is_int_value(z3.simplify(x)) for x in e.children()) > 1:
             raise UnsupportedCHC("nonlinear multiplication")
-        if z3.is_mod(e) or z3.is_idiv(e):
+        if kind in (z3.Z3_OP_MOD, z3.Z3_OP_IDIV):
             divisor = z3.simplify(e.arg(1))
             if not z3.is_int_value(divisor) or not divisor.as_long():
                 raise UnsupportedCHC("div/mod requires a nonzero integer constant")
-        if e.decl().kind() not in _OPERATORS:
+        if kind not in _OPERATORS:
             raise UnsupportedCHC(f"unsupported operator: {e.decl().name()}")
 
 

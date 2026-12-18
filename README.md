@@ -897,6 +897,28 @@ A 在 5 个目标上主测全部获证，三轮复测共 15/15，同批 E 为 0/
 
 审计只读现有归档。`chc26-relation-cert-export` 对归档模型重新执行旧导出器并逐字节比对。导出实验、重放和重跑需要开发集缓存及包含冻结提交的 Git 历史。重新评测默认写入 `build/chc26/relation-cert-rerun`，报告在其 `report/` 下，可用 `CHC_RELATION_CERT_OUT` 指定空目录。中断后保持配置与代码不变，执行 `make chc26-relation-cert-resume` 可从完整记录处续跑。
 
+## CHC 开发集 · 基于早期 BMC 进度的预算分配
+
+[实验解读](benchmarks/chc26/prefix-budget/NOTES.md) · [主测与复测](benchmarks/chc26/prefix-budget/RESULTS.md) · [逐程序对照](benchmarks/chc26/prefix-budget/comparison.csv) · [分阶段诊断](benchmarks/chc26/prefix-budget/stages.csv)
+
+`prefix-budget`（B）沿用 A 的逐关系证书。前端在一次遍历中完成转移子项的作用域检查、常数收集和守卫分类。子句的全部局部变量均已绑定时，跳过多余的自由变量扫描。仍然做 CHC 到状态转移的等价性检查，并在原规则上核验最终不变量或错误路径。
+
+早期 BMC 从深度 0 开始，最多检查到 16。连续排除至少三个深度后，依据每层平均耗时估算剩余工作，在原有切片尚未过期时最多延长到 900 ms，续借上限也受开始时总剩余时间的八分之一约束。获得具体错误路径后最多争取 400 ms 完成重放。若已完整排除前 17 个深度，多关系位置搜索或单关系析取搜索可额外使用至多 1.5 秒。延长时给后续搜错与核验预留时间，不提高进程总时限。深度有界的无解结果不能推出安全。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relation_flag.smt2 --method prefix-budget
+build/venv/bin/python -m unittest tests.test_prefix_budget tests.test_chc_prefix_budget
+make chc26-prefix-budget-audit
+make chc26-prefix-budget-replay WORKERS=8
+make chc26-prefix-budget-dev CHC_PREFIX_WORKERS=8 WORKERS=8
+```
+
+三版分别为冻结 E（`c517570`）、冻结 A（`c9f41ef`）和当前 B。开发集 805 项按摘要排序，每项轮换三版提交顺序，共享 8 个并发槽，每进程限时 10 秒、地址空间 1 GiB。与历史成绩分开报告。上轮有波动的 39 项以及本轮判定变化项的并集各复测三轮，仍使用相同并发度。另在固定的 39 项上比较 A、只改前端和完整 B 的阶段耗时。复测和诊断均不回填主测。
+
+本轮 A 和 B 在 805 项上逐项一致，均证明 411 项、检错 263 项。B 保留 5 个目标证明，相对同批 E 新增 8 个证明、丢失 1 个，未丢失检错。B 累计用时相对 E 减少 1.23%，相对 A 增加 0.38%。44 项复测中 A 成功 127/132，B 成功 124/132。详见[时间分解与稳定性分析](benchmarks/chc26/prefix-budget/NOTES.md)。
+
+离线审计仅使用已有归档。重跑和重放需要开发集缓存及包含两个冻结提交的 Git 历史。重跑默认输出到 `build/chc26/prefix-budget-rerun`，可通过 `CHC_PREFIX_OUT` 指定空目录。配置与代码不变时可用 `make chc26-prefix-budget-resume` 续跑已完整写出的主测记录。报告位于输出目录下的 `report/`。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

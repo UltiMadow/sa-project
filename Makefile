@@ -507,6 +507,20 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_PREFIX_OUT ?= build/chc26/prefix-budget-rerun
+CHC_PREFIX_WORKERS ?= 8
+.PHONY: chc26-prefix-budget-dev chc26-prefix-budget-resume chc26-prefix-budget-audit chc26-prefix-budget-replay
+chc26-prefix-budget-resume: PREFIX_FLAGS = --resume
+chc26-prefix-budget-dev chc26-prefix-budget-resume:
+	$(PYTHON) -m evaluation.chc_prefix_budget --output "$(CHC_PREFIX_OUT)" --workers $(CHC_PREFIX_WORKERS) $(PREFIX_FLAGS)
+	$(PYTHON) -m evaluation.chc_prefix_budget_report --from-run "$(CHC_PREFIX_OUT)" --archive "$(CHC_PREFIX_OUT)/report" --workers $(WORKERS)
+
+chc26-prefix-budget-audit:
+	$(PYTHON) -m evaluation.chc_prefix_budget_report
+
+chc26-prefix-budget-replay:
+	$(PYTHON) -m evaluation.chc_prefix_budget_report --replay --workers $(WORKERS)
+
 CHC_RELATION_CERT_OUT ?= build/chc26/relation-cert-rerun
 .PHONY: chc26-relation-cert-dev chc26-relation-cert-resume chc26-relation-cert-audit chc26-relation-cert-replay chc26-relation-cert-export
 chc26-relation-cert-resume: RELATION_CERT_FLAGS = --resume

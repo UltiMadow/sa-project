@@ -23,7 +23,8 @@ GUIDES = ("piecewise", "periodic", "stride", "quadratic")
 PAIR_PROFILES = ("boolean-pairs", "arithmetic-or")
 PROTECTED = "reserved-or"
 RELATION_MODEL = "relation-cert"
-RESERVED_PROFILES = (PROTECTED, RELATION_MODEL)
+HEADROOM = "prefix-budget"
+RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM)
 CONTEXT_PROFILES = ("multiguard-or", "progress-or", *RESERVED_PROFILES)
 COMPACT_PROFILES = ("compact-or", *CONTEXT_PROFILES)
 LOCAL_PROFILES = ("local-or", *COMPACT_PROFILES)
@@ -118,6 +119,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         policy.enable_early(timeout_ms)
         if strategy in RESERVED_PROFILES:
             policy.reserve_replay = True
+            policy.prefix_budget = strategy == HEADROOM
     first = None
     answer = None
     phase = "completion"
@@ -137,13 +139,14 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                           depth=first.trace["depth"] if first.trace else None)
     else:
         snapshot.validate(loop)
+    early = policy.early_event if strategy == HEADROOM else None
     location = {}
     if answer is None and strategy in LOCATION_PROFILES:
         from .locations import attempt
         proof, location = attempt(loop, strategy != "location-ice", budget,
                                   stable=strategy in STABLE_PROFILES, local_or=strategy in LOCAL_PROFILES,
                                   adaptive=strategy == "progress-or", protected=strategy in RESERVED_PROFILES,
-                                  relation_model=strategy == RELATION_MODEL)
+                                  relation_model=strategy in (RELATION_MODEL, HEADROOM), early=early)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -159,7 +162,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  compact=strategy in COMPACT_PROFILES,
                                                  multiguard=strategy in CONTEXT_PROFILES,
                                                  adaptive=strategy == "progress-or",
-                                                 protected=strategy in RESERVED_PROFILES)
+                                                 protected=strategy in RESERVED_PROFILES, early=early)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:

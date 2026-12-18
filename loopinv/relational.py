@@ -156,34 +156,52 @@ def relational_loop(state, after, initial, steps: Iterable[z3.BoolRef], bad, *,
         raise ValueError("expected distinct integer state and successor variables")
     names = tuple(map(str, state))
     parser = ExpressionParser(names)
-    def validate(expr, allowed, *, allow_exists=False):
+
+    def validate(expr, allowed, *, allow_exists=False, collect=False):
+        # One DAG walk checks scope, records constants and classifies a step
+        # conjunct. Opening an existential never exports its witnesses.
         if allow_exists and z3.is_quantifier(expr) and expr.is_exists():
             # Opening the block keeps the free-symbol validation below strict.
             locals_ = [z3.FreshConst(expr.var_sort(i)) for i in reversed(range(expr.num_vars()))]
             allowed = allowed.union(locals_)
             expr = z3.substitute_vars(expr.body(), *locals_)
-        if not z3.is_bool(expr) or not symbols(expr) <= allowed or any(
-                z3.is_quantifier(e) or z3.is_var(e) for e in nodes([expr])):
+        if not z3.is_bool(expr):
             raise ValueError("unbound variable or non-groundable relation")
+        has_next = False
+        for e in nodes([expr]):
+            if not z3.is_app(e):
+                raise ValueError("unbound variable or non-groundable relation")
+            if e.decl().kind() == z3.Z3_OP_UNINTERPRETED:
+                if e not in allowed:
+                    raise ValueError("unbound variable or non-groundable relation")
+                has_next |= e in later
+            elif collect and z3.is_int_value(e):
+                n = e.as_long()
+                parser.constants.update((n, -n))
+        return has_next
 
     validate(initial, here)
     validate(bad, here)
-    for step in steps:
-        validate(step, here | later, allow_exists=allow_existential_steps)
     initial, post = z3.simplify(initial), z3.simplify(z3.Not(bad))
     entry_hint, p_ok = _hint(initial, state, parser)
     post_hint, q_ok = _hint(post, state, parser)
     conditions = [ast.Constant(True), ast.Constant(True)]
     transitions, updates, missed = [], [], []
+    allowed = here | later
+    classification = {}
     for step in steps:
         if z3.is_quantifier(step):
+            validate(step, allowed, allow_exists=allow_existential_steps, collect=True)
             conditions.append(ast.Constant(True))
             transitions.append(z3.And(True, step))
             updates.append(())
             continue
         guards, constraints = [], []
         for term in conjuncts(step):
-            (constraints if symbols(term) & later else guards).append(term)
+            key = term.get_id()  # step roots retain all conjuncts until we finish
+            if key not in classification:
+                classification[key] = validate(term, allowed, collect=True)
+            (constraints if classification[key] else guards).append(term)
         guard = z3.And(*guards) if guards else z3.BoolVal(True)
         hint, ok = _hint(guard, state, parser)
         conditions.append(hint)
@@ -197,7 +215,7 @@ def relational_loop(state, after, initial, steps: Iterable[z3.BoolRef], bad, *,
     if complete and all(v.coefficients == parser.variables[n].coefficients
                         for branch in complete for n, v in zip(names, branch)):
         deltas = tuple(tuple(v.constant for v in branch) for branch in complete)
-    for e in nodes([initial, post, *steps]):
+    for e in nodes([initial, post]):
         if z3.is_int_value(e):
             parser.constants.update((e.as_long(), -e.as_long()))
     syntax = LoopSyntax(entry_hint, post_hint, tuple(conditions), complete, p_ok, q_ok, tuple(missed))

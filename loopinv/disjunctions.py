@@ -239,7 +239,7 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
 
 
 def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False,
-            multiguard=False, adaptive=False, protected=False):
+            multiguard=False, adaptive=False, protected=False, early=None):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -253,6 +253,11 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
     history = list(first.history)
     stats = dict(rounds=0, rows_scanned=0, expanded_rounds=0, boolean_pairs=0,
                  double_guards=0, arithmetic_pairs=0, seed_samples=len(history))
+    if early:
+        from .headroom import proof_end
+        end = proof_end(started, wall.deadline, budget.deadline, early)
+        stats["prefix_grant_ms"] = round(1000*(end-budget.deadline), 3)
+        budget.deadline = end
     result = None
     try:
         if ranked is not None and loop.bool_slots:
