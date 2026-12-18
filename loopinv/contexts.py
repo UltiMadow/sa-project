@@ -112,7 +112,7 @@ class Regions:
                      else z3.BoolVal(False) for i in (0,1))
 
 
-def refine(loop, history, budget, stats, progress=None):
+def refine(loop, history, budget, stats, progress=None, *, cache_certificate=False):
     regions = Regions(loop,history)
     stats.update(bits=regions.bits, rounds=0, regions=0)
     if not regions.seed(history,budget):
@@ -140,7 +140,7 @@ def refine(loop, history, budget, stats, progress=None):
             if model is None:
                 if progress is not None and hasattr(progress, "checking"):
                     progress.checking()
-                _, text = certificate(loop,now,budget)
+                _, text = certificate(loop,now,budget,memoize=cache_certificate)
                 stats["stop"] = "proved"
                 return REASON,text
             state = loop.next_state
@@ -155,7 +155,8 @@ def refine(loop, history, budget, stats, progress=None):
     return None
 
 
-def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None, extend=False):
+def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None, extend=False,
+            cache_certificate=False):
     """A bounded trial. Its abstract successors never become global facts."""
     start = monotonic()
     budget = Budget(1350)
@@ -171,7 +172,7 @@ def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None
         elif adaptive:
             from .progress import Refinement
             progress = Refinement(budget, parent.deadline-.8, stats)
-        return refine(loop,history,budget,stats,progress)
+        return refine(loop,history,budget,stats,progress,cache_certificate=cache_certificate)
     except (SearchStopped, ValueError, z3.Z3Exception, RecursionError) as exc:
         stats["stop"] = str(exc)[:120]
         return None

@@ -36,14 +36,44 @@ def symbols(expr):
     return {e for e in nodes([expr]) if z3.is_app(e) and e.decl().kind() == z3.Z3_OP_UNINTERPRETED}
 
 
-def _syntax(expr, variables, *, congruences=False):
-    """Only serialize operators expressible by the existing candidate parser."""
+def _syntax(expr, variables, *, congruences=False, memoize=False):
+    """Serialize one expression with a fixed symbol set and Z3 context.
+
+    Only the certificate path opts in. The live root keeps Z3 IDs valid for
+    this traversal. Return a tree even when the input is a shared DAG.
+    """
+    if not memoize:
+        return _build_syntax(expr, variables, congruences, None)
+    return _cached_node(expr, variables, congruences, {})
+
+
+def _cached_node(expr, variables, congruences, cache):
+    key = expr.get_id(), congruences
+    if key in cache:
+        # ast.unparse tracks precedence by node identity. Reusing the same
+        # Python node in different operands can change printed parentheses.
+        return _copy_syntax(cache[key])
+    cache[key] = _build_syntax(expr, variables, congruences, cache)
+    return cache[key]
+
+
+def _copy_syntax(value):
+    """Clone the location-free AST made here without revisiting Z3."""
+    if isinstance(value, ast.AST):
+        return type(value)(*(_copy_syntax(v) for _,v in ast.iter_fields(value)))
+    if isinstance(value, list):
+        return [_copy_syntax(v) for v in value]
+    return value
+
+
+def _build_syntax(expr, variables, congruences, cache):
     if z3.is_true(expr) or z3.is_false(expr):
         return ast.Constant(z3.is_true(expr))
     if z3.is_int_value(expr):
         return ast.Constant(expr.as_long())
     if expr in variables:
         return ast.Name(str(expr), ast.Load())
+    convert = _build_syntax if cache is None else _cached_node
     if congruences and z3.is_eq(expr):
         # QE can print the integer residue on either side. The independent
         # invariant reader only accepts (affine % positive_modulus) == residue.
@@ -53,9 +83,9 @@ def _syntax(expr, variables, *, congruences=False):
         if (z3.is_app_of(term, z3.Z3_OP_MOD) and z3.is_int_value(value)
                 and z3.is_int_value(term.arg(1)) and term.arg(1).as_long() >= 2
                 and 0 <= value.as_long() < term.arg(1).as_long()):
-            lhs = ast.BinOp(_syntax(term.arg(0), variables), ast.Mod(), ast.Constant(term.arg(1).as_long()))
+            lhs = ast.BinOp(convert(term.arg(0), variables, False, cache), ast.Mod(), ast.Constant(term.arg(1).as_long()))
             return ast.Compare(lhs, [ast.Eq()], [ast.Constant(value.as_long())])
-    args = [_syntax(e, variables, congruences=congruences) for e in expr.children()]
+    args = [convert(e, variables, congruences, cache) for e in expr.children()]
     if z3.is_not(expr):
         return ast.UnaryOp(ast.Not(), args[0])
     if z3.is_and(expr) or z3.is_or(expr):

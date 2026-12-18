@@ -507,6 +507,21 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_CACHED_OUT ?= build/chc26/cached-rerun
+CHC_CACHED_WORKERS ?= 8
+CHC_CACHED_PRESSURE ?= 16
+.PHONY: chc26-cached-dev chc26-cached-resume chc26-cached-audit chc26-cached-replay
+chc26-cached-resume: CACHED_FLAGS = --resume
+chc26-cached-dev chc26-cached-resume:
+	$(PYTHON) -m evaluation.chc_cached --output "$(CHC_CACHED_OUT)" --workers $(CHC_CACHED_WORKERS) --pressure $(CHC_CACHED_PRESSURE) $(CACHED_FLAGS)
+	$(PYTHON) -m evaluation.chc_cached_report --from-run "$(CHC_CACHED_OUT)" --archive "$(CHC_CACHED_OUT)/report" --workers $(WORKERS)
+
+chc26-cached-audit:
+	$(PYTHON) -m evaluation.chc_cached_report
+
+chc26-cached-replay:
+	$(PYTHON) -m evaluation.chc_cached_report --workers $(WORKERS)
+
 CHC_NETBSD_OUT ?= build/chc26/netbsd-rerun
 CHC_NETBSD_SLOTS ?= 8
 CHC_NETBSD_LOAD ?= 16

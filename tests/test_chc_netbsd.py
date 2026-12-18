@@ -4,6 +4,7 @@ import ast
 from collections import Counter
 from types import SimpleNamespace
 from unittest import TestCase
+from unittest.mock import patch
 
 import z3
 
@@ -28,12 +29,23 @@ class NetBSDTests(TestCase):
         root = z3.Or(z3.And(term<=2,y==1),z3.And(term<=1,y==2))
         original = relational._syntax
         rec = Recorder(None,None,"memo")
-        for expr in (root,z3.And(root,term==0)):
-            want = ast.unparse(original(expr,{x,y}))
-            got = ast.unparse(rec.syntax(original,expr,{x,y}))
-            self.assertEqual(want,got)
-            self.assertGreater(rec.cert["hits"],0)
-            self.assertIs(relational._syntax,original)
+
+        # The probe targets frozen D, which recursed through relational._syntax.
+        # Model that interface at an AND node without depending on the current
+        # solver's internal recursion or requiring a full Git checkout.
+        def convert(expr, names, *, congruences=False):
+            if z3.is_and(expr):
+                return ast.BoolOp(ast.And(),[relational._syntax(e,names) for e in expr.children()])
+            return original(expr,names,congruences=congruences)
+
+        with patch.object(relational,"_syntax",convert):
+            for expr in (z3.And(root,root),z3.And(root,root,term==0)):
+                want = ast.unparse(original(expr,{x,y}))
+                got = ast.unparse(rec.syntax(convert,expr,{x,y}))
+                self.assertEqual(want,got)
+                self.assertEqual(rec.cert["hits"],1)
+                self.assertEqual(rec.cert["misses"],len(expr.children()))
+                self.assertIs(relational._syntax,convert)
 
     def test_memo_restores_converter_after_exception(self):
         original = relational._syntax
@@ -94,3 +106,7 @@ class NetBSDTests(TestCase):
             records = report.analyze(run.ARCHIVE/name)
             self.assertEqual(len(records),count)
             self.assertEqual({r["sha256"] for r in records},{run.TARGET})
+            certs = [r["context"]["cert"] for r in records
+                     if r["mode"]=="memo" and r["status"]=="PROVED"]
+            self.assertTrue(certs)
+            self.assertTrue(all(c["hits"]>0 and c["misses"]>0 for c in certs))

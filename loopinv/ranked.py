@@ -90,8 +90,8 @@ def property_hint(loop):
     return z3.simplify(z3.Not(z3.And(*(c for c in conjuncts(bad) if c not in domain))))
 
 
-def certificate(loop, invariant, budget):
-    text = ast.unparse(_syntax(z3.simplify(invariant), set(loop.state)))
+def certificate(loop, invariant, budget, *, memoize=False):
+    text = ast.unparse(_syntax(z3.simplify(invariant), set(loop.state), memoize=memoize))
     if len(text) > 32000:
         raise SearchStopped("large guarded certificate")
     parser = InvariantParser(loop.names)

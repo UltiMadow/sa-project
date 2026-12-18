@@ -998,6 +998,23 @@ make chc26-netbsd-dev CHC_NETBSD_SLOTS=8 CHC_NETBSD_LOAD=16
 
 第一条从日志校验哈希、运行顺序及统计表。第二条额外重放所有获证样本。第三条从开发集缓存重跑并重放，需要 Linux CPU 亲和性接口和冻结提交的 Git 历史。两组槽数均须为正的 4 的倍数，且不能超过可用逻辑 CPU 数。重跑默认写入 `build/chc26/netbsd-rerun`，另一次测量可用 `CHC_NETBSD_OUT` 指定新的空目录。
 
+## CHC 开发集 · 上下文证书缓存
+
+[实验分析](benchmarks/chc26/cached/NOTES.md) · [主测与复测结果](benchmarks/chc26/cached/RESULTS.md) · [805 项逐程序对照](benchmarks/chc26/cached/comparison.csv) · [NetBSD 配对统计](benchmarks/chc26/cached/netbsd.csv)
+
+`cached-certificate` 在 `elastic-refinement` 的布尔上下文候选通过归纳检查后，按 Z3 子表达式 ID 和同余开关缓存一次转换的结果。命中时复制 Python 子树，使同一子式在不同运算位置能独立决定括号。缓存随本次转换结束释放。初始、归纳、退出三项检查和原始 Horn 规则核验全部保留，调度和时间预算不变。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relation_flag.smt2 --method cached-certificate --timeout-ms 10000
+make chc26-cached-audit
+make chc26-cached-replay WORKERS=8
+make chc26-cached-dev CHC_CACHED_WORKERS=8 CHC_CACHED_PRESSURE=16 WORKERS=8
+```
+
+第一条验证单个输入。三个 Make 目标分别从归档重算表格、额外使用冻结 D（`9cba718`）重放确定结论、从开发集缓存重跑对照并重放。重放需要 Git 历史，重跑还依赖 Linux CPU 亲和性接口。主测和两档 NetBSD 专项均使用 10 秒墙钟、1 GiB 地址空间。两档槽数分别由 `CHC_CACHED_WORKERS` 和 `CHC_CACHED_PRESSURE` 指定，不能超过可用逻辑 CPU 数。混合复测、变化项和专项结果均与主测分开统计。
+
+默认重跑写入 `build/chc26/cached-rerun`。可用 `CHC_CACHED_OUT` 指定空目录。保留完整配对及完整专项批次、代码和资源配置相同时，可用相同参数运行 `make chc26-cached-resume` 续跑。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

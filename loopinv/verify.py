@@ -26,7 +26,9 @@ RELATION_MODEL = "relation-cert"
 HEADROOM = "prefix-budget"
 SHARED = "shared-budget"
 ELASTIC = "elastic-refinement"
-RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED, ELASTIC)
+CACHED = "cached-certificate"
+ELASTIC_PROFILES = (ELASTIC, CACHED)
+RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES)
 CONTEXT_PROFILES = ("multiguard-or", "progress-or", *RESERVED_PROFILES)
 COMPACT_PROFILES = ("compact-or", *CONTEXT_PROFILES)
 LOCAL_PROFILES = ("local-or", *COMPACT_PROFILES)
@@ -162,8 +164,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         proof, location = attempt(loop, strategy != "location-ice", budget,
                                   stable=strategy in STABLE_PROFILES, local_or=strategy in LOCAL_PROFILES,
                                   adaptive=strategy == "progress-or", protected=strategy in RESERVED_PROFILES,
-                                  relation_model=strategy in (RELATION_MODEL, HEADROOM, SHARED, ELASTIC),
-                                  early=early, shared=shared, extend=strategy == ELASTIC)
+                                  relation_model=strategy in (RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES),
+                                  early=early, shared=shared, extend=strategy in ELASTIC_PROFILES)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -180,7 +182,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  multiguard=strategy in CONTEXT_PROFILES,
                                                  adaptive=strategy == "progress-or",
                                                  protected=strategy in RESERVED_PROFILES,
-                                                 early=early, shared=shared, extend=strategy == ELASTIC)
+                                                 early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
+                                                 cache_certificate=strategy == CACHED)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:
