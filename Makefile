@@ -507,6 +507,22 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_RELATION_CERT_OUT ?= build/chc26/relation-cert-rerun
+.PHONY: chc26-relation-cert-dev chc26-relation-cert-resume chc26-relation-cert-audit chc26-relation-cert-replay chc26-relation-cert-export
+chc26-relation-cert-resume: RELATION_CERT_FLAGS = --resume
+chc26-relation-cert-dev chc26-relation-cert-resume:
+	$(PYTHON) -m evaluation.chc_relation_cert --output "$(CHC_RELATION_CERT_OUT)" --workers $(CHC_RESERVE_WORKERS) $(RELATION_CERT_FLAGS)
+	$(PYTHON) -m evaluation.chc_relation_cert_report --from-run "$(CHC_RELATION_CERT_OUT)" --archive "$(CHC_RELATION_CERT_OUT)/report" --workers $(WORKERS)
+
+chc26-relation-cert-audit:
+	$(PYTHON) -m evaluation.chc_relation_cert_report
+
+chc26-relation-cert-export:
+	$(PYTHON) -m evaluation.chc_relation_cert_export | cmp - benchmarks/chc26/relation-cert/export.csv
+
+chc26-relation-cert-replay:
+	$(PYTHON) -m evaluation.chc_relation_cert_report --replay --workers $(WORKERS)
+
 CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
 .PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
 chc26-residual-dev:

@@ -1,0 +1,13 @@
+(set-logic HORN)
+; Negate the sign flag at the relay and restore it before checking the sum.
+(declare-fun Start (Int Int Int Bool) Bool)
+(declare-fun Relay (Int Int Int Bool) Bool)
+(declare-fun Finish (Int Int Int Bool) Bool)
+(assert (forall ((x Int) (y Int) (z Int)) (Start x y z (>= (+ x y z) 0))))
+(assert (forall ((x Int) (y Int) (z Int) (b Bool))
+  (=> (Start x y z b) (Relay x y z (not b)))))
+(assert (forall ((x Int) (y Int) (z Int) (b Bool))
+  (=> (Relay x y z b) (Finish x y z (not b)))))
+(assert (forall ((x Int) (y Int) (z Int) (b Bool))
+  (=> (and (Finish x y z b) (not (= b (>= (+ x y z) 0)))) false)))
+(check-sat)

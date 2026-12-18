@@ -127,12 +127,22 @@ class Graph:
                 return inv
         return None
 
-    def certificate(self, inv, budget, *, congruences=False):
+    def certificate(self, inv, budget, *, congruences=False, relation_model=False):
         """Restore removed locations in reverse order, then validate the printed text."""
         inv = dict(inv)
         for i, right in reversed(self.removed):
             goals = [z3.Not(body) if j is None else self.wp(body, inv[j], budget) for j, body in right]
             inv[i] = z3.simplify(z3.And(*goals)) if goals else z3.BoolVal(True)
+        if relation_model:
+            from .relation_model import encode, decode
+            count = len(self.loop.relation_arities)
+            text = encode(inv, count, budget)
+            restored = decode(text, self.x, count, budget)
+            # Check the serialized model on the original, uncompressed graph.
+            if violation(Graph(self.loop), dict(enumerate(restored)), budget) is not None:
+                raise SearchStopped("location candidate rejected")
+            budget.remaining_ms()
+            return text
         parts = []
         for i in sorted(inv):
             budget.remaining_ms()
@@ -303,7 +313,8 @@ class LocationMasks:
         return None
 
 
-def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False):
+def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
+            relation_model=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -356,7 +367,11 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                 if protected and stage == MASKS:
                     progress.checking()
                 reason = LOCAL_OR if stats.get("local_rounds") else stage
-                result = (reason, graph.certificate(inv, budget, congruences=stable))
+                if relation_model and tagged:
+                    text = graph.certificate(inv, budget, relation_model=True)
+                else:
+                    text = graph.certificate(inv, budget, congruences=stable)
+                result = reason, text
                 stats["stop"] = "proved"
                 break
             stats["stop"] = "no hypothesis"

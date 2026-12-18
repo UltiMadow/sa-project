@@ -405,12 +405,23 @@ class Program:
     def check_invariant(self, text, budget=None):
         """Replay the printed certificate on each Horn rule before local elimination."""
         budget = budget or Budget(10000)
-        parser = InvariantParser(self.loop.names)
-        inv = parser.boolean(parser.parse(text, "invariant"), self.loop.state)
+        from .relation_model import PREFIX, decode
+        if text.startswith(PREFIX):
+            if not self.layout.tagged:
+                raise ValueError("a relation model requires a tagged layout")
+            slots = self.loop.state[1:]
+            terms = decode(text, slots, len(self.layout.relations), budget)
 
-        def at(atom):
-            values = map(_encode, self.layout.vector(atom))
-            return z3.substitute(inv, *zip(self.loop.state, values, strict=True))
+            def at(atom):
+                pc, *args = self.layout.vector(atom)
+                return z3.substitute(terms[pc.as_long()], *zip(slots, map(_encode, args), strict=True))
+        else:
+            parser = InvariantParser(self.loop.names)
+            inv = parser.boolean(parser.parse(text, "invariant"), self.loop.state)
+
+            def at(atom):
+                values = map(_encode, self.layout.vector(atom))
+                return z3.substitute(inv, *zip(self.loop.state, values, strict=True))
 
         for rule in self.rules:
             solver = z3.Solver()

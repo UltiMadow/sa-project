@@ -1,0 +1,52 @@
+sha256,input,target,relations,new_chars,old_export,operator,old_chars
+0292bf930800b7e7ef6f4e3e3a36dccd196a46af92617f2d46aa03edd90f8235,eldarica-misc/LIA/HOLA/05.c_000.smt2,0,21,1863,valid,,1505
+075721095683433ade233db10171972c71054e8c373bc700e726cef5e359fe57,eldarica-misc/LIA/llreve/nested-while_safe.c-1_000.smt2,0,4,442,valid,,432
+07f3fcd0f9559412e4cb06d85dbd4f4b5a021177a9f18d917895505fd949d4ab,hcai-bench/svcomp/O3/O3_sum01_true-unreach-call_true-termination_000.smt2,0,2,135,valid,,85
+09944870acd5be18091a13b3482ee772e0d2d617af8f56a28b5e98724f17c18c,extra-small-lia/s_multipl_13_000.smt2,0,3,125,valid,,126
+18b3e8c0b38faceb13562437f1eec059183c0dcfeda6fbfe5b75c7ac95fd5099,rust-horn/bmc-5-test-bmc-diamond-2-safe_000.smt2,1,15,19620,no affine syntax for this SMT term,=,
+18bdbcc86bf2ed04c4596d540ba1002e5fea8c26242ccb6c9bc0b99a7bcc0beb,extra-small-lia/s_multipl_07_000.smt2,0,2,125,valid,,99
+20de279ff71746c61bbfb9541db97523363a075347ead8b83da0cff8483c850b,eldarica-misc/LIA/HOLA/40.c_000.smt2,0,45,2503,valid,,1841
+25d76a850c31e79c85d5e527013f914839450fd9aeae184067325260aea755ca,extra-small-lia/s_multipl_12_000.smt2,0,3,274,valid,,211
+33f089da5d6d78f0ae043a3deb97ab16e9c02ce273084b89d996ec6216edf117,hcai-bench/svcomp/O3/O3_Addition03_false-no-overflow_000.smt2,0,2,73,valid,,47
+35bb97bd131a87a73a64e13814eefb722777b9ae31caf98f3e6ecc2bd4206258,eldarica-misc/LIA/llreve/barthe2-big2_merged_safe.c-1_000.smt2,0,4,456,valid,,381
+380e5efe8e07e58b142d027bfd5922fa64db38743c4136588ccb6118c802b1c2,hcai-bench/svcomp/O3/O3_gcd01_true-unreach-call_true-no-overflow_true-termination_000.smt2,0,3,481,valid,,381
+3900a4897af782c0c9664ffd500b9de51339e17055746a201a5ceb6b5cdb2127,eldarica-misc/LIA/llreve/barthe_merged_safe.c-1_000.smt2,0,3,891,valid,,588
+3c874fc109e1e00030af5a0fe7a8ef0aaac7e00eb39869188ad7eaa697257aaa,extra-small-lia/s_multipl_16_000.smt2,0,2,97,valid,,89
+4001f49e94fd4f812673be5c2a9b6a36927552feb6ff9930947ee1ba683def71,eldarica-misc/LIA/llreve/fib_merged_safe.c-1_000.smt2,0,2,599,valid,,440
+429ac809cf97f11ee2db084ae2f873da09bdfc7349380d0c087cb970c385327b,eldarica-misc/LIA/HOLA/29.c_000.smt2,0,35,6369,valid,,5314
+436de5c82ead15d77fb429ded3656b742e20ca391760ff5b2c0e37899b148fdb,eldarica-misc/LIA/HOLA/06.c_000.smt2,0,38,10675,valid,,8955
+490c884983d86bdf2f32ddc0f97cc1c9901869a1116e8aa1e21f83aaf729a940,hcai-bench/svcomp/O3/O3_Addition03_true-unreach-call_true-no-overflow_true-termination_000.smt2,0,2,73,valid,,47
+4f33b9dbd3fd4b00e330b4f351e064cc13d658d5cb2a36dfdbbfd7b7e890de27,eldarica-misc/LIA/HOLA/14.c_000.smt2,0,27,6188,valid,,4870
+5426459180627a2e973901483fb370c8cec747a76796c30210888c5c6b4f9fc9,eldarica-misc/LIA/HOLA/43.c_000.smt2,0,22,2142,valid,,1707
+54928f0049ffe63e1d96ebe59804e5b2726a2062c6442d9eb55f8bfd0c7e01d2,eldarica-misc/LIA/reve/027b-horn_000.smt2,0,2,255,valid,,215
+56e37ef8c06329409b6e2ffb17e3bbcc34364cf1b4ba9d3436a5e48da9a7a72f,eldarica-misc/LIA/HOLA/22.c_000.smt2,0,26,15570,valid,,12219
+59ef8ba913b929282a2d24512f8883c820b228e0aa09e421caabaa7db825fcfd,eldarica-misc/LIA/HOLA/28.c_000.smt2,0,27,961,valid,,1062
+5e2b24e5313cd700437abd0f3830abbdff51c6c69e07bb98076b03b807df1e01,llreve-bench/smt2/clausified/loop__nested-while_000.smt2,0,3,215,valid,,229
+5f99b64a999e195834ea5b8e209542309d64bdd936afefab3e3e676570198806,rust-horn/bmc-2-test-bmc-2-safe_000.smt2,1,5,652,no affine syntax for this SMT term,=,
+6111948f0872e20e6a0e02ac24770ef937a13091799ed75ad8e5b3d8e1bccb69,hcai-bench/svcomp/O3/O3_Addition01_true-unreach-call_true-no-overflow_true-termination_000.smt2,0,2,73,valid,,47
+6245d0636bb7af1d6de36d79ff762818d1e19d760cd3c54a53faffe161c9aaa4,eldarica-misc/LIA/HOLA/25.c_000.smt2,0,37,3211,valid,,2646
+6421b45849d37804347fec3438c0f0d9d9d967f3508f80b71f963c20054f3f56,llreve-bench/muz/loop__loop_unswitching_000.smt2,0,2,282,valid,,242
+6704775e67aa2909d3d7f76f1eaf1dbbc119710cea2ce85898c020d1499e9209,rust-horn/simple-1-01_unsat_000.smt2,1,3,383,no affine syntax for this SMT term,=,
+6957651a77783ec75fdf5519fcbe50fe0ab9422db91c4be57d037a9e4bd4152a,llreve-bench/smt2/loop__nested-while_000.smt2,0,3,262,valid,,262
+770e8181b3beb310e6b583c5fe4ebdb3287321dfa240ad6d2f5e54c48a915a7f,eldarica-misc/LIA/reve/015-horn_000.smt2,0,3,4518,valid,,3826
+796b3fbb211641539a6816ccc55a84ab14a7a774813d5f1b6427a2f2eaac225c,eldarica-misc/LIA/HOLA/26.c_000.smt2,0,49,12656,valid,,11313
+7e3ac6f0ea247f67da40b7c0cd5fb5dc31f03f0e34a38b1a14f59ef5b3f0d106,hopv/lia/fpice/inductive6-3_000.smt2,0,3,261,valid,,209
+8829edc606dd12ce4f0abba669646a07338de9a32fd4b7147b80d966ce33de81,llreve-bench/smt2/clausified/loop__while-if_000.smt2,0,2,158,valid,,145
+957cd4a9fb0c300884b5e584596f91d393268f7fbcc126ef32e495e5de5e6ef3,extra-small-lia/s_multipl_15_000.smt2,0,2,97,valid,,89
+98b018344830c8377f2b59e49fd56c29e38475e677a24b79f8559a0cf4bfef26,hcai-bench/svcomp/O0/O0_sum01_true-unreach-call_true-termination_000.smt2,0,2,252,valid,,157
+993886d544abacaa3290bb4a07a3cee6f440d00541c658671f5172eb1e4895f1,eldarica-misc/LIA/HOLA/17.c_000.smt2,0,23,2011,valid,,1647
+a014a46b8d2fa7046a309539700c49c0fb3a5b31a81030a21cfc270d75f23e0d,eldarica-misc/LIA/reve/018-horn_000.smt2,0,4,409,valid,,333
+a1013134a1c0e465e0905eddfc55e2651f03190d37e322f992c1ce82080b8d35,eldarica-misc/LIA/llreve/square_twice_merged_safe.c-1_000.smt2,0,4,166,valid,,128
+a80b2e731e91bb25a0b9d690f7fd830c8e25dcac81dc61e1c67393dd3558b883,eldarica-misc/LIA/HOLA/23.c_000.smt2,0,16,424,valid,,560
+ac724ec2b0780aad21f54669e7b5ba7ace5c9f110f279f00517e78d580c91e2d,eldarica-misc/LIA/HOLA/01.c_000.smt2,0,16,453,valid,,610
+acf0daa15ee07b03cdd89876800b2f4590a65746cdb2ef9f472873edd61f515f,eldarica-misc/LIA/HOLA/39.c_000.smt2,0,20,5997,valid,,4720
+ba88d4eb48e005be1d91eef9637fe7a58c2b6168ec3ff1c546c09d1ce85db862,eldarica-misc/LIA/HOLA/33.c_000.smt2,0,47,7378,valid,,6348
+c080cd306cadd7b60bfa523bab05b46723caa41305f3b4d3b92fa0945851e642,llreve-bench/muz/loop__nested-while_000.smt2,0,3,262,valid,,262
+dfc8fd1a0e717f62b12f6df0d2fb40565897b1edef86e6485f390a8985074dee,eldarica-misc/LIA/HOLA/04.c_000.smt2,0,13,358,valid,,468
+e00f312c6d3b64f17ebaaf3944415aaa704d314dcbaf9b470132c4bee086e251,eldarica-misc/LIA/HOLA/24.c_000.smt2,0,31,1300,valid,,1100
+e04ab8b5c76578b1672d0e0e22ebbd278623b826a0d314a8f8413f4db8872d58,eldarica-misc/LIA/HOLA/13.c_000.smt2,0,25,11980,valid,,8915
+e76c86fc56bceb9c3ec2ba2d48e07f7e51dc064cf4a59e87c41d12dabaed46e5,eldarica-misc/LIA/HOLA/42.c_000.smt2,1,39,10434,no affine syntax for this SMT term,mod,
+e7a60807ad8dbd2f276f045941ebd4d3ad1d28e19ce3b9c82e3132bc4459bfad,eldarica-misc/LIA/HOLA/35.c_000.smt2,0,16,1745,valid,,1284
+f7832bb42fba427030e80a0e16d5d4f1ecf55bd8cd3253c6fe8d3bf0eac826b5,eldarica-misc/LIA/llreve/bug15_safe.c-1_000.smt2,0,4,1814,valid,,2117
+fa1f0ab0ac694c8fcd1dd04ac380ab144811dad1359b66051d32332f784f07e7,eldarica-misc/LIA/HOLA/15.c_000.smt2,0,19,2320,valid,,2051
+fd4c894788947a84d2966883f2f3f3d08fd7bc873969dd8eb245c274db9c236a,rust-horn/bmc-1-test-bmc-1-safe_000.smt2,1,12,36988,no affine syntax for this SMT term,=,

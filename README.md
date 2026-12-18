@@ -874,6 +874,29 @@ make chc26-violations-dev
 
 审计可离线核对 795 行配对记录和报告。重放 E 的路径需要开发集缓存和冻结版 Git 历史。完整重跑还需要基线版本的 Z3 与 Golem 二进制，默认写入 `build/chc26/violations-rerun`，可用 `CHC_VIOLATIONS_OUT` 指定空目录。
 
+## CHC 开发集 · 逐关系 SMT 证书
+
+[结果与回退分析](benchmarks/chc26/relation-cert/NOTES.md) · [双版主测与稳定性](benchmarks/chc26/relation-cert/RESULTS.md) · [逐程序对照](benchmarks/chc26/relation-cert/comparison.csv) · [原始证明和路径](benchmarks/chc26/relation-cert/runs.csv)
+
+`relation-cert`（A）继承 `reserved-or`（E）的 ICE、早期 BMC 和时间调度。多关系位置搜索在还原被压缩的关系后，用 `loopinv-relations-v1:` 加 JSON 字符串数组保存每个位置的 SMT-LIB 布尔项。数组按 CHC 前端布局排列，整数寄存器使用 `x0`、`x1` 等，布尔参数用 0 和 1 编码，短参数列表在右侧补零。保留 `let` 共享、布尔等价式和使用正整数常量模数的余数比较。单关系求解和传统不变量仍使用原格式。
+
+读取时检查项数、长度、符号和允许的运算，拒绝 SMT 命令。位置求解器读回模型后检查未压缩的边，命令行和评测入口再逐条检查原始 Horn 规则。使用 Python API 时可用 `program.check_invariant(answer["invariant"])` 核验两种格式。独立重放用冻结 E 的 CHC 前端和先前的关系公式检查器直接代入每条规则。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relation_flag.smt2 --method relation-cert
+build/venv/bin/python -m unittest tests.test_relation_model tests.test_chc_relation_cert
+make chc26-relation-cert-audit
+make chc26-relation-cert-export
+make chc26-relation-cert-replay WORKERS=8
+make chc26-relation-cert-dev CHC_RESERVE_WORKERS=12 WORKERS=8
+```
+
+对照版本为 `c517570`。主测按程序摘要轮换两版的提交顺序，共享 12 个并发槽，每项 10 秒和 1 GiB。5 个目标在实验前由[已核验的历史候选](benchmarks/chc26/reserve-gap/certificates.json)确定。评测只将开发集原程序交给求解器，目标与判定发生变化的输入额外各复测三次，合用至多 6 个并发槽。复测不覆盖主测。
+
+A 在 5 个目标上主测全部获证，三轮复测共 15/15，同批 E 为 0/15。[固定模型的导出实验](benchmarks/chc26/relation-cert/export.csv)将 A 的 51 份模型交给冻结 E 的旧导出器，恰好这 5 份无法转换。805 项主测中 A 相对同批 E 新增 7 个证明、丢失 9 个证明，保留全部 259 个检错并新增 1 个，累计耗时增加 0.36%。[回退分析](benchmarks/chc26/relation-cert/NOTES.md)另列历史成绩及复测限制。
+
+审计只读现有归档。`chc26-relation-cert-export` 对归档模型重新执行旧导出器并逐字节比对。导出实验、重放和重跑需要开发集缓存及包含冻结提交的 Git 历史。重新评测默认写入 `build/chc26/relation-cert-rerun`，报告在其 `report/` 下，可用 `CHC_RELATION_CERT_OUT` 指定空目录。中断后保持配置与代码不变，执行 `make chc26-relation-cert-resume` 可从完整记录处续跑。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

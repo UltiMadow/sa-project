@@ -22,7 +22,9 @@ from .trace import ACCEL_MODES, check_trace
 GUIDES = ("piecewise", "periodic", "stride", "quadratic")
 PAIR_PROFILES = ("boolean-pairs", "arithmetic-or")
 PROTECTED = "reserved-or"
-CONTEXT_PROFILES = ("multiguard-or", "progress-or", PROTECTED)
+RELATION_MODEL = "relation-cert"
+RESERVED_PROFILES = (PROTECTED, RELATION_MODEL)
+CONTEXT_PROFILES = ("multiguard-or", "progress-or", *RESERVED_PROFILES)
 COMPACT_PROFILES = ("compact-or", *CONTEXT_PROFILES)
 LOCAL_PROFILES = ("local-or", *COMPACT_PROFILES)
 STABLE_PROFILES = ("stable-or", *LOCAL_PROFILES)
@@ -114,7 +116,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
               if strategy in LIVE_METHODS else None)
     if strategy == "probe-first" or strategy in ATOM_PROFILES:
         policy.enable_early(timeout_ms)
-        if strategy == PROTECTED:
+        if strategy in RESERVED_PROFILES:
             policy.reserve_replay = True
     first = None
     answer = None
@@ -140,7 +142,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         from .locations import attempt
         proof, location = attempt(loop, strategy != "location-ice", budget,
                                   stable=strategy in STABLE_PROFILES, local_or=strategy in LOCAL_PROFILES,
-                                  adaptive=strategy == "progress-or", protected=strategy == PROTECTED)
+                                  adaptive=strategy == "progress-or", protected=strategy in RESERVED_PROFILES,
+                                  relation_model=strategy == RELATION_MODEL)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -156,7 +159,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  compact=strategy in COMPACT_PROFILES,
                                                  multiguard=strategy in CONTEXT_PROFILES,
                                                  adaptive=strategy == "progress-or",
-                                                 protected=strategy == PROTECTED)
+                                                 protected=strategy in RESERVED_PROFILES)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:
