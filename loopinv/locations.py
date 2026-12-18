@@ -272,11 +272,11 @@ class LocationMasks:
             inv[i] = z3.simplify(z3.And(*clauses)) if clauses else z3.BoolVal(True)
         return inv
 
-    def learn(self, budget, stats, *, elastic=False, local_or=False):
+    def learn(self, budget, stats, *, elastic=False, local_or=False, progress=None):
         expanded = False
         start = monotonic()
         limit = MAX_ROUNDS + (MAX_ROUNDS//2 if elastic else 0)
-        for i in range(limit):
+        for i in range(limit if progress is None else 2*limit):
             if i >= MAX_ROUNDS:
                 # Reuse spare time only if this tier is still refining.
                 # Estimate one round and leave a margin for the certificate.
@@ -298,10 +298,12 @@ class LocationMasks:
                 return inv
             self.refine(*sample)
             stats["mask_samples"] += 1
+            if progress is not None and not progress.record(sample, i+1, limit):
+                break
         return None
 
 
-def attempt(loop, masks, wall, *, stable=False, local_or=False):
+def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -336,7 +338,12 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False):
                 stats["cutpoints"] = len(graph.live)
                 learner = LocationMasks(graph, budget)
                 stats["mask_columns"] = learner.size
-                inv = learner.learn(budget, stats, elastic=stable, local_or=local_or and tagged)
+                progress = None
+                if adaptive and tagged:
+                    from .progress import Refinement
+                    progress = Refinement(budget, wall.deadline-1.25, stats)
+                inv = learner.learn(budget, stats, elastic=stable, local_or=local_or and tagged,
+                                    progress=progress)
             if inv is not None:
                 if stable and stage == BACKWARD:
                     # A concrete candidate can borrow unused mask time for

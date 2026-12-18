@@ -769,6 +769,43 @@ make chc26-separators-dev CHC_DEV_WORKERS=14 WORKERS=8
 
 审计使用已归档的 CSV 和摘要。重放还需本地开发集缓存及包含冻结提交的 Git 历史。全量复跑默认写入 `build/chc26/separators-rerun`，可用 `CHC_SEPARATORS_OUT` 指定新目录。主测中断后以相同参数执行 `make chc26-separators-resume`，它会检查配置与已完成的输入顺序。
 
+## CHC 开发集上的多布尔位守卫与动态预算
+
+[两轮实验结论与回退分析](benchmarks/chc26/refinement/NOTES.md)
+
+[评测报告](benchmarks/chc26/refinement/RESULTS.md) · [逐程序对照表](benchmarks/chc26/refinement/comparison.csv) · [稳定性复测与预算使用记录](benchmarks/chc26/refinement/checks.csv)
+
+以 `6a79772` 的 `compact-or` 为主对照。三个配置使用相同的 805 个 LIA-Lin 开发输入、10 秒与 1 GiB 的单项上限。历史归档单列。所有证明和错误轨迹都需在时限内核验，评测结束后再用冻结的对照独立重放。
+
+- **多布尔位守卫** `multiguard-or` 在单关系的定向搜索未获证时尝试按布尔组合分组。选取至多 8 个布尔位，较宽输入优先考虑能分开正负样本、且在转移中变化的位。每组在至多 10 个整数维度上学习有限阈值的区间和差分界。缺失的组初始为空，按需激活，最多保留 48 组。
+- 初始正例激活所在分组。蕴含样本仅在前件被接纳时传播后件。Z3 给出的初始化或保持性反例会加入相应分组，边界向外取整。无法继续时退回原有 ICE 搜索，分组内部的抽象后继不作为全局正例。最终打印的公式仍须通过三个验证条件和原始规则核验。
+- **动态预算** `progress-or` 保留上述算法。最近 8 轮中至少 6 轮给出本阶段未见过的样本时，可按平均轮耗时增加局部时间，最多追加 1.8 秒。位置和单关系阶段的借用上限受全局剩余时间约束，给末段留出 1.25 秒。布尔分组的内部借用受单关系阶段的预算约束。达到原轮数限制后只在仍有进展和余量时延长，轮数最多翻倍。总时限不变。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/guarded_regions.smt2 --method progress-or
+build/venv/bin/python -m unittest tests.test_refinement tests.test_chc_refinement
+make chc26-refinement-audit
+make chc26-refinement-replay WORKERS=8
+make chc26-refinement-dev CHC_DEV_WORKERS=14 WORKERS=8
+```
+
+全量复跑需要本地开发集缓存和包含冻结提交的 Git 历史。新结果写入 `build/chc26/refinement-rerun`，可用 `CHC_REFINEMENT_OUT` 指定目录。主测被中断时可用相同设置执行 `make chc26-refinement-resume`。复测对象为上次六个观察项和本次判定变化项的并集，各跑三轮。阶段数据只在复测中额外采集，空值表示未进入相应阶段或未能返回数据。没有运行最终留出集。
+
+### C+D 独立整轮复跑
+
+[整轮复跑结果](benchmarks/chc26/refinement/repeat/RESULTS.md) · [两轮原始判定的逐项对照](benchmarks/chc26/refinement/repeat/comparison.csv) · [额外配对复测](benchmarks/chc26/refinement/repeat/checks.csv)
+
+C+D 首轮相对 A+B 的 35 项回退集中在最后 57 项，22 项没有返回导入时间。三轮较低并发的配对复测中这 35 项均全部恢复。为检查运行波动，另在相同源码、预算与并发数下复跑 C+D 的完整 805 项，另存全部结果。A+B、C 沿用同批测量，跨轮耗时也受机器负载影响。两轮不按输入择优合并。
+
+```bash
+make chc26-refinement-repeat-audit
+make chc26-refinement-repeat-replay WORKERS=8
+# 在上述 chc26-refinement-dev 完成后，从相同版本复现实验
+make chc26-refinement-repeat CHC_DEV_WORKERS=14 WORKERS=8
+```
+
+默认使用主测生成的 `$(CHC_REFINEMENT_OUT)/report` 目录，原始复跑记录写入 `build/chc26/refinement-repeat`，可通过 `CHC_REPEAT_PARENT`、`CHC_REPEAT_OUT` 指定目录。复跑归档单独写入主测报告的 `repeat` 子目录，记录新出现的变化项及三轮复测。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

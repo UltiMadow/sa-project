@@ -189,11 +189,11 @@ class Separators:
         return item if left == -1 else Disjunction(self.bank.decode(left), item)
 
 
-def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, compact=False):
+def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, compact=False, progress=None):
     """Resume E's masks, escalating only when the previous tier cannot fit."""
     expanded = False
     numeric = not bank.bits
-    for _ in range(MAX_EXTRA_ROUNDS):
+    for i in range(MAX_EXTRA_ROUNDS if progress is None else 2*MAX_EXTRA_ROUNDS):
         budget.remaining_ms()
         reason = CONTINUED
         if not expanded:
@@ -233,10 +233,13 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
                 reason = COMPACT
             return reason, " and ".join(c.display(loop.names) for c in candidate) or "True"
         history.append(example)
+        if progress is not None and not progress.record(example, i+1, MAX_EXTRA_ROUNDS):
+            break
     return None
 
 
-def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False):
+def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False,
+            multiguard=False, adaptive=False):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -257,16 +260,25 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             stats["focus"] = {}
             result = focus(loop, history, ranked, budget, stats["focus"])
             stats["rounds"] += stats["focus"].get("rounds", 0)
+        if result is None and multiguard and len(loop.bool_slots) >= 2:
+            from .contexts import attempt as contexts
+            stats["contexts"] = {}
+            result = contexts(loop, history, budget, stats["contexts"], adaptive=adaptive)
+            stats["rounds"] += stats["contexts"].get("rounds", 0)
         if result is None:
+            progress = None
+            if adaptive:
+                from .progress import Refinement
+                progress = Refinement(budget, wall.deadline-1.25, stats)
             atoms, post = first.guard_basis
             if stable and loop.bool_slots:
                 from .stability import GrowingSearch, IncrementalChecks
                 bank = GrowingSearch(loop, atoms, budget, post)
                 result = learn(loop, bank, history, arithmetic, budget, stats,
-                               incremental=IncrementalChecks(loop), compact=compact)
+                               incremental=IncrementalChecks(loop), compact=compact, progress=progress)
             else:
                 bank = GuardedSearch(loop, atoms, budget, post)
-                result = learn(loop, bank, history, arithmetic, budget, stats, compact=compact)
+                result = learn(loop, bank, history, arithmetic, budget, stats, compact=compact, progress=progress)
         stats["stop"] = "proved" if result else "no hypothesis or round limit"
     except (SearchStopped, ValueError, z3.Z3Exception) as exc:
         stats["stop"] = str(exc)[:120]

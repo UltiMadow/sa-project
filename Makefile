@@ -428,6 +428,32 @@ chc26-separators-audit:
 chc26-separators-replay:
 	$(PYTHON) -m evaluation.chc_separators_report --replay --workers $(WORKERS)
 
+CHC_REFINEMENT_OUT ?= build/chc26/refinement-rerun
+.PHONY: chc26-refinement-dev chc26-refinement-resume chc26-refinement-audit chc26-refinement-replay
+chc26-refinement-resume: REFINEMENT_FLAGS = --resume
+chc26-refinement-dev chc26-refinement-resume:
+	$(PYTHON) -m evaluation.chc_refinement --output "$(CHC_REFINEMENT_OUT)" --workers $(CHC_DEV_WORKERS) $(REFINEMENT_FLAGS)
+	$(PYTHON) -m evaluation.chc_refinement_report --from-run "$(CHC_REFINEMENT_OUT)" --archive "$(CHC_REFINEMENT_OUT)/report" --workers $(WORKERS)
+
+chc26-refinement-audit:
+	$(PYTHON) -m evaluation.chc_refinement_report
+
+chc26-refinement-replay:
+	$(PYTHON) -m evaluation.chc_refinement_report --replay --workers $(WORKERS)
+
+CHC_REPEAT_OUT ?= build/chc26/refinement-repeat
+CHC_REPEAT_PARENT ?= $(CHC_REFINEMENT_OUT)/report
+.PHONY: chc26-refinement-repeat chc26-refinement-repeat-audit chc26-refinement-repeat-replay
+chc26-refinement-repeat:
+	$(PYTHON) -m evaluation.chc_refinement --methods progress-or --output "$(CHC_REPEAT_OUT)" --workers $(CHC_DEV_WORKERS)
+	$(PYTHON) -m evaluation.chc_refinement_repeat --from-run "$(CHC_REPEAT_OUT)" --archive "$(CHC_REPEAT_PARENT)" --workers $(WORKERS)
+
+chc26-refinement-repeat-audit:
+	$(PYTHON) -m evaluation.chc_refinement_repeat
+
+chc26-refinement-repeat-replay:
+	$(PYTHON) -m evaluation.chc_refinement_repeat --replay --workers $(WORKERS)
+
 CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
 .PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
 chc26-residual-dev:

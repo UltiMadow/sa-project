@@ -1,0 +1,170 @@
+"""ICE with one lazily activated numeric abstraction per observed Boolean context."""
+
+from __future__ import annotations
+
+from bisect import bisect_left
+from itertools import combinations
+from time import monotonic
+
+import z3
+
+from .ice import Budget, SearchStopped
+from .ranked import certificate, witness
+from .synthesis import state_values
+
+REASON = "Boolean contexts verified all three conditions"
+MAX_BITS = 8
+MAX_REGIONS = 48
+ROUNDS = 192
+
+
+def choose_bits(slots, history):
+    """Prefer bits separating positive and negative points, then changing bits."""
+    if len(slots) <= MAX_BITS:
+        return tuple(slots)
+    pos = [e.state for e in history if e.phase == "initialization"]
+    neg = [e.state for e in history if e.phase == "exit"]
+    edges = [(e.state,e.next_state) for e in history if e.next_state is not None]
+
+    def rank(i):
+        return (abs(len(neg)*sum(x[i] for x in pos) - len(pos)*sum(x[i] for x in neg)),
+                sum(x[i] != y[i] for x,y in edges))
+
+    return tuple(sorted(slots, key=rank, reverse=True)[:MAX_BITS])
+
+
+class Regions:
+    """Join integer points by rounding bounds outwards in a finite zone domain.
+
+    Missing contexts denote false. An existing region only grows, so a source
+    admitted by the current hypothesis stays admitted in this refinement.
+    """
+
+    def __init__(self, loop, history):
+        self.bits = choose_bits(loop.bool_slots, history)
+        ints = [i for i in range(len(loop.state)) if i not in loop.bool_slots][:10]
+        self.axes = list(combinations([*ints, None], 2))
+        cuts = set(sorted(loop.constants, key=lambda c: (abs(c),c))[:8]) | {0, 1}
+        self.cuts = sorted(cuts | {-v for v in cuts})
+        self.levels = {}
+        self.terms = {}
+        self.frames = (loop.state, loop.next_state)
+        self.exprs = []
+        for state in self.frames:
+            values = [state[i] if j is None else state[i]-state[j] for i,j in self.axes]
+            self.exprs.append([t for v in values for t in (v,-v)])
+
+    def key(self, point):
+        return tuple(point[i] for i in self.bits)
+
+    def vector(self, point):
+        values = (point[i] if j is None else point[i]-point[j] for i,j in self.axes)
+        return tuple(bisect_left(self.cuts,t) for v in values for t in (v,-v))
+
+    def includes(self, point):
+        levels = self.levels.get(self.key(point))
+        return levels is not None and all(x <= y for x,y in zip(self.vector(point), levels))
+
+    def admit(self, point):
+        key = self.key(point)
+        new = self.vector(point)
+        if key in self.levels:
+            old = self.levels[key]
+            new = tuple(map(max,old,new))
+            if new == old:
+                return False
+        elif len(self.levels) >= MAX_REGIONS:
+            raise SearchStopped("Boolean region limit")
+        self.levels[key] = new
+        self.terms.pop(key,None)
+        return True
+
+    def seed(self, history, budget):
+        # Do not treat arbitrary implication targets as reachable.
+        for e in history:
+            if e.phase == "initialization":
+                self.admit(e.state)
+        pending = [e for e in history if e.next_state is not None]
+        while pending:
+            budget.remaining_ms()
+            rest = []
+            for e in pending:
+                if self.includes(e.state):
+                    self.admit(e.next_state)
+                else:
+                    rest.append(e)
+            if len(rest) == len(pending):
+                break
+            pending = rest
+        return not any(self.includes(e.state) for e in history if e.phase == "exit")
+
+    def formulas(self, budget):
+        for key, vector in self.levels.items():
+            if key in self.terms:
+                continue
+            budget.remaining_ms()
+            def encode(state, exprs):
+                guard = [state[i] == value for i,value in zip(self.bits,key)]
+                body = [x <= self.cuts[k] for x,k in zip(exprs,vector) if k < len(self.cuts)]
+                return z3.And(*guard,*body)
+            self.terms[key] = tuple(map(encode,self.frames,self.exprs))
+        return tuple(z3.Or(*(pair[i] for pair in self.terms.values())) if self.terms
+                     else z3.BoolVal(False) for i in (0,1))
+
+
+def refine(loop, history, budget, stats, progress=None):
+    regions = Regions(loop,history)
+    stats.update(bits=regions.bits, rounds=0, regions=0)
+    if not regions.seed(history,budget):
+        stats["stop"] = "negative included"
+        return None
+    init, step, bad = z3.Solver(), z3.Solver(), z3.Solver()
+    init.add(loop.precondition)
+    step.add(loop.guard,loop.transition)
+    bad.add(loop.exit_condition,z3.Not(loop.postcondition))
+    initialized = False
+    for i in range(ROUNDS if progress is None else 2*ROUNDS):
+        budget.remaining_ms()
+        now, later = regions.formulas(budget)
+        stats.update(regions=len(regions.levels), rounds=i+1)
+        # Monotone weakening preserves initialization once it holds.
+        model = None if initialized else witness(init,budget,z3.Not(now))
+        state = loop.state
+        if model is None:
+            initialized = True
+            if i % 8 == 0 and witness(bad,budget,now) is not None:
+                stats["stop"] = "unsafe abstraction"
+                return None
+            model = witness(step,budget,now,z3.Not(later))
+            if model is None:
+                _, text = certificate(loop,now,budget)
+                stats["stop"] = "proved"
+                return REASON,text
+            state = loop.next_state
+        point = state_values(model,state)
+        if not regions.admit(point):
+            raise SearchStopped("unchanged region")
+        if progress is not None and not progress.record(point, i+1, ROUNDS):
+            break
+    stats["stop"] = "round limit"
+    return None
+
+
+def attempt(loop, history, parent, stats, *, adaptive=False):
+    """A bounded trial. Its abstract successors never become global facts."""
+    start = monotonic()
+    budget = Budget(1350)
+    budget.deadline = min(budget.deadline,start+.36*(parent.deadline-start))
+    try:
+        progress = None
+        if adaptive:
+            from .progress import Refinement
+            progress = Refinement(budget, parent.deadline-.8, stats)
+        return refine(loop,history,budget,stats,progress)
+    except (SearchStopped, ValueError, z3.Z3Exception, RecursionError) as exc:
+        stats["stop"] = str(exc)[:120]
+        return None
+    finally:
+        stats["elapsed_ms"] = round(1000*(monotonic()-start),3)
+        for phase,count in budget.queries.items():
+            parent.queries[phase] += count
