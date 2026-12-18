@@ -454,6 +454,33 @@ chc26-refinement-repeat-audit:
 chc26-refinement-repeat-replay:
 	$(PYTHON) -m evaluation.chc_refinement_repeat --replay --workers $(WORKERS)
 
+CHC_RESERVE_OUT ?= build/chc26/reserve-rerun
+CHC_RESERVE_WORKERS ?= 12
+.PHONY: chc26-reserve-dev chc26-reserve-resume chc26-reserve-audit chc26-reserve-replay
+chc26-reserve-resume: RESERVE_FLAGS = --resume
+chc26-reserve-dev chc26-reserve-resume:
+	$(PYTHON) -m evaluation.chc_reserve --output "$(CHC_RESERVE_OUT)" --workers $(CHC_RESERVE_WORKERS) $(RESERVE_FLAGS)
+	$(PYTHON) -m evaluation.chc_reserve_report --from-run "$(CHC_RESERVE_OUT)" --archive "$(CHC_RESERVE_OUT)/report" --workers $(WORKERS)
+
+chc26-reserve-audit:
+	$(PYTHON) -m evaluation.chc_reserve_report
+
+chc26-reserve-replay:
+	$(PYTHON) -m evaluation.chc_reserve_report --replay --workers $(WORKERS)
+
+CHC_RESERVE_PARENT ?= $(CHC_RESERVE_OUT)/report
+.PHONY: chc26-reserve-repeat chc26-reserve-repeat-resume chc26-reserve-repeat-audit chc26-reserve-repeat-replay
+chc26-reserve-repeat-resume: RESERVE_REPEAT_FLAGS = --resume
+chc26-reserve-repeat chc26-reserve-repeat-resume:
+	$(PYTHON) -m evaluation.chc_reserve_repeat --parent "$(CHC_RESERVE_PARENT)" --output "$(CHC_RESERVE_OUT)/repeat" $(RESERVE_REPEAT_FLAGS)
+	$(PYTHON) -m evaluation.chc_reserve_report --repeat --from-run "$(CHC_RESERVE_OUT)/repeat" --archive "$(CHC_RESERVE_PARENT)" --workers $(WORKERS)
+
+chc26-reserve-repeat-audit:
+	$(PYTHON) -m evaluation.chc_reserve_report --repeat
+
+chc26-reserve-repeat-replay:
+	$(PYTHON) -m evaluation.chc_reserve_report --repeat --replay --workers $(WORKERS)
+
 CHC_RESIDUAL_OUT ?= build/chc26/residual-rerun
 .PHONY: chc26-residual-dev chc26-residual-audit chc26-residual-replay
 chc26-residual-dev:

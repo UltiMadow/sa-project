@@ -54,6 +54,7 @@ class Interleaver:
         self.next_sample = FIRST
         self.probe_loop = None
         self.early_ms = 0
+        self.reserve_replay = False
         self.early_event = None
 
     def enable_early(self, timeout_ms):
@@ -78,6 +79,9 @@ class Interleaver:
             points = Unrolling(self.probe_loop).search(bound, child)
             if points is not None:
                 check = monotonic()
+                if self.reserve_replay and check < child.deadline:
+                    # A concrete candidate may finish replay. No extra BMC depths.
+                    child.deadline = max(child.deadline, min(check+.20, (self.wall.deadline+start)/2))
                 try:
                     trace = certify(loop, points, "bmc", child)
                 finally:

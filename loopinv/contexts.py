@@ -137,6 +137,8 @@ def refine(loop, history, budget, stats, progress=None):
                 return None
             model = witness(step,budget,now,z3.Not(later))
             if model is None:
+                if progress is not None and hasattr(progress, "checking"):
+                    progress.checking()
                 _, text = certificate(loop,now,budget)
                 stats["stop"] = "proved"
                 return REASON,text
@@ -150,14 +152,17 @@ def refine(loop, history, budget, stats, progress=None):
     return None
 
 
-def attempt(loop, history, parent, stats, *, adaptive=False):
+def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None):
     """A bounded trial. Its abstract successors never become global facts."""
     start = monotonic()
     budget = Budget(1350)
     budget.deadline = min(budget.deadline,start+.36*(parent.deadline-start))
     try:
         progress = None
-        if adaptive:
+        if protected_wall is not None:
+            from .reserve import ReservedRefinement
+            progress = ReservedRefinement.context(budget, parent, stats)
+        elif adaptive:
             from .progress import Refinement
             progress = Refinement(budget, parent.deadline-.8, stats)
         return refine(loop,history,budget,stats,progress)
@@ -165,6 +170,8 @@ def attempt(loop, history, parent, stats, *, adaptive=False):
         stats["stop"] = str(exc)[:120]
         return None
     finally:
+        if protected_wall is not None and progress is not None and stats.get("stop") != "proved":
+            progress.protect_fallback(parent, protected_wall)
         stats["elapsed_ms"] = round(1000*(monotonic()-start),3)
         for phase,count in budget.queries.items():
             parent.queries[phase] += count

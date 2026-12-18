@@ -239,7 +239,7 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
 
 
 def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False,
-            multiguard=False, adaptive=False):
+            multiguard=False, adaptive=False, protected=False):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -263,7 +263,8 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
         if result is None and multiguard and len(loop.bool_slots) >= 2:
             from .contexts import attempt as contexts
             stats["contexts"] = {}
-            result = contexts(loop, history, budget, stats["contexts"], adaptive=adaptive)
+            result = contexts(loop, history, budget, stats["contexts"], adaptive=adaptive,
+                              protected_wall=wall if protected else None)
             stats["rounds"] += stats["contexts"].get("rounds", 0)
         if result is None:
             progress = None

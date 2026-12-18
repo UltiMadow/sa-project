@@ -806,6 +806,43 @@ make chc26-refinement-repeat CHC_DEV_WORKERS=14 WORKERS=8
 
 默认使用主测生成的 `$(CHC_REFINEMENT_OUT)/report` 目录，原始复跑记录写入 `build/chc26/refinement-repeat`，可通过 `CHC_REPEAT_PARENT`、`CHC_REPEAT_OUT` 指定目录。复跑归档单独写入主测报告的 `repeat` 子目录，记录新出现的变化项及三轮复测。
 
+## CHC 开发集 · 保留后续预算的动态调度
+
+[目标证明、回退和时间开销分析](benchmarks/chc26/reserve/NOTES.md)
+
+[三版对照与稳定性](benchmarks/chc26/reserve/RESULTS.md) · [805 项逐程序对照](benchmarks/chc26/reserve/comparison.csv) · [五轮复测](benchmarks/chc26/reserve/checks.csv) · [环境](benchmarks/chc26/reserve/settings.json)
+
+`reserved-or`（E）以 `multiguard-or`（C）为基础，保留 `progress-or`（D）作对照。三者使用相同的证明条件和具体路径核验。新模式通过 `--method` 显式选择。
+
+- 布尔分组和位置掩码搜索记录最近 8 个反例。至少 6 个在当前搜索中首次出现时，用最近 8 轮耗时的中位数估计下一段搜索的成本。若剩余时间足够，原有 192 轮上限可逐轮放宽至 384 轮。轮数增加和时间延长分别判断。
+- 单关系位置搜索只复用原有时限。多关系位置搜索最多延长 1.5 秒，申请延期时为后续阶段留出 1.5 秒。布尔分组最多延长 2.1 秒，在父阶段内给常规析取搜索留出 1 秒。分组失败时按实际超出原时限的用时补偿父阶段，并为尾部保留 1.5 秒。常规析取搜索不再自行申请延期。
+- 候选已满足学习阶段的检查时，可在相应上限内为证书生成争取至多 500 毫秒的剩余时间。早期 BMC 找到具体路径后才可为重放争取至多 200 毫秒，并受阶段开始时剩余总时间一半的约束。搜索深度、全局时限和原始 CHC 核验均保持不变。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/guarded_regions.smt2 --method reserved-or
+build/venv/bin/python -m unittest tests.test_reserve tests.test_chc_reserve
+make chc26-reserve-audit
+make chc26-reserve-replay WORKERS=8
+make chc26-reserve-dev CHC_RESERVE_WORKERS=12 WORKERS=8
+```
+
+`audit` 检查归档、表格和数据一致性。重放及全量重跑需要开发集缓存与含 `5b0b4b6` 的 Git 历史。主测只读取开发集，按输入轮换 C、D、E 的提交顺序，每项独立进程、10 秒和 1 GiB，三版合用 12 个并发槽。上轮 C 与 D 完整复跑之间的新增证明和丢失结果，加上本轮有变化的输入，各版各复测 5 次，最多合用 8 个槽。证据在冻结版本上重放。复测仅供稳定性分析，主测保留原始结果。
+
+默认将重跑写入 `build/chc26/reserve-rerun`，报告位于其 `report/` 子目录。可用 `CHC_RESERVE_OUT` 另选目录。主测中断时用原参数执行 `make chc26-reserve-resume`，脚本会检查配置、版本和已完成的记录顺序。
+
+### E 的独立完整复跑
+
+[两轮判定与耗时](benchmarks/chc26/reserve/repeat/RESULTS.md) · [逐输入稳定性](benchmarks/chc26/reserve/repeat/comparison.csv)
+
+```bash
+make chc26-reserve-repeat-audit
+make chc26-reserve-repeat-replay WORKERS=8
+# 先完成 chc26-reserve-dev，再用相同版本单独运行 E
+make chc26-reserve-repeat WORKERS=8
+```
+
+复跑沿用主测 E 的源码、运行环境、并发数及单项限额，按输入摘要升序运行 805 个开发程序。报告位于主测报告的 `repeat/` 子目录。中断后可用 `make chc26-reserve-repeat-resume` 继续。两轮结果单独记录，不逐题取较好结果。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

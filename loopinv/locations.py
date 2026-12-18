@@ -303,7 +303,7 @@ class LocationMasks:
         return None
 
 
-def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False):
+def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -339,7 +339,10 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False):
                 learner = LocationMasks(graph, budget)
                 stats["mask_columns"] = learner.size
                 progress = None
-                if adaptive and tagged:
+                if protected:
+                    from .reserve import ReservedRefinement
+                    progress = ReservedRefinement.location(budget, wall, stats, tagged)
+                elif adaptive and tagged:
                     from .progress import Refinement
                     progress = Refinement(budget, wall.deadline-1.25, stats)
                 inv = learner.learn(budget, stats, elastic=stable, local_or=local_or and tagged,
@@ -350,6 +353,8 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False):
                     # restoration and checking. Never extend the shared slice.
                     stats["candidate_ms"] = round((monotonic()-start)*1000, 3)
                     budget.deadline = deadline
+                if protected and stage == MASKS:
+                    progress.checking()
                 reason = LOCAL_OR if stats.get("local_rounds") else stage
                 result = (reason, graph.certificate(inv, budget, congruences=stable))
                 stats["stop"] = "proved"
