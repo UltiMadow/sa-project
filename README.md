@@ -1246,6 +1246,19 @@ python -m evaluation.chc_evolve benchmarks/chc26/translation translation-chc mul
 
 第二条重跑实验，依赖冻结提交 6ef6362。第三条复算归档及重放证书。默认额外复测两轮，覆盖判定变化、历史差集恢复项和原始回退程序。
 
+### 增量选择单关系析取候选（incremental-pairs）
+
+继承 `translation-chc`。对单关系，分别维护布尔阶段和算术阶段的可选谓词及强制正例。新正例可能使旧转移生效，必要时重新闭包。数值方向内部对阈值做二分查找，保留原有方向、布尔位及候选顺序。缓存只在一次学习和固定的谓词库内共享。候选仍需通过验证条件与证书核验。
+
+[604 个开发程序](benchmarks/chc26/pair-cache/NOTES.md) · [固定轨迹的差分检查](benchmarks/chc26/pair-cache/prefixes.csv)
+
+```bash
+python -m unittest tests.test_incremental_pairs tests.test_incremental_local tests.test_disjunctions
+python -m evaluation.chc_evolve build/chc26/pair-cache incremental-pairs single --workers 16 --run
+python -m evaluation.chc_evolve benchmarks/chc26/pair-cache incremental-pairs single --workers 8
+python -m evaluation.chc_pair_replay benchmarks/chc26/pair-cache/prefixes.csv
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

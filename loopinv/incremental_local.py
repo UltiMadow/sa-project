@@ -5,17 +5,16 @@ from .guarded import MAX_CLAUSES
 from .local_or import OrderedSeparators
 
 
-class IncrementalLocal(OrderedSeparators):
+class IncrementalRepair:
     """Reuse the positive closure and lazily transpose only selected clauses.
 
     Each rejection vector indexes examples (not predicate columns). Appending
     samples leaves its old bits valid even when fewer clauses are viable.
     """
 
-    def __init__(self, masks, budget):
-        super().__init__(masks, budget)
+    def init_repair(self):
         self.seen = set(self.required)
-        self.positives = len(masks.pos)
+        self.positives = len(self.bank.positives)
         self.closed = 0
         self.hits = {}
         self.reused = self.scans = 0
@@ -99,7 +98,7 @@ class IncrementalLocal(OrderedSeparators):
                 choices = choices & (before | ~q) or choices
         return left,choices & -choices
 
-    def select(self, *, repair_stats):
+    def select(self, *, repair_stats=None):
         self.budget.remaining_ms()
         self.visited = 0
         # Do not charge rows retained from past rounds to the new round's
@@ -110,7 +109,8 @@ class IncrementalLocal(OrderedSeparators):
         selected = {}
         missing = (1 << len(self.bank.negatives))-1
         src = dst = 0
-        for count in range(REPAIR_LIMIT+1):
+        limit = MAX_CLAUSES if repair_stats is None else REPAIR_LIMIT
+        for count in range(limit+1):
             self.budget.remaining_ms()
             incoming = dst & ~src
             if not (missing or incoming):
@@ -122,7 +122,7 @@ class IncrementalLocal(OrderedSeparators):
                 repair_stats["removed"] = repair_stats.get("removed",0)+count-len(kept)
                 repair_stats["max_kept"] = max(repair_stats.get("max_kept",0),len(kept))
                 return kept
-            if count == REPAIR_LIMIT:
+            if count == limit:
                 return None
             left,bit = self.choose(missing,incoming,src)
             if not bit:
@@ -138,3 +138,9 @@ class IncrementalLocal(OrderedSeparators):
             self.rows = {i:v for i,v in self.rows.items() if i in self.touched}
         self.touched.add(left)
         return super().viable(left)
+
+
+class IncrementalLocal(IncrementalRepair,OrderedSeparators):
+    def __init__(self,masks,budget):
+        super().__init__(masks,budget)
+        self.init_repair()

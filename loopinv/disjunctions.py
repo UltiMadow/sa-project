@@ -189,10 +189,12 @@ class Separators:
         return item if left == -1 else Disjunction(self.bank.decode(left), item)
 
 
-def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, compact=False, progress=None):
+def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, compact=False, progress=None,
+          reuse_pairs=False):
     """Resume E's masks, escalating only when the previous tier cannot fit."""
     expanded = False
     numeric = not bank.bits
+    engines = {}
     for i in range(MAX_EXTRA_ROUNDS if progress is None else 2*MAX_EXTRA_ROUNDS):
         budget.remaining_ms()
         reason = CONTINUED
@@ -203,11 +205,20 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
         if expanded:
             bank.observe(history, budget)
             while True:
-                engine = Separators(bank, numeric, budget)
+                if reuse_pairs:
+                    from .incremental_pairs import IncrementalPairs
+                    if numeric not in engines:
+                        engines[numeric] = IncrementalPairs(bank,numeric,budget)
+                    engine = engines[numeric]
+                else:
+                    engine = Separators(bank, numeric, budget)
                 # Preserve the original Boolean -> numeric escalation. Only
                 # the final language can spend time repairing an oversize fit.
                 selected = engine.select(repair_stats=stats) if compact and numeric else engine.select()
                 stats["rows_scanned"] += engine.visited
+                if reuse_pairs:
+                    stats["reused_examples"] = sum(e.reused for e in engines.values())
+                    stats["closure_scans"] = sum(e.scans for e in engines.values())
                 if selected is not None:
                     break
                 if numeric or not arithmetic:
@@ -240,7 +251,8 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
 
 def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False,
             multiguard=False, adaptive=False, protected=False, early=None, shared=None, extend=False,
-            cache_certificate=False, cache_atoms=False, provenance=None, refinement=None, deferred=False, lazy=False):
+            cache_certificate=False, cache_atoms=False, provenance=None, refinement=None, deferred=False, lazy=False,
+            reuse_pairs=False):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -293,10 +305,12 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
                 from .stability import GrowingSearch, IncrementalChecks
                 bank = GrowingSearch(loop, atoms, budget, post)
                 result = learn(loop, bank, history, arithmetic, budget, stats,
-                               incremental=IncrementalChecks(loop), compact=compact, progress=progress)
+                               incremental=IncrementalChecks(loop), compact=compact, progress=progress,
+                               reuse_pairs=reuse_pairs)
             else:
                 bank = GuardedSearch(loop, atoms, budget, post)
-                result = learn(loop, bank, history, arithmetic, budget, stats, compact=compact, progress=progress)
+                result = learn(loop, bank, history, arithmetic, budget, stats, compact=compact, progress=progress,
+                               reuse_pairs=reuse_pairs)
         stats["stop"] = "proved" if result else "no hypothesis or round limit"
     except (SearchStopped, ValueError, z3.Z3Exception) as exc:
         stats["stop"] = str(exc)[:120]

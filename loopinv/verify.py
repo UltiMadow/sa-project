@@ -36,7 +36,9 @@ ZONE_PROFILES = ("zone-raw", "zone-pairs", "zone-deep", ZONE)
 BALANCED = "balanced-chc"
 DEEP = "deep-chc"
 TRANSLATION = "translation-chc"
-TRANSLATION_PROFILES = (TRANSLATION,)
+REUSE_PAIRS = "incremental-pairs"
+PAIR_CACHE_PROFILES = (REUSE_PAIRS,)
+TRANSLATION_PROFILES = (TRANSLATION,*PAIR_CACHE_PROFILES)
 DEEP_PROFILES = (DEEP,*TRANSLATION_PROFILES)
 BALANCED_PROFILES = (BALANCED,*DEEP_PROFILES)
 COMPONENTS = "component-summary"
@@ -214,7 +216,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  cache_certificate=strategy in (CACHED, *REGION_PROFILES),
                                                  cache_atoms=strategy in REGION_PROFILES, provenance=provenance,
                                                  refinement=strategy if strategy in ZONE_PROFILES else None,
-                                                 deferred=strategy in BALANCED_PROFILES, lazy=strategy in DEEP_PROFILES)
+                                                 deferred=strategy in BALANCED_PROFILES, lazy=strategy in DEEP_PROFILES,
+                                                 reuse_pairs=strategy in PAIR_CACHE_PROFILES)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:
