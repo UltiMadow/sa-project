@@ -1,0 +1,37 @@
+{
+  "methods": [
+    "translation-chc",
+    "deep-chc"
+  ],
+  "source": {
+    "translation-chc": "6eed029652abc23df1b0df5ae9def2ca58fe7ef811f0b1afafddb651e4d134df",
+    "deep-chc": "4e92b4a7c130d62015200c92c53b3536e473285285e920e28afa3a8fa9bfaf29"
+  },
+  "runner": "44daa04b0778e8a5b49c3c6c2ec69c24c809b237a1f3c1d035f669f35d4247ef",
+  "driver": "34953b8bd7e17572a3c13587a23ef8e16f66dae1667fa98ff881ebfc2fcced73",
+  "worker": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+  "timer": "709cba409f5c478b4a35b252aa6861e8007f8619420ed0122931e72591f3217b",
+  "dev": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "limit_ms": 10000,
+  "limit_as": 1073741824,
+  "z3": "4.15.4",
+  "python": "3.13.12",
+  "ids": [
+    "01b61caa862637e601d43ad0a6ee4e4e85c8b48f970f2f2af4693f0ad1e128ab",
+    "07437a5cf25aec794410366909030ca34b17bc7241fd6026eca1651faafc9d76",
+    "0fbbf95373d713b9cd44045b1fd277a44c54eead2ffa78513066848eafad0842",
+    "5b350fb52b1fd8cd18635f3a07a36107cf77f97d68d9d1ad604d65e7c2999408",
+    "6dc83d1e7726fee544a186893274790a77b013decb1fba1c8f520e7f5ef3935d",
+    "79c2f9f5118d102621939a38fce3f79007ed0ab978eec2bca73c3d8f0e6b251d",
+    "9761b17322c8a334bc39163c7f8c1218d43ec6454f6cc870a32cbda54e0adb0c"
+  ]
+}

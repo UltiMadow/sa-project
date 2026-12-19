@@ -35,7 +35,10 @@ ZONE = "zone-refine"
 ZONE_PROFILES = ("zone-raw", "zone-pairs", "zone-deep", ZONE)
 BALANCED = "balanced-chc"
 DEEP = "deep-chc"
-BALANCED_PROFILES = (BALANCED,DEEP)
+TRANSLATION = "translation-chc"
+TRANSLATION_PROFILES = (TRANSLATION,)
+DEEP_PROFILES = (DEEP,*TRANSLATION_PROFILES)
+BALANCED_PROFILES = (BALANCED,*DEEP_PROFILES)
 COMPONENTS = "component-summary"
 QUERY_PROFILES = (INCREMENTAL_QUERIES, COMPONENTS, *BALANCED_PROFILES, *ZONE_PROFILES)
 LOCAL_INCREMENTAL_PROFILES = (INCREMENTAL_LOCAL, *QUERY_PROFILES)
@@ -150,7 +153,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
               if strategy in LIVE_METHODS else None)
     if strategy == "probe-first" or strategy in ATOM_PROFILES:
         policy.enable_early(timeout_ms)
-        policy.deep = strategy == DEEP
+        policy.deep = strategy in DEEP_PROFILES
         if strategy in RESERVED_PROFILES:
             policy.reserve_replay = True
             policy.prefix_budget = strategy == HEADROOM
@@ -189,7 +192,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   incremental=strategy in (INCREMENTAL_MASKS, *LOCAL_INCREMENTAL_PROFILES),
                                   incremental_local=strategy in LOCAL_INCREMENTAL_PROFILES,
                                   incremental_queries=strategy in QUERY_PROFILES, summaries=strategy in (COMPONENTS,*BALANCED_PROFILES),
-                                  balanced=strategy in BALANCED_PROFILES)
+                                  balanced=strategy in BALANCED_PROFILES,
+                                  translations=strategy in TRANSLATION_PROFILES)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -210,7 +214,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  cache_certificate=strategy in (CACHED, *REGION_PROFILES),
                                                  cache_atoms=strategy in REGION_PROFILES, provenance=provenance,
                                                  refinement=strategy if strategy in ZONE_PROFILES else None,
-                                                 deferred=strategy in BALANCED_PROFILES, lazy=strategy == DEEP)
+                                                 deferred=strategy in BALANCED_PROFILES, lazy=strategy in DEEP_PROFILES)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:
@@ -222,7 +226,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     if answer is None:
         mode = "accelerate" if policy else strategy
         complete = accelerated_bmc if mode in ACCEL_MODES else guided_bmc
-        extra = dict(prefix_search=policy.prefix_search) if strategy == DEEP else {}
+        extra = dict(prefix_search=policy.prefix_search) if strategy in DEEP_PROFILES else {}
         answer = complete(loop, snapshot, mode, max_depth=max_depth, fallback=fallback, budget=budget, **extra)
 
     events = policy.events if policy else []

@@ -1232,6 +1232,20 @@ python -m evaluation.chc_deep_gap build/chc26/deep-gap/break --focus --workers 6
 python -m evaluation.chc_deep_gap_report build/chc26/deep-gap --write --workers 6
 ```
 
+### 常量位移的关系闭包（translation-chc）
+
+在 `deep-chc` 的多关系位置搜索前，尝试计算自循环的可达状态。仅处理压缩后至多八个位置、八个整数槽，且去掉自环后无环的图。每次先由模型猜测位移 d，再用 Z3 证明在该自循环的所有转移上 x'=x+d。对终点 x 和步数 n，要求 x−nd 可从入口到达，并排除任意一个守卫不满足的中间步。量词消去后检查归纳性、恢复已消去位置、复核原始规则。试算上限 650 ms，失败则继续原有流程。单关系沿用旧路径。
+
+[201 项多关系开发对照与复测](benchmarks/chc26/translation/NOTES.md)
+
+```bash
+python -m unittest tests.test_translation_closure
+python -m evaluation.chc_evolve build/chc26/translation translation-chc multi --workers 16 --run
+python -m evaluation.chc_evolve benchmarks/chc26/translation translation-chc multi --workers 8
+```
+
+第二条重跑实验，依赖冻结提交 6ef6362。第三条复算归档及重放证书。默认额外复测两轮，覆盖判定变化、历史差集恢复项和原始回退程序。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
