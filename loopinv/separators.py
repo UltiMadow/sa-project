@@ -80,3 +80,39 @@ def pairs(bank, supports, demand, budget):
             budget.remaining_ms()
         if left|right == full:
             yield Clause((a,b))
+
+
+def filter_reachable(loop, key_guard, options, depth, budget, stats):
+    """Challenge successive fits on concrete prefixes, retaining the current depth.
+
+    Every surviving candidate still needs an induction check. Restart at depth
+    zero after a refit since earlier checks concern a different clause.
+    """
+    from .bmc import Unrolling
+
+    stats.update(rejected=0, refutations=0, probes=0)
+    active = list(options)
+    for _ in range(64):
+        if not active:
+            break
+        first = active[0]
+        target = z3.And(key_guard,z3.Not(first.encode(loop.state)))
+        search = Unrolling(loop)
+        for i in range(depth+1):
+            budget.remaining_ms()
+            if i:
+                search.extend()
+            stats["probes"] += 1
+            path = search.probe(budget,target=target)
+            if path is not None:
+                point = path[-1]
+                kept = [c for c in active if c.holds(point)]
+                if len(kept) == len(active):
+                    raise ValueError("inconsistent separator")
+                stats["refutations"] += 1
+                stats["rejected"] += len(active)-len(kept)
+                active = kept
+                break
+        else:
+            return first
+    return None

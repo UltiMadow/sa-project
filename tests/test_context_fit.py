@@ -27,3 +27,14 @@ class SeparatorTests(TestCase):
             self.assertFalse(list(separators.pairs(self.bank,points,X,Budget(500))))
         with self.assertRaises(ValueError):
             list(separators.pairs(self.bank,[(1,1,0)],X,Budget(500)))
+
+    def test_filter_rejects_counterexample_and_never_returns_unscreened(self):
+        p = parse_chc(SAFE+"(assert (R false false 1))")
+        stats = {}
+        candidates = list(separators.pairs(self.bank,[P,Q],X,Budget(500)))
+        found = separators.filter_reachable(p.loop,z3.BoolVal(True),candidates,1,Budget(500),stats)
+        self.assertIsNone(found)
+        self.assertEqual(stats["refutations"],1)
+        self.assertEqual(separators.filter_reachable(self.loop,z3.BoolVal(True),candidates,
+                                                     2,Budget(500),stats),candidates[0])
+        self.assertEqual(stats["probes"],3)
