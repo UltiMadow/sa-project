@@ -507,6 +507,22 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_INCREMENTAL_OUT ?= build/chc26/incremental-rerun
+CHC_INCREMENTAL_WORKERS ?= 8
+CHC_INCREMENTAL_PRESSURE ?= 16
+.PHONY: chc26-incremental-dev chc26-incremental-resume chc26-incremental-audit chc26-incremental-replay
+chc26-incremental-resume: INCREMENTAL_FLAGS = --resume
+chc26-incremental-dev chc26-incremental-resume:
+	$(PYTHON) -m evaluation.chc_incremental --output "$(CHC_INCREMENTAL_OUT)" --workers $(CHC_INCREMENTAL_WORKERS) --pressure $(CHC_INCREMENTAL_PRESSURE) $(INCREMENTAL_FLAGS)
+	$(PYTHON) -m evaluation.chc_mask_study --output "$(CHC_INCREMENTAL_OUT)" $(INCREMENTAL_FLAGS)
+	$(PYTHON) -m evaluation.chc_incremental_report --from-run "$(CHC_INCREMENTAL_OUT)" --archive "$(CHC_INCREMENTAL_OUT)/report" --workers $(WORKERS)
+
+chc26-incremental-audit:
+	$(PYTHON) -m evaluation.chc_incremental_report
+
+chc26-incremental-replay:
+	$(PYTHON) -m evaluation.chc_incremental_report --workers $(WORKERS)
+
 CHC_REGIONS_OUT ?= build/chc26/regions-rerun
 CHC_REGIONS_WORKERS ?= 8
 CHC_REGIONS_PRESSURE ?= 16

@@ -1,0 +1,6 @@
+group,trials,both,E2_only,E3_only,neither,cached-regions_solved,cached-regions_mean_cpu_ms,cached-regions_min_ms,cached-regions_max_ms,cached-regions_proved,cached-regions_violated,cached-regions_median_ms,cached-regions_mean_ms,cached-regions_all_solved,cached-regions_mixed,incremental-masks_solved,incremental-masks_mean_cpu_ms,incremental-masks_min_ms,incremental-masks_max_ms,incremental-masks_proved,incremental-masks_violated,incremental-masks_median_ms,incremental-masks_mean_ms,incremental-masks_all_solved,incremental-masks_mixed,cached-regions_success_ms,cached-regions_timeout,incremental-masks_success_ms,incremental-masks_timeout
+8 槽混合,10,0,0,0,10,0,10268.752,10000.0,10000.0,0,0,10000.0,10000.0,0,0,0,10261.501,10000.0,10000.0,0,0,10000.0,10000.0,0,0,,10,,10
+8 槽专项,32,6,3,6,17,9,9572.898,7382.776,10000.0,9,0,10000.0,9380.881,0,1,12,9171.067,6444.428,10000.0,12,0,10000.0,8984.161,0,1,7665.88,23,7123.86,20
+16 槽专项,64,2,0,12,50,2,10061.855,7700.428,10000.0,2,0,10000.0,9941.149,0,1,14,9693.069,7482.695,10000.0,14,0,10000.0,9577.478,0,1,8116.76,62,7982.63,50
+4 槽补充专项,16,12,1,3,0,13,8191.493,6796.881,10000.0,13,0,7675.743,7999.89,0,1,15,7245.632,6221.315,10000.0,15,0,6924.874,7077.976,0,1,7430.24,3,6782.07,1
+8 槽分段计时,32,6,6,12,8,12,9419.576,7010.53,10000.0,12,0,10000.0,9184.213,0,1,18,8810.039,6620.653,10000.0,18,0,7932.001,8593.854,0,1,7944.83,20,7725.37,14

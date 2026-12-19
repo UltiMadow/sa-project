@@ -1032,6 +1032,23 @@ make chc26-regions-dev CHC_REGIONS_WORKERS=8 CHC_REGIONS_PRESSURE=16 WORKERS=8
 
 重放依赖冻结提交的 Git 历史，重跑还需要 Linux CPU 亲和性接口，两个并发槽数均不能超过可用逻辑 CPU 数。默认写入 `build/chc26/regions-rerun`，可用 `CHC_REGIONS_OUT` 指定空目录。代码、运行环境和配置不变且已写入完整配对及完整诊断批次时，可使用相同参数运行 `make chc26-regions-resume`。
 
+### 位置掩码的增量候选选择
+
+[实验分析](benchmarks/chc26/incremental/NOTES.md) · [完整结果](benchmarks/chc26/incremental/RESULTS.md) · [805 个输入逐项对照](benchmarks/chc26/incremental/comparison.csv) · [HOLA/31 配对统计](benchmarks/chc26/incremental/hola.csv) · [固定反例历史逐轮核对](benchmarks/chc26/incremental/prefixes.csv)
+
+`incremental-masks` 在 `cached-regions` 的基础上为每次位置学习维护一个选择器。新增正例会删除不兼容的候选列。每条蕴含边记录一个仍能排除源状态的列，只有新边和记录列失效的旧边需要重新传播。选择合取子句时，按已选位集缓存负例、蕴含和冲突过滤的中间结果。可行集合变化会清除选择缓存，各层输入变化也会触发重新扫描。局部析取回退、调度预算和对原始规则的核验均沿用 E2。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relation_flag.smt2 --method incremental-masks --timeout-ms 10000
+make chc26-incremental-audit
+make chc26-incremental-replay WORKERS=8
+make chc26-incremental-dev CHC_INCREMENTAL_WORKERS=8 CHC_INCREMENTAL_PRESSURE=16 WORKERS=8
+```
+
+第一条命令验证单个输入。三个 Make 目标依次用于离线重建表格并逐轮核对选择、再用冻结的 E2（`5c21733`）重放所有确定判定、从开发集缓存重跑评测并生成报告。主测每个程序每版限 10 秒墙钟、1 GiB 地址空间。七个预选程序的混合复测、其他变动项复测、HOLA/31 的两档并发专项、补充的低负载专项和带探针的分段计时均单列。另用一条相同的反例历史比较全量与增量算法的候选位集及耗时。
+
+重放需要冻结提交的 Git 历史和开发集缓存。重跑还需要 Linux CPU 亲和性接口，两档槽数均须在可用逻辑 CPU 数内。默认写入 `build/chc26/incremental-rerun`，可用 `CHC_INCREMENTAL_OUT` 指定空目录。代码、环境和配置不变且已写入完整配对及完整批次时，可用相同参数运行 `make chc26-incremental-resume`。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

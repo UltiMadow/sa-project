@@ -227,6 +227,7 @@ class LocationMasks:
         self.blocks = {}
         self.cache = {}
         self.pos, self.neg, self.edges = [], [], []
+        self.selector = None
         columns = affine_columns(graph, budget)
         offset = 0
         for i, width in graph.live.items():
@@ -263,10 +264,13 @@ class LocationMasks:
             self.edges.append((self.rejection(source), self.rejection(target)))
 
     def select(self, budget):
-        live = viable_mask((1 << self.size)-1, self.pos, self.neg, self.edges, budget)
-        if live is None:
-            return None
-        selected = repair(live, self.neg, self.edges, budget)
+        if self.selector is not None:
+            selected = self.selector.select(self.pos, self.neg, self.edges, budget)
+        else:
+            live = viable_mask((1 << self.size)-1, self.pos, self.neg, self.edges, budget)
+            if live is None:
+                return None
+            selected = repair(live, self.neg, self.edges, budget)
         if selected is None:
             return None
         inv = {}
@@ -318,7 +322,7 @@ class LocationMasks:
 
 
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
-            relation_model=False, early=None, shared=None, extend=False):
+            relation_model=False, early=None, shared=None, extend=False, incremental=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -359,6 +363,9 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                 stats["cutpoints"] = len(graph.live)
                 learner = LocationMasks(graph, budget)
                 stats["mask_columns"] = learner.size
+                if incremental:
+                    from .incremental_masks import IncrementalSelector
+                    learner.selector = IncrementalSelector(learner.size)
                 if extend and protected:
                     from .elastic import ElasticRefinement
                     progress = ElasticRefinement.location(budget, wall, stats, tagged, len(graph.removed))
@@ -370,6 +377,10 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                     progress = Refinement(budget, wall.deadline-1.25, stats)
                 inv = learner.learn(budget, stats, elastic=stable, local_or=local_or and tagged,
                                     progress=progress)
+                if incremental:
+                    stats.update(edge_visits=learner.selector.edge_visits,
+                                 reused_filters=learner.selector.reused,
+                                 scanned_filters=learner.selector.filters)
             if inv is not None:
                 if stable and stage == BACKWARD:
                     # A concrete candidate can borrow unused mask time for

@@ -28,7 +28,9 @@ SHARED = "shared-budget"
 ELASTIC = "elastic-refinement"
 CACHED = "cached-certificate"
 CACHED_REGIONS = "cached-regions"
-ELASTIC_PROFILES = (ELASTIC, CACHED, CACHED_REGIONS)
+INCREMENTAL_MASKS = "incremental-masks"
+REGION_PROFILES = (CACHED_REGIONS, INCREMENTAL_MASKS)
+ELASTIC_PROFILES = (ELASTIC, CACHED, *REGION_PROFILES)
 RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES)
 CONTEXT_PROFILES = ("multiguard-or", "progress-or", *RESERVED_PROFILES)
 COMPACT_PROFILES = ("compact-or", *CONTEXT_PROFILES)
@@ -166,7 +168,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   stable=strategy in STABLE_PROFILES, local_or=strategy in LOCAL_PROFILES,
                                   adaptive=strategy == "progress-or", protected=strategy in RESERVED_PROFILES,
                                   relation_model=strategy in (RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES),
-                                  early=early, shared=shared, extend=strategy in ELASTIC_PROFILES)
+                                  early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
+                                  incremental=strategy == INCREMENTAL_MASKS)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -184,8 +187,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  adaptive=strategy == "progress-or",
                                                  protected=strategy in RESERVED_PROFILES,
                                                  early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
-                                                 cache_certificate=strategy in (CACHED, CACHED_REGIONS),
-                                                 cache_atoms=strategy == CACHED_REGIONS)
+                                                 cache_certificate=strategy in (CACHED, *REGION_PROFILES),
+                                                 cache_atoms=strategy in REGION_PROFILES)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:
