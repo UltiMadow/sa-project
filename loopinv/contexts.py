@@ -147,8 +147,10 @@ class Regions:
                      else z3.BoolVal(False) for i in (0,1))
 
 
-def refine(loop, history, budget, stats, progress=None, *, cache_certificate=False, cache_atoms=False, provenance=None):
-    regions = Regions(loop,history,cache_atoms=cache_atoms)
+def refine(loop, history, budget, stats, progress=None, *, cache_certificate=False, cache_atoms=False,
+           provenance=None, regions=None):
+    restarting = regions is not None
+    regions = regions if regions is not None else Regions(loop,history,cache_atoms=cache_atoms)
     stats.update(bits=regions.bits, rounds=0, regions=0)
     if provenance is not None:
         provenance.begin(loop, regions)
@@ -179,6 +181,12 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
                     return None
             model = witness(step,budget,now,z3.Not(later))
             if model is None:
+                if restarting and i%8 and provenance is not None:
+                    unsafe = witness(bad,budget,now)
+                    if unsafe is not None:
+                        provenance.hit("exit", i+1, state_values(unsafe,loop.state))
+                        stats["stop"] = "unsafe abstraction"
+                        return None
                 if progress is not None and hasattr(progress, "checking"):
                     progress.checking()
                 _, text = certificate(loop,now,budget,memoize=cache_certificate)

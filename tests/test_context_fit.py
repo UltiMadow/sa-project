@@ -48,3 +48,21 @@ class SeparatorTests(TestCase):
         found = list(separators.additional(self.loop,self.bank,[P,(0,1,7)],(0,0,5),Budget(500)))
         self.assertTrue(any(c.kind=="split" and c.holds(P) and c.holds((0,1,7))
                             and not c.holds((0,0,5)) for c in found))
+
+    def test_partition_relearns_and_certifies(self):
+        from loopinv.zone_refinement import attempt
+        from tests.test_chc_paths import collect
+        p = parse_chc(SAFE)
+        for mode in ("zone-raw","zone-pairs","zone-refine"):
+            stats = {}
+            proof = attempt(p.loop,collect(p),Budget(3000),stats,mode)
+            self.assertTrue(proof,stats)
+            p.check_invariant(proof[1])
+            self.assertEqual(stats["restarts"],1)
+
+    def test_feasible_and_expired_never_prove(self):
+        from loopinv.zone_refinement import attempt
+        from tests.test_chc_paths import collect
+        p = parse_chc(SAFE+"(assert (R false false 1))")
+        for ms in (1,3000):
+            self.assertIsNone(attempt(p.loop,collect(p),Budget(ms),{},"zone-refine"))

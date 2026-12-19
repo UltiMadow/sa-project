@@ -240,7 +240,7 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
 
 def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False,
             multiguard=False, adaptive=False, protected=False, early=None, shared=None, extend=False,
-            cache_certificate=False, cache_atoms=False, provenance=None):
+            cache_certificate=False, cache_atoms=False, provenance=None, refinement=None):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -268,12 +268,19 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             stats["rounds"] += stats["focus"].get("rounds", 0)
         if result is None and multiguard and len(loop.bool_slots) >= 2:
             from .contexts import attempt as contexts
+            if refinement and provenance is None:
+                from .provenance import Recorder
+                provenance = Recorder()
             stats["contexts"] = {}
             result = contexts(loop, history, budget, stats["contexts"], adaptive=adaptive,
                               protected_wall=wall if protected else None, shared=shared, extend=extend,
                               cache_certificate=cache_certificate,cache_atoms=cache_atoms,
                               provenance=provenance)
             stats["rounds"] += stats["contexts"].get("rounds", 0)
+            if refinement and not result and provenance.log and provenance.log["collision"]:
+                from .zone_refinement import attempt as restart
+                stats["partitions"] = {}
+                result = restart(loop,provenance.log,budget,stats["partitions"],refinement)
         if result is None:
             progress = None
             if adaptive:

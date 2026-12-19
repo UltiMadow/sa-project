@@ -57,9 +57,9 @@ class Link:
 class History:
     """Replay a context log in temporal order, rejecting invented dependencies."""
 
-    def __init__(self, loop, log):
+    def __init__(self, loop, log, *, bank=None):
         self.loop = loop
-        self.bank = bank = Regions(loop, ())
+        self.bank = bank = bank if bank is not None else Regions(loop, ())
         if (not log or log["program"] != program_digest(loop) or not log["collision"]
                 or tuple(log["boolean"]) != loop.bool_slots or list(log["cuts"]) != bank.cuts
                 or list(map(tuple,log["axes"])) != bank.axes):

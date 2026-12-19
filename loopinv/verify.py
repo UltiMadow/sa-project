@@ -31,7 +31,10 @@ CACHED_REGIONS = "cached-regions"
 INCREMENTAL_MASKS = "incremental-masks"
 INCREMENTAL_LOCAL = "incremental-local"
 INCREMENTAL_QUERIES = "incremental-queries"
-LOCAL_INCREMENTAL_PROFILES = (INCREMENTAL_LOCAL, INCREMENTAL_QUERIES)
+ZONE = "zone-refine"
+ZONE_PROFILES = ("zone-raw", "zone-pairs", "zone-deep", ZONE)
+QUERY_PROFILES = (INCREMENTAL_QUERIES, *ZONE_PROFILES)
+LOCAL_INCREMENTAL_PROFILES = (INCREMENTAL_LOCAL, *QUERY_PROFILES)
 REGION_PROFILES = (CACHED_REGIONS, INCREMENTAL_MASKS, *LOCAL_INCREMENTAL_PROFILES)
 ELASTIC_PROFILES = (ELASTIC, CACHED, *REGION_PROFILES)
 RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES)
@@ -175,7 +178,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
                                   incremental=strategy in (INCREMENTAL_MASKS, *LOCAL_INCREMENTAL_PROFILES),
                                   incremental_local=strategy in LOCAL_INCREMENTAL_PROFILES,
-                                  incremental_queries=strategy == INCREMENTAL_QUERIES)
+                                  incremental_queries=strategy in QUERY_PROFILES)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -194,7 +197,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  protected=strategy in RESERVED_PROFILES,
                                                  early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
                                                  cache_certificate=strategy in (CACHED, *REGION_PROFILES),
-                                                 cache_atoms=strategy in REGION_PROFILES, provenance=provenance)
+                                                 cache_atoms=strategy in REGION_PROFILES, provenance=provenance,
+                                                 refinement=strategy if strategy in ZONE_PROFILES else None)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:
