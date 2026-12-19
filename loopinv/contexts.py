@@ -85,24 +85,33 @@ class Regions:
         self.terms.pop(key,None)
         return True
 
-    def seed(self, history, budget):
+    def seed(self, history, budget, provenance=None):
         # Do not treat arbitrary implication targets as reachable.
-        for e in history:
+        for index, e in enumerate(history):
             if e.phase == "initialization":
-                self.admit(e.state)
-        pending = [e for e in history if e.next_state is not None]
+                changed = self.admit(e.state)
+                if provenance is not None:
+                    provenance.add("seed-init", index, None, e.state, changed)
+        pending = [(i,e) for i,e in enumerate(history) if e.next_state is not None]
         while pending:
             budget.remaining_ms()
             rest = []
-            for e in pending:
+            for index,e in pending:
                 if self.includes(e.state):
-                    self.admit(e.next_state)
+                    changed = self.admit(e.next_state)
+                    if provenance is not None:
+                        provenance.add("seed-step", index, e.state, e.next_state, changed)
                 else:
-                    rest.append(e)
+                    rest.append((index,e))
             if len(rest) == len(pending):
                 break
             pending = rest
-        return not any(self.includes(e.state) for e in history if e.phase == "exit")
+        for index,e in enumerate(history):
+            if e.phase == "exit" and self.includes(e.state):
+                if provenance is not None:
+                    provenance.hit("seed-exit", index, e.state)
+                return False
+        return True
 
     def _encode(self, frame, key, vector):
         state, exprs = self.frames[frame], self.exprs[frame]
@@ -138,10 +147,12 @@ class Regions:
                      else z3.BoolVal(False) for i in (0,1))
 
 
-def refine(loop, history, budget, stats, progress=None, *, cache_certificate=False, cache_atoms=False):
+def refine(loop, history, budget, stats, progress=None, *, cache_certificate=False, cache_atoms=False, provenance=None):
     regions = Regions(loop,history,cache_atoms=cache_atoms)
     stats.update(bits=regions.bits, rounds=0, regions=0)
-    if not regions.seed(history,budget):
+    if provenance is not None:
+        provenance.begin(loop, regions)
+    if not regions.seed(history,budget,provenance):
         stats["stop"] = "negative included"
         return None
     init, step, bad = z3.Solver(), z3.Solver(), z3.Solver()
@@ -159,9 +170,13 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
         state = loop.state
         if model is None:
             initialized = True
-            if i % 8 == 0 and witness(bad,budget,now) is not None:
-                stats["stop"] = "unsafe abstraction"
-                return None
+            if i % 8 == 0:
+                unsafe = witness(bad,budget,now)
+                if unsafe is not None:
+                    if provenance is not None:
+                        provenance.hit("exit", i+1, state_values(unsafe,loop.state))
+                    stats["stop"] = "unsafe abstraction"
+                    return None
             model = witness(step,budget,now,z3.Not(later))
             if model is None:
                 if progress is not None and hasattr(progress, "checking"):
@@ -173,6 +188,9 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
         point = state_values(model,state)
         if not regions.admit(point):
             raise SearchStopped("unchanged region")
+        if provenance is not None:
+            source = state_values(model, loop.state) if initialized else None
+            provenance.add("step" if initialized else "init", i+1, source, point, True)
         if extra:
             progress.candidate(now.hash())
         if progress is not None and not progress.record(point, i+1, ROUNDS):
@@ -182,7 +200,7 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
 
 
 def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None, extend=False,
-            cache_certificate=False, cache_atoms=False):
+            cache_certificate=False, cache_atoms=False, provenance=None):
     """A bounded trial. Its abstract successors never become global facts."""
     start = monotonic()
     budget = Budget(1350)
@@ -199,7 +217,7 @@ def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None
             from .progress import Refinement
             progress = Refinement(budget, parent.deadline-.8, stats)
         return refine(loop,history,budget,stats,progress,cache_certificate=cache_certificate,
-                      cache_atoms=cache_atoms)
+                      cache_atoms=cache_atoms, provenance=provenance)
     except (SearchStopped, ValueError, z3.Z3Exception, RecursionError) as exc:
         stats["stop"] = str(exc)[:120]
         return None

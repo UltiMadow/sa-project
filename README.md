@@ -1105,6 +1105,42 @@ make chc26-strong-dev CHC_STRONG_WORKERS=16 WORKERS=8
 
 单核原生工具发生异常时，脚本还会对同一输入做 1 GiB 和 2 GiB 地址空间复测。Eldarica 的预留空间、堆大小同步调整，复测继续启用验证。两种结果只记录到 [异常明细](benchmarks/chc26/strong/exceptions.csv)，不替换主测。
 
+### 抽象反例来源和路径可行性
+
+[算法与四个具体案例](benchmarks/chc26/paths/NOTES.md) · [43 项程序表](benchmarks/chc26/paths/RESULTS.md) · [两组逐项记录](benchmarks/chc26/paths/paths.csv)
+
+固定上轮 43 个抽象覆盖坏点的开发输入，分别自然采样和按归档 ICE 轮数受控采样。两组共 86 条路径均不可行。自然组 24 个支持点重合案例中，14 个最早冲突的前驱可从另一条执行到达。在继续回溯并做有界可达性检查后，22 个有多点合并导致的精度损失，2 个单点舍入已经过宽。诊断不改变默认判定，也不增加证明计数。
+
+```bash
+make chc26-paths-audit
+make chc26-paths-replay CHC_PATH_WORKERS=6
+make chc26-paths-dev CHC_PATH_WORKERS=6
+build/venv/bin/python -m unittest tests.test_chc_paths
+```
+
+- `audit` 离线核对固定集合、事件依赖、表格和摘要。后两条 Make 命令需要开发输入缓存，可先用 `make chc26-fetch WORKERS=4` 准备。
+- `replay` 按归档加入顺序重建区域，在原开发 CHC 上重做局部见证、路径、可达性和候选检查，比较除用时外的记录。它不启动新的 ICE 搜索。
+- `dev` 在新进程重新采两组轨迹，默认写到 `build/chc26/paths-rerun`，可通过 `CHC_PATH_OUT` 改目录。采样受初始 ICE 超时与 Z3 模型影响，具体路径可能不同。两组只对固定 43 项调用求解器。
+
+也可以在自己的 CHC 上启用追踪。以下代码在项目虚拟环境中执行，将输入路径换成本地 SMT-LIB 文件。搜索结束后才独立核验路径，结果不会自动改变主求解器的返回值。
+
+```python
+from loopinv import chc, verify
+from loopinv.context_path import check_path
+from loopinv.provenance import History, Recorder
+
+program = chc.load_chc("input.smt2")
+recorder = Recorder()
+answer, _ = verify.run_guided(program.loop, verify.INCREMENTAL_QUERIES, provenance=recorder)
+if recorder.log and recorder.log["collision"]:
+    path = History(program.loop, recorder.log).path()
+    result = check_path(program, recorder.log)
+    print(len(path) - 1, result)
+```
+
+`feasible` 附带经原始规则重放的错误轨迹，`spurious` 仅排除本次路径，`unknown` 保留未决。若搜索未进入布尔上下文或没有覆盖坏点，则没有待核验路径。
+
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

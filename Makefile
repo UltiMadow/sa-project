@@ -544,6 +544,21 @@ chc26-strong-audit:
 chc26-strong-replay:
 	$(PYTHON) -m evaluation.chc_strong_report --workers $(WORKERS)
 
+CHC_PATH_OUT ?= build/chc26/paths-rerun
+CHC_PATH_WORKERS ?= 6
+.PHONY: chc26-paths-audit chc26-paths-replay chc26-paths-dev
+chc26-paths-audit:
+	$(PYTHON) -m evaluation.chc_path_report
+
+chc26-paths-replay:
+	$(PYTHON) -m evaluation.chc_path_report --workers $(CHC_PATH_WORKERS)
+
+chc26-paths-dev:
+	$(PYTHON) -m evaluation.chc_paths --output "$(CHC_PATH_OUT)" --workers $(CHC_PATH_WORKERS)
+	$(PYTHON) -m evaluation.chc_path_replay --output "$(CHC_PATH_OUT)" --workers $(CHC_PATH_WORKERS)
+	$(PYTHON) -m evaluation.chc_path_report --folder "$(CHC_PATH_OUT)" --write
+
+
 CHC_LOCAL_OUT ?= build/chc26/local-rerun
 CHC_LOCAL_WORKERS ?= 8
 CHC_LOCAL_PRESSURE ?= 16

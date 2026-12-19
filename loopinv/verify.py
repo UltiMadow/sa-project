@@ -125,7 +125,8 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
     return retry, True
 
 
-def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=True, snapshot=None):
+def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=True, snapshot=None,
+               provenance=None):
     """Return a decision and the exact history available when ICE stopped."""
     if (strategy not in STRATEGIES or timeout_ms <= 0 or
             (max_depth is not None and (type(max_depth) is not int or max_depth < 0))):
@@ -193,7 +194,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  protected=strategy in RESERVED_PROFILES,
                                                  early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
                                                  cache_certificate=strategy in (CACHED, *REGION_PROFILES),
-                                                 cache_atoms=strategy in REGION_PROFILES)
+                                                 cache_atoms=strategy in REGION_PROFILES, provenance=provenance)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:

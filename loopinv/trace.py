@@ -17,7 +17,7 @@ SCHEMA = "loopinv-trace-v1"
 SEGMENT_SCHEMA = "loopinv-segments-v1"
 ACCEL_MODES = ("accelerate-single", "accelerate")
 GUIDED = ("prefix", "suffix", "bidirectional", *SCHEDULED_MODES)
-SOURCES = ("ice-graph", "short-trace", "periodic-prefix", "bmc", "reference", *GUIDED)
+SOURCES = ("context-path", "ice-graph", "short-trace", "periodic-prefix", "bmc", "reference", *GUIDED)
 
 
 class TraceFound(SearchStopped):
