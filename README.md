@@ -1189,6 +1189,30 @@ python -m evaluation.chc_stage_repeat build/chc26/balanced incremental-queries b
 只复算已归档结果时将目录换成 `benchmarks/chc26/balanced`，省略首条生成原始记录的 `evaluation.chc_stage` 命令，去掉 `--write` 和 `--run`。
 
 
+### 深层反例搜索与前缀复用（deep-chc）
+
+在 `balanced-chc` 上沿用分量摘要。单关系的常规上下文搜索不再要求记录每个前驱模型。只有发生抽象冲突、旧搜索失败且剩余超过 1.2 秒时，才用入口样本重建来源（最多 450 ms），再尝试局部划分。
+
+早期 BMC 未检错时保存无约束展开。多关系程序可尝试在既有初始规则又有错误出口的同一关系上重复递归，单关系程序可尝试周期性布尔输入。深度由公式中的常量推测。每次受限查询至多 2 秒，合计至多 3 秒且不超过剩余时间的 36%。只有完整路径经核验才报错。受限查询的 UNSAT 不会推进普通 BMC 的深度。恢复普通搜索时从最后一个无约束 UNSAT 的下一层开始，取消的查询会在原层重试。保留默认方法及旧版本入口，显式选择新方法。
+
+```bash
+python -m loopinv.verify examples/multi_phase_unsafe.smt2 --method deep-chc --timeout-ms 10000
+python -m unittest tests.test_deep_probe
+python -m evaluation.chc_stage build/chc26/deep incremental-queries deep-chc --workers 16
+python -m evaluation.chc_stage_report build/chc26/deep --write --workers 12
+python -m evaluation.chc_phase_cost build/chc26/deep --write
+python -m evaluation.chc_deep_repeat build/chc26/deep --run --workers 12
+python -m evaluation.chc_deep_audit build/chc26/deep --write
+python -m evaluation.chc_deep_curve build/chc26/deep --run --workers 4
+python -m evaluation.chc_deep_controls build/chc26/deep --run --workers 8
+python -m evaluation.chc_deep_examples build/chc26/deep --write
+```
+
+[开发集结果与适用范围](benchmarks/chc26/deep/NOTES.md) · [配对主表](benchmarks/chc26/deep/RESULTS.md) · [独立预算曲线](benchmarks/chc26/deep/curve.csv) · [合成回归](benchmarks/chc26/deep/controls.csv)
+
+复核时跳过生成原始记录的 `evaluation.chc_stage` 命令，将其余评测路径改为 `benchmarks/chc26/deep`，删除 `--write` 和 `--run`。独立预算曲线重新运行时需要 8 个可用逻辑核。所有 CHC 命令仅使用开发集。
+
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

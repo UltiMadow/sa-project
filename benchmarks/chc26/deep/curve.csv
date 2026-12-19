@@ -1,0 +1,17 @@
+sha256,input,limit_s,method,status,elapsed_ms,peak_kib,phase,depth
+1cb361718cf4d07b0f5419b1f69db683dc766b704ea168c47ac7b6c856988f3c,eldarica-misc/LIA/reve/025-horn_000.smt2,10,incremental-queries,TIMEOUT,10000,96968,,
+1cb361718cf4d07b0f5419b1f69db683dc766b704ea168c47ac7b6c856988f3c,eldarica-misc/LIA/reve/025-horn_000.smt2,10,deep-chc,VIOLATED,1973.354,89356,deep-bmc,40
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,10,incremental-queries,TIMEOUT,10000,107616,,
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,10,deep-chc,VIOLATED,5391.797,130996,deep-bmc,601
+1cb361718cf4d07b0f5419b1f69db683dc766b704ea168c47ac7b6c856988f3c,eldarica-misc/LIA/reve/025-horn_000.smt2,30,incremental-queries,TIMEOUT,30000,110400,,
+1cb361718cf4d07b0f5419b1f69db683dc766b704ea168c47ac7b6c856988f3c,eldarica-misc/LIA/reve/025-horn_000.smt2,30,deep-chc,VIOLATED,1855.319,89484,deep-bmc,40
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,30,incremental-queries,TIMEOUT,30000,254256,,
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,30,deep-chc,VIOLATED,5448.488,130996,deep-bmc,601
+1cb361718cf4d07b0f5419b1f69db683dc766b704ea168c47ac7b6c856988f3c,eldarica-misc/LIA/reve/025-horn_000.smt2,60,incremental-queries,TIMEOUT,60000,109944,,
+1cb361718cf4d07b0f5419b1f69db683dc766b704ea168c47ac7b6c856988f3c,eldarica-misc/LIA/reve/025-horn_000.smt2,60,deep-chc,VIOLATED,1918.107,88972,deep-bmc,40
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,60,incremental-queries,TIMEOUT,60000,310748,,
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,60,deep-chc,TIMEOUT,60000,239132,,
+1cb361718cf4d07b0f5419b1f69db683dc766b704ea168c47ac7b6c856988f3c,eldarica-misc/LIA/reve/025-horn_000.smt2,120,incremental-queries,TIMEOUT,120000,133064,,
+1cb361718cf4d07b0f5419b1f69db683dc766b704ea168c47ac7b6c856988f3c,eldarica-misc/LIA/reve/025-horn_000.smt2,120,deep-chc,VIOLATED,1862.971,88972,deep-bmc,40
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,120,incremental-queries,TIMEOUT,120000,879456,,
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,120,deep-chc,VIOLATED,5422.128,131104,deep-bmc,601

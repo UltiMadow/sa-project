@@ -258,7 +258,7 @@ def _summary(loop, graph, mode, bound, budget, deadline, stats):
 
 
 def accelerated_bmc(loop, history, strategy="accelerate", *, timeout_ms=10000, max_depth=None,
-                    fallback=True, budget=None):
+                    fallback=True, budget=None, prefix_search=None):
     """Use a small slice for summaries; preserve the relation/BMC fallback's total deadline."""
     if (strategy not in ACCEL_MODES or timeout_ms <= 0 or
             (max_depth is not None and (type(max_depth) is not int or max_depth < 0))):
@@ -290,7 +290,8 @@ def accelerated_bmc(loop, history, strategy="accelerate", *, timeout_ms=10000, m
     stats["elapsed_ms"] = round((monotonic()-started)*1000, 3)
     stats["replay_ms"] = round(stats["replay_ms"], 3)
     if trace is None and (fallback or direct):
-        r = guided_bmc(loop, history, "relation", budget=budget, max_depth=max_depth, fallback=fallback)
+        r = guided_bmc(loop, history, "relation", budget=budget, max_depth=max_depth, fallback=fallback,
+                       prefix_search=prefix_search)
         r.update(strategy=strategy, acceleration=stats, queries=r["queries"]+stats["queries"],
                  elapsed_ms=round((monotonic()-started)*1000, 3),
                  replay_ms=round(stats["replay_ms"]+r["replay_ms"], 3))

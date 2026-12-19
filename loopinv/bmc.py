@@ -59,8 +59,11 @@ class Unrolling:
                 self.solver.pop()
 
     def search(self, max_depth: int, budget: Budget, phase: str = "verification") -> list[State] | None:
-        for depth in range(max_depth + 1):
-            if depth:
+        # A cancelled probe already has its frame, but no UNSAT answer.
+        # Retry exactly that depth. A bounded successful prefix needs only
+        # the next frame. Only search() advances this unrestricted frontier.
+        for depth in range(self.last_unsat + 1, max_depth + 1):
+            if depth == len(self.states):
                 self.extend()
             points = self.probe(budget, phase)
             if points is not None:

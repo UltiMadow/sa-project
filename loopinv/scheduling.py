@@ -56,6 +56,8 @@ class Interleaver:
         self.early_ms = 0
         self.reserve_replay = False
         self.prefix_budget = False
+        self.deep = False
+        self.prefix_search = None
         self.shared = None
         self.early_event = None
 
@@ -86,7 +88,10 @@ class Interleaver:
                 from .headroom import early_search
                 points = early_search(Unrolling(self.probe_loop), bound, child, self.wall, start)
             else:
-                points = Unrolling(self.probe_loop).search(bound, child)
+                search = Unrolling(self.probe_loop)
+                if self.deep:
+                    self.prefix_search = search
+                points = search.search(bound, child)
             if points is not None:
                 check = monotonic()
                 if self.reserve_replay and check < child.deadline:
@@ -107,6 +112,18 @@ class Interleaver:
         end = monotonic()
         if end > child.deadline:
             trace, reason = None, "slice expired"
+        guesses = []
+        completed = bound == EARLY_BOUND and reason == "depth bound exhausted"
+        if self.deep and trace is None and self.probe_loop is not None:
+            from .deep_probe import probe
+            child.deadline = self.wall.deadline
+            trace = probe(self.probe_loop,self.max_depth,child,guesses)
+            replay += sum(item.get("replay_ms",0) for item in guesses)
+            end = monotonic()
+            if end > child.deadline:
+                trace = None
+            if trace:
+                reason = "verified long error trace"
         if self.shared is not None:
             self.shared.finish("bmc", end-original)
         duration = end-start
@@ -115,8 +132,11 @@ class Interleaver:
         self.early_event = dict(kind="early-bmc", samples=0, bound=bound, extra_ice_ms=0,
                                 prefix=0, suffix=0, elapsed_ms=round(duration*1000, 3),
                                 queries=sum(child.queries.values()), replay_ms=replay,
-                                completed=bound == EARLY_BOUND and reason == "depth bound exhausted",
+                                completed=completed,
                                 via="bmc" if trace else "none", reason=reason)
+        if self.deep:
+            self.early_event.update(guesses=guesses, last_unsat=self.prefix_search.last_unsat
+                                    if self.prefix_search is not None else -1)
         return trace
 
     def after_refine(self, loop, history: tuple[Counterexample, ...], proof: LinearBudget) -> bool:

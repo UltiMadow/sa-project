@@ -1,0 +1,26 @@
+{
+  "methods": [
+    "incremental-queries",
+    "deep-chc"
+  ],
+  "source": {
+    "incremental-queries": "a20da7de693d728dada1e4383caf1743b936dbdda87512a440ccb8547d247509",
+    "deep-chc": "4e92b4a7c130d62015200c92c53b3536e473285285e920e28afa3a8fa9bfaf29"
+  },
+  "runner": "44daa04b0778e8a5b49c3c6c2ec69c24c809b237a1f3c1d035f669f35d4247ef",
+  "worker": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+  "timer": "709cba409f5c478b4a35b252aa6861e8007f8619420ed0122931e72591f3217b",
+  "dev": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+  "cpus": [
+    4,
+    5
+  ],
+  "limit_ms": 60000,
+  "limit_as": 1073741824,
+  "z3": "4.15.4",
+  "python": "3.13.12",
+  "ids": [
+    "1cb361718cf4d07b0f5419b1f69db683dc766b704ea168c47ac7b6c856988f3c",
+    "1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb"
+  ]
+}

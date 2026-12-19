@@ -240,7 +240,7 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
 
 def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False,
             multiguard=False, adaptive=False, protected=False, early=None, shared=None, extend=False,
-            cache_certificate=False, cache_atoms=False, provenance=None, refinement=None, deferred=False):
+            cache_certificate=False, cache_atoms=False, provenance=None, refinement=None, deferred=False, lazy=False):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -268,7 +268,9 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             stats["rounds"] += stats["focus"].get("rounds", 0)
         if result is None and multiguard and len(loop.bool_slots) >= 2:
             from .contexts import attempt as contexts
-            if (refinement or deferred) and provenance is None:
+            if lazy:
+                seed = tuple(history)
+            if (refinement or (deferred and not lazy)) and provenance is None:
                 from .provenance import Recorder
                 provenance = Recorder()
             stats["contexts"] = {}
@@ -298,6 +300,23 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
         stats["stop"] = "proved" if result else "no hypothesis or round limit"
     except (SearchStopped, ValueError, z3.Z3Exception) as exc:
         stats["stop"] = str(exc)[:120]
+    if (lazy and result is None and provenance is None and wall.deadline-monotonic() > 1.2
+            and stats.get("contexts",{}).get("stop") in ("negative included","unsafe abstraction")):
+        # Collect source models only after the unchanged guard learner has failed.
+        from .contexts import refine
+        from .provenance import Recorder
+        provenance = Recorder()
+        retry = Budget(450)
+        stats["rebuild"] = {}
+        try:
+            result = refine(loop,seed,retry,stats["rebuild"],cache_certificate=True,
+                            cache_atoms=True,provenance=provenance)
+        except (SearchStopped, ValueError, z3.Z3Exception, RecursionError) as exc:
+            stats["rebuild"]["stop"] = str(exc)[:120]
+        for key,n in retry.queries.items():
+            budget.queries[key] += n
+        if result:
+            stats["stop"] = "proved"
     if (deferred and result is None and provenance is not None and provenance.log
             and provenance.log["collision"] and wall.deadline-monotonic() > .95):
         # Spend only time left after the original pair learner. The restart

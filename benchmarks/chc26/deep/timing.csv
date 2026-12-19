@@ -1,0 +1,5 @@
+batch,method,total,decisions,late_decisions,over_limit,excess_100ms,excess_1s,worst_excess_ms,flagged_pairs,other_proofs,other_errors
+interrupted,incremental-queries,805,669,0,6,5,3,15030.509,14,409,257
+interrupted,deep-chc,805,677,0,10,9,3,245925.7,14,417,257
+rerun,incremental-queries,805,685,0,51,3,2,1277.963,5,422,263
+rerun,deep-chc,805,692,0,49,2,0,937.464,5,427,265

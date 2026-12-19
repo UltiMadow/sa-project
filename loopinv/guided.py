@@ -118,11 +118,11 @@ def _connect(loop, graph, strategy, budget, deadline, max_depth, limit, stats):
 
 
 def guided_bmc(loop, history, strategy="bidirectional", *, max_depth=None, timeout_ms=10000,
-               fallback=True, max_endpoints=MAX_ENDPOINTS, budget=None):
+               fallback=True, max_endpoints=MAX_ENDPOINTS, budget=None, prefix_search=None):
     """Search a frozen history. A successful join proves reachability, not minimality.
 
     'plain' is the same-budget no-guidance control. All strategies first recover
-    already complete paths, then (optionally) fall back to unrestricted BMC from zero.
+    already complete paths, then (optionally) fall back to unrestricted BMC, optionally resuming the scheduler’s exact prefix.
     """
     if strategy not in STRATEGIES or max_endpoints < 1 or timeout_ms <= 0:
         raise ValueError("invalid strategy, endpoint limit or timeout")
@@ -184,7 +184,11 @@ def guided_bmc(loop, history, strategy="bidirectional", *, max_depth=None, timeo
                 return result(stats["guide_stop"])
         # Restricted UNSAT or unknown cannot justify skipping any ordinary depth.
         budget.remaining_ms()
-        plain = Unrolling(loop)
+        plain = prefix_search if prefix_search is not None else Unrolling(loop)
+        if prefix_search is not None:
+            if program_digest(plain.loop) != program_digest(loop) or plain.loop.names != loop.names:
+                raise ValueError("prefix belongs to a different program")
+            stats["resumed_unsat"] = plain.last_unsat
         initial = budget.queries["verification"]
         try:
             path = plain.search(sys.maxsize-1 if max_depth is None else max_depth, budget)
