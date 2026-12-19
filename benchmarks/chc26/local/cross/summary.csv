@@ -1,0 +1,5 @@
+method,timed,runs,proved,elapsed_ms,cpu_ms,stops
+incremental-masks,0,32,30,6781.315,6521.359,{}
+incremental-local,0,32,28,6933.876,6677.062,{}
+incremental-masks,1,32,27,7051.245,6794.537,"{""cert_init"": 3, ""cert_step"": 1, ""insufficient time"": 1, ""proved"": 27}"
+incremental-local,1,32,30,6786.438,6527.23,"{""cert_init"": 1, ""insufficient time"": 1, ""proved"": 30}"

@@ -1049,6 +1049,23 @@ make chc26-incremental-dev CHC_INCREMENTAL_WORKERS=8 CHC_INCREMENTAL_PRESSURE=16
 
 重放需要冻结提交的 Git 历史和开发集缓存。重跑还需要 Linux CPU 亲和性接口，两档槽数均须在可用逻辑 CPU 数内。默认写入 `build/chc26/incremental-rerun`，可用 `CHC_INCREMENTAL_OUT` 指定空目录。代码、环境和配置不变且已写入完整配对及完整批次时，可用相同参数运行 `make chc26-incremental-resume`。
 
+### 增量局部析取选择
+
+[实验分析](benchmarks/chc26/local/NOTES.md) · [完整对照表](benchmarks/chc26/local/RESULTS.md) · [805 项逐程序判定](benchmarks/chc26/local/comparison.csv) · [配对稳定性](benchmarks/chc26/local/targeted.csv) · [HOLA/31 分段计时](benchmarks/chc26/local/hola.csv) · [NetBSD 上下文计时](benchmarks/chc26/local/netbsd.csv)
+
+`incremental-local` 继承 `incremental-masks` 的位置掩码与预算设置。当单谓词合取无法选出候选时，局部析取允许同一位置内的两个数值谓词组成子句。新模式复用已确定的正例闭包和可行的右操作数。新正例或强制后继会收缩可行表并触发旧边复查。子句对负例、蕴含源和后继的排除结果按位存储，新样本只计算追加部分。保留原有选择顺序、子句精简和最终的原始规则核验。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/relation_flag.smt2 --method incremental-local --timeout-ms 10000
+make chc26-local-audit
+make chc26-local-replay WORKERS=8
+make chc26-local-dev CHC_LOCAL_WORKERS=8 CHC_LOCAL_PRESSURE=16 WORKERS=8
+```
+
+第一条命令验证单个输入。三个 Make 目标依次用于离线复核归档和固定历史上的候选选择、额外用冻结 E3（`dbe938f`）独立重放所有证明与错误轨迹、从开发集缓存重跑实验。每个程序每版限时 10 秒、地址空间 1 GiB。主测与重点复测单列。HOLA/31 和 NetBSD 各自做普通负载、高负载、低负载专项与独立分段计时。NetBSD 另外以高负载配置做两批计时诊断，以及两次同一批 CPU 上轮换 E3、E4 和探针开关的[交叉实验](benchmarks/chc26/local/cross/summary.csv)。候选重放另取两条开发集样本历史，标明实际切换或离线切换，不计入求解成绩。
+
+重放需要冻结提交的 Git 历史和开发集缓存。重跑还需要 Linux CPU 亲和性接口，两个并发配置均须在可用逻辑 CPU 数内，低负载组隔一个主测槽位取一个。默认写入 `build/chc26/local-rerun`，可用 `CHC_LOCAL_OUT` 指定空目录。代码、环境和配置不变且已写入完整配对与完整批次时，可用相同参数执行 `make chc26-local-resume`。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

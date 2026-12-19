@@ -103,11 +103,20 @@ class OrderedSeparators(LocalSeparators):
 
 def select_local(masks, budget, stats):
     elastic = getattr(masks, "forced", None) is not None
-    engine = (OrderedSeparators if elastic else LocalSeparators)(masks, budget)
+    reuse = elastic and getattr(masks, "incremental_local", False)
+    if reuse:
+        from .incremental_local import IncrementalLocal
+        if not hasattr(masks, "local_engine"):
+            masks.local_engine = IncrementalLocal(masks, budget)
+        engine = masks.local_engine
+    else:
+        engine = (OrderedSeparators if elastic else LocalSeparators)(masks, budget)
     stats["local_rounds"] = stats.get("local_rounds", 0) + 1
     if elastic:
         choices = engine.select(repair_stats=stats)
         stats["forced_masks"] = len(masks.forced)
+        if reuse:
+            stats.update(local_reused=engine.reused, local_edge_scans=engine.scans)
     else:
         choices = engine.select()
     stats["local_rows"] = stats.get("local_rows", 0) + engine.visited

@@ -29,7 +29,8 @@ ELASTIC = "elastic-refinement"
 CACHED = "cached-certificate"
 CACHED_REGIONS = "cached-regions"
 INCREMENTAL_MASKS = "incremental-masks"
-REGION_PROFILES = (CACHED_REGIONS, INCREMENTAL_MASKS)
+INCREMENTAL_LOCAL = "incremental-local"
+REGION_PROFILES = (CACHED_REGIONS, INCREMENTAL_MASKS, INCREMENTAL_LOCAL)
 ELASTIC_PROFILES = (ELASTIC, CACHED, *REGION_PROFILES)
 RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES)
 CONTEXT_PROFILES = ("multiguard-or", "progress-or", *RESERVED_PROFILES)
@@ -169,7 +170,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   adaptive=strategy == "progress-or", protected=strategy in RESERVED_PROFILES,
                                   relation_model=strategy in (RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES),
                                   early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
-                                  incremental=strategy == INCREMENTAL_MASKS)
+                                  incremental=strategy in (INCREMENTAL_MASKS, INCREMENTAL_LOCAL),
+                                  incremental_local=strategy == INCREMENTAL_LOCAL)
         if proof is not None:
             reason, formula = proof
             phase = "location"

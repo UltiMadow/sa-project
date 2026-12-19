@@ -1,0 +1,83 @@
+{
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "methods": {
+    "incremental-masks": {
+      "method": "incremental-masks",
+      "solver_sha256": "4c1be887b13c387c4aa8d5d38e0a6c50935269c7ff35bfcc57dd5f2adab53bb1",
+      "runner_sha256": "dbdd14b99176cfa52e1911159bca3cd0f9d7702871841bef1b2267eb22600223",
+      "worker_sha256": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+      "timer_sha256": "50d31356c2a1b224f0687f37f1931e01b5c168e30772c8752f56850448b3d5fa",
+      "dev_sha256": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+      "upstream": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+      "timeout_ms": 10000,
+      "address_space": 1073741824,
+      "workers": 8,
+      "cpus": 16,
+      "python": "3.13.12",
+      "system": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "z3": "4.15.4",
+      "z3_sha256": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5"
+    },
+    "incremental-local": {
+      "method": "incremental-local",
+      "solver_sha256": "ca9ec24a94ef82af7e10290a30e014d87341ae1244703caf2adf627e0f875f7d",
+      "runner_sha256": "dbdd14b99176cfa52e1911159bca3cd0f9d7702871841bef1b2267eb22600223",
+      "worker_sha256": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+      "timer_sha256": "50d31356c2a1b224f0687f37f1931e01b5c168e30772c8752f56850448b3d5fa",
+      "dev_sha256": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+      "upstream": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+      "timeout_ms": 10000,
+      "address_space": 1073741824,
+      "workers": 8,
+      "cpus": 16,
+      "python": "3.13.12",
+      "system": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "z3": "4.15.4",
+      "z3_sha256": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5"
+    }
+  },
+  "frozen": "dbe938f56f117dda8605a8d71d03d38022dbc132",
+  "trials": 4,
+  "inputs": [
+    "0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9",
+    "297dc4b9b2656959afdcb9a84834cedac344c2375d60a35088a40e90a105224a"
+  ],
+  "pressure": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "pressure_trials": 2,
+  "history": [
+    "0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9",
+    "01b61caa862637e601d43ad0a6ee4e4e85c8b48f970f2f2af4693f0ad1e128ab"
+  ],
+  "script": "8c9fb4b49f16503cfb73e8560fcb138a9fc22b0e2525dcc4adda6f0c37470598",
+  "hooks": [
+    "a3312109346e75e09cc120b95ad100989e7f30ff85d7018d01b8d09511cba2be",
+    "61cc55f7fa739a9d57581575447f714b9de69547373093d77f316c2e8849aad9",
+    "3c349065b6858700824889904ee4b6ed31fa246df6277e32b680cb87f9de9a81"
+  ]
+}

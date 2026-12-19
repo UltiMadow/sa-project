@@ -507,6 +507,25 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_LOCAL_OUT ?= build/chc26/local-rerun
+CHC_LOCAL_WORKERS ?= 8
+CHC_LOCAL_PRESSURE ?= 16
+.PHONY: chc26-local-dev chc26-local-resume chc26-local-audit chc26-local-replay
+chc26-local-resume: LOCAL_FLAGS = --resume
+chc26-local-dev chc26-local-resume:
+	$(PYTHON) -m evaluation.chc_local --output "$(CHC_LOCAL_OUT)" --workers $(CHC_LOCAL_WORKERS) --pressure $(CHC_LOCAL_PRESSURE) $(LOCAL_FLAGS)
+	$(PYTHON) -m evaluation.chc_local_study --output "$(CHC_LOCAL_OUT)" $(LOCAL_FLAGS)
+	$(PYTHON) -m evaluation.chc_local_report --from-run "$(CHC_LOCAL_OUT)" --archive "$(CHC_LOCAL_OUT)/report" --workers $(WORKERS)
+	$(PYTHON) -m evaluation.chc_local_cross --parent "$(CHC_LOCAL_OUT)/report" --collect
+
+chc26-local-audit:
+	$(PYTHON) -m evaluation.chc_local_report
+	$(PYTHON) -m evaluation.chc_local_cross
+
+chc26-local-replay:
+	$(PYTHON) -m evaluation.chc_local_report --workers $(WORKERS)
+	$(PYTHON) -m evaluation.chc_local_cross --replay
+
 CHC_INCREMENTAL_OUT ?= build/chc26/incremental-rerun
 CHC_INCREMENTAL_WORKERS ?= 8
 CHC_INCREMENTAL_PRESSURE ?= 16

@@ -322,7 +322,8 @@ class LocationMasks:
 
 
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
-            relation_model=False, early=None, shared=None, extend=False, incremental=False):
+            relation_model=False, early=None, shared=None, extend=False, incremental=False,
+            incremental_local=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -366,6 +367,7 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                 if incremental:
                     from .incremental_masks import IncrementalSelector
                     learner.selector = IncrementalSelector(learner.size)
+                learner.incremental_local = incremental_local
                 if extend and protected:
                     from .elastic import ElasticRefinement
                     progress = ElasticRefinement.location(budget, wall, stats, tagged, len(graph.removed))
