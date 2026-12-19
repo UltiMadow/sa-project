@@ -38,7 +38,9 @@ DEEP = "deep-chc"
 TRANSLATION = "translation-chc"
 REUSE_PAIRS = "incremental-pairs"
 FIRST_CONFLICT = "context-reuse"
-PAIR_CACHE_PROFILES = (REUSE_PAIRS,FIRST_CONFLICT)
+FINITE_MOVES = "finite-moves"
+CONFLICT_PROFILES = (FIRST_CONFLICT,FINITE_MOVES)
+PAIR_CACHE_PROFILES = (REUSE_PAIRS,*CONFLICT_PROFILES)
 TRANSLATION_PROFILES = (TRANSLATION,*PAIR_CACHE_PROFILES)
 DEEP_PROFILES = (DEEP,*TRANSLATION_PROFILES)
 BALANCED_PROFILES = (BALANCED,*DEEP_PROFILES)
@@ -196,7 +198,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   incremental_local=strategy in LOCAL_INCREMENTAL_PROFILES,
                                   incremental_queries=strategy in QUERY_PROFILES, summaries=strategy in (COMPONENTS,*BALANCED_PROFILES),
                                   balanced=strategy in BALANCED_PROFILES,
-                                  translations=strategy in TRANSLATION_PROFILES)
+                                  translations=strategy in TRANSLATION_PROFILES,
+                                  finite_moves=strategy==FINITE_MOVES)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -219,7 +222,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  refinement=strategy if strategy in ZONE_PROFILES else None,
                                                  deferred=strategy in BALANCED_PROFILES, lazy=strategy in DEEP_PROFILES,
                                                  reuse_pairs=strategy in PAIR_CACHE_PROFILES,
-                                                 keep_conflict=strategy==FIRST_CONFLICT)
+                                                 keep_conflict=strategy in CONFLICT_PROFILES)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:

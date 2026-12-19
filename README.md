@@ -1279,6 +1279,20 @@ python -m evaluation.chc_drift benchmarks/chc26/context-reuse --workers 4
 
 第二至五条在本版源代码与空输出目录下重新实验。后面四条核验归档。除同批变化外，另复测双方都未能复现的历史成功程序。分区诊断两种策略共用本版包，在析取阶段结束就停止，仅用来统计阶段行为。
 
+### 分支位移与末端常量（finite-moves）
+
+继承 `context-reuse`，只改变多关系路径。多于 8 个整数槽时提前跳过闭包。对小图每个自循环最多取三种位移，每次从转移中排除已有位移，用不可满足确认枚举完毕。按字典序组合各自的任意步闭包，逐步核验内部守卫。分支可能交错，组合只作候选。所有转移都必须保持它。若末端循环的位移无法枚举，还可尝试把入口和一步之后的恒定坐标分开。失败则退回原来的位置搜索。
+
+[多关系 201 题](benchmarks/chc26/finite-moves/NOTES.md) · [逐题](benchmarks/chc26/finite-moves/comparison.csv)
+
+```bash
+python -m unittest tests.test_finite_moves tests.test_translation_closure
+python -m evaluation.chc_evolve build/chc26/finite-moves finite-moves multi --run --workers 16
+python -m evaluation.chc_drift build/chc26/finite-moves --run --workers 4
+python -m evaluation.chc_evolve benchmarks/chc26/finite-moves finite-moves multi --workers 8
+python -m evaluation.chc_drift benchmarks/chc26/finite-moves --workers 4
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
