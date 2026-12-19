@@ -523,6 +523,27 @@ chc26-queries-audit:
 chc26-queries-replay:
 	$(PYTHON) -m evaluation.chc_query_report --workers $(WORKERS)
 
+CHC_STRONG_OUT ?= build/chc26/strong-rerun
+CHC_STRONG_WORKERS ?= 16
+.PHONY: chc26-strong-setup chc26-strong-smoke chc26-strong-dev chc26-strong-resume chc26-strong-audit chc26-strong-replay
+chc26-strong-setup: golem-setup
+	$(PYTHON) -m evaluation.chc_strong --install
+
+chc26-strong-smoke: chc26-strong-setup
+	$(PYTHON) -m evaluation.chc_strong --smoke --workers 4
+
+chc26-strong-resume: STRONG_FLAGS = --resume
+chc26-strong-dev chc26-strong-resume: chc26-strong-setup
+	$(PYTHON) -m evaluation.chc_strong --output "$(CHC_STRONG_OUT)" --workers $(CHC_STRONG_WORKERS) $(STRONG_FLAGS)
+	$(PYTHON) -m evaluation.chc_strong_diagnosis --output "$(CHC_STRONG_OUT)" $(STRONG_FLAGS)
+	$(PYTHON) -m evaluation.chc_strong_report --from-run "$(CHC_STRONG_OUT)" --archive "$(CHC_STRONG_OUT)/report" --workers $(WORKERS)
+
+chc26-strong-audit:
+	$(PYTHON) -m evaluation.chc_strong_report
+
+chc26-strong-replay:
+	$(PYTHON) -m evaluation.chc_strong_report --workers $(WORKERS)
+
 CHC_LOCAL_OUT ?= build/chc26/local-rerun
 CHC_LOCAL_WORKERS ?= 8
 CHC_LOCAL_PRESSURE ?= 16

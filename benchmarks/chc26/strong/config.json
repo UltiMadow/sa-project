@@ -1,0 +1,58 @@
+{
+  "frozen": {
+    "incremental-local": [
+      "b574796f36c7be5ee7589046a69c2cf9d31343d9",
+      "ca9ec24a94ef82af7e10290a30e014d87341ae1244703caf2adf627e0f875f7d"
+    ],
+    "incremental-queries": [
+      "e6b5e89525004dc931137f54636d7723f55f640c",
+      "a20da7de693d728dada1e4383caf1743b936dbdda87512a440ccb8547d247509"
+    ]
+  },
+  "dev": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+  "upstream": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+  "runner": "709cba409f5c478b4a35b252aa6861e8007f8619420ed0122931e72591f3217b",
+  "layers": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+  "baseline": "50d31356c2a1b224f0687f37f1931e01b5c168e30772c8752f56850448b3d5fa",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "methods": [
+    "incremental-queries",
+    "spacer",
+    "golem-imc",
+    "incremental-local",
+    "golem-spacer",
+    "ice-dt",
+    "golem-pdkind",
+    "eldarica",
+    "golem-split-tpa",
+    "golem-portfolio"
+  ],
+  "timeout_ms": 10000,
+  "address_space_per_process": 1073741824,
+  "z3": "Z3 version 4.15.4 - 64 bit",
+  "z3_sha": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5",
+  "golem": "0.10.0",
+  "golem_sha": "594b6df14e92a47f342b6aede9d0e38bad2b32de207fb0d520f70195a7665d24",
+  "eldarica": "2.3",
+  "eld_sha": "5e405473bef9c09b9f7253a42b2e7561148560c8ecdfbb487038d06bfa0014e3",
+  "python": "3.13.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "ice_dt_rounds": 128
+}

@@ -1083,6 +1083,28 @@ make chc26-queries-dev CHC_QUERIES_WORKERS=8 CHC_QUERIES_PRESSURE=16 WORKERS=8
 
 重放需要冻结提交的 Git 历史和开发集缓存。重测需要 Linux CPU 亲和性接口，普通和高负载并发数均不能超过可用逻辑 CPU 数。低负载组选取普通组中每隔一个槽位的 CPU。默认写入 `build/chc26/queries-rerun`，可用 `CHC_QUERIES_OUT` 指定空目录。代码、环境和配置不变，且已写入完整配对和计时批次时，可用相同参数执行 `make chc26-queries-resume`。
 
+### 强基线与固定失败集诊断
+
+[研究动机](docs/chc26-review/README.md) · [实验分析](benchmarks/chc26/strong/NOTES.md) · [主表与分项](benchmarks/chc26/strong/RESULTS.md) · [805 项逐题对照](benchmarks/chc26/strong/comparison.csv) · [105 项未证](benchmarks/chc26/strong/failures.csv) · [两例漏检](benchmarks/chc26/strong/errors.csv)
+
+单核对照包括冻结 E4（`b574796`）、E5（`e6b5e89`）、ICE-DT、Z3 Spacer、[Eldarica 2.3](https://github.com/uuverifiers/eldarica/releases/tag/v2.3) 及 Golem 0.10 的 Spacer、IMC、PD-Kind、split-TPA。另按[竞赛模板](https://github.com/chc-comp/chc-comp-2026/blob/main/benchmark-defs/golem.xml.template)在四个逻辑 CPU 上同时启动四个 Golem 引擎，单列结果。该配置使用本地版本、10 秒墙钟和每个进程 1 GiB 地址空间。组合的内存上限按进程生效，CPU 秒包含子进程，RSS 是单进程最大峰值。
+
+在配置好项目环境的 Linux x86-64 主机运行。离线审计只读取归档，重放和完整实验需要相应 Git 历史与开发集缓存。若缓存缺失，先执行 `make chc26-fetch WORKERS=4`。运行器使用 Linux CPU 亲和性、进程组、子进程回收和 pidfd，需支持这些接口的内核与 glibc。
+
+```bash
+make chc26-strong-audit
+make chc26-strong-replay WORKERS=8
+make chc26-strong-smoke
+make chc26-strong-dev CHC_STRONG_WORKERS=16 WORKERS=8
+```
+
+- `smoke` 和 `dev` 自动准备带 SHA-256 校验的 Golem 和 Eldarica。若 WSL 无法直连，可把官方的 `eldarica-x86-linux-static.gz` 放到 `build/chc26/strong-tools/`，再执行 `make chc26-strong-setup`。Eldarica 指定 800 MiB 预留、704 MiB 堆上限，并开启 `-verifySolutions`。Golem 启用 `--validate`。Z3 Spacer 记录原生判定。
+- `CHC_STRONG_WORKERS` 在 4 和本机可用逻辑 CPU 数之间选择，建议为 4 的倍数。`WORKERS` 仅控制独立证书重放。输出默认放在 `build/chc26/strong-rerun`。可用 `CHC_STRONG_OUT` 指定空目录，环境、代码、配置和完整配对不变时用相同参数执行 `make chc26-strong-resume` 续跑。
+- 固定诊断对象来自上轮 E5 归档。105 个安全参考各做两次默认跟踪和一次同总预算的阶段扩时。两例错误各做 10 秒跟踪和 120 秒专项。各时点的无解前缀从同一条长运行轨迹读取。全部诊断独立于 805 项主测。所有输入来自 `chc26.load_dev()`。
+- `audit` 按清单验证配对、时间、资源、参考方向、诊断覆盖及表格。`replay` 额外用冻结 E4 检查本项目保存的证明和错误轨迹。外部工具的原生结论不在该独立重放范围内。
+
+单核原生工具发生异常时，脚本还会对同一输入做 1 GiB 和 2 GiB 地址空间复测。Eldarica 的预留空间、堆大小同步调整，复测继续启用验证。两种结果只记录到 [异常明细](benchmarks/chc26/strong/exceptions.csv)，不替换主测。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

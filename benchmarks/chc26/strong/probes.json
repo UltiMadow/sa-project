@@ -1,0 +1,42 @@
+{
+  "source": "a20da7de693d728dada1e4383caf1743b936dbdda87512a440ccb8547d247509",
+  "limit": 10000,
+  "long_ms": 120000,
+  "profiles": [
+    "profile",
+    "repeat",
+    "time"
+  ],
+  "deep": [
+    "depth",
+    "bmc",
+    "spacer",
+    "golem-split-tpa",
+    "golem-portfolio"
+  ],
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "previous": "7f7728c950118fa36a547d540811df3ad798dbb2f0853cd7856ee0156888f8fd",
+  "hooks": {
+    "chc_strong_trace.py": "6430b3a94a2b98af5fa5f82a27eb11d678ae4681e79ead8db8235c29268fded8",
+    "chc_strong_diagnosis.py": "3dba9b2d003c21f2e51fbf052e1b822f4b6aaba6dcb5adc4ffa9a9e7019439f9",
+    "chc_reserve_gap.py": "788c2fbadff9c8dda62faf4ab3dc41efa85c33cbc13d105a0aa88716b006b529",
+    "chc_stable_gap.py": "9a91cec1d431dfdb94f0709b2b8f3b77c1547150b7d8070c0a173ed92f79ef9d"
+  }
+}
