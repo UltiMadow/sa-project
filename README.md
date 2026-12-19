@@ -1293,6 +1293,35 @@ python -m evaluation.chc_evolve benchmarks/chc26/finite-moves finite-moves multi
 python -m evaluation.chc_drift benchmarks/chc26/finite-moves --workers 4
 ```
 
+### 二次等式与守恒表达式（quadratic-chc）
+
+继承 `finite-moves`，增加一个可选的多关系证明阶段。仅在图压缩完成、位移无法枚举、原有证明路径没成功且还剩足够时间时启动。最多 6 个位置和 6 个整数槽，局部预算 1.2 秒，另为证书或后续证伪保留至少 0.8 秒的目标余量。非线性查询超时会放弃该次尝试。当前默认 CLI 方法保持不变。
+
+1. 对每个关系从空集开始，求解入口和蕴涵反例。把后继点提升到含常数、原变量和平方项的向量，以有理数消元计算消失在所有已接纳样本上的二次等式。另记录每个变量仍成立的符号约束。
+2. 若上述摘要排不掉坏点，从每个自循环的前后状态特征差中学习守恒表达式。用 Z3 反复反驳变化量为零的猜测，在新一轮分量传播中跟踪守恒表达式在不同入口上的正负范围。仍未成功时尝试加入两两乘积的等式。
+3. 每个候选必须在压缩图上归纳成立，恢复并重新解析后再验证全部边。正式计时包含原始 Horn 规则核验，另外用冻结检查器重放。输入仍是线性整数 CHC，输出证书可以用整数乘法，因此要区分输入和证明语言。
+
+[805 个开发程序的结果和消融](benchmarks/chc26/quadratic/NOTES.md) · [证明差集](benchmarks/chc26/quadratic/changes.csv) · [外部基线](benchmarks/chc26/quadratic/external.csv) · [参考分组](benchmarks/chc26/quadratic/reference.csv) · [互补判定](benchmarks/chc26/quadratic/exclusive.csv) · [22 题配对消融](benchmarks/chc26/quadratic/ablation/RESULTS.md) · [删除非线性合取项](benchmarks/chc26/quadratic/ablation/products.csv)
+
+```bash
+python -m unittest tests.test_quadratic_summary tests.test_finite_moves tests.test_component_summary
+python -m evaluation.chc_evolve build/chc26/quadratic quadratic-chc dev --run --workers 16
+python -m evaluation.chc_updated_gap build/chc26/quadratic --write
+python -m evaluation.chc_drift build/chc26/quadratic --run --workers 4
+python -m evaluation.chc_quadratic build/chc26/quadratic --run --workers 16
+```
+
+使用本版本源码和新的输出目录重跑。复算归档时执行以下命令，不重新求解基准。
+
+```bash
+python -m evaluation.chc_evolve benchmarks/chc26/quadratic quadratic-chc dev --workers 8
+python -m evaluation.chc_updated_gap benchmarks/chc26/quadratic
+python -m evaluation.chc_drift benchmarks/chc26/quadratic --workers 4
+python -m evaluation.chc_quadratic benchmarks/chc26/quadratic --workers 8
+```
+
+从冻结 M10.6 复盘开始的实验记录依次是[未证明分组和 break 轨迹](benchmarks/chc26/deep-gap/NOTES.md)、[位移闭包](benchmarks/chc26/translation/NOTES.md)、[单关系增量析取](benchmarks/chc26/pair-cache/NOTES.md)、[首次冲突](benchmarks/chc26/context-reuse/NOTES.md)、[分支位移](benchmarks/chc26/finite-moves/NOTES.md)和[二次摘要](benchmarks/chc26/quadratic/NOTES.md)。各批次存在负载波动，报告按同批配对分析，不叠加各轮最高值。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

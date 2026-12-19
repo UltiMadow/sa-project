@@ -1,0 +1,5 @@
+scope,sha256,input,external_single_proofs,ms,removed,without_products
+full,3a96629a63050f9c1e9e5cecc00c9d5984d2d2d5fcd8299fa7f1a052fde327eb,extra-small-lia/s_multipl_22_000.smt2,0,4517.566,4,invariant violates step rule 4
+full,781a074c2328d269c0961530ca6e4c43ba58c345a84a9e89c1de6fd8bfae449e,extra-small-lia/s_multipl_25_000.smt2,0,4102.829,4,invariant violates bad rule 5
+ablation,3a96629a63050f9c1e9e5cecc00c9d5984d2d2d5fcd8299fa7f1a052fde327eb,extra-small-lia/s_multipl_22_000.smt2,0,3410.306,4,invariant violates step rule 4
+ablation,781a074c2328d269c0961530ca6e4c43ba58c345a84a9e89c1de6fd8bfae449e,extra-small-lia/s_multipl_25_000.smt2,0,5239.568,4,invariant violates bad rule 5

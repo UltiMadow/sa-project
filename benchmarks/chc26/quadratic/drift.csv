@@ -1,0 +1,7 @@
+sha256,input,method,archived,observed,success,wall_ms
+297dc4b9b2656959afdcb9a84834cedac344c2375d60a35088a40e90a105224a,vmt-chc-benchmarks/ctigar/NetBSD_loop_int.c_000.smt2,deep-chc,PROVED,TIMEOUT PROVED PROVED,2,10000 4544.799 4700.976
+297dc4b9b2656959afdcb9a84834cedac344c2375d60a35088a40e90a105224a,vmt-chc-benchmarks/ctigar/NetBSD_loop_int.c_000.smt2,quadratic-chc,PROVED,TIMEOUT PROVED PROVED,2,10000 4689.562 4472.601
+40f4e55d1801ab1ef195be4c2f595cf448d72dff7dde0b217b060e2924ad0c72,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e1_1292_000.smt2,deep-chc,PROVED,TIMEOUT PROVED PROVED,2,10000 3656.382 3493.427
+40f4e55d1801ab1ef195be4c2f595cf448d72dff7dde0b217b060e2924ad0c72,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e1_1292_000.smt2,quadratic-chc,PROVED,TIMEOUT PROVED PROVED,2,10000 3621.04 3565.936
+d2995be8d4973bf669d0943fb139ea4ddb1a01983e46bbfa06690deab2414176,vmt-chc-benchmarks/ctigar/nest-len.c_000.smt2,deep-chc,PROVED,TIMEOUT PROVED PROVED,2,10000 4537.941 4517.484
+d2995be8d4973bf669d0943fb139ea4ddb1a01983e46bbfa06690deab2414176,vmt-chc-benchmarks/ctigar/nest-len.c_000.smt2,quadratic-chc,PROVED,TIMEOUT PROVED PROVED,2,10000 4729.687 4531.418

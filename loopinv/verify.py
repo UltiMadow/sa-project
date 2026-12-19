@@ -39,7 +39,9 @@ TRANSLATION = "translation-chc"
 REUSE_PAIRS = "incremental-pairs"
 FIRST_CONFLICT = "context-reuse"
 FINITE_MOVES = "finite-moves"
-CONFLICT_PROFILES = (FIRST_CONFLICT,FINITE_MOVES)
+QUADRATIC = "quadratic-chc"
+MOVE_PROFILES = (FINITE_MOVES,QUADRATIC)
+CONFLICT_PROFILES = (FIRST_CONFLICT,*MOVE_PROFILES)
 PAIR_CACHE_PROFILES = (REUSE_PAIRS,*CONFLICT_PROFILES)
 TRANSLATION_PROFILES = (TRANSLATION,*PAIR_CACHE_PROFILES)
 DEEP_PROFILES = (DEEP,*TRANSLATION_PROFILES)
@@ -199,7 +201,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   incremental_queries=strategy in QUERY_PROFILES, summaries=strategy in (COMPONENTS,*BALANCED_PROFILES),
                                   balanced=strategy in BALANCED_PROFILES,
                                   translations=strategy in TRANSLATION_PROFILES,
-                                  finite_moves=strategy==FINITE_MOVES)
+                                  finite_moves=strategy in MOVE_PROFILES,
+                                  quadratic=strategy==QUADRATIC)
         if proof is not None:
             reason, formula = proof
             phase = "location"
