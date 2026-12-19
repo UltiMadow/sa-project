@@ -507,6 +507,22 @@ chc26-violations-audit:
 chc26-violations-replay:
 	$(PYTHON) -m evaluation.chc_violations --replay
 
+CHC_QUERIES_OUT ?= build/chc26/queries-rerun
+CHC_QUERIES_WORKERS ?= 8
+CHC_QUERIES_PRESSURE ?= 16
+.PHONY: chc26-queries-dev chc26-queries-resume chc26-queries-audit chc26-queries-replay
+chc26-queries-resume: QUERIES_FLAGS = --resume
+chc26-queries-dev chc26-queries-resume:
+	$(PYTHON) -m evaluation.chc_queries --output "$(CHC_QUERIES_OUT)" --workers $(CHC_QUERIES_WORKERS) --pressure $(CHC_QUERIES_PRESSURE) $(QUERIES_FLAGS)
+	$(PYTHON) -m evaluation.chc_query_study --output "$(CHC_QUERIES_OUT)" $(QUERIES_FLAGS)
+	$(PYTHON) -m evaluation.chc_query_report --from-run "$(CHC_QUERIES_OUT)" --archive "$(CHC_QUERIES_OUT)/report" --workers $(WORKERS)
+
+chc26-queries-audit:
+	$(PYTHON) -m evaluation.chc_query_report
+
+chc26-queries-replay:
+	$(PYTHON) -m evaluation.chc_query_report --workers $(WORKERS)
+
 CHC_LOCAL_OUT ?= build/chc26/local-rerun
 CHC_LOCAL_WORKERS ?= 8
 CHC_LOCAL_PRESSURE ?= 16

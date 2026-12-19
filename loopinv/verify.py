@@ -30,7 +30,9 @@ CACHED = "cached-certificate"
 CACHED_REGIONS = "cached-regions"
 INCREMENTAL_MASKS = "incremental-masks"
 INCREMENTAL_LOCAL = "incremental-local"
-REGION_PROFILES = (CACHED_REGIONS, INCREMENTAL_MASKS, INCREMENTAL_LOCAL)
+INCREMENTAL_QUERIES = "incremental-queries"
+LOCAL_INCREMENTAL_PROFILES = (INCREMENTAL_LOCAL, INCREMENTAL_QUERIES)
+REGION_PROFILES = (CACHED_REGIONS, INCREMENTAL_MASKS, *LOCAL_INCREMENTAL_PROFILES)
 ELASTIC_PROFILES = (ELASTIC, CACHED, *REGION_PROFILES)
 RESERVED_PROFILES = (PROTECTED, RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES)
 CONTEXT_PROFILES = ("multiguard-or", "progress-or", *RESERVED_PROFILES)
@@ -170,8 +172,9 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   adaptive=strategy == "progress-or", protected=strategy in RESERVED_PROFILES,
                                   relation_model=strategy in (RELATION_MODEL, HEADROOM, SHARED, *ELASTIC_PROFILES),
                                   early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
-                                  incremental=strategy in (INCREMENTAL_MASKS, INCREMENTAL_LOCAL),
-                                  incremental_local=strategy == INCREMENTAL_LOCAL)
+                                  incremental=strategy in (INCREMENTAL_MASKS, *LOCAL_INCREMENTAL_PROFILES),
+                                  incremental_local=strategy in LOCAL_INCREMENTAL_PROFILES,
+                                  incremental_queries=strategy == INCREMENTAL_QUERIES)
         if proof is not None:
             reason, formula = proof
             phase = "location"

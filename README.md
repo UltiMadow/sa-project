@@ -1066,6 +1066,23 @@ make chc26-local-dev CHC_LOCAL_WORKERS=8 CHC_LOCAL_PRESSURE=16 WORKERS=8
 
 重放需要冻结提交的 Git 历史和开发集缓存。重跑还需要 Linux CPU 亲和性接口，两个并发配置均须在可用逻辑 CPU 数内，低负载组隔一个主测槽位取一个。默认写入 `build/chc26/local-rerun`，可用 `CHC_LOCAL_OUT` 指定空目录。代码、环境和配置不变且已写入完整配对与完整批次时，可用相同参数执行 `make chc26-local-resume`。
 
+### 增量反例查询
+
+[实验分析](benchmarks/chc26/queries/NOTES.md) · [完整结果](benchmarks/chc26/queries/RESULTS.md) · [805 项逐程序对照](benchmarks/chc26/queries/comparison.csv) · [HOLA/31 配对复测](benchmarks/chc26/queries/targeted.csv) · [固定候选逐轮对照](benchmarks/chc26/queries/obligations.csv)
+
+`incremental-queries` 在 `incremental-local` 的位置掩码和局部析取学习阶段，为同一压缩图中的边保留最多 16 个 Z3 `QF_LIA` 求解器。每次检查临时加入源不变量与目标不变量的否定，再弹出该轮约束。边关系和两个端点的条件都与已证无解的查询结构相同时，可以跳过该次检查。超出缓存上限的边仍然检查。反向推理、仿射候选生成、证书还原及原始规则核验均沿用 E4。
+
+```bash
+build/venv/bin/python -m loopinv.verify examples/location_switch.smt2 --method incremental-queries --timeout-ms 10000
+make chc26-queries-audit
+make chc26-queries-replay WORKERS=8
+make chc26-queries-dev CHC_QUERIES_WORKERS=8 CHC_QUERIES_PRESSURE=16 WORKERS=8
+```
+
+单程序命令执行完整求解流程，可能在前序阶段获证。三个 Make 目标依次用于从归档重建表格并核对反例查询、再用冻结的 E4（`b574796`）独立重放全部证明和错误轨迹、从开发集缓存重新运行实验。主测每个输入每版限时 10 秒、地址空间 1 GiB。HOLA/31 的混合复测、三档负载专项和分段计时独立统计。另从两版各采集一条未计分的候选历史，按相同顺序比较逐次新建求解器、复用求解器及完整增量查询的开销。
+
+重放需要冻结提交的 Git 历史和开发集缓存。重测需要 Linux CPU 亲和性接口，普通和高负载并发数均不能超过可用逻辑 CPU 数。低负载组选取普通组中每隔一个槽位的 CPU。默认写入 `build/chc26/queries-rerun`，可用 `CHC_QUERIES_OUT` 指定空目录。代码、环境和配置不变，且已写入完整配对和计时批次时，可用相同参数执行 `make chc26-queries-resume`。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

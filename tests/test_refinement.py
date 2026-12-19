@@ -132,7 +132,7 @@ class ProgressTests(TestCase):
         self.assertAlmostEqual(stats["grant_ms"],1800.)
 
     def test_location_refinement_can_exceed_original_round_limit(self):
-        mask = SimpleNamespace(graph=None, select=lambda budget: {}, refine=lambda *args: None)
+        mask = SimpleNamespace(graph=None, teacher=None, select=lambda budget: {}, refine=lambda *args: None)
         stats = dict(mask_rounds=0,mask_samples=0)
         budget = Budget(3000)
         control = Refinement(budget,budget.deadline,stats)

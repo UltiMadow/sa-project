@@ -110,7 +110,7 @@ class ReservationTests(TestCase):
 class IntegrationTests(TestCase):
     def test_single_relation_can_use_spare_rounds(self):
         clock = Budget(3000)
-        obj = SimpleNamespace(graph=None, select=lambda _: {}, refine=lambda *args: None)
+        obj = SimpleNamespace(graph=None, teacher=None, select=lambda _: {}, refine=lambda *args: None)
         stats = dict(mask_rounds=0,mask_samples=0)
         plan = Plan.location(clock,Budget(5000),stats,False)
         deadline = clock.deadline

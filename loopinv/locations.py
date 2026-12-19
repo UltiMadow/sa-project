@@ -174,16 +174,23 @@ class Graph:
         return text
 
 
-def violation(graph, inv, budget, *, goals=True):
+def violation(graph, inv, budget, *, goals=True, teacher=None):
     """Witness a positive, negative or implication for the reduced graph."""
+    if teacher is not None:
+        if graph is not teacher.graph:
+            raise ValueError("counterexample cache belongs to a different graph")
+        budget.remaining_ms()
     for (i, j), edge in graph.edges.items():
         if j is None and not goals:
             continue
         if (i is not None and z3.is_false(inv[i])) or (j is not None and z3.is_true(inv[j])):
             continue
-        before = inv[i] if i is not None else z3.BoolVal(True)
-        later = rename(inv[j], graph.x, graph.y) if j is not None else z3.BoolVal(False)
-        model = sat_model(z3.And(before, edge, z3.Not(later)), budget)
+        if teacher is None:
+            before = inv[i] if i is not None else z3.BoolVal(True)
+            later = rename(inv[j], graph.x, graph.y) if j is not None else z3.BoolVal(False)
+            model = sat_model(z3.And(before, edge, z3.Not(later)), budget)
+        else:
+            model = teacher.check((i,j),edge,inv,budget)
         if model is not None:
             source = None if i is None else (i, state_values(model, graph.x))
             target = None if j is None else (j, state_values(model, graph.y))
@@ -228,6 +235,7 @@ class LocationMasks:
         self.cache = {}
         self.pos, self.neg, self.edges = [], [], []
         self.selector = None
+        self.teacher = None
         columns = affine_columns(graph, budget)
         offset = 0
         for i, width in graph.live.items():
@@ -309,7 +317,7 @@ class LocationMasks:
                 inv = select_local(self, budget, stats)
             if inv is None:
                 break
-            sample = violation(self.graph, inv, budget)
+            sample = violation(self.graph, inv, budget, teacher=self.teacher)
             if sample is None:
                 return inv
             if extra:
@@ -323,7 +331,7 @@ class LocationMasks:
 
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
             relation_model=False, early=None, shared=None, extend=False, incremental=False,
-            incremental_local=False):
+            incremental_local=False, incremental_queries=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -368,6 +376,9 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                     from .incremental_masks import IncrementalSelector
                     learner.selector = IncrementalSelector(learner.size)
                 learner.incremental_local = incremental_local
+                if incremental_queries:
+                    from .edge_queries import EdgeQueries
+                    learner.teacher = EdgeQueries(graph, stats)
                 if extend and protected:
                     from .elastic import ElasticRefinement
                     progress = ElasticRefinement.location(budget, wall, stats, tagged, len(graph.removed))

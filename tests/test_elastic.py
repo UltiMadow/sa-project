@@ -94,7 +94,7 @@ class ElasticBudgetTests(TestCase):
         plan = ElasticRefinement.location(budget,Budget(8000),stats,True,8)
         count = []
         expr = SimpleNamespace(hash=lambda:len(count))
-        learner = SimpleNamespace(graph=None,select=lambda _: {1:expr},
+        learner = SimpleNamespace(graph=None, teacher=None, select=lambda _: {1:expr},
                                   refine=lambda a,b:count.append((a,b)))
         with patch.object(locations,"violation",side_effect=[(n,n+1) for n in range(394)]+[None]):
             result = locations.LocationMasks.learn(learner,budget,stats,elastic=True,progress=plan)

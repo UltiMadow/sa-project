@@ -124,6 +124,7 @@ class CertificateTests(TestCase):
     def test_mask_extension_respects_search_and_certificate_time(self):
         class Mask:
             graph = None
+            teacher = None
 
             def select(self, budget):
                 return {}
