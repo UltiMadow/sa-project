@@ -33,8 +33,10 @@ INCREMENTAL_LOCAL = "incremental-local"
 INCREMENTAL_QUERIES = "incremental-queries"
 ZONE = "zone-refine"
 ZONE_PROFILES = ("zone-raw", "zone-pairs", "zone-deep", ZONE)
+BALANCED = "balanced-chc"
+BALANCED_PROFILES = (BALANCED,)
 COMPONENTS = "component-summary"
-QUERY_PROFILES = (INCREMENTAL_QUERIES, COMPONENTS, *ZONE_PROFILES)
+QUERY_PROFILES = (INCREMENTAL_QUERIES, COMPONENTS, *BALANCED_PROFILES, *ZONE_PROFILES)
 LOCAL_INCREMENTAL_PROFILES = (INCREMENTAL_LOCAL, *QUERY_PROFILES)
 REGION_PROFILES = (CACHED_REGIONS, INCREMENTAL_MASKS, *LOCAL_INCREMENTAL_PROFILES)
 ELASTIC_PROFILES = (ELASTIC, CACHED, *REGION_PROFILES)
@@ -79,7 +81,10 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
         options.update(independent_q=True, layered=strategy == "layered" or (hybrid and not eager))
     if strategy in ATOM_PROFILES:
         options.update(partial_atoms=True, guarded_linear=strategy != "partial-atoms")
+    component_route = strategy in BALANCED_PROFILES and len(loop.relation_arities)>1
     limit = proof_limit(timeout_ms)
+    if component_route:
+        limit = min(limit,1450)
     result = synthesize(loop, **options, timeout_ms=limit)
     if not eager or result.status != "UNKNOWN" or policy.winner:
         return result, False
@@ -95,6 +100,8 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
         # Preserve at least half the remaining wall time for trace completion.
         spare = max(0, int((policy.wall.deadline - monotonic())*500))
         grant = max(0, min(limit, spare) - left)
+    if component_route:
+        grant = min(grant,400)
     shared = policy.shared if strategy == SHARED else None
     if shared is not None and grant and rounds > 0:
         grant = shared.retry_ms(grant, left, early, monotonic(), multiple=len(loop.relation_arities)>1)
@@ -179,7 +186,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
                                   incremental=strategy in (INCREMENTAL_MASKS, *LOCAL_INCREMENTAL_PROFILES),
                                   incremental_local=strategy in LOCAL_INCREMENTAL_PROFILES,
-                                  incremental_queries=strategy in QUERY_PROFILES, summaries=strategy == COMPONENTS)
+                                  incremental_queries=strategy in QUERY_PROFILES, summaries=strategy in (COMPONENTS,*BALANCED_PROFILES),
+                                  balanced=strategy in BALANCED_PROFILES)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -199,7 +207,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
                                                  cache_certificate=strategy in (CACHED, *REGION_PROFILES),
                                                  cache_atoms=strategy in REGION_PROFILES, provenance=provenance,
-                                                 refinement=strategy if strategy in ZONE_PROFILES else None)
+                                                 refinement=strategy if strategy in ZONE_PROFILES else None,
+                                                 deferred=strategy in BALANCED_PROFILES)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:

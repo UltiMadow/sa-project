@@ -1,0 +1,5 @@
+shape,n,p_before,p_after,p_gain,p_loss,v_before,v_after,v_gain,v_loss,seconds_before,seconds_after,common,faster,slower,saved_seconds,median_saved_ms,mean_saved_ms,scc,partitions
+multi,201,111,117,7,1,58,58,0,0,709.098,631.048,168,108,60,44.963,32.26,267.64,21,0
+mixed,542,258,258,4,4,200,201,1,0,1648.847,1646.825,454,235,219,5.805,3.18,12.79,0,1
+integer,62,45,45,0,0,4,4,0,0,193.554,192.977,49,28,21,0.577,13.26,11.77,0,0
+all,805,414,420,11,5,262,263,1,0,2551.499,2470.85,671,371,300,51.346,10.58,76.52,21,1

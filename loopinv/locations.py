@@ -331,7 +331,7 @@ class LocationMasks:
 
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
             relation_model=False, early=None, shared=None, extend=False, incremental=False,
-            incremental_local=False, incremental_queries=False, summaries=False):
+            incremental_local=False, incremental_queries=False, summaries=False, balanced=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -342,6 +342,8 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
         return None, {}
     start = monotonic()
     deadline = start + min(4.0, left/1500)
+    if balanced and tagged:
+        deadline = start + min(6.0, .79*left/1000)
     stats = dict(backward_rounds=0, mask_rounds=0, mask_samples=0, cutpoints=0, stop="", queries=0)
     if tagged and early:
         from .headroom import proof_end

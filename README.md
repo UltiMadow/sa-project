@@ -1172,6 +1172,23 @@ build/venv/bin/python -m evaluation.chc_stage_report benchmarks/chc26/component
 
 
 
+### 按关系结构分配搜索时间（balanced-chc）
+
+沿用 `incremental-queries` 的查询方式。多关系程序先给普通 ICE 至多 1450 ms，重试最多再增加 400 ms，把剩余时间的 79%（上限 6 秒）留给位置搜索，包含分量摘要。单关系程序保留普通局部析取的优先级。仅当上下文出现冲突、普通搜索未解且还剩 950 ms 以上时才试局部划分，划分至多 1350 ms，并为证伪留出 650 ms。所有阶段受同一总时限约束。
+
+[完整开发集和重复实验](benchmarks/chc26/balanced/NOTES.md) · [按程序结构分解成本](benchmarks/chc26/balanced/cost.csv)
+
+```bash
+python -m unittest tests.test_balanced_chc
+python -m evaluation.chc_stage build/chc26/balanced incremental-queries balanced-chc --workers 16
+python -m evaluation.chc_stage_report build/chc26/balanced --write --workers 12
+python -m evaluation.chc_phase_cost build/chc26/balanced --write
+python -m evaluation.chc_stage_repeat build/chc26/balanced incremental-queries balanced-chc --run --workers 12
+```
+
+只复算已归档结果时将目录换成 `benchmarks/chc26/balanced`，省略首条生成原始记录的 `evaluation.chc_stage` 命令，去掉 `--write` 和 `--run`。
+
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

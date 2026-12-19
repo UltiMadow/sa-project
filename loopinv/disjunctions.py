@@ -240,7 +240,7 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
 
 def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False,
             multiguard=False, adaptive=False, protected=False, early=None, shared=None, extend=False,
-            cache_certificate=False, cache_atoms=False, provenance=None, refinement=None):
+            cache_certificate=False, cache_atoms=False, provenance=None, refinement=None, deferred=False):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -268,7 +268,7 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             stats["rounds"] += stats["focus"].get("rounds", 0)
         if result is None and multiguard and len(loop.bool_slots) >= 2:
             from .contexts import attempt as contexts
-            if refinement and provenance is None:
+            if (refinement or deferred) and provenance is None:
                 from .provenance import Recorder
                 provenance = Recorder()
             stats["contexts"] = {}
@@ -298,6 +298,19 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
         stats["stop"] = "proved" if result else "no hypothesis or round limit"
     except (SearchStopped, ValueError, z3.Z3Exception) as exc:
         stats["stop"] = str(exc)[:120]
+    if (deferred and result is None and provenance is not None and provenance.log
+            and provenance.log["collision"] and wall.deadline-monotonic() > .95):
+        # Spend only time left after the original pair learner. The restart
+        # itself leaves at least .65s to complete the error search.
+        from .zone_refinement import attempt as restart
+        stats["partitions"] = {}
+        spare = Budget(2000)
+        spare.deadline = min(wall.deadline,spare.deadline)
+        result = restart(loop,provenance.log,spare,stats["partitions"],"zone-deep")
+        for key,n in spare.queries.items():
+            budget.queries[key] += n
+        if result:
+            stats["stop"] = "proved"
     stats["elapsed_ms"] = round((monotonic()-started)*1000, 3)
     stats["queries"] = sum(budget.queries.values())
     return result, stats, tuple(history[len(first.history):])
