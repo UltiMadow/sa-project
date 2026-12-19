@@ -1158,6 +1158,20 @@ make chc26-zone-replay
 审计只读归档。主测默认输出到 `build/chc26/zone-rerun`。重放由冻结 E5 核对所有归档判定，关系模型走独立的逐规则检查。新一轮实验在当前代码上运行，原始求解器摘要见每组 config.json。
 
 
+### 多关系分量摘要
+
+[201 项对照](benchmarks/chc26/component/RESULTS.md) · [分析](benchmarks/chc26/component/NOTES.md)
+
+`component-summary` 在 E5 多关系反向推理和掩码搜索之间，对压缩后至多 12 个节点且每个至多 8 个参数的图，沿强连通分量拓扑序计算归纳摘要。按上游已经稳定的关系约束后继。域包含仿射等式、八边形方向的有限上界和一元同余。每个分量内持续加入未覆盖的初始化或一步后继，直到入边、内边都稳定。重建被压缩的关系并核验原规则。摘要最多使用原位置阶段中的 850 ms，失败时继续原搜索。该模式保留 E5 的单关系路径。
+
+```bash
+build/venv/bin/python -m evaluation.chc_subset build/chc26/components-rerun multi incremental-queries component-summary
+build/venv/bin/python -m evaluation.chc_stage_report build/chc26/components-rerun --write --workers 8
+build/venv/bin/python -m evaluation.chc_stage_report benchmarks/chc26/component
+```
+
+
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

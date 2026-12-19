@@ -12,11 +12,12 @@ from .chc_queries import history
 def retest(folder, methods, *, run=False, workers=0, trials=2, extra=()):
     info,_,_ = report.cohort()
     config, data = report.read(folder,info)
-    if config["ids"]!="dev" or not set(methods)<=data.keys():
-        raise ValueError("expected full main run")
+    if not set(methods)<=data.keys():
+        raise ValueError("expected both methods")
+    ids = set(data[methods[0]])
     _,focus = history()
-    changed = {h for h in info if len({data[m][h]["status"] for m in methods})>1}
-    targets = sorted(focus | changed | set(extra))
+    changed = {h for h in ids if len({data[m][h]["status"] for m in methods})>1}
+    targets = sorted((focus & ids) | changed | set(extra))
     batches = [data]
     for i in range(trials):
         branch = folder/("repeat"+str(i+1))

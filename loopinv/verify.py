@@ -33,7 +33,8 @@ INCREMENTAL_LOCAL = "incremental-local"
 INCREMENTAL_QUERIES = "incremental-queries"
 ZONE = "zone-refine"
 ZONE_PROFILES = ("zone-raw", "zone-pairs", "zone-deep", ZONE)
-QUERY_PROFILES = (INCREMENTAL_QUERIES, *ZONE_PROFILES)
+COMPONENTS = "component-summary"
+QUERY_PROFILES = (INCREMENTAL_QUERIES, COMPONENTS, *ZONE_PROFILES)
 LOCAL_INCREMENTAL_PROFILES = (INCREMENTAL_LOCAL, *QUERY_PROFILES)
 REGION_PROFILES = (CACHED_REGIONS, INCREMENTAL_MASKS, *LOCAL_INCREMENTAL_PROFILES)
 ELASTIC_PROFILES = (ELASTIC, CACHED, *REGION_PROFILES)
@@ -178,7 +179,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   early=early, shared=shared, extend=strategy in ELASTIC_PROFILES,
                                   incremental=strategy in (INCREMENTAL_MASKS, *LOCAL_INCREMENTAL_PROFILES),
                                   incremental_local=strategy in LOCAL_INCREMENTAL_PROFILES,
-                                  incremental_queries=strategy in QUERY_PROFILES)
+                                  incremental_queries=strategy in QUERY_PROFILES, summaries=strategy == COMPONENTS)
         if proof is not None:
             reason, formula = proof
             phase = "location"

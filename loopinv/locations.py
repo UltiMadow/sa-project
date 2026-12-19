@@ -331,7 +331,7 @@ class LocationMasks:
 
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
             relation_model=False, early=None, shared=None, extend=False, incremental=False,
-            incremental_local=False, incremental_queries=False):
+            incremental_local=False, incremental_queries=False, summaries=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -351,12 +351,18 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
     result = None
     graph = Graph(loop)
     compressed = False
-    for stage in (BACKWARD, MASKS):
+    stages = [BACKWARD, MASKS]
+    if summaries and tagged and masks:
+        from . import component_summary
+        stages.insert(1, component_summary.REASON)
+    for stage in stages:
         if (stage == BACKWARD and not tagged) or (stage == MASKS and not masks):
             continue
         # D has the same time slice in both profiles. Keep a reserve for
         # certificate checking and trace completion under the original wall.
         end = min(deadline, start+1.5) if stage == BACKWARD else deadline
+        if stage not in (BACKWARD,MASKS):
+            end = min(deadline-.4, monotonic()+.85)
         if monotonic() >= end:
             continue
         budget = Budget(1)
@@ -368,6 +374,8 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                 compressed = True
                 stats["cutpoints"] = len(graph.live)
                 inv = graph.backward(budget, stats)
+            elif stage != MASKS:
+                inv = component_summary.learn(graph,budget,stats)
             else:
                 stats["cutpoints"] = len(graph.live)
                 learner = LocationMasks(graph, budget)
