@@ -1,0 +1,25 @@
+{
+  "dev": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a",
+  "source": "4e92b4a7c130d62015200c92c53b3536e473285285e920e28afa3a8fa9bfaf29",
+  "baseline": "a20da7de693d728dada1e4383caf1743b936dbdda87512a440ccb8547d247509",
+  "commit": "6ef6362295c8bcb03aa484b49520e3cbd2c2c4e8",
+  "focus": false,
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "limit_as": 1073741824,
+  "runner": "548ba8fc05d888823c91c86c310f144ef747804f45f13525d7cea67f86312eb9",
+  "worker": "bc7ab12b549e4a8fa45a702fb40ddd85951146af5287a66a8d3aa92e0636827d",
+  "timer": "709cba409f5c478b4a35b252aa6861e8007f8619420ed0122931e72591f3217b",
+  "main_sha256": "8eced442dc59ee13f80dd9319f7a599f62eac5091d1967619470298a74b9910f",
+  "external_sha256": "346af009d00a2196d519868414130a7b20e0decf5bd3062379367e71752e0c98"
+}

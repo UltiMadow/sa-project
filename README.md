@@ -1213,6 +1213,25 @@ python -m evaluation.chc_deep_examples build/chc26/deep --write
 复核时跳过生成原始记录的 `evaluation.chc_stage` 命令，将其余评测路径改为 `benchmarks/chc26/deep`，删除 `--write` 和 `--run`。独立预算曲线重新运行时需要 8 个可用逻辑核。所有 CHC 命令仅使用开发集。
 
 
+### 冻结版 deep-chc 的证明差集
+
+[逐例与消融分析](benchmarks/chc26/deep-gap/NOTES.md) · [101 个未证程序](benchmarks/chc26/deep-gap/misses.csv) · [外部求解器覆盖](benchmarks/chc26/deep-gap/baselines.csv)
+
+复算使用冻结的 805 项主表、外部方法归档和单独采集的证明阶段事件。带 `--workers` 时独立重放诊断证明，并用原始规则检查手写的 break 不变量。需要 Git 中的冻结提交。
+
+```bash
+python -m unittest tests.test_deep_gap
+python -m evaluation.chc_deep_gap_report benchmarks/chc26/deep-gap --workers 6
+```
+
+重新采样使用下面三条命令。采样仅运行开发集的证明阶段，达到证伪回退时结束。延时组只用于分析。
+
+```bash
+python -m evaluation.chc_deep_gap build/chc26/deep-gap/all --workers 10
+python -m evaluation.chc_deep_gap build/chc26/deep-gap/break --focus --workers 6
+python -m evaluation.chc_deep_gap_report build/chc26/deep-gap --write --workers 6
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
