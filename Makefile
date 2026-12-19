@@ -559,6 +559,19 @@ chc26-paths-dev:
 	$(PYTHON) -m evaluation.chc_path_report --folder "$(CHC_PATH_OUT)" --write
 
 
+CHC_STAGE_WORKERS ?= 16
+CHC_ZONE_OUT ?= build/chc26/zone-rerun
+.PHONY: chc26-zone-dev chc26-zone-replay chc26-zone-audit
+chc26-zone-dev:
+	$(PYTHON) -m evaluation.chc_stage "$(CHC_ZONE_OUT)" incremental-queries zone-deep --workers $(CHC_STAGE_WORKERS) --resume
+	$(PYTHON) -m evaluation.chc_stage_report "$(CHC_ZONE_OUT)" --write
+	$(PYTHON) -m evaluation.chc_stage_repeat "$(CHC_ZONE_OUT)" incremental-queries zone-deep --run
+chc26-zone-replay: STAGE_REPLAY = --workers $(WORKERS)
+chc26-zone-audit chc26-zone-replay:
+	$(PYTHON) -m evaluation.chc_stage_report benchmarks/chc26/zone $(STAGE_REPLAY)
+	$(PYTHON) -m evaluation.chc_stage_repeat benchmarks/chc26/zone incremental-queries zone-deep $(STAGE_REPLAY)
+
+
 CHC_LOCAL_OUT ?= build/chc26/local-rerun
 CHC_LOCAL_WORKERS ?= 8
 CHC_LOCAL_PRESSURE ?= 16

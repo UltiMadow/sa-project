@@ -1141,6 +1141,23 @@ if recorder.log and recorder.log["collision"]:
 `feasible` 附带经原始规则重放的错误轨迹，`spurious` 仅排除本次路径，`unknown` 保留未决。若搜索未进入布尔上下文或没有覆盖坏点，则没有待核验路径。
 
 
+### 冲突引导的局部区域细化
+
+[分离实验与重学消融](benchmarks/chc26/fit/README.md) · [805 项主表](benchmarks/chc26/zone/RESULTS.md) · [配对复测](benchmarks/chc26/zone/retest.csv)
+
+`--method zone-deep` 继承 E5，在布尔区域覆盖坏点且来源路径不可行时尝试细化。从靠近出口的需求点开始搜索局部条件，优先用短界，最多 24 次重学，合计最多占用原析取阶段的 2 秒。每次用真实前缀筛选，再按条件的真假划分区域。旧后继仅按蕴含传播。两侧都可以继续扩张。最终仍须完成归纳检查和原始 CHC 核验。原 `incremental-queries` 保留。另有 `zone-pairs`、`zone-raw`、`zone-refine` 消融配置。
+
+Linux 项目环境中执行。完整主测使用 16 个逻辑 CPU 并行，每个进程独占一个槽。需要开发输入缓存和 Git 中的 E5 提交。可通过 `CHC_STAGE_WORKERS` 减少并发，计时结果会变化。
+
+```bash
+make chc26-zone-audit
+make chc26-zone-dev
+make chc26-zone-replay
+```
+
+审计只读归档。主测默认输出到 `build/chc26/zone-rerun`。重放由冻结 E5 核对所有归档判定，关系模型走独立的逐规则检查。新一轮实验在当前代码上运行，原始求解器摘要见每组 config.json。
+
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
