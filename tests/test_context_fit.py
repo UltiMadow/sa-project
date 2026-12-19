@@ -38,3 +38,13 @@ class SeparatorTests(TestCase):
         self.assertEqual(separators.filter_reachable(self.loop,z3.BoolVal(True),candidates,
                                                      2,Budget(500),stats),candidates[0])
         self.assertEqual(stats["probes"],3)
+
+    def test_missing_threshold_and_boolean_projection(self):
+        self.bank.bits = (0,)
+        found = list(separators.additional(self.loop,self.bank,[P,Q],(0,1,0),Budget(500)))
+        self.assertEqual(found[0].kind,"bit")
+        found = list(separators.additional(self.loop,self.bank,[(0,0,7)],(0,0,9),Budget(500)))
+        self.assertTrue(any(c.text()=="x2<=7" for c in found))
+        found = list(separators.additional(self.loop,self.bank,[P,(0,1,7)],(0,0,5),Budget(500)))
+        self.assertTrue(any(c.kind=="split" and c.holds(P) and c.holds((0,1,7))
+                            and not c.holds((0,0,5)) for c in found))

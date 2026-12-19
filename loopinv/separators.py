@@ -116,3 +116,33 @@ def filter_reachable(loop, key_guard, options, depth, budget, stats):
         else:
             return first
     return None
+
+
+def additional(loop, bank, supports, demand, budget):
+    """Use omitted bits, exact sample extrema and locally guarded extrema."""
+    points = sorted(set(supports))
+    if not points or demand in points:
+        return
+    bits = set(loop.bool_slots)
+    unused = sorted(bits-set(bank.bits))
+    active = {i for i,j in bank.axes if j is None}
+    ints = [i for i in range(len(demand)) if i not in bits]
+    branches = [((),points)]
+    for i in unused:
+        subset = [p for p in points if p[i] == demand[i]]
+        atom = Bound(i,None,0) if demand[i] else Bound(None,i,-1)
+        if not subset:
+            yield Clause((atom,), "bit")
+        elif len(subset) < len(points):
+            branches.append(((atom,),subset))
+    for guards,subset in branches:
+        for n,(i,j) in enumerate(combinations([*ints,None],2)):
+            if n%32 == 0:
+                budget.remaining_ms()
+            for a,b in ((i,j),(j,i)):
+                term = Bound(a,b,0).term
+                limit = max(map(term,subset))
+                if term(demand) <= limit:
+                    continue
+                kind = "threshold" if i in active and (j is None or j in active) else "axis"
+                yield Clause((*guards,Bound(a,b,limit)), "split" if guards else kind)
