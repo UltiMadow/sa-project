@@ -1259,6 +1259,26 @@ python -m evaluation.chc_evolve benchmarks/chc26/pair-cache incremental-pairs si
 python -m evaluation.chc_pair_replay benchmarks/chc26/pair-cache/prefixes.csv
 ```
 
+### 复用首次上下文冲突（context-reuse）
+
+继承 `incremental-pairs`。布尔变量全部进入上下文时保存首次轨迹，候选收敛时补查尚未检查的退出冲突。普通析取没有找到证明才会用剩余预算做局部分区，投影上下文保留延迟重建。抽象点只用于指导搜索。程序安全仍需要在原始规则上验证。
+
+[完整对照及诊断](benchmarks/chc26/context-reuse/NOTES.md) · [各外部基线差集](benchmarks/chc26/context-reuse/external.csv) · [47 题分区分析](benchmarks/chc26/context-reuse/probe.csv)
+
+```bash
+python -m unittest tests.test_context_reuse tests.test_chc_paths tests.test_chc_refinement
+python -m evaluation.chc_evolve build/chc26/context-reuse context-reuse dev --workers 16 --run
+python -m evaluation.chc_context_probe build/chc26/context-reuse --workers 16
+python -m evaluation.chc_updated_gap build/chc26/context-reuse --write
+python -m evaluation.chc_drift build/chc26/context-reuse --run --workers 4
+python -m evaluation.chc_evolve benchmarks/chc26/context-reuse context-reuse dev --workers 8
+python -m evaluation.chc_context_probe benchmarks/chc26/context-reuse
+python -m evaluation.chc_updated_gap benchmarks/chc26/context-reuse
+python -m evaluation.chc_drift benchmarks/chc26/context-reuse --workers 4
+```
+
+第二至五条在本版源代码与空输出目录下重新实验。后面四条核验归档。除同批变化外，另复测双方都未能复现的历史成功程序。分区诊断两种策略共用本版包，在析取阶段结束就停止，仅用来统计阶段行为。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

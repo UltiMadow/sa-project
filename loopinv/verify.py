@@ -37,7 +37,8 @@ BALANCED = "balanced-chc"
 DEEP = "deep-chc"
 TRANSLATION = "translation-chc"
 REUSE_PAIRS = "incremental-pairs"
-PAIR_CACHE_PROFILES = (REUSE_PAIRS,)
+FIRST_CONFLICT = "context-reuse"
+PAIR_CACHE_PROFILES = (REUSE_PAIRS,FIRST_CONFLICT)
 TRANSLATION_PROFILES = (TRANSLATION,*PAIR_CACHE_PROFILES)
 DEEP_PROFILES = (DEEP,*TRANSLATION_PROFILES)
 BALANCED_PROFILES = (BALANCED,*DEEP_PROFILES)
@@ -217,7 +218,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  cache_atoms=strategy in REGION_PROFILES, provenance=provenance,
                                                  refinement=strategy if strategy in ZONE_PROFILES else None,
                                                  deferred=strategy in BALANCED_PROFILES, lazy=strategy in DEEP_PROFILES,
-                                                 reuse_pairs=strategy in PAIR_CACHE_PROFILES)
+                                                 reuse_pairs=strategy in PAIR_CACHE_PROFILES,
+                                                 keep_conflict=strategy==FIRST_CONFLICT)
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:

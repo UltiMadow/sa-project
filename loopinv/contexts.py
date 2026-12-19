@@ -148,7 +148,7 @@ class Regions:
 
 
 def refine(loop, history, budget, stats, progress=None, *, cache_certificate=False, cache_atoms=False,
-           provenance=None, regions=None):
+           provenance=None, regions=None, capture_final=False):
     restarting = regions is not None
     regions = regions if regions is not None else Regions(loop,history,cache_atoms=cache_atoms)
     stats.update(bits=regions.bits, rounds=0, regions=0)
@@ -181,7 +181,7 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
                     return None
             model = witness(step,budget,now,z3.Not(later))
             if model is None:
-                if restarting and i%8 and provenance is not None:
+                if (restarting or capture_final) and i%8 and provenance is not None:
                     unsafe = witness(bad,budget,now)
                     if unsafe is not None:
                         provenance.hit("exit", i+1, state_values(unsafe,loop.state))
@@ -208,7 +208,7 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
 
 
 def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None, extend=False,
-            cache_certificate=False, cache_atoms=False, provenance=None):
+            cache_certificate=False, cache_atoms=False, provenance=None, capture_final=False):
     """A bounded trial. Its abstract successors never become global facts."""
     start = monotonic()
     budget = Budget(1350)
@@ -225,7 +225,7 @@ def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None
             from .progress import Refinement
             progress = Refinement(budget, parent.deadline-.8, stats)
         return refine(loop,history,budget,stats,progress,cache_certificate=cache_certificate,
-                      cache_atoms=cache_atoms, provenance=provenance)
+                      cache_atoms=cache_atoms, provenance=provenance,capture_final=capture_final)
     except (SearchStopped, ValueError, z3.Z3Exception, RecursionError) as exc:
         stats["stop"] = str(exc)[:120]
         return None
