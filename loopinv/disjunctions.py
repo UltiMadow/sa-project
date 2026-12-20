@@ -196,6 +196,7 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
     expanded = False
     numeric = not bank.bits
     engines = {}
+    checkpoint = monotonic() if stats.get("pace_guards") else None
     for i in range(MAX_EXTRA_ROUNDS if progress is None else 2*MAX_EXTRA_ROUNDS):
         budget.remaining_ms()
         reason = CONTINUED
@@ -245,6 +246,10 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
                 reason = COMPACT
             return reason, " and ".join(c.display(loop.names) for c in candidate) or "True"
         history.append(example)
+        if checkpoint is not None and steady.yield_to_repair(
+                i+1,stats["expanded_rounds"],monotonic()-checkpoint):
+            stats["guard_yield"] = i+1
+            break
         if progress is not None and not progress.record(example, i+1, MAX_EXTRA_ROUNDS):
             break
     return None
@@ -264,7 +269,7 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
         return None, {}, ()
     budget = Budget(1)
     budget.deadline = started + min(5.5, .70*left)
-    protected_tail = mixed == steady.PROFILE and steady.wide_projection(loop)
+    protected_tail = mixed in steady.PROFILES and steady.wide_projection(loop)
     history = list(first.history)
     stats = dict(rounds=0, rows_scanned=0, expanded_rounds=0, boolean_pairs=0,
                  double_guards=0, arithmetic_pairs=0, seed_samples=len(history))
@@ -274,6 +279,7 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
         stats["prefix_grant_ms"] = round(1000*(end-budget.deadline), 3)
         budget.deadline = end
     result = None
+    guard_start = None
     try:
         if ranked is not None and loop.bool_slots:
             from .ranked import attempt as focus
@@ -300,10 +306,12 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             stats["rounds"] += stats["contexts"].get("rounds", 0)
             if record_now and provenance.log and provenance.log["collision"]:
                 stats["first_conflict"] = len(provenance.log["events"])
-                if mixed == steady.PROFILE:
+                if mixed in steady.PROFILES:
                     window = steady.repair_window(loop)
                     budget.deadline = min(budget.deadline, max(monotonic()+.55,wall.deadline-window))
                     stats["repair_window_s"] = window
+                    if mixed == steady.PACED:
+                        stats["pace_guards"] = True
                 elif (mixed in ("context-axis","context-affine") and len(loop.bool_slots)<=MAX_BITS
                         and len(loop.state)-len(loop.bool_slots)>10):
                     # Full control projection with omitted integers. Reserve a
@@ -324,6 +332,9 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             if adaptive:
                 from .progress import Refinement
                 progress = Refinement(budget, wall.deadline-1.25, stats)
+            if mixed == steady.PACED:
+                guard_start = monotonic()
+                stats["guard_left_ms"] = round(1000*(wall.deadline-guard_start),3)
             atoms, post = first.guard_basis
             if stable and loop.bool_slots:
                 from .stability import GrowingSearch, IncrementalChecks
@@ -338,6 +349,8 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
         stats["stop"] = "proved" if result else "no hypothesis or round limit"
     except (SearchStopped, ValueError, z3.Z3Exception) as exc:
         stats["stop"] = str(exc)[:120]
+    if guard_start is not None:
+        stats["guard_ms"] = round(1000*(monotonic()-guard_start),3)
     if (lazy and result is None and provenance is None and wall.deadline-monotonic() > (steady.TRACE_RESERVE if protected_tail else 1.2)
             and stats.get("contexts",{}).get("stop") in ("negative included","unsafe abstraction")):
         # Collect source models only after the unchanged guard learner has failed.
@@ -357,10 +370,12 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             budget.queries[key] += n
         if result:
             stats["stop"] = "proved"
-    if (mixed in ("context-split", "context-axis", "context-affine", steady.PROFILE) and result is None and provenance is not None and provenance.log
+    if (mixed in ("context-split", "context-axis", "context-affine", *steady.PROFILES) and result is None and provenance is not None and provenance.log
             and provenance.log["collision"] and wall.deadline-monotonic() > (1.75 if protected_tail else 1.15)):
         from .context_repair import attempt as repair
         stats["refine"] = {}
+        if mixed == steady.PACED:
+            stats["repair_left_ms"] = round(1000*(wall.deadline-monotonic()),3)
         result = repair(loop, provenance.log, wall, budget, stats["refine"], mixed)
         if result:
             stats["stop"] = "proved"

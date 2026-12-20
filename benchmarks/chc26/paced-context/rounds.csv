@@ -1,0 +1,13 @@
+round,method,n,success,historical_proofs,median_ms,wall_s
+0,context-steady,40,33,11,6372.104,250.1693
+0,context-affine,40,29,9,6723.488,269.9698
+0,early-hull,40,20,0,8482.1,294.6002
+0,context-paced,40,32,11,5217.729,231.2761
+1,context-steady,40,32,11,6154.574,249.6232
+1,context-affine,40,31,10,6001.004,258.5041
+1,early-hull,40,20,0,8773.382,298.0207
+1,context-paced,40,34,10,5000.755,222.7786
+2,context-steady,40,35,11,5736.163,236.7762
+2,context-affine,40,30,9,6077.231,261.1298
+2,early-hull,40,20,0,8568.617,293.8536
+2,context-paced,40,31,11,4976.252,235.7511

@@ -4,6 +4,7 @@ All decisions use the current input shape or live ICE observations only.
 """
 from itertools import combinations, product
 from math import lcm
+from time import monotonic
 
 import z3
 
@@ -12,6 +13,8 @@ from .model import ExpressionParser
 from .relational import _syntax, nodes, symbols
 
 PROFILE = "context-steady"
+PACED = "context-paced"
+PROFILES = (PROFILE, PACED)
 TRACE_RESERVE = 1.50
 
 
@@ -140,3 +143,27 @@ def goal_zones(graph, budget, stats):
                     terms.append((expr if sign==1 else -expr)<=level)
         inv[j] = z3.And(*terms) if terms else z3.BoolVal(True)
     return None
+
+def prefix(search, bound, budget, start, stats):
+    """Keep a slow wide prefix resumable. Only pay extra after depth eight."""
+    ceiling = budget.deadline
+    budget.deadline = min(ceiling, start+.50)
+    split = min(8,bound)
+    stats["prefix_slice_ms"] = round((budget.deadline-start)*1000,3)
+    result = search.search(split,budget)
+    if result is not None or split==bound:
+        return result
+    budget.remaining_ms()
+    elapsed = monotonic()-start
+    # Predict time for the other eight frames, plus some allowance for
+    # increasing costs. Never increase the caller's hard cap.
+    target = max(.50, 2.5*elapsed+.12)
+    budget.deadline = min(ceiling,start+target)
+    stats["prefix_checkpoint_ms"] = round(elapsed*1000,3)
+    stats["prefix_slice_ms"] = round((budget.deadline-start)*1000,3)
+    return search.search(bound,budget)
+
+
+def yield_to_repair(rounds, expanded, seconds):
+    """Only after a logged collision and a sustained, unsuccessful pair search."""
+    return expanded >= 48 and (seconds >= .40 or rounds >= 128)

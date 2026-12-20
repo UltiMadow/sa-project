@@ -70,14 +70,14 @@ def repair(loop, log, budget, stats, profile):
         history = History(loop, log, bank=bank)
         failures = list(conflicts(history,budget))
         wider = expand(history, failures, budget, stats)
-        if profile == steady.PROFILE and steady.prefer_splits(loop, stats):
+        if profile in steady.PROFILES and steady.prefer_splits(loop, stats):
             stats["split_first"] = True
             wider = None
-        elif profile in ("context-affine", steady.PROFILE) and (wider is None or not stats["axes"]):
+        elif profile in ("context-affine", *steady.PROFILES) and (wider is None or not stats["axes"]):
             from .context_affine import augment
             # On small domains let a cheap threshold repair go first.
             if wider is None or len(loop.state)-len(loop.bool_slots) >= 4:
-                extra = steady.moving_forms(bank,budget) if profile == steady.PROFILE else ()
+                extra = steady.moving_forms(bank,budget) if profile in steady.PROFILES else ()
                 richer = augment(bank, failures, budget, stats, extra=extra)
                 if richer is not None:
                     stats["alternative_thresholds"] = stats.pop("thresholds", [])
@@ -116,7 +116,7 @@ def repair(loop, log, budget, stats, profile):
 
 def attempt(loop, log, wall, parent, stats, profile):
     start = monotonic()
-    protected = profile == steady.PROFILE
+    protected = profile in steady.PROFILES
     reserve = steady.TRACE_RESERVE if protected and steady.wide_projection(loop) else .90
     budget = Budget(4100 if protected else 3600)
     budget.deadline = min(budget.deadline, wall.deadline-reserve)

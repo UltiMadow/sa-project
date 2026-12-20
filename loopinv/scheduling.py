@@ -58,6 +58,7 @@ class Interleaver:
         self.prefix_budget = False
         self.deep = False
         self.long_probe = False
+        self.paced = False
         self.prefix_search = None
         self.shared = None
         self.early_event = None
@@ -79,6 +80,7 @@ class Interleaver:
         child = Budget(self.early_ms)
         child.deadline = min(child.deadline, (self.wall.deadline + start)/2)
         original = child.deadline
+        pacing = {}
         reason, trace, replay = "depth bound exhausted", None, 0.0
         try:
             self.probe_loop = isolated_loop(loop)
@@ -92,7 +94,11 @@ class Interleaver:
                 search = Unrolling(self.probe_loop)
                 if self.deep:
                     self.prefix_search = search
-                points = search.search(bound, child)
+                if self.paced:
+                    from .steady import prefix
+                    points = prefix(search,bound,child,start,pacing)
+                else:
+                    points = search.search(bound, child)
             if points is not None:
                 check = monotonic()
                 if self.reserve_replay and check < child.deadline:
@@ -135,6 +141,7 @@ class Interleaver:
                                 queries=sum(child.queries.values()), replay_ms=replay,
                                 completed=completed,
                                 via="bmc" if trace else "none", reason=reason)
+        self.early_event.update(pacing)
         if self.deep:
             self.early_event.update(guesses=guesses, last_unsat=self.prefix_search.last_unsat
                                     if self.prefix_search is not None else -1)

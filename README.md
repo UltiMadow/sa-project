@@ -4,11 +4,11 @@ LoopInv 读取整数循环 JSON 或线性 Horn 子句 SMT-LIB，用 ICE 学习�
 
 [冻结版泛化评测](benchmarks/heldout/RESULTS.md) · [逐例对照](benchmarks/heldout/decisions.csv) · [旧版方法与数据集名称](benchmarks/generalization/NAMES.md) · [旧版泛化报告](benchmarks/generalization/RESULTS.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
-**当前开发版**使用 `sampled-hull` 作为主对照，`quadratic-chc` 作为长期对照。提前调度候选为 `early-hull`，布尔切分实验为 `conflict-cuts`。[805 题完整对照和消融](benchmarks/chc26/hull-release/NOTES.md) · [稳定性](benchmarks/chc26/hull-release/stability.csv) · [合成专项](benchmarks/chc26/hull-release/poly/cost.csv)
+**当前开发版**以 `context-steady`（M14.5）为主版本，`context-paced`（M14.6）为调度优化候选。参见[8 槽完整开发集对照](benchmarks/chc26/paced-context/NOTES.md)、[复现说明](#m146--固定-8-个执行槽的开发集调度实验)与[较早的消融实验](benchmarks/chc26/hull-release/NOTES.md)。
 
 ```bash
-build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-safe.smt2 --method early-hull
-build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-bug.smt2 --method early-hull
+build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-safe.smt2 --method context-steady
+build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-bug.smt2 --method context-paced
 ```
 
 ## 环境配置
@@ -1551,6 +1551,32 @@ python -m evaluation.steady_trials "$D" --workers 16
 python -m evaluation.steady_report "$D" --workers 12 --directions --write
 python -m evaluation.steady_load "$D" --measure --workers 8 --write
 ```
+
+### M14.6 · 固定 8 个执行槽的开发集调度实验
+
+以已提交的 `context-steady`（M14.5，`a3b65f1`）为主对照，同时保留 `context-affine`（M14.4，`bc88bc0`）与 `early-hull`（`4d38890`）。`context-paced`（M14.6）根据增量 BMC 已完成的搜索深度分配时间。在已有布尔上下文覆盖冲突时，若守卫学习经过多轮扩展仍未获证，就把剩余时间用于冲突精化。
+
+[完整报告](benchmarks/chc26/paced-context/NOTES.md) · [主测表](benchmarks/chc26/paced-context/RESULTS.md) · [离线逐题对照](benchmarks/chc26/paced-context/comparison.html) · [历史保留与复测](benchmarks/chc26/paced-context/retention.csv) · [阶段诊断](benchmarks/chc26/paced-context/probe.csv) · [收尾建议](docs/chc26-review/closeout.md)
+
+使用项目虚拟环境复核已有归档。复算表格时可省略 `--workers 8`。指定它时，冻结检查器还会在开发集原始输入上独立重放确定判定。
+
+```bash
+python -m unittest tests.test_paced tests.test_paced_report tests.test_steady tests.test_context_flow tests.test_scheduling
+D=benchmarks/chc26/paced-context
+python -m evaluation.paced_report "$D" --workers 8
+python -m evaluation.paced_probe "$D"
+```
+
+完整重跑需要历史 Git 对象、M14.6 的求解器快照、开发集输入和至少 8 个可用逻辑 CPU。尽量停止其他重负载工作。在新目录中依次执行下列命令。
+
+```bash
+D=build/chc26/paced-context-rerun
+python -m evaluation.paced_trials "$D"
+python -m evaluation.paced_report "$D" --workers 8 --write
+python -m evaluation.paced_probe "$D" --measure
+```
+
+执行槽固定为 8，同题四版绑定同一个逻辑 CPU，逐题轮换顺序。每题每版限时 10 秒，内存 1 GiB，仅加载 805 个开发输入。对上一轮固定的 40 题、四版判定有差异的题和相对上一批 M14.5 出现变化的题另跑两轮。主测记录保持不变。最后一条命令对预选的 28 个开发输入和 M14.5、M14.6 主测有差异的题单独记录各阶段时间、剩余预算和轮次，不计入正式成绩。
 
 ## 冻结版证明与证伪泛化评测
 
