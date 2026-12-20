@@ -1,0 +1,9 @@
+method,group,n,proved,violated,gain,loss,wall_s,common,saved_s
+sampled-hull,all,53,5,1,0,0,509.574,6,0.0
+sampled-hull,mixed,53,5,1,0,0,509.574,6,0.0
+quadratic-chc,all,53,5,1,1,1,509.586,5,-2.054
+quadratic-chc,mixed,53,5,1,1,1,509.586,5,-2.054
+batch-context,all,53,7,1,2,0,508.298,6,-3.977
+batch-context,mixed,53,7,1,2,0,508.298,6,-3.977
+delta-context,all,53,6,1,1,0,507.078,6,-0.939
+delta-context,mixed,53,6,1,1,0,507.078,6,-0.939

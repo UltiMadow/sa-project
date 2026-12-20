@@ -51,7 +51,9 @@ INPUT_HULL = "input-hull"
 RANK_HULL = "rank-hull"
 LEAN_HULL = "lean-hull"
 EARLY_HULL = "early-hull"
-SAMPLE_PROFILES = (SAMPLED, INPUT_HULL, RANK_HULL, LEAN_HULL, EARLY_HULL)
+DELTA = "delta-context"
+SCHEDULED_HULL = (EARLY_HULL, DELTA)
+SAMPLE_PROFILES = (SAMPLED, INPUT_HULL, RANK_HULL, LEAN_HULL, *SCHEDULED_HULL)
 QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES,*BATCH_PROFILES,*PROGRESS_PROFILES,*SAMPLE_PROFILES)
 MOVE_PROFILES = (FINITE_MOVES,*QUADRATIC_PROFILES)
 CONFLICT_PROFILES = (FIRST_CONFLICT,*MOVE_PROFILES)
@@ -218,7 +220,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   translations=strategy in TRANSLATION_PROFILES,
                                   finite_moves=strategy in MOVE_PROFILES,
                                   quadratic=strategy in QUADRATIC_PROFILES,
-                                  sampling=strategy if strategy in SAMPLE_PROFILES else False,
+                                  sampling=EARLY_HULL if strategy in SCHEDULED_HULL else strategy if strategy in SAMPLE_PROFILES else False,
                                   progress_budget=strategy in PROGRESS_PROFILES)
         if proof is not None:
             reason, formula = proof
@@ -244,7 +246,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  reuse_pairs=strategy in PAIR_CACHE_PROFILES,
                                                  keep_conflict=strategy in CONFLICT_PROFILES,
                                                  progress_budget=strategy in PROGRESS_PROFILES,
-                                                 restart_mode=("batch" if strategy in BATCH_PROFILES else
+                                                 restart_mode=("delta" if strategy == DELTA else
+                                                               "batch" if strategy in BATCH_PROFILES else
                                                                "prefix" if strategy in FILTER_PROFILES else "zone-deep"))
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)

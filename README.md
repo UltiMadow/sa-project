@@ -1444,6 +1444,19 @@ python -m evaluation.hull_trials build/chc26/early-hull/poly poly lean-hull earl
 python -m evaluation.hull_schedule build/chc26/early-hull --write
 ```
 
+### 布尔分区的增量重算（delta-context）
+
+沿用批量切分，跨重启复用投影向量和由状态帧、布尔位、守卫、分区键和边界共同确定的公式。分区改变时重新构造蕴涵闭包，不沿用旧可达结论。在同一轮内，仅当对应区域扩大时才重新检查之前无法启用的源点。多关系路径继承 early-hull。
+
+[对照结果与复跑说明](benchmarks/chc26/delta-context/NOTES.md)
+
+```bash
+python -m unittest tests.test_input_hull tests.test_sample_hull tests.test_polynomial_suite tests.test_quadratic_summary tests.test_finite_moves tests.test_rank_hull tests.test_lean_hull tests.test_early_hull tests.test_delta_partition tests.test_batch_partition tests.test_chc_paths tests.test_chc_separators tests.test_context_reuse tests.test_prefix_filter
+python -m evaluation.hull_trials build/chc26/delta-context filters batch-context delta-context --workers 16 --offset 0 --run
+python -m evaluation.chc_filter_cost build/chc26/delta-context batch-context delta-context --workers 16
+python -m evaluation.partition_effects build/chc26/delta-context --write
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

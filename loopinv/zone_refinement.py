@@ -89,7 +89,11 @@ def select(history, budget, mode, stats, cache=None):
 
 def refine_again(loop, log, budget, stats, mode):
     splits = {}
-    batched = mode=="batch"
+    reuse = None
+    if mode == "delta":
+        from .delta_partition import DeltaPartitioned
+        reuse = DeltaPartitioned(loop,tuple(log["bits"]),splits,stats)
+    batched = mode in ("batch","delta")
     if batched:
         mode = "zone-deep"
         stats["batch_added"] = 0
@@ -102,7 +106,7 @@ def refine_again(loop, log, budget, stats, mode):
     for _ in range(24 if mode == "zone-deep" else 8):
         budget.remaining_ms()
         bits = tuple(log["bits"])
-        bank = Partitioned(loop,bits,splits)
+        bank = reuse.reset() if reuse is not None else Partitioned(loop,bits,splits)
         history = History(loop,log,bank=bank)
         if batched:
             from .batch_partition import proposals
@@ -132,7 +136,7 @@ def refine_again(loop, log, budget, stats, mode):
         rec = Recorder()
         phase = {}
         proof = refine(loop,seeds,budget,phase,cache_certificate=True,cache_atoms=True,
-                       provenance=rec, regions=Partitioned(loop,bits,splits))
+                       provenance=rec, regions=reuse.reset() if reuse is not None else Partitioned(loop,bits,splits))
         stats["halt"] = phase["stop"]
         if proof:
             return "local partitions verified all three conditions", proof[1]
