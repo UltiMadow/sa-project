@@ -17,6 +17,7 @@ from .layers import EAGER_LIMIT, pool_size
 from .model import load_loop
 from .scheduling import POLICIES, Interleaver, proof_limit
 from .synthesis import synthesize
+from . import steady
 from .trace import ACCEL_MODES, check_trace
 
 GUIDES = ("piecewise", "periodic", "stride", "quadratic")
@@ -57,7 +58,8 @@ FLOW = "context-flow"
 LOCAL_FLOW = "context-split"
 AXIS_FLOW = "context-axis"
 AFFINE_FLOW = "context-affine"
-MIXED_PROFILES = (FLOW, LOCAL_FLOW, AXIS_FLOW, AFFINE_FLOW)
+STEADY_FLOW = steady.PROFILE
+MIXED_PROFILES = (FLOW, LOCAL_FLOW, AXIS_FLOW, AFFINE_FLOW, STEADY_FLOW)
 SCHEDULED_HULL = (EARLY_HULL, DELTA, CONFLICT_CUTS, *MIXED_PROFILES)
 SAMPLE_PROFILES = (SAMPLED, INPUT_HULL, RANK_HULL, LEAN_HULL, *SCHEDULED_HULL)
 QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES,*BATCH_PROFILES,*PROGRESS_PROFILES,*SAMPLE_PROFILES)
@@ -116,7 +118,8 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
     component_route = strategy in BALANCED_PROFILES and len(loop.relation_arities)>1
     limit = proof_limit(timeout_ms)
     if component_route:
-        wide = strategy in PROGRESS_PROFILES and max(loop.relation_arities)>8
+        wide = ((strategy in PROGRESS_PROFILES and max(loop.relation_arities)>8)
+                or (strategy == STEADY_FLOW and steady.wide_graph(loop)))
         limit = min(limit,850 if wide else 1450)
     result = synthesize(loop, **options, timeout_ms=limit)
     if not eager or result.status != "UNKNOWN" or policy.winner:
@@ -182,6 +185,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
               if strategy in LIVE_METHODS else None)
     if strategy == "probe-first" or strategy in ATOM_PROFILES:
         policy.enable_early(timeout_ms)
+        if strategy == STEADY_FLOW:
+            policy.early_ms = steady.early_limit(loop, timeout_ms, policy.early_ms)
         policy.deep = strategy in DEEP_PROFILES
         policy.long_probe = strategy in PROGRESS_PROFILES
         if strategy in RESERVED_PROFILES:
@@ -227,7 +232,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   finite_moves=strategy in MOVE_PROFILES,
                                   quadratic=strategy in QUADRATIC_PROFILES,
                                   sampling=EARLY_HULL if strategy in SCHEDULED_HULL else strategy if strategy in SAMPLE_PROFILES else False,
-                                  progress_budget=strategy in PROGRESS_PROFILES)
+                                  progress_budget=strategy in PROGRESS_PROFILES,
+                                  goal_guided=strategy == STEADY_FLOW and steady.wide_graph(loop))
         if proof is not None:
             reason, formula = proof
             phase = "location"

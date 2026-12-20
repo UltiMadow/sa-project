@@ -85,9 +85,15 @@ class LinearRegions(DeltaPartitioned):
         return vec
 
 
-def augment(bank, failures, budget, stats):
+def augment(bank, failures, budget, stats, *, extra=()):
     learned = fit(bank, failures, budget)
     if not learned:
         return None
+    if extra:
+        known = {f for f,_ in learned}
+        # Zero is already a cut. Supplement the template basis without
+        # changing any threshold or removing the original top eight.
+        learned.extend((f,0) for f in extra if f not in known)
+        stats["supplemental"] = len(learned)-len(known)
     stats["directions"] = learned
     return LinearRegions(bank, learned, stats)

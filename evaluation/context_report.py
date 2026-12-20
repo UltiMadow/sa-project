@@ -46,13 +46,13 @@ def delta(info, data, before, after, keys):
     return row
 
 
-def stability(info, rounds, ids, fixed):
+def stability(info, rounds, ids, fixed, methods=METHODS):
     rows, totals = [], []
     if len(rounds)!=3 or not fixed<=set(ids):
         raise ValueError("unexpected repetitions")
     for h in ids:
         verdicts = set()
-        for m in METHODS:
+        for m in methods:
             observations = [run[m][h] for run in rounds]
             states = [r["status"] for r in observations]
             hits = [s for s in states if s in (report.P, report.V)]
@@ -63,7 +63,7 @@ def stability(info, rounds, ids, fixed):
         if len(verdicts)>1:
             raise ValueError("repeated decisions disagree")
     for name, keys in (("fixed",fixed),("all",set(ids))):
-        for m in METHODS:
+        for m in methods:
             subset = [r for r in rows if r["method"]==m and r["sha256"] in keys]
             counts = Counter(r["hits"] for r in subset)
             totals.append(dict(cohort=name,method=m,n=len(keys),trials=3*len(keys),
@@ -73,12 +73,12 @@ def stability(info, rounds, ids, fixed):
     return rows,totals
 
 
-def cross(info,data,old,ext,rounds,ids):
+def cross(info,data,old,ext,rounds,ids,methods=METHODS):
     rows = []
     for h in sorted(set(old)|set(ids)):
         r = dict(sha256=h,input=info[h]["input"],group=info[h]["group"],shape=info[h]["shape"],
                  external=" ".join(ext.get(h,[])),prior_miss=int(h in old))
-        for m in METHODS:
+        for m in methods:
             result = data[m][h]
             r[m] = result["status"]
             r[m+"_reason"] = result.get("reason","")

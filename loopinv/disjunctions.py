@@ -6,6 +6,7 @@ from time import monotonic
 
 import z3
 
+from . import steady
 from .guarded import GuardedSearch, MAX_CLAUSES
 from .ice import Budget, Disjunction, SearchStopped
 from .synthesis import obligations, verify
@@ -263,6 +264,7 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
         return None, {}, ()
     budget = Budget(1)
     budget.deadline = started + min(5.5, .70*left)
+    protected_tail = mixed == steady.PROFILE and steady.wide_projection(loop)
     history = list(first.history)
     stats = dict(rounds=0, rows_scanned=0, expanded_rounds=0, boolean_pairs=0,
                  double_guards=0, arithmetic_pairs=0, seed_samples=len(history))
@@ -282,7 +284,8 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             from .contexts import MAX_BITS, attempt as contexts
             if lazy:
                 seed = tuple(history)
-            # The local repair also needs provenance of projected contexts.
+            # Steady keeps the original uninstrumented guard path on
+            # projected contexts. Capture evidence on a failed search below.
             local = mixed in ("context-split", "context-axis", "context-affine")
             record_now = keep_conflict and lazy and deferred and (len(loop.bool_slots)<=MAX_BITS or local)
             if (refinement or (deferred and not lazy) or record_now) and provenance is None:
@@ -297,7 +300,11 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             stats["rounds"] += stats["contexts"].get("rounds", 0)
             if record_now and provenance.log and provenance.log["collision"]:
                 stats["first_conflict"] = len(provenance.log["events"])
-                if (mixed in ("context-axis","context-affine") and len(loop.bool_slots)<=MAX_BITS
+                if mixed == steady.PROFILE:
+                    window = steady.repair_window(loop)
+                    budget.deadline = min(budget.deadline, max(monotonic()+.55,wall.deadline-window))
+                    stats["repair_window_s"] = window
+                elif (mixed in ("context-axis","context-affine") and len(loop.bool_slots)<=MAX_BITS
                         and len(loop.state)-len(loop.bool_slots)>10):
                     # Full control projection with omitted integers. Reserve a
                     # restart while retaining at least a short guarded search.
@@ -331,13 +338,15 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
         stats["stop"] = "proved" if result else "no hypothesis or round limit"
     except (SearchStopped, ValueError, z3.Z3Exception) as exc:
         stats["stop"] = str(exc)[:120]
-    if (lazy and result is None and provenance is None and wall.deadline-monotonic() > 1.2
+    if (lazy and result is None and provenance is None and wall.deadline-monotonic() > (steady.TRACE_RESERVE if protected_tail else 1.2)
             and stats.get("contexts",{}).get("stop") in ("negative included","unsafe abstraction")):
         # Collect source models only after the unchanged guard learner has failed.
         from .contexts import refine
         from .provenance import Recorder
         provenance = Recorder()
         retry = Budget(450)
+        if protected_tail:
+            retry.deadline = min(retry.deadline, wall.deadline-steady.TRACE_RESERVE)
         stats["rebuild"] = {}
         try:
             result = refine(loop,seed,retry,stats["rebuild"],cache_certificate=True,
@@ -348,21 +357,25 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             budget.queries[key] += n
         if result:
             stats["stop"] = "proved"
-    if (mixed in ("context-split", "context-axis", "context-affine") and result is None and provenance is not None and provenance.log
-            and provenance.log["collision"] and wall.deadline-monotonic() > 1.15):
+    if (mixed in ("context-split", "context-axis", "context-affine", steady.PROFILE) and result is None and provenance is not None and provenance.log
+            and provenance.log["collision"] and wall.deadline-monotonic() > (1.75 if protected_tail else 1.15)):
         from .context_repair import attempt as repair
         stats["refine"] = {}
         result = repair(loop, provenance.log, wall, budget, stats["refine"], mixed)
         if result:
             stats["stop"] = "proved"
     if (deferred and result is None and provenance is not None and provenance.log
-            and provenance.log["collision"] and wall.deadline-monotonic() > .95):
+            and provenance.log["collision"] and wall.deadline-monotonic() > (1.8 if protected_tail else .95)):
         # Spend only time left after the original pair learner. The restart
         # itself leaves at least .65s to complete the error search.
         from .zone_refinement import attempt as restart
         stats["partitions"] = {}
         spare = Budget(2000)
-        spare.deadline = min(wall.deadline,spare.deadline)
+        # zone_refinement retains .65s within its parent slice.
+        if protected_tail:
+            spare.deadline = min(spare.deadline,wall.deadline-steady.TRACE_RESERVE+.65)
+        else:
+            spare.deadline = min(wall.deadline,spare.deadline)
         result = restart(loop,provenance.log,spare,stats["partitions"],restart_mode)
         for key,n in spare.queries.items():
             budget.queries[key] += n

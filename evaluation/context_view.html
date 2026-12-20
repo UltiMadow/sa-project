@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
-<title>布尔混合精化实验 · 805 题逐题对照</title>
+<title>__TITLE__ · 805 题逐题对照</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;padding:32px 4vw;max-width:1540px;background:#f7f8f5;color:#132d3b;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -35,16 +35,16 @@ input,select{border:1px solid #bdcccf;color:#153849;background:#fff;font-family:
 </style>
 <header>
 <div class="kicker">CHC-COMP 2026 · LIA-LIN · DEVELOPMENT</div>
-<h1>布尔混合精化实验</h1>
+<h1>__TITLE__</h1>
 <p>805 道开发题，每题单核、10 秒、1 GiB。主测按题轮换顺序，复测单独显示。</p>
 </header>
 <div class="panel"><table id="summary">
 <thead><tr><th>方法</th><th>证明</th><th>检错</th><th>未决</th><th>解决率</th><th>累计墙钟 / 秒</th><th>共同解决耗时变化 / 秒</th><th>稳定解决 / 复测题</th></tr></thead>
 <tbody id="methods"></tbody></table></div>
-<p class="legend">绿色代表证明，蓝色代表检错，灰色代表未决。上表涵盖所有开发题，耗时变化均相对 early-hull。稳定解决表示主测及两次补测都成功，包含根据本次差异选入的程序。</p>
+<p class="legend">绿色代表证明，蓝色代表检错，灰色代表未决。上表涵盖所有开发题，耗时变化均相对 __COMPARATOR__。稳定解决表示主测及两次补测都成功，包含根据本次差异选入的程序。</p>
 <h2>逐题比较</h2>
 <div class="row">
-<label>与 early-hull 对照<select id="method"></select></label>
+<label>与 __COMPARATOR__ 对照<select id="method"></select></label>
 <label>判定与复测<select id="filter"><option value="changed">判定有变化</option><option value="win">新增证明</option><option value="loss">丢失证明</option><option value="bug">检错有变化</option><option value="vary">任一方结果波动</option><option value="repeat">全部复测题</option><option value="common">共同解决</option><option value="all">全部程序</option></select></label>
 <label>结构<select id="shape"><option value="all">全部结构</option><option value="mixed">布尔混合</option><option value="integer">纯整数</option><option value="multi">多关系</option></select></label>
 <label>按程序名称或路径查找<input id="query" type="search" placeholder="例如 HOLA/31"></label>
@@ -52,7 +52,7 @@ input,select{border:1px solid #bdcccf;color:#153849;background:#fff;font-family:
 </div>
 <p id="total" aria-live="polite"></p>
 <div class="panel" id="details">
-<table><thead><tr><th>程序</th><th>early-hull</th><th id="candidate">候选</th><th>耗时变化 / 秒</th><th>三次判定 · 对照</th><th>三次判定 · 候选</th><th>证明或检错依据</th></tr></thead><tbody id="records"></tbody></table>
+<table><thead><tr><th>程序</th><th>__COMPARATOR__</th><th id="candidate">候选</th><th>耗时变化 / 秒</th><th>三次判定 · 对照</th><th>三次判定 · 候选</th><th>证明或检错依据</th></tr></thead><tbody id="records"></tbody></table>
 </div>
 <p class="legend">三次判定依次为主测、第一轮复测、第二轮复测。证、错、超、待分别表示证明、检错、超时、未知。横线表示没有安排复测。负耗时变化表示更快。未知与超时都不能据此判定程序有错。</p>
 <script id="data" type="application/json">__EXPERIMENT_DATA__</script>
@@ -60,7 +60,7 @@ input,select{border:1px solid #bdcccf;color:#153849;background:#fff;font-family:
 "use strict";
 const $ = id=>document.getElementById(id);
 const {methods,items}=JSON.parse($("data").textContent);
-const names=["对照","M14.1","M14.2","M14.3","M14.4"];
+const names=__LABELS__;
 const marks={PROVED:"证",VIOLATED:"错",TIMEOUT:"超",UNKNOWN:"待"};
 const hit=r=>["PROVED","VIOLATED"].includes(r[0]);
 const changed=(a,b)=>a[0]!==b[0];

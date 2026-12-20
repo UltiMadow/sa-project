@@ -7,7 +7,7 @@ from pathlib import Path
 from .context_trials import METHODS
 
 
-def load(folder):
+def load(folder,methods=METHODS):
     def rows(name):
         with (folder/name).open() as f:
             return list(csv.DictReader(f))
@@ -16,16 +16,22 @@ def load(folder):
     for r in rows("comparison.csv"):
         name = Path(r["input"]).name.removesuffix("_000.smt2")
         values = [[r[m],float(r[m+"_elapsed_ms"]),r[m+"_reason"],repeats.get((r["sha256"],m))]
-                  for m in METHODS]
+                  for m in methods]
         items.append(dict(name=name,path=r["input"],shape=r["shape"],values=values))
     if len(items)!=805:
         raise ValueError("incomplete comparison")
-    return dict(methods=METHODS,items=items)
+    return dict(methods=methods,items=items)
 
 
-def render(folder,write):
-    data = json.dumps(load(folder),ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
-    text = Path(__file__).with_suffix(".html").read_text().replace("__EXPERIMENT_DATA__",data)
+def render(folder,write,methods=METHODS,*,title="布尔混合精化实验",
+           labels=("对照","M14.1","M14.2","M14.3","M14.4")):
+    if len(labels)!=len(methods):
+        raise ValueError("method labels mismatch")
+    data = json.dumps(load(folder,methods),ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
+    template = Path(__file__).with_suffix(".html").read_text()
+    names = json.dumps(labels,ensure_ascii=False,separators=(",",":"))
+    text = (template.replace("__TITLE__",title).replace("__COMPARATOR__",methods[0])
+            .replace("__LABELS__",names).replace("__EXPERIMENT_DATA__",data))
     page = folder/"comparison.html"
     if write:
         page.write_text(text)

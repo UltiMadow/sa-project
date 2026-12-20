@@ -1,0 +1,4 @@
+before,after,n,proof_gain,proof_loss,error_gain,error_loss,wall_delta_s,wall_pct,cpu_delta_s,common,common_delta_s,common_pct,common_median_delta_ms
+context-affine,context-steady,805,8,2,0,0,34.923,1.619,32.973,706,57.121,4.869,20.791
+early-hull,context-steady,805,18,1,0,0,10.515,0.482,6.12,696,56.848,5.186,24.178
+early-hull,context-affine,805,15,4,0,0,-24.408,-1.119,-26.853,693,4.817,0.447,-0.354

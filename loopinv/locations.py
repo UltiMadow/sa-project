@@ -341,7 +341,8 @@ def hull_window(graph, stats, remaining_ms):
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
             relation_model=False, early=None, shared=None, extend=False, incremental=False,
             incremental_local=False, incremental_queries=False, summaries=False, balanced=False,
-            translations=False, finite_moves=False, quadratic=False, progress_budget=False, sampling=False):
+            translations=False, finite_moves=False, quadratic=False, progress_budget=False, sampling=False,
+            goal_guided=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -403,7 +404,15 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                 graph.compress(budget)
                 compressed = True
                 stats["cutpoints"] = len(graph.live)
-                inv = graph.backward(budget, stats)
+                if goal_guided and len(graph.live)<=4:
+                    from .steady import goal_zones
+                    inv = goal_zones(graph, budget, stats)
+                    if inv is not None:
+                        stats["goal_fixed_point"] = True
+                    else:
+                        inv = graph.backward(budget, stats)
+                else:
+                    inv = graph.backward(budget, stats)
             elif stage != MASKS:
                 inv = component_summary.learn(graph,budget,stats)
             else:
@@ -447,6 +456,8 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                     text = graph.certificate(inv, budget, relation_model=True)
                 else:
                     text = graph.certificate(inv, budget, congruences=stable)
+                if stage == BACKWARD and stats.get("goal_fixed_point"):
+                    reason = "goal zones verified all three conditions"
                 result = reason, text
                 stats["stop"] = "proved"
                 break

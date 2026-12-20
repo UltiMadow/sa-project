@@ -1,0 +1,9 @@
+baseline,group,n,baseline_s,steady_s,delta_s
+context-affine,common,706,1173.0769,1230.1979,57.121
+context-affine,gain,8,80.0,52.1817,-27.8183
+context-affine,loss,2,14.3798,20.0,5.6202
+context-affine,neither,89,890.0,890.0,0.0
+early-hull,common,696,1096.2203,1153.0679,56.8476
+early-hull,gain,18,180.0,129.3116,-50.6884
+early-hull,loss,1,5.6447,10.0,4.3553
+early-hull,neither,90,900.0,900.0,0.0

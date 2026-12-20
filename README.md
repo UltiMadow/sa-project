@@ -1528,6 +1528,30 @@ python -m evaluation.context_evidence "$D" --write
 python -m evaluation.context_view "$D" --write
 ```
 
+### M14.5 · CHC-COMP 2026 LIA-Lin 开发集的证明保留和稳定性
+
+主对照为冻结的 `context-affine`（M14.4，`bc88bc0`），另一对照为 `early-hull`（`4d38890`）。`context-steady`（M14.5）在布尔投影丢失信息时延迟记录来源，为宽状态的 BMC 留出时间，按转移步长补充反例拟合的线性方向，并在压缩后的宽多关系程序上先尝试错误条件相关的差分界。
+
+[实验说明及结论](benchmarks/chc26/steady-context/NOTES.md) · [开发集主表](benchmarks/chc26/steady-context/RESULTS.md) · [离线交互表](benchmarks/chc26/steady-context/comparison.html) · [前一批 15 项跟踪](benchmarks/chc26/steady-context/retention.csv) · [复测明细](benchmarks/chc26/steady-context/retest.csv)
+
+在项目虚拟环境中运行下列命令检查归档。去掉 `--workers 12 --directions` 可以只复算表格和核对记录。重放需要本地开发集和冻结版本的 Git 对象。方向删项实验会尝试从已核验的区域证书中移除仿射比较，再用原规则检查。
+
+```bash
+python -m unittest tests.test_steady tests.test_steady_trials tests.test_context_flow tests.test_context_axes tests.test_context_trials tests.test_context_fit
+D=benchmarks/chc26/steady-context
+python -m evaluation.steady_report "$D" --workers 12 --directions
+python -m evaluation.steady_load "$D" --workers 8
+```
+
+在 M14.5 求解器快照上重跑时选择一个新目录。只加载 805 个开发程序，每题每版 10 秒、1 GiB。上一批的 36 题和本轮三版主测判定不同的程序各追加两轮，补测不覆盖主测。版本、顺序、开发分区、执行器摘要均经过核对。最后一条命令另取 20 个开发样本，在 8 个执行槽上运行三轮，用来检查对并发度的敏感性。建议两场顺序执行，避免其他任务竞争 CPU。
+
+```bash
+D=build/chc26/steady-context-rerun
+python -m evaluation.steady_trials "$D" --workers 16
+python -m evaluation.steady_report "$D" --workers 12 --directions --write
+python -m evaluation.steady_load "$D" --measure --workers 8 --write
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

@@ -1,0 +1,7 @@
+cohort,method,n,trials,success,always,sometimes,never,total_s
+fixed,context-affine,19,57,44,13,4,2,377.419
+fixed,early-hull,19,57,14,4,1,14,488.911
+fixed,context-steady,19,57,57,19,0,0,306.569
+all,context-affine,20,60,47,14,4,2,385.856
+all,early-hull,20,60,17,5,1,14,497.234
+all,context-steady,20,60,60,20,0,0,315.018

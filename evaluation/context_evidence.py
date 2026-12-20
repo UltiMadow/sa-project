@@ -81,13 +81,13 @@ def analyze(program,text):
                 tested=" | ".join(sorted(drop.directions)))
 
 
-def run(folder,write):
+def run(folder,write,*,profiles=METHODS[2:],validator=validate):
     info,*_ = cohort()
     cfg, data = report.read(folder,info)
-    validate(cfg,sorted(info),0)
+    validator(cfg,sorted(info),0)
     dev = dict(stage.chc26.load_dev())
     results = []
-    for profile in METHODS[2:]:
+    for profile in profiles:
         for h,r in sorted(data[profile].items()):
             if r["status"]=="PROVED" and r["reason"].startswith(profile+" "):
                 program = parse_chc(dev[h].decode())
