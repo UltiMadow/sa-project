@@ -4,7 +4,9 @@ LoopInv 读取整数循环 JSON 或线性 Horn 子句 SMT-LIB，用 ICE 学习�
 
 [冻结版泛化评测](benchmarks/heldout/RESULTS.md) · [逐例对照](benchmarks/heldout/decisions.csv) · [旧版方法与数据集名称](benchmarks/generalization/NAMES.md) · [旧版泛化报告](benchmarks/generalization/RESULTS.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
-**当前开发版**以 `context-steady`（M14.5）为主版本。调度消融使用 `context-handoff`（M14.7）作为候选。参见[完整开发集实验](benchmarks/chc26/handoff-context/NOTES.md)、[复现说明](#m147--八槽调度消融)、[上轮比较](benchmarks/chc26/paced-context/NOTES.md)与[项目收尾建议](docs/chc26-review/closeout.md)。
+**CHC 正式评测已冻结主版本** [LoopInv context-steady](https://github.com/UltiMadow/sa-project/tree/m14.5-frozen)（M14.5，`a3b65f1`）。[正式消融与泛化方案](docs/chc26-review/final-plan.md)和[冻结清单](docs/chc26-review/freeze.json)记录了实验分工与配置。安装依赖并取得 Git 标签后，运行 `build/venv/bin/python -m evaluation.chc_freeze --smoke` 即可用两个合成样例核对历史快照。最终留出集尚未运行。
+
+工作区另保留 `context-handoff`（M14.7）用于调度消融。参见[完整开发集实验](benchmarks/chc26/handoff-context/NOTES.md)、[复现说明](#m147--八槽调度消融)、[上轮比较](benchmarks/chc26/paced-context/NOTES.md)与[项目收尾建议](docs/chc26-review/closeout.md)。
 
 ```bash
 build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-safe.smt2 --method context-steady
