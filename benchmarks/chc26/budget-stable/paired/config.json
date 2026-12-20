@@ -1,0 +1,22 @@
+{
+  "source": {
+    "quadratic-chc": "ac79ed814ee796a531677c6d5a10e870bfa74af4db53cda3fc947ec6a7932103",
+    "progress-budget": "a7c7462b82d87ac40ccac4f368f68f090c127c243a7364c875401fb91ce94968"
+  },
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "limit_ms": 10000,
+  "driver": "64767fc91ad0bd3476763f462ac761318972e4cc803dc77dd7bd7278b96d68f7"
+}

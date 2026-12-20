@@ -20,6 +20,15 @@ class ElasticRefinement(ReservedRefinement):
         self.removed = removed
         self.candidates = deque(maxlen=WINDOW)
         self.granted = 0
+        self.progress_ceiling = None
+
+    def allow_progress(self,wall,parent=None):
+        """Only an active block may borrow this reserve. Never extend the wall."""
+        self.extra_limit = 2*EXTRA
+        end = wall.deadline-.95
+        if parent is not None:
+            end = min(end,parent.deadline-.45)
+        self.progress_ceiling = max(self.ceiling,end)
 
     @classmethod
     def context(cls, budget, parent, stats):
@@ -40,13 +49,17 @@ class ElasticRefinement(ReservedRefinement):
         self.seen.add(witness)
         self.last = now
         left = self.budget.deadline-now
-        if left <= 0 or rounds >= 2*cap+EXTRA:
+        if left <= 0 or rounds >= 2*cap+self.extra_limit:
             self.stats["refinement_stop"] = "time" if left <= 0 else "round cap"
             return False
         if len(self.recent) < WINDOW or sum(fresh for fresh,_ in self.recent) < 6:
             if rounds >= cap:
                 self.stats["refinement_stop"] = "repeated witnesses"
             return rounds < cap
+        if (self.progress_ceiling is not None and rounds>=cap
+                and len(set(self.candidates))>=6 and self.progress_ceiling>self.ceiling):
+            self.ceiling = self.progress_ceiling
+            self.stats["progress_at"] = rounds
         cost = median(t for _,t in self.recent)
         if rounds >= 2*cap+self.granted:
             if len(set(self.candidates)) < 6:

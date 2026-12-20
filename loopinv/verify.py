@@ -44,7 +44,9 @@ PREFIX_FILTER = "prefix-filter"
 FILTER_PROFILES = (PREFIX_FILTER,)
 BATCH = "batch-context"
 BATCH_PROFILES = (BATCH,)
-QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES,*BATCH_PROFILES)
+PROGRESS_BUDGET = "progress-budget"
+PROGRESS_PROFILES = (PROGRESS_BUDGET,)
+QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES,*BATCH_PROFILES,*PROGRESS_PROFILES)
 MOVE_PROFILES = (FINITE_MOVES,*QUADRATIC_PROFILES)
 CONFLICT_PROFILES = (FIRST_CONFLICT,*MOVE_PROFILES)
 PAIR_CACHE_PROFILES = (REUSE_PAIRS,*CONFLICT_PROFILES)
@@ -100,7 +102,8 @@ def _live_search(loop, strategy, timeout_ms, policy, enabled):
     component_route = strategy in BALANCED_PROFILES and len(loop.relation_arities)>1
     limit = proof_limit(timeout_ms)
     if component_route:
-        limit = min(limit,1450)
+        wide = strategy in PROGRESS_PROFILES and max(loop.relation_arities)>8
+        limit = min(limit,850 if wide else 1450)
     result = synthesize(loop, **options, timeout_ms=limit)
     if not eager or result.status != "UNKNOWN" or policy.winner:
         return result, False
@@ -166,6 +169,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
     if strategy == "probe-first" or strategy in ATOM_PROFILES:
         policy.enable_early(timeout_ms)
         policy.deep = strategy in DEEP_PROFILES
+        policy.long_probe = strategy in PROGRESS_PROFILES
         if strategy in RESERVED_PROFILES:
             policy.reserve_replay = True
             policy.prefix_budget = strategy == HEADROOM
@@ -207,7 +211,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   balanced=strategy in BALANCED_PROFILES,
                                   translations=strategy in TRANSLATION_PROFILES,
                                   finite_moves=strategy in MOVE_PROFILES,
-                                  quadratic=strategy in QUADRATIC_PROFILES)
+                                  quadratic=strategy in QUADRATIC_PROFILES,
+                                  progress_budget=strategy in PROGRESS_PROFILES)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -231,6 +236,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  deferred=strategy in BALANCED_PROFILES, lazy=strategy in DEEP_PROFILES,
                                                  reuse_pairs=strategy in PAIR_CACHE_PROFILES,
                                                  keep_conflict=strategy in CONFLICT_PROFILES,
+                                                 progress_budget=strategy in PROGRESS_PROFILES,
                                                  restart_mode=("batch" if strategy in BATCH_PROFILES else
                                                                "prefix" if strategy in FILTER_PROFILES else "zone-deep"))
         if new:

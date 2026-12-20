@@ -1,0 +1,25 @@
+sha256,input,method,cpu,probe_ms,ice_end_ms,loc_ms,loc_stop,mask_rounds,ctx_ms,ctx_stop,ctx_rounds,ctx_bits,slots,pair_stop,last,elapsed_ms
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,quadratic-chc,0,53.249,1437.0,0.002,,,380.531,unsafe abstraction,137,16,23,proved,return,4983.064
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,progress-budget,0,43.584,1263.3,0.004,,,323.906,unsafe abstraction,137,16,23,proved,return,4727.811
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,progress-budget,1,33.883,1465.88,2647.892,proved,246,,,,0,15,,return,4267.195
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,quadratic-chc,1,26.516,2041.46,6257.716,no hypothesis,497,,,,0,15,,pairs,10000
+0fbbf95373d713b9cd44045b1fd277a44c54eead2ffa78513066848eafad0842,eldarica-misc/LIA/HOLA/21.c_000.smt2,quadratic-chc,2,39.804,2028.48,3535.645,proved,364,,,,0,19,,return,5716.123
+0fbbf95373d713b9cd44045b1fd277a44c54eead2ffa78513066848eafad0842,eldarica-misc/LIA/HOLA/21.c_000.smt2,progress-budget,2,27.887,1391.9,2769.69,proved,45,,,,0,19,,return,4300.671
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,progress-budget,4,1770.507,1849.4,,,,,,,8,24,,return,2011.394
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,quadratic-chc,4,1786.993,1858.97,,,,,,,8,24,,return,2028.946
+297dc4b9b2656959afdcb9a84834cedac344c2375d60a35088a40e90a105224a,vmt-chc-benchmarks/ctigar/NetBSD_loop_int.c_000.smt2,quadratic-chc,3,49.411,2336.15,0.003,,,1380.509,proved,250,5,14,proved,return,4972.15
+297dc4b9b2656959afdcb9a84834cedac344c2375d60a35088a40e90a105224a,vmt-chc-benchmarks/ctigar/NetBSD_loop_int.c_000.smt2,progress-budget,3,48.985,2286.02,0.003,,,1322.707,proved,252,5,14,proved,return,4788.144
+35d70163f0d4085a9c92ae7e6d2e8894c569c26a0eb918ad6e5d868d85320da3,vmt-chc-benchmarks/ctigar/pldi08.c_000.smt2,progress-budget,5,35.859,3183.25,0.004,,,70.092,unsafe abstraction,57,4,6,proved,return,4937.082
+35d70163f0d4085a9c92ae7e6d2e8894c569c26a0eb918ad6e5d868d85320da3,vmt-chc-benchmarks/ctigar/pldi08.c_000.smt2,quadratic-chc,5,23.393,3063.49,0.002,,,53.143,unsafe abstraction,49,4,6,proved,return,4735.613
+3da2ad54ee52ac092747d7be731ea91a6621df0a35cf1a112f83a7227d1015b7,eldarica-misc/BV/qarmc/rsolv_000.smt2,quadratic-chc,6,502.544,3805.0,2510.555,proved,135,,,,0,31,,return,6473.546
+3da2ad54ee52ac092747d7be731ea91a6621df0a35cf1a112f83a7227d1015b7,eldarica-misc/BV/qarmc/rsolv_000.smt2,progress-budget,6,502.715,3125.87,2358.488,proved,109,,,,0,31,,return,5620.684
+40f4e55d1801ab1ef195be4c2f595cf448d72dff7dde0b217b060e2924ad0c72,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e1_1292_000.smt2,progress-budget,8,504.505,1892.05,0.003,,,1890.642,proved,293,13,57,proved,return,4049.798
+40f4e55d1801ab1ef195be4c2f595cf448d72dff7dde0b217b060e2924ad0c72,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e1_1292_000.smt2,quadratic-chc,8,502.146,1781.49,0.003,,,1705.508,proved,293,13,57,proved,return,3729.673
+6dc83d1e7726fee544a186893274790a77b013decb1fba1c8f520e7f5ef3935d,eldarica-misc/LIA/llreve/break_safe.c-1_000.smt2,quadratic-chc,7,105.659,2228.81,71.802,proved,0,,,,0,5,,return,2458.562
+6dc83d1e7726fee544a186893274790a77b013decb1fba1c8f520e7f5ef3935d,eldarica-misc/LIA/llreve/break_safe.c-1_000.smt2,progress-budget,7,105.425,2218.13,72.378,proved,0,,,,0,5,,return,2441.262
+d2995be8d4973bf669d0943fb139ea4ddb1a01983e46bbfa06690deab2414176,vmt-chc-benchmarks/ctigar/nest-len.c_000.smt2,progress-budget,9,73.199,4259.64,0.003,,,930.023,proved,352,6,10,proved,return,5451.215
+d2995be8d4973bf669d0943fb139ea4ddb1a01983e46bbfa06690deab2414176,vmt-chc-benchmarks/ctigar/nest-len.c_000.smt2,quadratic-chc,9,62.973,3514.96,0.003,,,967.586,proved,356,6,10,proved,return,4730.327
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,quadratic-chc,10,211.119,1983.07,4920.837,proved,292,,,,0,11,,return,7058.716
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,progress-budget,10,215.905,1271.74,4337.479,proved,265,,,,0,11,,return,5746.813
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,progress-budget,11,23.421,1759.03,2508.326,proved,268,,,,0,9,,return,4427.947
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,quadratic-chc,11,19.838,1744.22,3153.63,proved,488,,,,0,9,,return,5033.277

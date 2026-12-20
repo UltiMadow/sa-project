@@ -1,0 +1,13 @@
+sha256,input,method,cpu,probe_ms,ice_end_ms,loc_ms,loc_stop,mask_rounds,ctx_ms,ctx_stop,ctx_rounds,ctx_bits,slots,pair_stop,last,elapsed_ms
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,quadratic-chc,0,50.414,1430.1,0.003,,,462.358,unsafe abstraction,137,16,23,proved,return,5145.849
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,quadratic-chc,3,38.613,2036.53,2452.708,proved,223,,,,0,15,,return,4658.896
+0fbbf95373d713b9cd44045b1fd277a44c54eead2ffa78513066848eafad0842,eldarica-misc/LIA/HOLA/21.c_000.smt2,quadratic-chc,2,36.628,2011.82,2666.676,proved,51,,,,0,19,,return,4841.757
+1f1d1ebdbb66061d9f1b2f517195559163ed39d935379e3ee6a31a203899a1eb,vmt-chc-benchmarks/lustre/Gas_000.smt2,quadratic-chc,1,1846.109,1936.0,,,,,,,8,24,,return,2092.668
+297dc4b9b2656959afdcb9a84834cedac344c2375d60a35088a40e90a105224a,vmt-chc-benchmarks/ctigar/NetBSD_loop_int.c_000.smt2,quadratic-chc,5,66.629,2331.44,0.004,,,1376.9,proved,255,5,14,proved,return,4807.351
+35d70163f0d4085a9c92ae7e6d2e8894c569c26a0eb918ad6e5d868d85320da3,vmt-chc-benchmarks/ctigar/pldi08.c_000.smt2,quadratic-chc,7,35.81,3127.04,0.003,,,72.704,unsafe abstraction,57,4,6,proved,return,4916.74
+3da2ad54ee52ac092747d7be731ea91a6621df0a35cf1a112f83a7227d1015b7,eldarica-misc/BV/qarmc/rsolv_000.smt2,quadratic-chc,4,502.647,3896.62,2394.773,proved,116,,,,0,31,,return,6471.415
+40f4e55d1801ab1ef195be4c2f595cf448d72dff7dde0b217b060e2924ad0c72,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e1_1292_000.smt2,quadratic-chc,8,502.602,1991.19,0.003,,,1915.858,proved,293,13,57,proved,return,4170.414
+6dc83d1e7726fee544a186893274790a77b013decb1fba1c8f520e7f5ef3935d,eldarica-misc/LIA/llreve/break_safe.c-1_000.smt2,quadratic-chc,6,112.912,2235.22,88.684,proved,0,,,,0,5,,return,2484.295
+d2995be8d4973bf669d0943fb139ea4ddb1a01983e46bbfa06690deab2414176,vmt-chc-benchmarks/ctigar/nest-len.c_000.smt2,quadratic-chc,9,93.008,4324.57,0.003,,,843.637,proved,352,6,10,proved,return,5428.667
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,quadratic-chc,10,235.523,2028.46,4310.557,proved,288,,,,0,11,,return,6507.545
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,quadratic-chc,11,26.458,1773.39,2912.779,proved,386,,,,0,9,,return,4855.037

@@ -332,7 +332,7 @@ class LocationMasks:
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
             relation_model=False, early=None, shared=None, extend=False, incremental=False,
             incremental_local=False, incremental_queries=False, summaries=False, balanced=False,
-            translations=False, finite_moves=False, quadratic=False):
+            translations=False, finite_moves=False, quadratic=False, progress_budget=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -399,6 +399,8 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
                 if extend and protected:
                     from .elastic import ElasticRefinement
                     progress = ElasticRefinement.location(budget, wall, stats, tagged, len(graph.removed))
+                    if progress_budget and tagged:
+                        progress.allow_progress(wall)
                 elif protected:
                     from .reserve import ReservedRefinement
                     progress = ReservedRefinement.location(budget, wall, stats, tagged, shared)

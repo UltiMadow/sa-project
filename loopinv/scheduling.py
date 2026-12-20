@@ -57,6 +57,7 @@ class Interleaver:
         self.reserve_replay = False
         self.prefix_budget = False
         self.deep = False
+        self.long_probe = False
         self.prefix_search = None
         self.shared = None
         self.early_event = None
@@ -117,7 +118,7 @@ class Interleaver:
         if self.deep and trace is None and self.probe_loop is not None:
             from .deep_probe import probe
             child.deadline = self.wall.deadline
-            trace = probe(self.probe_loop,self.max_depth,child,guesses)
+            trace = probe(self.probe_loop,self.max_depth,child,guesses,long_probe=self.long_probe)
             replay += sum(item.get("replay_ms",0) for item in guesses)
             end = monotonic()
             if end > child.deadline:

@@ -85,7 +85,7 @@ def exact(loop, plan, budget, deadline):
     return points
 
 
-def probe(loop, bound, budget, stats):
+def probe(loop, bound, budget, stats, *, long_probe=False):
     start = monotonic()
     end = start+min(3.,.36*(budget.deadline-start))
     for plan in plans(loop,bound):
@@ -94,7 +94,9 @@ def probe(loop, bound, budget, stats):
         item = dict(depth=plan[0],period=plan[1],inputs=plan[2],active=plan[3])
         stats.append(item)
         try:
-            points = exact(loop,plan,budget,min(end,monotonic()+2.))
+            # Give long periodic witnesses more of the same total probe budget.
+            cap = 2.75 if long_probe and plan[1] and plan[0]>=256 else 2.
+            points = exact(loop,plan,budget,min(end,monotonic()+cap))
             if points is None:
                 item["result"] = "restricted unsat"
                 continue

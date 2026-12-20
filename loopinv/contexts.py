@@ -208,7 +208,7 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
 
 
 def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None, extend=False,
-            cache_certificate=False, cache_atoms=False, provenance=None, capture_final=False):
+            cache_certificate=False, cache_atoms=False, provenance=None, capture_final=False, progress_budget=False):
     """A bounded trial. Its abstract successors never become global facts."""
     start = monotonic()
     budget = Budget(1350)
@@ -218,6 +218,8 @@ def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None
         if extend and protected_wall is not None:
             from .elastic import ElasticRefinement
             progress = ElasticRefinement.context(budget, parent, stats)
+            if progress_budget:
+                progress.allow_progress(protected_wall,parent)
         elif protected_wall is not None:
             from .reserve import ReservedRefinement
             progress = ReservedRefinement.context(budget, parent, stats, shared)

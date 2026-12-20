@@ -1346,6 +1346,22 @@ python -m evaluation.chc_filter_cost build/chc26/batch-context quadratic-chc pre
 python -m evaluation.chc_next build/chc26/batch-context batch-context filters --repeat 0 --workers 16 --run
 ```
 
+### 按搜索进展调整预算（progress-budget）
+
+以冻结 M11.5 为基准，保留原有上下文分区。压缩前存在超过八个参数的关系时，多关系初始 ICE 的上限从 1,450 降到 850 ms。位置和上下文搜索达到首个轮数门槛后，近期反例及候选足够多样才可继续申请余量。延长上限仍受总时限约束。预算调整只影响调度。长周期错误的结构化猜测可在原有探针总时限内使用更长的单次检查。
+
+[两种并发度、配对复测和阶段记录](benchmarks/chc26/budget-stable/NOTES.md)。主测前采集的诊断不回填成绩。
+
+```bash
+python -m unittest tests.test_progress_budget tests.test_elastic tests.test_deep_probe
+python -m evaluation.chc_schedule_trace build/chc26/budget-stable/before --workers 12
+python -m evaluation.chc_schedule_trace build/chc26/budget-stable/paired --workers 12 --candidate progress-budget
+python -m evaluation.chc_next build/chc26/budget-stable progress-budget stress --workers 12 --repeat 4 --run
+python -m evaluation.chc_next build/chc26/budget-stable/light progress-budget stress --workers 4 --repeat 1 --run
+python -m evaluation.chc_stability_table build/chc26/budget-stable progress-budget --write
+python -m evaluation.chc_stability_table benchmarks/chc26/budget-stable progress-budget --workers 4
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
