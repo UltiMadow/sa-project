@@ -1322,6 +1322,18 @@ python -m evaluation.chc_quadratic benchmarks/chc26/quadratic --workers 8
 
 从冻结 M10.6 复盘开始的实验记录依次是[未证明分组和 break 轨迹](benchmarks/chc26/deep-gap/NOTES.md)、[位移闭包](benchmarks/chc26/translation/NOTES.md)、[单关系增量析取](benchmarks/chc26/pair-cache/NOTES.md)、[首次冲突](benchmarks/chc26/context-reuse/NOTES.md)、[分支位移](benchmarks/chc26/finite-moves/NOTES.md)和[二次摘要](benchmarks/chc26/quadratic/NOTES.md)。各批次存在负载波动，报告按同批配对分析，不叠加各轮最高值。
 
+### 增量可达性筛选（prefix-filter）
+
+后续开发对照均固定 M11.5 的提交 `5c61373`。用激活变量复用 BMC 前缀，按完整分区条件缓存可达点、按条件和子句缓存排除深度。较深的点不会反驳较浅的查询，后缀也不会阻止在死端停下。这里的受限查询不推进常规 BMC 的前沿。
+
+[开发集配对和阶段计时](benchmarks/chc26/prefix-filter/NOTES.md)。以下命令在本版代码和新的输出目录中运行。从归档复算时改用 `benchmarks/chc26` 下的同名目录，去掉 `--run`，阶段计时命令还需去掉 `--workers`。
+
+```bash
+python -m unittest tests.test_prefix_filter tests.test_next_eval
+python -m evaluation.chc_filter_cost build/chc26/prefix-filter quadratic-chc prefix-filter --workers 16
+python -m evaluation.chc_next build/chc26/prefix-filter prefix-filter filters --workers 16 --repeat 0 --run
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

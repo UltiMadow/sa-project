@@ -252,7 +252,7 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
 def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False,
             multiguard=False, adaptive=False, protected=False, early=None, shared=None, extend=False,
             cache_certificate=False, cache_atoms=False, provenance=None, refinement=None, deferred=False, lazy=False,
-            reuse_pairs=False, keep_conflict=False):
+            reuse_pairs=False, keep_conflict=False, restart_mode="zone-deep"):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -344,7 +344,7 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
         stats["partitions"] = {}
         spare = Budget(2000)
         spare.deadline = min(wall.deadline,spare.deadline)
-        result = restart(loop,provenance.log,spare,stats["partitions"],"zone-deep")
+        result = restart(loop,provenance.log,spare,stats["partitions"],restart_mode)
         for key,n in spare.queries.items():
             budget.queries[key] += n
         if result:

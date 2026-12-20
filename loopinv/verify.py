@@ -40,7 +40,10 @@ REUSE_PAIRS = "incremental-pairs"
 FIRST_CONFLICT = "context-reuse"
 FINITE_MOVES = "finite-moves"
 QUADRATIC = "quadratic-chc"
-MOVE_PROFILES = (FINITE_MOVES,QUADRATIC)
+PREFIX_FILTER = "prefix-filter"
+FILTER_PROFILES = (PREFIX_FILTER,)
+QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES)
+MOVE_PROFILES = (FINITE_MOVES,*QUADRATIC_PROFILES)
 CONFLICT_PROFILES = (FIRST_CONFLICT,*MOVE_PROFILES)
 PAIR_CACHE_PROFILES = (REUSE_PAIRS,*CONFLICT_PROFILES)
 TRANSLATION_PROFILES = (TRANSLATION,*PAIR_CACHE_PROFILES)
@@ -202,7 +205,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   balanced=strategy in BALANCED_PROFILES,
                                   translations=strategy in TRANSLATION_PROFILES,
                                   finite_moves=strategy in MOVE_PROFILES,
-                                  quadratic=strategy==QUADRATIC)
+                                  quadratic=strategy in QUADRATIC_PROFILES)
         if proof is not None:
             reason, formula = proof
             phase = "location"
@@ -225,7 +228,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  refinement=strategy if strategy in ZONE_PROFILES else None,
                                                  deferred=strategy in BALANCED_PROFILES, lazy=strategy in DEEP_PROFILES,
                                                  reuse_pairs=strategy in PAIR_CACHE_PROFILES,
-                                                 keep_conflict=strategy in CONFLICT_PROFILES)
+                                                 keep_conflict=strategy in CONFLICT_PROFILES,
+                                                 restart_mode="prefix" if strategy in FILTER_PROFILES else "zone-deep")
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:

@@ -82,12 +82,16 @@ def pairs(bank, supports, demand, budget):
             yield Clause((a,b))
 
 
-def filter_reachable(loop, key_guard, options, depth, budget, stats):
+def filter_reachable(loop, key_guard, options, depth, budget, stats, *, cache=None):
     """Challenge successive fits on concrete prefixes, retaining the current depth.
 
     Every surviving candidate still needs an induction check. Restart at depth
     zero after a refit since earlier checks concern a different clause.
     """
+    if cache is not None:
+        if cache.loop is not loop:
+            raise ValueError("wrong prefix program")
+        return cache.choose(key_guard,options,depth,budget,stats)
     from .bmc import Unrolling
 
     stats.update(rejected=0, refutations=0, probes=0)

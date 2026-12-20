@@ -48,7 +48,7 @@ def spurious(history, path, budget):
     return search.probe(budget,final=True) is None
 
 
-def select(history, budget, mode, stats):
+def select(history, budget, mode, stats, cache=None):
     path = history.path()
     if not spurious(history,path,budget):
         # Leave error certification and depth limits to the normal portfolio.
@@ -78,7 +78,7 @@ def select(history, budget, mode, stats):
             chosen = options[0]
         else:
             metrics = {}
-            chosen = filter_reachable(loop,guard,options,depth,budget,metrics)
+            chosen = filter_reachable(loop,guard,options,depth,budget,metrics,cache=cache)
             stats["rejected"] += metrics["rejected"]
         if chosen:
             return base, chosen
@@ -88,13 +88,18 @@ def select(history, budget, mode, stats):
 
 def refine_again(loop, log, budget, stats, mode):
     splits = {}
+    cache = None
+    if mode=="prefix":
+        from .prefix_filter import PrefixFilter
+        cache = PrefixFilter(loop,stats)
+        mode = "zone-deep"
     stats.update(restarts=0,rejected=0,clauses=[])
     for _ in range(24 if mode == "zone-deep" else 8):
         budget.remaining_ms()
         bits = tuple(log["bits"])
         bank = Partitioned(loop,bits,splits)
         history = History(loop,log,bank=bank)
-        choice = select(history,budget,mode,stats)
+        choice = select(history,budget,mode,stats,cache)
         if choice is None:
             return None
         base,clause = choice
