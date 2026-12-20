@@ -1,0 +1,21 @@
+sha256,input,mode,status,ms,points,repairs,queries
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,global_fit,proved,335.204,160,0,306
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,squares,unproved,131.154,160,0,295
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,cross,proved,314.395,160,0,306
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,adaptive,proved,322.26,160,0,306
+173d6cd5287d23a89695017c7a65d47add0f4d232ca6717215e601aadaa5fbb1,hcai-bench/arrays_orig/array_fill1_even_odd_abstracted_000.smt2,global_fit,unproved,54.574,94,0,135
+173d6cd5287d23a89695017c7a65d47add0f4d232ca6717215e601aadaa5fbb1,hcai-bench/arrays_orig/array_fill1_even_odd_abstracted_000.smt2,squares,unproved,49.069,94,0,135
+173d6cd5287d23a89695017c7a65d47add0f4d232ca6717215e601aadaa5fbb1,hcai-bench/arrays_orig/array_fill1_even_odd_abstracted_000.smt2,cross,unproved,59.133,94,0,135
+173d6cd5287d23a89695017c7a65d47add0f4d232ca6717215e601aadaa5fbb1,hcai-bench/arrays_orig/array_fill1_even_odd_abstracted_000.smt2,adaptive,unproved,57.094,94,0,135
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,global_fit,unproved,132.635,216,0,301
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,squares,proved,519.954,216,6,337
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,cross,verification: Z3 returned unknown (timeout),1511.483,216,14,312
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,adaptive,proved,526.621,216,6,337
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,global_fit,unproved,87.587,161,0,249
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,squares,proved,468.381,161,4,293
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,cross,proved,428.643,161,4,293
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,adaptive,proved,467.74,161,4,293
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,global_fit,unproved,209.164,69,1,154
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,squares,unproved,179.418,69,4,172
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,cross,proved,518.411,69,3,176
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,adaptive,proved,515.283,69,3,176

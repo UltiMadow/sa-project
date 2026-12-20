@@ -1362,6 +1362,18 @@ python -m evaluation.chc_stability_table build/chc26/budget-stable progress-budg
 python -m evaluation.chc_stability_table benchmarks/chc26/budget-stable progress-budget --workers 4
 ```
 
+### 分区二次摘要（sampled-hull）
+
+以 M11.5 的原预算与分区为基础。图压缩和已有位置证明均未完成证明、且位移无法枚举时，在小图上用短路径采样启动二次等式学习。按计数器正负分区，对每个分区先剔除仿射相关的乘积因子，再求提升矩阵的零空间。发现多个同时移动的计数器时优先用平方，其他情况也允许交叉项。每次违反入口或归纳条件都只修正目标位置。最多 16 次检查，预算上限 1.5 秒，超时或未证则尝试既有二次摘要。采样范围不限制最终 Z3 验证的输入。
+
+[201 个多关系开发程序](benchmarks/chc26/sampled-hull/NOTES.md)
+
+```bash
+python -m unittest tests.test_sample_hull tests.test_quadratic_summary tests.test_finite_moves
+python -m evaluation.chc_next build/chc26/sampled-hull sampled-hull multi --workers 16 --repeat 2 --run
+python -m evaluation.chc_next benchmarks/chc26/sampled-hull sampled-hull multi --workers 8 --repeat 2
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

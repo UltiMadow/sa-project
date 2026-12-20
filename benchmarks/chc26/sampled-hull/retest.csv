@@ -1,0 +1,17 @@
+sha256,input,method,success,observations,wall_ms
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,quadratic-chc,0,TIMEOUT TIMEOUT TIMEOUT,10000 10000 10000
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,sampled-hull,3,PROVED PROVED PROVED,9710.248 6754.169 7554.746
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,quadratic-chc,1,TIMEOUT PROVED TIMEOUT,10000 4759.9 10000
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,sampled-hull,2,TIMEOUT PROVED PROVED,10000 5454.398 5333.816
+0fbbf95373d713b9cd44045b1fd277a44c54eead2ffa78513066848eafad0842,eldarica-misc/LIA/HOLA/21.c_000.smt2,quadratic-chc,2,TIMEOUT PROVED PROVED,10000 5272.826 4279.055
+0fbbf95373d713b9cd44045b1fd277a44c54eead2ffa78513066848eafad0842,eldarica-misc/LIA/HOLA/21.c_000.smt2,sampled-hull,2,TIMEOUT PROVED PROVED,10000 4788.177 4286.796
+2605db76d92731ccab82fd20f29eeec4278e9f727abd9242b047ada1531837c3,eldarica-misc/LIA/llreve/loop_unswitching_merged_safe.c-1_000.smt2,quadratic-chc,2,TIMEOUT PROVED PROVED,10000 2771.683 2782.54
+2605db76d92731ccab82fd20f29eeec4278e9f727abd9242b047ada1531837c3,eldarica-misc/LIA/llreve/loop_unswitching_merged_safe.c-1_000.smt2,sampled-hull,2,TIMEOUT PROVED PROVED,10000 2910.621 2778.729
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,quadratic-chc,0,TIMEOUT TIMEOUT TIMEOUT,10000 10000 10000
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,sampled-hull,3,PROVED PROVED PROVED,5543.946 4697.116 5177.667
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,quadratic-chc,2,PROVED PROVED TIMEOUT,6847.213 6828.416 10000
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,sampled-hull,3,PROVED PROVED PROVED,8133.901 5860.335 7059.495
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,quadratic-chc,2,TIMEOUT PROVED PROVED,10000 4809.328 4470.814
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,sampled-hull,3,PROVED PROVED PROVED,5055.827 4598.781 4524.688
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,quadratic-chc,0,TIMEOUT TIMEOUT TIMEOUT,10000 10000 10000
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,sampled-hull,3,PROVED PROVED PROVED,9029.3 9000.974 9006.433

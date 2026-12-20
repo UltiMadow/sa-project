@@ -332,7 +332,7 @@ class LocationMasks:
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
             relation_model=False, early=None, shared=None, extend=False, incremental=False,
             incremental_local=False, incremental_queries=False, summaries=False, balanced=False,
-            translations=False, finite_moves=False, quadratic=False, progress_budget=False):
+            translations=False, finite_moves=False, quadratic=False, progress_budget=False, sampling=False):
     """Use a bounded part of the remaining completion time after ordinary ICE."""
     tagged = len(loop.relation_arities) > 1
     if (not loop.relation_edges or loop.bool_slots or not (tagged or masks)
@@ -447,8 +447,12 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
             and wall.deadline-monotonic()>1.0):
         # A nonconstant update may induce a polynomial recurrence. Keep all
         # prior search order and the certificate/error-completion reserve.
-        from .quadratic_summary import attempt as infer
-        result = infer(graph,wall,stats)
+        if sampling and 3<=len(graph.x)<=5:
+            from .sample_hull import attempt as fit
+            result = fit(graph,wall,stats)
+        if not result:
+            from .quadratic_summary import attempt as infer
+            result = infer(graph,wall,stats)
         if result:
             stats["stop"] = "proved"
     stats["elapsed_ms"] = round((monotonic()-start)*1000, 3)
