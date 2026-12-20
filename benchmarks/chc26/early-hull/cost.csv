@@ -1,0 +1,9 @@
+method,group,n,proved,violated,gain,loss,wall_s,common,saved_s
+sampled-hull,all,201,128,59,0,0,483.034,187,0.0
+sampled-hull,multi,201,128,59,0,0,483.034,187,0.0
+quadratic-chc,all,201,125,59,1,4,484.267,183,0.653
+quadratic-chc,multi,201,125,59,1,4,484.267,183,0.653
+lean-hull,all,201,128,59,1,1,479.038,186,1.387
+lean-hull,multi,201,128,59,1,1,479.038,186,1.387
+early-hull,all,201,129,59,1,0,467.164,187,13.497
+early-hull,multi,201,129,59,1,0,467.164,187,13.497

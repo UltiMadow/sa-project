@@ -329,6 +329,15 @@ class LocationMasks:
         return None
 
 
+def hull_window(graph, stats, remaining_ms):
+    """Budget a single early fit, leaving time for masks and trace completion."""
+    if (not 3 <= len(graph.x) <= 5 or not 1 <= len(graph.live) <= 5 or
+            stats.get("translation_stop") not in ("nonuniform intermediate step", "no constant tail")):
+        return 0
+    cap = min(1500, (remaining_ms-1000)//3)
+    return cap if cap >= 500 else 0
+
+
 def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, protected=False,
             relation_model=False, early=None, shared=None, extend=False, incremental=False,
             incremental_local=False, incremental_queries=False, summaries=False, balanced=False,
@@ -364,7 +373,19 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
     if summaries and tagged and masks:
         from . import component_summary
         stages.insert(1, component_summary.REASON)
+    scheduled = False
     for stage in stages:
+        if (sampling == "early-hull" and compressed and not scheduled and
+                quadratic and tagged and relation_model):
+            cap = hull_window(graph, stats, int((min(deadline,wall.deadline)-monotonic())*1000))
+            if cap:
+                from .sample_hull import attempt as fit
+                scheduled = True
+                stats["sample_early_ms"] = cap
+                result = fit(graph,wall,stats,profile="lean-hull",limit_ms=cap)
+                if result:
+                    stats["stop"] = "proved"
+                    break
         if (stage == BACKWARD and not tagged) or (stage == MASKS and not masks):
             continue
         # D has the same time slice in both profiles. Keep a reserve for
@@ -447,9 +468,9 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
             and wall.deadline-monotonic()>1.0):
         # A nonconstant update may induce a polynomial recurrence. Keep all
         # prior search order and the certificate/error-completion reserve.
-        if sampling and 3<=len(graph.x)<=5:
+        if sampling and not scheduled and 3<=len(graph.x)<=5:
             from .sample_hull import attempt as fit
-            result = fit(graph,wall,stats,profile=sampling)
+            result = fit(graph,wall,stats,profile="lean-hull" if sampling=="early-hull" else sampling)
         if not result:
             from .quadratic_summary import attempt as infer
             result = infer(graph,wall,stats)

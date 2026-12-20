@@ -1431,6 +1431,19 @@ python -m evaluation.hull_trials build/chc26/lean-hull poly rank-hull lean-hull 
 python -m evaluation.hull_fit build/chc26/lean-hull --run
 ```
 
+### 提前调度分区摘要（early-hull）
+
+在反向阶段完成图压缩后，对具有非常量位移或缺少常量末段的多关系小图，按剩余位置预算提前尝试精简二次摘要。预留 1 秒后取余量的三分之一，低于 500 ms 时保留原调度，上限 1500 ms。提前尝试失败不会重复占用晚期时隙。
+
+[对照结果与复跑说明](benchmarks/chc26/early-hull/NOTES.md)
+
+```bash
+python -m unittest tests.test_input_hull tests.test_sample_hull tests.test_polynomial_suite tests.test_quadratic_summary tests.test_finite_moves tests.test_rank_hull tests.test_lean_hull tests.test_early_hull
+python -m evaluation.hull_trials build/chc26/early-hull multi lean-hull early-hull --workers 16 --offset 0 --run
+python -m evaluation.hull_trials build/chc26/early-hull/poly poly lean-hull early-hull --workers 16 --run
+python -m evaluation.hull_schedule build/chc26/early-hull --write
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

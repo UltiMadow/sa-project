@@ -179,11 +179,11 @@ def learn(graph,budget,stats,*,products=None,partition=True,independent=False,ra
     return None
 
 
-def attempt(graph,wall,stats,*,profile=None,**options):
+def attempt(graph,wall,stats,*,profile=None,limit_ms=1500,**options):
     if profile in ("input-hull", "rank-hull", "lean-hull"):
         options.update(independent=True, ranked=profile!="input-hull", lean=profile=="lean-hull")
     start = monotonic()
-    budget = Budget(1500)
+    budget = Budget(min(1500,limit_ms))
     budget.deadline = min(budget.deadline,wall.deadline-.85)
     try:
         budget.remaining_ms()
