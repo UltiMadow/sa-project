@@ -1,0 +1,97 @@
+name,mode,status,end_to_end,ms,products,points,repairs,queries
+swap-1-plain-safe,global_fit,proved,PROVED,314.221,True,161,0,303
+swap-1-plain-safe,squares,unproved,PROVED,147.174,False,161,0,298
+swap-1-plain-safe,cross,proved,PROVED,297.039,True,161,0,303
+swap-1-plain-safe,adaptive,proved,PROVED,294.985,True,161,0,303
+swap-1-shear-safe,global_fit,proved,PROVED,401.19,True,99,0,186
+swap-1-shear-safe,squares,unproved,PROVED,115.635,False,99,3,190
+swap-1-shear-safe,cross,proved,PROVED,444.2,True,99,0,186
+swap-1-shear-safe,adaptive,proved,PROVED,444.117,True,99,0,186
+swap-2-plain-safe,global_fit,proved,PROVED,284.895,True,166,0,313
+swap-2-plain-safe,squares,unproved,PROVED,140.637,False,166,0,308
+swap-2-plain-safe,cross,proved,PROVED,313.434,True,166,0,313
+swap-2-plain-safe,adaptive,proved,PROVED,312.97,True,166,0,313
+swap-2-shear-safe,global_fit,proved,PROVED,340.113,True,99,0,186
+swap-2-shear-safe,squares,unproved,PROVED,97.402,False,99,1,184
+swap-2-shear-safe,cross,proved,PROVED,336.397,True,99,0,186
+swap-2-shear-safe,adaptive,proved,PROVED,336.224,True,99,0,186
+swap-3-plain-safe,global_fit,proved,PROVED,321.817,True,172,0,321
+swap-3-plain-safe,squares,unproved,PROVED,160.64,False,172,0,316
+swap-3-plain-safe,cross,proved,PROVED,318.716,True,172,0,321
+swap-3-plain-safe,adaptive,proved,PROVED,320.397,True,172,0,321
+swap-3-shear-safe,global_fit,proved,PROVED,366.761,True,169,0,315
+swap-3-shear-safe,squares,unproved,PROVED,193.023,False,169,3,319
+swap-3-shear-safe,cross,proved,PROVED,348.501,True,169,0,315
+swap-3-shear-safe,adaptive,proved,PROVED,333.775,True,169,0,315
+triangle-1-plain-safe,global_fit,proved,PROVED,165.556,True,42,0,90
+triangle-1-plain-safe,squares,unproved,PROVED,115.378,False,42,1,89
+triangle-1-plain-safe,cross,proved,PROVED,154.163,True,42,0,90
+triangle-1-plain-safe,adaptive,proved,PROVED,167.611,True,42,0,90
+triangle-1-shear-safe,global_fit,proved,PROVED,796.389,True,12,10,71
+triangle-1-shear-safe,squares,unproved,PROVED,169.368,False,12,3,43
+triangle-1-shear-safe,cross,proved,PROVED,1033.906,True,12,10,71
+triangle-1-shear-safe,adaptive,proved,PROVED,1054.982,True,12,10,71
+triangle-2-plain-safe,global_fit,proved,PROVED,198.58,True,36,0,83
+triangle-2-plain-safe,squares,unproved,PROVED,132.929,False,36,1,82
+triangle-2-plain-safe,cross,proved,PROVED,201.966,True,36,0,83
+triangle-2-plain-safe,adaptive,proved,PROVED,189.462,True,36,0,83
+triangle-2-shear-safe,global_fit,verification: Z3 returned unknown (timeout),TIMEOUT,1508.345,True,12,1,28
+triangle-2-shear-safe,squares,unproved,TIMEOUT,308.22,False,12,2,41
+triangle-2-shear-safe,cross,verification: Z3 returned unknown (timeout),TIMEOUT,1529.835,True,12,1,29
+triangle-2-shear-safe,adaptive,verification: Z3 returned unknown (timeout),TIMEOUT,1524.129,True,12,1,29
+triangle-3-plain-safe,global_fit,proved,PROVED,776.353,True,31,3,88
+triangle-3-plain-safe,squares,unproved,PROVED,150.283,False,31,1,76
+triangle-3-plain-safe,cross,proved,PROVED,700.732,True,31,3,88
+triangle-3-plain-safe,adaptive,proved,PROVED,689.318,True,31,3,88
+triangle-3-shear-safe,global_fit,time budget exhausted,TIMEOUT,1500.118,True,31,2,72
+triangle-3-shear-safe,squares,unproved,TIMEOUT,148.416,False,31,1,76
+triangle-3-shear-safe,cross,verification: Z3 returned unknown (timeout),TIMEOUT,1514.563,True,31,1,70
+triangle-3-shear-safe,adaptive,verification: Z3 returned unknown (timeout),TIMEOUT,1523.107,True,31,1,70
+odd-1-plain-safe,global_fit,proved,PROVED,181.985,True,42,0,90
+odd-1-plain-safe,squares,unproved,PROVED,96.73,False,42,0,85
+odd-1-plain-safe,cross,proved,PROVED,169.578,True,42,0,90
+odd-1-plain-safe,adaptive,proved,PROVED,185.217,True,42,0,90
+odd-1-shear-safe,global_fit,proved,TIMEOUT,1425.717,True,12,9,67
+odd-1-shear-safe,squares,unproved,TIMEOUT,163.188,False,12,3,45
+odd-1-shear-safe,cross,verification: Z3 returned unknown (timeout),TIMEOUT,1525.257,True,12,6,45
+odd-1-shear-safe,adaptive,verification: Z3 returned unknown (timeout),TIMEOUT,1518.424,True,12,6,45
+odd-2-plain-safe,global_fit,proved,PROVED,189.394,True,36,0,83
+odd-2-plain-safe,squares,unproved,PROVED,97.829,False,36,0,78
+odd-2-plain-safe,cross,proved,PROVED,194.838,True,36,0,83
+odd-2-plain-safe,adaptive,proved,PROVED,200.486,True,36,0,83
+odd-2-shear-safe,global_fit,verification: Z3 returned unknown (timeout),TIMEOUT,1510.833,True,12,6,44
+odd-2-shear-safe,squares,unproved,TIMEOUT,207.612,False,12,2,41
+odd-2-shear-safe,cross,verification: Z3 returned unknown (timeout),TIMEOUT,1506.713,True,12,6,44
+odd-2-shear-safe,adaptive,verification: Z3 returned unknown (timeout),TIMEOUT,1505.593,True,12,6,45
+odd-3-plain-safe,global_fit,proved,PROVED,191.998,True,36,0,83
+odd-3-plain-safe,squares,unproved,PROVED,106.74,False,36,0,78
+odd-3-plain-safe,cross,proved,PROVED,218.482,True,36,0,83
+odd-3-plain-safe,adaptive,proved,PROVED,227.511,True,36,0,83
+odd-3-shear-safe,global_fit,proved,PROVED,248.604,True,36,0,83
+odd-3-shear-safe,squares,unproved,PROVED,135.471,False,36,1,82
+odd-3-shear-safe,cross,proved,PROVED,282.173,True,36,0,83
+odd-3-shear-safe,adaptive,proved,PROVED,266.15,True,36,0,83
+signed-1-plain-safe,global_fit,unproved,PROVED,192.436,True,46,1,99
+signed-1-plain-safe,squares,unproved,PROVED,157.662,False,46,2,99
+signed-1-plain-safe,cross,proved,PROVED,255.227,True,46,2,104
+signed-1-plain-safe,adaptive,proved,PROVED,242.711,True,46,2,104
+signed-1-shear-safe,global_fit,verification: Z3 returned unknown (timeout),TIMEOUT,1502.259,True,14,6,49
+signed-1-shear-safe,squares,unproved,TIMEOUT,263.57,False,14,6,54
+signed-1-shear-safe,cross,verification: Z3 returned unknown (timeout),TIMEOUT,1612.15,True,14,3,36
+signed-1-shear-safe,adaptive,verification: Z3 returned unknown (timeout),TIMEOUT,1625.065,True,14,3,36
+signed-2-plain-safe,global_fit,unproved,PROVED,223.642,True,40,1,92
+signed-2-plain-safe,squares,unproved,PROVED,195.154,False,40,2,92
+signed-2-plain-safe,cross,proved,PROVED,311.235,True,40,2,97
+signed-2-plain-safe,adaptive,proved,PROVED,342.156,True,40,2,97
+signed-2-shear-safe,global_fit,verification: Z3 returned unknown (timeout),TIMEOUT,1502.335,True,16,0,37
+signed-2-shear-safe,squares,unproved,TIMEOUT,1269.261,False,16,4,55
+signed-2-shear-safe,cross,verification: Z3 returned unknown (timeout),TIMEOUT,1521.238,True,16,2,40
+signed-2-shear-safe,adaptive,verification: Z3 returned unknown (timeout),TIMEOUT,1521.309,True,16,2,40
+signed-3-plain-safe,global_fit,verification: Z3 returned unknown (timeout),TIMEOUT,1862.931,True,35,1,80
+signed-3-plain-safe,squares,unproved,TIMEOUT,207.073,False,35,2,86
+signed-3-plain-safe,cross,verification: Z3 returned unknown (timeout),TIMEOUT,1514.675,True,35,3,84
+signed-3-plain-safe,adaptive,verification: Z3 returned unknown (timeout),TIMEOUT,1524.631,True,35,3,84
+signed-3-shear-safe,global_fit,verification: Z3 returned unknown (timeout),TIMEOUT,1525.766,True,35,1,79
+signed-3-shear-safe,squares,unproved,TIMEOUT,227.891,False,35,2,86
+signed-3-shear-safe,cross,verification: Z3 returned unknown (timeout),TIMEOUT,1521.699,True,35,3,83
+signed-3-shear-safe,adaptive,verification: Z3 returned unknown (timeout),TIMEOUT,1585.301,True,35,3,83

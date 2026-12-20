@@ -1,0 +1,13 @@
+name,direct,direct_points,transported,mapped_points,repairs,ms
+swap-1-shear-safe,proved,99,proved,167,0,440.572
+swap-2-shear-safe,proved,99,proved,166,0,374.522
+swap-3-shear-safe,proved,169,proved,162,0,363.931
+triangle-1-shear-safe,proved,12,proved,42,0,155.605
+triangle-2-shear-safe,verification: Z3 returned unknown (timeout),12,proved,36,0,197.502
+triangle-3-shear-safe,verification: Z3 returned unknown (timeout),31,verification: Z3 returned unknown (timeout),31,2,1507.943
+odd-1-shear-safe,verification: Z3 returned unknown (timeout),12,proved,42,0,269.559
+odd-2-shear-safe,verification: Z3 returned unknown (timeout),12,proved,36,0,350.133
+odd-3-shear-safe,proved,36,proved,36,0,245.166
+signed-1-shear-safe,verification: Z3 returned unknown (timeout),14,proved,46,2,264.885
+signed-2-shear-safe,verification: Z3 returned unknown (timeout),16,proved,40,2,393.802
+signed-3-shear-safe,verification: Z3 returned unknown (timeout),35,verification: Z3 returned unknown (timeout),35,3,1559.695

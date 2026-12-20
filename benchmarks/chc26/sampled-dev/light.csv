@@ -1,0 +1,37 @@
+sha256,input,trial,method,status,ms,reason
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,1,quadratic-chc,TIMEOUT,10000,wall time limit
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,1,sampled-hull,PROVED,6210.824,sampled polynomial summaries verified on original edges
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,1,quadratic-chc,PROVED,6158.048,location masks verified all three conditions
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,1,sampled-hull,PROVED,5153.711,location masks verified all three conditions
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,1,quadratic-chc,TIMEOUT,10000,wall time limit
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,1,sampled-hull,PROVED,7803.826,sampled polynomial summaries verified on original edges
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,1,quadratic-chc,TIMEOUT,10000,wall time limit
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,1,sampled-hull,PROVED,4634.653,sampled polynomial summaries verified on original edges
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,1,quadratic-chc,PROVED,4605.287,location masks verified all three conditions
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,1,sampled-hull,PROVED,4713.437,location masks verified all three conditions
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,1,quadratic-chc,TIMEOUT,10000,wall time limit
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,1,sampled-hull,PROVED,9049.626,sampled polynomial summaries verified on original edges
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,2,quadratic-chc,TIMEOUT,10000,wall time limit
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,2,sampled-hull,PROVED,6000.121,sampled polynomial summaries verified on original edges
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,2,quadratic-chc,TIMEOUT,10000,wall time limit
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,2,sampled-hull,PROVED,5236.781,location masks verified all three conditions
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,2,quadratic-chc,TIMEOUT,10000,wall time limit
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,2,sampled-hull,PROVED,5184.837,sampled polynomial summaries verified on original edges
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,2,quadratic-chc,TIMEOUT,10000,wall time limit
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,2,sampled-hull,PROVED,4624.622,sampled polynomial summaries verified on original edges
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,2,quadratic-chc,PROVED,4474.678,location masks verified all three conditions
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,2,sampled-hull,PROVED,4485.47,location masks verified all three conditions
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,2,quadratic-chc,TIMEOUT,10000,wall time limit
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,2,sampled-hull,PROVED,9025.631,sampled polynomial summaries verified on original edges
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,3,quadratic-chc,TIMEOUT,10000,wall time limit
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,3,sampled-hull,PROVED,5537.013,sampled polynomial summaries verified on original edges
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,3,quadratic-chc,PROVED,5229.729,location masks verified all three conditions
+0fa7380f6b910d3eef7865683335b6d9170e850e7979a4bd6d3a2697ea2250a9,eldarica-misc/LIA/HOLA/31.c_000.smt2,3,sampled-hull,PROVED,4967.56,location masks verified all three conditions
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,3,quadratic-chc,TIMEOUT,10000,wall time limit
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,3,sampled-hull,PROVED,5449.891,sampled polynomial summaries verified on original edges
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,3,quadratic-chc,TIMEOUT,10000,wall time limit
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,3,sampled-hull,PROVED,4749.55,sampled polynomial summaries verified on original edges
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,3,quadratic-chc,PROVED,4731.992,location masks verified all three conditions
+f1529bb0237802dfdda62a457431daa5461382914eb18068c52aacbd1b62fd46,eldarica-misc/LIA/HOLA/03.c_000.smt2,3,sampled-hull,PROVED,4504.145,location masks verified all three conditions
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,3,quadratic-chc,TIMEOUT,10000,wall time limit
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,3,sampled-hull,PROVED,9127.03,sampled polynomial summaries verified on original edges

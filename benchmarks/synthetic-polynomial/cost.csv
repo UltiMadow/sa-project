@@ -1,0 +1,11 @@
+family,method,n,proved,violated,plain,shear,retained,seconds
+swap,quadratic-chc,12,0,6,0,0,0,61.46
+swap,sampled-hull,12,6,6,3,3,3,44.373
+triangle,quadratic-chc,12,0,6,0,0,0,61.484
+triangle,sampled-hull,12,4,6,3,1,1,44.231
+odd,quadratic-chc,12,0,6,0,0,0,61.394
+odd,sampled-hull,12,4,6,3,1,1,42.062
+signed,quadratic-chc,12,0,6,0,0,0,61.41
+signed,sampled-hull,12,2,6,2,0,0,50.484
+all,quadratic-chc,48,0,24,0,0,0,245.747
+all,sampled-hull,48,16,24,11,5,5,181.151

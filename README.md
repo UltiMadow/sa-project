@@ -1374,6 +1374,28 @@ python -m evaluation.chc_next build/chc26/sampled-hull sampled-hull multi --work
 python -m evaluation.chc_next benchmarks/chc26/sampled-hull sampled-hull multi --workers 8 --repeat 2
 ```
 
+### 分区二次摘要的完整回归与 Synthetic-Polynomial
+
+[805 个开发程序](benchmarks/chc26/sampled-dev/NOTES.md) · [48 个合成程序](benchmarks/synthetic-polynomial/NOTES.md)
+
+这两组实验都对照冻结的 `quadratic-chc`（5c61373）和 `sampled-hull`（2a93d98）。记录正误证据，10 秒包含进程启动、前端、搜索及原规则核验。额外的证书重放在计时后进行。需要保留 Git 历史、项目虚拟环境和 CHC 开发输入包。合成题独立生成，不需要 CHC 数据包。用空输出目录重新实验，或省略写入标志审计归档。
+
+```bash
+python -m unittest tests.test_polynomial_suite
+python -m evaluation.chc_next build/chc26/sampled-dev sampled-hull dev --workers 16 --repeat 2 --run
+python -m evaluation.chc_hull_release build/chc26/sampled-dev --light --write
+python -m evaluation.polynomial_eval build/synthetic-polynomial --workers 8 --run
+python -m evaluation.polynomial_probe build/synthetic-polynomial --run
+python -m evaluation.polynomial_transport build/synthetic-polynomial --run
+python -m evaluation.chc_next benchmarks/chc26/sampled-dev sampled-hull dev --workers 8 --repeat 2
+python -m evaluation.chc_hull_release benchmarks/chc26/sampled-dev --light
+python -m evaluation.polynomial_eval benchmarks/synthetic-polynomial
+python -m evaluation.polynomial_probe benchmarks/synthetic-polynomial
+python -m evaluation.polynomial_transport benchmarks/synthetic-polynomial
+```
+
+开发集复跑的候选来自当前工作树，复现这里的数值请使用 2a93d98 对应的 `loopinv` 源码。专项计时直接从 Git 提取两份冻结源码。每组原题和换元题都包含安全版与注入错误版。参考证书存放在独立文件中，计时工作进程只接收单题 SMT-LIB。两组分开统计，均未使用最终留出集。
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
