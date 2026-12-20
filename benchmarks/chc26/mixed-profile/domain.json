@@ -1,0 +1,24 @@
+{
+  "commit": "4d38890df9a7a275cb1f76212e4ddad08c6b9727",
+  "folder_sha": "dfee815fa117baffb832e3f1fa97a9cdc12e9ef2cfdc86b36feb43e14a53e274",
+  "script": "fd21d7176117982edce989e2b1ebf8acc387482c900c3c44e8439b6e7fb391e9",
+  "source": "fb7587264f16ded57514151056c3299b36fce70ac5a42128ab6d215f3f8e5a52",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "limit_ms": 6000,
+  "regions": 256,
+  "rounds": 2048
+}

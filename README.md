@@ -1491,6 +1491,17 @@ python -m evaluation.hull_trials build/chc26/hull-release/poly poly input-hull r
 python -m evaluation.hull_ablation build/chc26/hull-release --write
 ```
 
+### early-hull 布尔混合证明差集诊断（mixed-profile）
+
+以 early-hull 的冻结主测为基准，诊断 71 道开发集未证明题，单列其中 30 道外部单核引擎已证明题。独立探针只用于检查表达能力、分区与预算限制，结果不回填主测。未运行最终留出集。
+
+[结论、复核和重新采样](benchmarks/chc26/mixed-profile/NOTES.md) · [71 题逐题表](benchmarks/chc26/mixed-profile/CASES.md) · [30 题 CSV](benchmarks/chc26/mixed-profile/focus.csv)
+
+```bash
+python -m unittest tests.test_mixed_diagnosis
+python -m evaluation.mixed_report benchmarks/chc26/mixed-profile
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
