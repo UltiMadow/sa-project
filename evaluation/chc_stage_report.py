@@ -33,6 +33,12 @@ def read(folder,info):
     selected = sorted(info if cfg["ids"]=="dev" else cfg["ids"])
     if not set(selected)<=info.keys() or len(selected)!=len(set(selected)):
         raise ValueError("wrong development inputs")
+    return read_rows(folder, info, cfg, selected)
+
+
+def read_rows(folder, info, cfg, selected):
+    """Check observations after the caller has authenticated a cohort and protocol."""
+    methods = cfg["methods"]
     positions = {h:i%len(methods) for i,h in enumerate(selected)}
     result = {m:{} for m in methods}
     for line in (folder/"runs.jsonl").read_text().splitlines():

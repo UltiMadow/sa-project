@@ -47,7 +47,8 @@ BATCH_PROFILES = (BATCH,)
 PROGRESS_BUDGET = "progress-budget"
 PROGRESS_PROFILES = (PROGRESS_BUDGET,)
 SAMPLED = "sampled-hull"
-SAMPLE_PROFILES = (SAMPLED,)
+INPUT_HULL = "input-hull"
+SAMPLE_PROFILES = (SAMPLED, INPUT_HULL)
 QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES,*BATCH_PROFILES,*PROGRESS_PROFILES,*SAMPLE_PROFILES)
 MOVE_PROFILES = (FINITE_MOVES,*QUADRATIC_PROFILES)
 CONFLICT_PROFILES = (FIRST_CONFLICT,*MOVE_PROFILES)
@@ -214,7 +215,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                   translations=strategy in TRANSLATION_PROFILES,
                                   finite_moves=strategy in MOVE_PROFILES,
                                   quadratic=strategy in QUADRATIC_PROFILES,
-                                  sampling=strategy in SAMPLE_PROFILES,
+                                  sampling=strategy if strategy in SAMPLE_PROFILES else False,
                                   progress_budget=strategy in PROGRESS_PROFILES)
         if proof is not None:
             reason, formula = proof

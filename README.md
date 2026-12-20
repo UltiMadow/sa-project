@@ -1396,6 +1396,17 @@ python -m evaluation.polynomial_transport benchmarks/synthetic-polynomial
 
 开发集复跑的候选来自当前工作树，复现这里的数值请使用 2a93d98 对应的 `loopinv` 源码。专项计时直接从 Git 提取两份冻结源码。每组原题和换元题都包含安全版与注入错误版。参考证书存放在独立文件中，计时工作进程只接收单题 SMT-LIB。两组分开统计，均未使用最终留出集。
 
+### 独立输入采样（input-hull）
+
+对每个入口用 Z3 枚举仿射包外的模型，在精确行消元的主元列上施加小范围采样界。派生变量与跨关系转移由原始约束决定。保留路径深度、点数、整数位数与求解时间上限。采样只参与提出候选。
+
+[对照结果与复跑说明](benchmarks/chc26/input-hull/NOTES.md)
+
+```bash
+python -m unittest tests.test_input_hull tests.test_sample_hull tests.test_polynomial_suite tests.test_quadratic_summary tests.test_finite_moves
+python -m evaluation.hull_trials build/chc26/input-hull poly input-hull --workers 16 --offset 0 --run
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

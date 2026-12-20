@@ -14,7 +14,31 @@ from .synthesis import state_values
 REASON = "sampled polynomial summaries verified on original edges"
 
 
-def samples(graph,budget):
+def input_axes(fact, frame, budget):
+    """Project an entry relation onto a basis of its affine hull.
+
+    Each model outside the current span increases the rank. A projection onto
+    the pivot columns is injective on the span, including disconnected facts.
+    """
+    solver = z3.Solver()
+    solver.add(fact)
+    rows = []
+    terms = (1, *frame)
+    while True:
+        if budget.check(solver, "generation") != z3.sat:
+            if not rows:
+                return ()
+            break
+        rows.append((1, *state_values(solver.model(), frame)))
+        equations = nullspace(rows, len(terms))
+        if not equations:
+            return tuple(frame)
+        solver.add(z3.Or(*(expression(eq, terms) != 0 for eq in equations)))
+    dependent = {max(i for i, c in enumerate(eq) if c) for eq in equations}
+    return tuple(x for i, x in enumerate(frame, 1) if i not in dependent)
+
+
+def samples(graph,budget,*,independent=False,stats=None):
     """Explore bounded seeds. Missing inputs and edges are challenged afterwards."""
     points = {i:set() for i in graph.live}
     changes = {i:[set() for _ in range(n)] for i,n in graph.live.items()}
@@ -37,14 +61,22 @@ def samples(graph,budget):
             try:
                 if before:
                     solver.add(*(x==v for x,v in zip(graph.x,before)))
-                if i!=j:
+                if i!=j and not independent:
                     solver.add(*(z3.And(x>=-16,x<=48) for x in graph.y))
                 if i is None:
-                    solver.add(*(z3.And(x>=-2,x<=5) for x in graph.y))
+                    axes = graph.y
+                    if independent:
+                        axes = input_axes(graph.edges[i,j], graph.y, budget)
+                        if stats is not None:
+                            stats.setdefault("sample_dimensions", {})[j] = len(axes)
+                    if axes:
+                        solver.add(*(z3.And(x>=-2,x<=5) for x in axes))
                 for _ in range(36 if i is None else 1 if i==j else 4):
                     if budget.check(solver,"generation")!=z3.sat:
                         break
                     after = state_values(solver.model(),graph.y)
+                    if independent and any(v.bit_length() > 96 for v in after):
+                        break
                     if i==j:
                         for k,ds in enumerate(changes[i]):
                             ds.add(after[k]-before[k])
@@ -93,10 +125,11 @@ def candidate(graph,i,points,axes,products,budget):
     return z3.simplify(z3.Or(*terms)) if terms else z3.BoolVal(False)
 
 
-def learn(graph,budget,stats,*,products=None,partition=True):
+def learn(graph,budget,stats,*,products=None,partition=True,independent=False):
     if not graph.live or len(graph.live)>5 or len(graph.x)>5:
         raise SearchStopped("sample size")
-    points,axes = samples(graph,budget)
+    points,axes = (samples(graph,budget,independent=True,stats=stats) if independent
+                   else samples(graph,budget))
     # Several moving counters favour separate square recurrences. With a
     # single counter, preserve products with invariant parameters as well.
     if products is None:
