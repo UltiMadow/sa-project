@@ -1457,6 +1457,19 @@ python -m evaluation.chc_filter_cost build/chc26/delta-context batch-context del
 python -m evaluation.partition_effects build/chc26/delta-context --write
 ```
 
+### 利用冲突轨迹选择局部谓词（conflict-cuts）
+
+按时间顺序只使用需求点出现前的支持点。对省略的布尔位、差分界和双原子析取做一次局部切分模拟，检查和需求点同侧的支持点重新合并后是否还覆盖它。优先排除多个冲突并减少非空分区数量，每轮至多选择两个位置。两个分支都保留，模拟结果仅作为选择依据。
+
+[对照结果与复跑说明](benchmarks/chc26/conflict-cuts/NOTES.md)
+
+```bash
+python -m unittest tests.test_input_hull tests.test_sample_hull tests.test_polynomial_suite tests.test_quadratic_summary tests.test_finite_moves tests.test_rank_hull tests.test_lean_hull tests.test_early_hull tests.test_delta_partition tests.test_batch_partition tests.test_chc_paths tests.test_chc_separators tests.test_context_reuse tests.test_prefix_filter tests.test_conflict_cuts
+python -m evaluation.hull_trials build/chc26/conflict-cuts filters delta-context conflict-cuts --workers 16 --offset 0 --run
+python -m evaluation.chc_filter_cost build/chc26/conflict-cuts delta-context conflict-cuts --workers 16
+python -m evaluation.partition_effects build/chc26/conflict-cuts --write
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

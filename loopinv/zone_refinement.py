@@ -90,10 +90,13 @@ def select(history, budget, mode, stats, cache=None):
 def refine_again(loop, log, budget, stats, mode):
     splits = {}
     reuse = None
-    if mode == "delta":
+    ranked = mode == "conflict"
+    if ranked:
+        stats.update(ranked_options=0,chosen_bits=0,chosen_pairs=0)
+    if mode == "delta" or ranked:
         from .delta_partition import DeltaPartitioned
         reuse = DeltaPartitioned(loop,tuple(log["bits"]),splits,stats)
-    batched = mode in ("batch","delta")
+    batched = mode == "batch" or reuse is not None
     if batched:
         mode = "zone-deep"
         stats["batch_added"] = 0
@@ -114,7 +117,11 @@ def refine_again(loop, log, budget, stats, mode):
             if not spurious(history,path,budget):
                 stats["halt"] = "feasible path"
                 return None
-            choices = proposals(history,path,budget)
+            if ranked:
+                from .conflict_cuts import proposals as choose_cuts
+                choices = choose_cuts(history,path,budget,stats)
+            else:
+                choices = proposals(history,path,budget)
             if not choices:
                 stats["halt"] = "no separator"
                 return None

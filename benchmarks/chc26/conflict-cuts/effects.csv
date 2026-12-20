@@ -1,0 +1,95 @@
+sha256,input,method,halt,restart_ms,finished,rounds,vector_hits,term_hits,term_builds,skipped_sources,batch_added,ranked_options,chosen_bits,chosen_pairs
+37658f3d7fed6c487143fe54b5e5c9665d1ef7093ba54b320df11195bd0d7eba,vmt-chc-benchmarks/ctigar/xy4.c_000.smt2,delta-context,time budget exhausted,1245.13,2,211,1188,127,436,169,10,0,0,0
+37658f3d7fed6c487143fe54b5e5c9665d1ef7093ba54b320df11195bd0d7eba,vmt-chc-benchmarks/ctigar/xy4.c_000.smt2,conflict-cuts,time budget exhausted,1162.701,5,205,2826,260,402,170,10,103,0,2
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,delta-context,proved,416.58,2,146,685,62,316,108,6,0,0,0
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,conflict-cuts,proved,934.215,10,266,6751,491,603,186,20,474,0,11
+04b2a1703d05a5bf39b82f01082e4e6fda5f5dc667e783d65f9596b646b6a7e6,vmt-chc-benchmarks/ctigar/seq-z3.c_000.smt2,delta-context,time budget exhausted,1207.837,3,272,7312,161,723,219,16,0,0,0
+04b2a1703d05a5bf39b82f01082e4e6fda5f5dc667e783d65f9596b646b6a7e6,vmt-chc-benchmarks/ctigar/seq-z3.c_000.smt2,conflict-cuts,round limit,703.37,1,192,1810,0,440,177,2,76,0,0
+1e40ada66e30e73e59f517d17f27c98ea9b28731983059460dfa5918811e9b5c,vmt-chc-benchmarks/ctigar/nested7.c_000.smt2,delta-context,round limit,734.168,2,217,961,7,461,437,8,0,0,0
+1e40ada66e30e73e59f517d17f27c98ea9b28731983059460dfa5918811e9b5c,vmt-chc-benchmarks/ctigar/nested7.c_000.smt2,conflict-cuts,time budget exhausted,1287.36,3,276,4372,29,615,470,8,179,0,0
+2da8098285abdc9af7cd68268f6fca2baa64d2296e3e5fecdabec6fb12799d26,vmt-chc-benchmarks/lustre/car_6_e1_152_000.smt2,conflict-cuts,,,0,0,0,0,0,0,0,0,0,0
+2da8098285abdc9af7cd68268f6fca2baa64d2296e3e5fecdabec6fb12799d26,vmt-chc-benchmarks/lustre/car_6_e1_152_000.smt2,delta-context,,,0,0,0,0,0,0,0,0,0,0
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,conflict-cuts,time budget exhausted,1277.402,1,323,4300,80,664,204,4,267,0,3
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,delta-context,round limit,831.643,1,192,295,4,414,97,4,0,0,0
+5104ceda36be94cb4ed1edd5c8d08dd80524306ca576338f3a8be17e0dbd1afd,vmt-chc-benchmarks/lustre/car_5_e7_244_000.smt2,delta-context,,,0,0,0,0,0,0,0,0,0,0
+5104ceda36be94cb4ed1edd5c8d08dd80524306ca576338f3a8be17e0dbd1afd,vmt-chc-benchmarks/lustre/car_5_e7_244_000.smt2,conflict-cuts,,,0,0,0,0,0,0,0,0,0,0
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,conflict-cuts,time budget exhausted,1060.179,3,145,11859,302,376,97,8,636,0,4
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,delta-context,time budget exhausted,1162.863,2,138,4388,160,423,338,12,0,0,0
+3062418db2296a0625e4043c94b15567cb2b7af47bd097bb68a9fac45d070237,vmt-chc-benchmarks/ctigar/seq3.c_000.smt2,delta-context,time budget exhausted,1273.295,1,154,2507,36,380,210,8,0,0,0
+3062418db2296a0625e4043c94b15567cb2b7af47bd097bb68a9fac45d070237,vmt-chc-benchmarks/ctigar/seq3.c_000.smt2,conflict-cuts,time budget exhausted,1271.715,1,184,4504,57,419,120,4,305,0,2
+05af6956406526593e7af64016815e8da2a21ca89afce271d79acdfe1240b8c5,vmt-chc-benchmarks/lustre/car_6_000.smt2,conflict-cuts,time budget exhausted,998.449,3,150,39629,47,344,239,8,530,5,1
+05af6956406526593e7af64016815e8da2a21ca89afce271d79acdfe1240b8c5,vmt-chc-benchmarks/lustre/car_6_000.smt2,delta-context,time budget exhausted,1173.128,3,168,1050,51,387,113,13,0,0,0
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,conflict-cuts,time budget exhausted,1269.94,2,218,2208,54,464,152,4,165,0,2
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,delta-context,round limit,1138.333,1,192,253,5,407,75,4,0,0,0
+0ed0285ab114e819c0081ceb6c9f725542ff105f6ce0452874b83a167da16093,vmt-chc-benchmarks/ctigar/svd.c_000.smt2,delta-context,time budget exhausted,571.981,0,130,137,0,267,36,3,0,0,0
+0ed0285ab114e819c0081ceb6c9f725542ff105f6ce0452874b83a167da16093,vmt-chc-benchmarks/ctigar/svd.c_000.smt2,conflict-cuts,verification: Z3 returned unknown (canceled),564.645,1,151,1167,10,316,83,4,61,2,1
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,conflict-cuts,time budget exhausted,1127.483,5,168,2468,262,342,141,10,149,0,10
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,delta-context,time budget exhausted,1216.288,3,179,1597,150,374,154,9,0,0,0
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,conflict-cuts,time budget exhausted,1094.47,2,120,2655,177,340,71,6,249,0,3
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,delta-context,time budget exhausted,1172.912,0,180,353,12,381,89,4,0,0,0
+34fee8b356335ccbf092bfaa1b78fe6a122a52ab0de737b35505862a0b41cf93,vmt-chc-benchmarks/ctigar/efm.c_000.smt2,delta-context,verification: Z3 returned unknown (canceled),900.677,0,104,635,8,244,185,4,0,0,0
+34fee8b356335ccbf092bfaa1b78fe6a122a52ab0de737b35505862a0b41cf93,vmt-chc-benchmarks/ctigar/efm.c_000.smt2,conflict-cuts,time budget exhausted,773.735,0,172,705,3,371,267,2,97,0,0
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,conflict-cuts,verification: Z3 returned unknown (canceled),1140.569,1,146,3173,72,370,184,4,175,0,4
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,delta-context,time budget exhausted,1090.335,2,147,2361,74,408,226,9,0,0,0
+7ba72fd7f53ea736fb0c9028adb5f8807a20ca04fe27f2c5107bf835f9750118,vmt-chc-benchmarks/ctigar/seesaw.c_000.smt2,delta-context,time budget exhausted,1079.604,5,194,4325,468,447,161,11,0,0,0
+7ba72fd7f53ea736fb0c9028adb5f8807a20ca04fe27f2c5107bf835f9750118,vmt-chc-benchmarks/ctigar/seesaw.c_000.smt2,conflict-cuts,verification: Z3 returned unknown (timeout),1136.833,4,236,3444,305,523,28,4,29,0,4
+5bb1a7605ef8209fad5f076bccfe13958a5235f588e2a34474c4356a141a7a07,vmt-chc-benchmarks/ctigar/seq.c_000.smt2,delta-context,time budget exhausted,732.712,0,48,716,6,158,39,4,0,0,0
+5bb1a7605ef8209fad5f076bccfe13958a5235f588e2a34474c4356a141a7a07,vmt-chc-benchmarks/ctigar/seq.c_000.smt2,conflict-cuts,time budget exhausted,749.313,0,53,3505,3,155,167,2,236,0,1
+63d059b9e8a285e3bdff944b709047fa0d6a60011db5c037d116c83a7b8339ed,vmt-chc-benchmarks/ctigar/gulv.c_000.smt2,delta-context,verification: Z3 returned unknown (canceled),1250.833,2,234,4070,117,564,183,12,0,0,0
+63d059b9e8a285e3bdff944b709047fa0d6a60011db5c037d116c83a7b8339ed,vmt-chc-benchmarks/ctigar/gulv.c_000.smt2,conflict-cuts,round limit,674.975,1,192,1743,0,440,209,2,151,0,1
+5cf1215aa9c5504516e6e3cf55710b0b9f6c76f3bc26246276689031aa97c1a5,vmt-chc-benchmarks/conc/fib_bench_safe_v2_000.smt2,conflict-cuts,verification: Z3 returned unknown (canceled),1236.262,7,267,6336,96,673,335,16,467,0,2
+5cf1215aa9c5504516e6e3cf55710b0b9f6c76f3bc26246276689031aa97c1a5,vmt-chc-benchmarks/conc/fib_bench_safe_v2_000.smt2,delta-context,time budget exhausted,1265.166,6,270,1845,44,662,293,22,0,0,0
+60cf6ad882e3698c7517684eb8fb17b543b862d437fe9a22150d0889b846898f,vmt-chc-benchmarks/ctigar/hsort.c_000.smt2,conflict-cuts,round limit,580.843,1,192,672,3,400,305,2,83,0,0
+60cf6ad882e3698c7517684eb8fb17b543b862d437fe9a22150d0889b846898f,vmt-chc-benchmarks/ctigar/hsort.c_000.smt2,delta-context,time budget exhausted,1299.169,2,298,2487,34,640,328,8,0,0,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,delta-context,time budget exhausted,1153.921,2,374,1529,114,756,354,12,0,0,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,conflict-cuts,verification: Z3 returned unknown (canceled),1173.907,6,323,6407,253,669,299,14,758,0,10
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,conflict-cuts,time budget exhausted,1144.274,3,194,2980,240,346,191,8,359,0,0
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,delta-context,verification: Z3 returned unknown (canceled),1195.671,2,200,1682,192,373,229,12,0,0,0
+75978795040e425e2c033c0349953ce4770dcb2528fd6d7ef2c0c2441c751617,vmt-chc-benchmarks/ctigar/hsortprime.c_000.smt2,conflict-cuts,round limit,691.85,1,192,939,2,403,231,2,115,0,0
+75978795040e425e2c033c0349953ce4770dcb2528fd6d7ef2c0c2441c751617,vmt-chc-benchmarks/ctigar/hsortprime.c_000.smt2,delta-context,round limit,1092.202,1,192,622,2,415,146,4,0,0,0
+a8e40bbec208b981d455fcf97f5327db54c8d4bb376c5bf67d101d577cf96c56,vmt-chc-benchmarks/lustre/car_5_e7_244_e1_823_000.smt2,conflict-cuts,,,0,0,0,0,0,0,0,0,0,0
+a8e40bbec208b981d455fcf97f5327db54c8d4bb376c5bf67d101d577cf96c56,vmt-chc-benchmarks/lustre/car_5_e7_244_e1_823_000.smt2,delta-context,,,0,0,0,0,0,0,0,0,0,0
+7e3dd4a2e51b218d8502287041e50766177ad654285cdd26fc0c1ac09583425e,vmt-chc-benchmarks/ctigar/seq-sim.c_000.smt2,conflict-cuts,time budget exhausted,1222.22,4,357,7362,310,694,544,10,657,0,7
+7e3dd4a2e51b218d8502287041e50766177ad654285cdd26fc0c1ac09583425e,vmt-chc-benchmarks/ctigar/seq-sim.c_000.smt2,delta-context,verification: Z3 returned unknown (canceled),1263.422,2,343,2327,161,729,351,12,0,0,0
+a223933a1239125bfec7592183a00de5b4a0ec9b9964298761d2a1bb3cb4910f,vmt-chc-benchmarks/ctigar/nest-if6.c_000.smt2,conflict-cuts,time budget exhausted,1268.861,3,268,3981,51,571,174,8,45,0,0
+a223933a1239125bfec7592183a00de5b4a0ec9b9964298761d2a1bb3cb4910f,vmt-chc-benchmarks/ctigar/nest-if6.c_000.smt2,delta-context,round limit,870.91,1,192,421,1,401,72,4,0,0,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,delta-context,time budget exhausted,1242.508,3,163,2547,169,376,187,16,0,0,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,conflict-cuts,proved,989.985,5,157,4083,253,328,132,10,159,0,0
+aa89ac6f13e3c6d116f9491f8265449516fd3f9b09d6e761c92fd29c0bdb233f,vmt-chc-benchmarks/ctigar/MADWiFi-encode_ie_ok.c_000.smt2,delta-context,time budget exhausted,1231.073,2,142,4729,99,372,184,12,0,0,0
+aa89ac6f13e3c6d116f9491f8265449516fd3f9b09d6e761c92fd29c0bdb233f,vmt-chc-benchmarks/ctigar/MADWiFi-encode_ie_ok.c_000.smt2,conflict-cuts,time budget exhausted,1234.679,2,186,5673,105,428,132,6,329,0,1
+a34d7fe637713992cb6bfd7617a2a6038c83d8cf3e0ed2ecea9cc4d365d370dd,vmt-chc-benchmarks/lustre/MESI_i4_e7_1017_e6_1132_000.smt2,delta-context,,,0,0,0,0,0,0,0,0,0,0
+a34d7fe637713992cb6bfd7617a2a6038c83d8cf3e0ed2ecea9cc4d365d370dd,vmt-chc-benchmarks/lustre/MESI_i4_e7_1017_e6_1132_000.smt2,conflict-cuts,,,0,0,0,0,0,0,0,0,0,0
+99f951b0400c8ab48aaa31232c4d64be06819cd5028a630210a56acc191c04bc,vmt-chc-benchmarks/ctigar/split.c_000.smt2,delta-context,time budget exhausted,668.747,0,104,891,9,289,207,4,0,0,0
+99f951b0400c8ab48aaa31232c4d64be06819cd5028a630210a56acc191c04bc,vmt-chc-benchmarks/ctigar/split.c_000.smt2,conflict-cuts,time budget exhausted,708.623,0,106,19876,16,286,209,2,256,0,1
+ab9735df7a45eda6e02f275f3039feedf873cd7f5c146adaa6b03273e0e8bb5a,vmt-chc-benchmarks/lustre/durationThm_1_000.smt2,conflict-cuts,time budget exhausted,869.942,3,91,2710,157,211,37,8,63,0,0
+ab9735df7a45eda6e02f275f3039feedf873cd7f5c146adaa6b03273e0e8bb5a,vmt-chc-benchmarks/lustre/durationThm_1_000.smt2,delta-context,time budget exhausted,705.51,2,54,1869,81,168,47,8,0,0,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,delta-context,time budget exhausted,1226.18,3,268,1772,225,505,158,14,0,0,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,conflict-cuts,verification: Z3 returned unknown (canceled),1158.506,6,266,3790,327,505,123,12,227,0,12
+b6249528ff4c617f910962365a4b3c651d6664d5272de3034a4efe54ef35f1b6,vmt-chc-benchmarks/ctigar/seq4.c_000.smt2,delta-context,verification: Z3 returned unknown (canceled),959.555,0,90,896,1,245,252,4,0,0,0
+b6249528ff4c617f910962365a4b3c651d6664d5272de3034a4efe54ef35f1b6,vmt-chc-benchmarks/ctigar/seq4.c_000.smt2,conflict-cuts,time budget exhausted,890.898,0,85,2096,1,231,238,2,140,0,2
+c02437ae4d8531d7dea866291d1e138c76d69d46752f37870bedf47a1a7635f1,vmt-chc-benchmarks/ctigar/rajamani_1.c_000.smt2,delta-context,round limit,1240.002,2,313,1997,59,709,612,8,0,0,0
+c02437ae4d8531d7dea866291d1e138c76d69d46752f37870bedf47a1a7635f1,vmt-chc-benchmarks/ctigar/rajamani_1.c_000.smt2,conflict-cuts,round limit,785.813,1,192,3114,5,435,430,2,134,0,1
+c441e4819c5eae9cc602426d3e6de2a613c9d1c1b8c275881af4f51005a1ea16,vmt-chc-benchmarks/ctigar/bk-nat.c_000.smt2,delta-context,Boolean region limit,766.36,0,143,1059,1,406,62,4,0,0,0
+c441e4819c5eae9cc602426d3e6de2a613c9d1c1b8c275881af4f51005a1ea16,vmt-chc-benchmarks/ctigar/bk-nat.c_000.smt2,conflict-cuts,Boolean region limit,1060.08,1,171,2151,124,440,504,4,179,0,0
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,conflict-cuts,time budget exhausted,1267.096,2,198,2712,61,435,196,6,258,0,4
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,delta-context,round limit,862.056,2,265,751,26,558,158,7,0,0,0
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,conflict-cuts,time budget exhausted,1196.271,6,397,5723,420,680,231,14,514,0,2
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,delta-context,time budget exhausted,1246.747,4,299,2781,246,658,226,20,0,0,0
+c99aaa1ce0f3421c5e3b36d9322c71a15d6db676987fffce94ff3344137709ed,vmt-chc-benchmarks/ctigar/nested6.c_000.smt2,conflict-cuts,time budget exhausted,1170.295,4,285,7476,403,563,208,10,719,0,9
+c99aaa1ce0f3421c5e3b36d9322c71a15d6db676987fffce94ff3344137709ed,vmt-chc-benchmarks/ctigar/nested6.c_000.smt2,delta-context,time budget exhausted,1229.781,2,229,2595,156,580,185,12,0,0,0
+d0eec07ad0482f34825fd932205fe302ee594e724655d3d1e669e0f483c57602,vmt-chc-benchmarks/lustre/durationThm_3_000.smt2,delta-context,time budget exhausted,1238.047,5,156,2080,103,378,82,14,0,0,0
+d0eec07ad0482f34825fd932205fe302ee594e724655d3d1e669e0f483c57602,vmt-chc-benchmarks/lustre/durationThm_3_000.smt2,conflict-cuts,verification: Z3 returned unknown (timeout),1223.608,6,206,7625,138,465,116,12,296,0,1
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,conflict-cuts,time budget exhausted,1243.281,3,408,8238,125,863,282,8,456,0,3
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,delta-context,time budget exhausted,1272.479,2,385,2089,137,803,492,11,0,0,0
+daac1f9117f5600fd87eb0ca558a15a7764a3d933d6896b2aa721e76312367c4,vmt-chc-benchmarks/ctigar/seq2.c_000.smt2,delta-context,time budget exhausted,1275.58,1,220,2027,22,526,561,8,0,0,0
+daac1f9117f5600fd87eb0ca558a15a7764a3d933d6896b2aa721e76312367c4,vmt-chc-benchmarks/ctigar/seq2.c_000.smt2,conflict-cuts,verification: Z3 returned unknown (canceled),1270.617,1,220,4494,27,517,406,4,240,0,1
+d613ce265b1a9fc5b2c8064e3fb5e2210dcb7608d1c6c871c7ab8dfeb4654b6c,vmt-chc-benchmarks/lustre/MESI_i4_e6_2175_000.smt2,conflict-cuts,,,0,0,0,0,0,0,0,0,0,0
+d613ce265b1a9fc5b2c8064e3fb5e2210dcb7608d1c6c871c7ab8dfeb4654b6c,vmt-chc-benchmarks/lustre/MESI_i4_e6_2175_000.smt2,delta-context,,,0,0,0,0,0,0,0,0,0,0
+d683e350a444740eae8a4c2c5f54035afd91c34317414052e0fbed3a5f32711e,vmt-chc-benchmarks/lustre/car_5_000.smt2,delta-context,,,0,0,0,0,0,0,0,0,0,0
+d683e350a444740eae8a4c2c5f54035afd91c34317414052e0fbed3a5f32711e,vmt-chc-benchmarks/lustre/car_5_000.smt2,conflict-cuts,time budget exhausted,913.016,2,164,30769,40,352,159,6,297,5,0
+dd403b2aac6ebf016ee0fba748aedf985d03cec4fbbbcf6329f43cdb82fa291d,vmt-chc-benchmarks/lustre/car_6_e1_152_e1_391_000.smt2,conflict-cuts,,,0,0,0,0,0,0,0,0,0,0
+dd403b2aac6ebf016ee0fba748aedf985d03cec4fbbbcf6329f43cdb82fa291d,vmt-chc-benchmarks/lustre/car_6_e1_152_e1_391_000.smt2,delta-context,time budget exhausted,849.562,5,146,2044,71,362,155,18,0,0,0
+eba620e642e7df51afa7c2864712f1b12e3aaa434e2c6348920c0d252b1ee48a,vmt-chc-benchmarks/lustre/PRODUCER_CONSUMER_vt_e3_507_000.smt2,conflict-cuts,,,0,0,0,0,0,0,0,0,0,0
+eba620e642e7df51afa7c2864712f1b12e3aaa434e2c6348920c0d252b1ee48a,vmt-chc-benchmarks/lustre/PRODUCER_CONSUMER_vt_e3_507_000.smt2,delta-context,time budget exhausted,1274.005,3,185,1674,122,457,189,16,0,0,0
+f0862c89a18628d69f12f96d81972b39e36edeeae20239aa06ed5e510d79d4e3,vmt-chc-benchmarks/ctigar/seq-proc.c_000.smt2,delta-context,,,0,0,0,0,0,0,0,0,0,0
+f0862c89a18628d69f12f96d81972b39e36edeeae20239aa06ed5e510d79d4e3,vmt-chc-benchmarks/ctigar/seq-proc.c_000.smt2,conflict-cuts,verification: Z3 returned unknown (canceled),1281.581,1,253,4571,27,575,543,4,367,0,3

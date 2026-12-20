@@ -52,7 +52,8 @@ RANK_HULL = "rank-hull"
 LEAN_HULL = "lean-hull"
 EARLY_HULL = "early-hull"
 DELTA = "delta-context"
-SCHEDULED_HULL = (EARLY_HULL, DELTA)
+CONFLICT_CUTS = "conflict-cuts"
+SCHEDULED_HULL = (EARLY_HULL, DELTA, CONFLICT_CUTS)
 SAMPLE_PROFILES = (SAMPLED, INPUT_HULL, RANK_HULL, LEAN_HULL, *SCHEDULED_HULL)
 QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES,*BATCH_PROFILES,*PROGRESS_PROFILES,*SAMPLE_PROFILES)
 MOVE_PROFILES = (FINITE_MOVES,*QUADRATIC_PROFILES)
@@ -246,7 +247,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  reuse_pairs=strategy in PAIR_CACHE_PROFILES,
                                                  keep_conflict=strategy in CONFLICT_PROFILES,
                                                  progress_budget=strategy in PROGRESS_PROFILES,
-                                                 restart_mode=("delta" if strategy == DELTA else
+                                                 restart_mode=("conflict" if strategy == CONFLICT_CUTS else
+                                                               "delta" if strategy == DELTA else
                                                                "batch" if strategy in BATCH_PROFILES else
                                                                "prefix" if strategy in FILTER_PROFILES else "zone-deep"))
         if new:

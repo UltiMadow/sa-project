@@ -1,0 +1,31 @@
+{
+  "history": "3a23591083b2a7e0c8dce61281ff66f23ca8a635962bfddf0b5da8c4fb258d58",
+  "source": "fb7587264f16ded57514151056c3299b36fce70ac5a42128ab6d215f3f8e5a52",
+  "timer": "709cba409f5c478b4a35b252aa6861e8007f8619420ed0122931e72591f3217b",
+  "worker": "46605a87027d063fbbf2654e49b473b9631334412471d031f60283763201a39f",
+  "driver": "84805c2caffe8cdf5e17e50e1d2c33d70519ff6db0387d978c11dfdf97341f57",
+  "methods": [
+    "delta-context",
+    "conflict-cuts"
+  ],
+  "limit_ms": 10000,
+  "limit_as": 1073741824,
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ]
+}
