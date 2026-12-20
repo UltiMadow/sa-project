@@ -23,7 +23,9 @@ def validate(cfg, params):
 
 
 def changed(data):
-    ids = set(data[MAIN])
+    if not data:
+        raise ValueError("empty comparison")
+    ids = set(next(iter(data.values())))
     if any(set(rows) != ids for rows in data.values()):
         raise ValueError("unpaired inputs")
     return {h for h in ids if len({rows[h]["status"] for rows in data.values()}) > 1}

@@ -1,0 +1,8 @@
+before,after,n,proof_gain,proof_loss,error_gain,error_loss,wall_delta_s,wall_pct,cpu_delta_s,common,common_delta_s,common_pct,common_median_delta_ms
+early-hull,context-flow,805,3,2,0,0,-5.769,-0.271,-3.102,699,-2.976,-0.276,-1.839
+early-hull,context-split,805,3,3,0,0,1.784,0.084,3.42,698,-1.854,-0.172,2.152
+context-flow,context-split,805,3,4,0,0,7.554,0.355,6.521,698,4.175,0.391,0.314
+early-hull,context-axis,805,4,3,0,1,-6.82,-0.32,-3.757,697,-4.218,-0.397,4.062
+context-split,context-axis,805,3,2,0,1,-8.604,-0.403,-7.176,698,-2.656,-0.248,1.23
+early-hull,context-affine,805,11,3,0,1,-14.662,-0.688,-14.132,697,8.552,0.806,1.606
+context-axis,context-affine,805,9,2,0,0,-7.843,-0.369,-10.376,699,13.635,1.276,-0.847

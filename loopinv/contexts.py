@@ -79,7 +79,7 @@ class Regions:
             new = tuple(map(max,old,new))
             if new == old:
                 return False
-        elif len(self.levels) >= MAX_REGIONS:
+        elif len(self.levels) >= getattr(self, "capacity", MAX_REGIONS):
             raise SearchStopped("Boolean region limit")
         self.levels[key] = new
         self.terms.pop(key,None)
@@ -148,9 +148,12 @@ class Regions:
 
 
 def refine(loop, history, budget, stats, progress=None, *, cache_certificate=False, cache_atoms=False,
-           provenance=None, regions=None, capture_final=False):
+           provenance=None, regions=None, capture_final=False, max_rounds=None):
     restarting = regions is not None
     regions = regions if regions is not None else Regions(loop,history,cache_atoms=cache_atoms)
+    if hasattr(progress, "capacity"):
+        regions.capacity = progress.capacity
+        regions.factor = True
     stats.update(bits=regions.bits, rounds=0, regions=0)
     if provenance is not None:
         provenance.begin(loop, regions)
@@ -163,7 +166,7 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
     bad.add(loop.exit_condition,z3.Not(loop.postcondition))
     initialized = False
     extra = getattr(progress, "extra_limit", 0)
-    for i in range(ROUNDS if progress is None else 2*ROUNDS+extra):
+    for i in range((max_rounds or ROUNDS) if progress is None else 2*ROUNDS+extra):
         budget.remaining_ms()
         now, later = regions.formulas(budget)
         stats.update(regions=len(regions.levels), rounds=i+1)
@@ -189,11 +192,17 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
                         return None
                 if progress is not None and hasattr(progress, "checking"):
                     progress.checking()
+                if getattr(regions, "factor", False) and len(regions.levels) >= 32:
+                    from .context_flow import factored
+                    now = factored((a for a, _ in regions.terms.values()), budget, stats)
                 _, text = certificate(loop,now,budget,memoize=cache_certificate)
                 stats["stop"] = "proved"
                 return REASON,text
             state = loop.next_state
         point = state_values(model,state)
+        if (hasattr(progress, "capacity") and len(regions.levels) >= regions.capacity
+                and regions.key(point) not in regions.levels):
+            regions.capacity = progress.expand()
         if not regions.admit(point):
             raise SearchStopped("unchanged region")
         if provenance is not None:
@@ -208,7 +217,7 @@ def refine(loop, history, budget, stats, progress=None, *, cache_certificate=Fal
 
 
 def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None, shared=None, extend=False,
-            cache_certificate=False, cache_atoms=False, provenance=None, capture_final=False, progress_budget=False):
+            cache_certificate=False, cache_atoms=False, provenance=None, capture_final=False, progress_budget=False, flowing=False):
     """A bounded trial. Its abstract successors never become global facts."""
     start = monotonic()
     budget = Budget(1350)
@@ -217,7 +226,11 @@ def attempt(loop, history, parent, stats, *, adaptive=False, protected_wall=None
         progress = None
         if extend and protected_wall is not None:
             from .elastic import ElasticRefinement
-            progress = ElasticRefinement.context(budget, parent, stats)
+            if flowing:
+                from .context_flow import ContextFlow
+                progress = ContextFlow.start(budget, parent, protected_wall, stats)
+            else:
+                progress = ElasticRefinement.context(budget, parent, stats)
             if progress_budget:
                 progress.allow_progress(protected_wall,parent)
         elif protected_wall is not None:

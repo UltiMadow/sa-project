@@ -252,7 +252,7 @@ def learn(loop, bank, history, arithmetic, budget, stats, *, incremental=None, c
 def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact=False,
             multiguard=False, adaptive=False, protected=False, early=None, shared=None, extend=False,
             cache_certificate=False, cache_atoms=False, provenance=None, refinement=None, deferred=False, lazy=False,
-            reuse_pairs=False, keep_conflict=False, restart_mode="zone-deep", progress_budget=False):
+            reuse_pairs=False, keep_conflict=False, restart_mode="zone-deep", progress_budget=False, mixed=None):
     """Leave time for trace completion and final checking on the original CHCs."""
     if (len(loop.relation_arities) != 1 or not loop.relation_arities[0]
             or not (loop.bool_slots or arithmetic)):
@@ -282,9 +282,9 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             from .contexts import MAX_BITS, attempt as contexts
             if lazy:
                 seed = tuple(history)
-            # Keep the first witness only when the context includes every
-            # Boolean variable. Avoid perturbing projected-context search.
-            record_now = keep_conflict and lazy and deferred and len(loop.bool_slots)<=MAX_BITS
+            # The local repair also needs provenance of projected contexts.
+            local = mixed in ("context-split", "context-axis", "context-affine")
+            record_now = keep_conflict and lazy and deferred and (len(loop.bool_slots)<=MAX_BITS or local)
             if (refinement or (deferred and not lazy) or record_now) and provenance is None:
                 from .provenance import Recorder
                 provenance = Recorder()
@@ -292,10 +292,22 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             result = contexts(loop, history, budget, stats["contexts"], adaptive=adaptive,
                               protected_wall=wall if protected else None, shared=shared, extend=extend,
                               cache_certificate=cache_certificate,cache_atoms=cache_atoms,
-                              provenance=provenance,capture_final=record_now,progress_budget=progress_budget)
+                              provenance=provenance,capture_final=record_now,progress_budget=progress_budget,
+                              flowing=bool(mixed))
             stats["rounds"] += stats["contexts"].get("rounds", 0)
             if record_now and provenance.log and provenance.log["collision"]:
                 stats["first_conflict"] = len(provenance.log["events"])
+                if (mixed in ("context-axis","context-affine") and len(loop.bool_slots)<=MAX_BITS
+                        and len(loop.state)-len(loop.bool_slots)>10):
+                    # Full control projection with omitted integers. Reserve a
+                    # restart while retaining at least a short guarded search.
+                    end = max(monotonic()+.55, wall.deadline-4.55)
+                    budget.deadline = min(budget.deadline, end)
+                    stats["reserved_axis"] = True
+                elif (mixed=="context-affine" and len(loop.bool_slots)<=MAX_BITS
+                      and len(loop.state)-len(loop.bool_slots)>=4):
+                    budget.deadline = min(budget.deadline, max(monotonic()+.55,wall.deadline-4.0))
+                    stats["reserved_affine"] = True
             if refinement and not result and provenance.log and provenance.log["collision"]:
                 from .zone_refinement import attempt as restart
                 stats["partitions"] = {}
@@ -334,6 +346,13 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             stats["rebuild"]["stop"] = str(exc)[:120]
         for key,n in retry.queries.items():
             budget.queries[key] += n
+        if result:
+            stats["stop"] = "proved"
+    if (mixed in ("context-split", "context-axis", "context-affine") and result is None and provenance is not None and provenance.log
+            and provenance.log["collision"] and wall.deadline-monotonic() > 1.15):
+        from .context_repair import attempt as repair
+        stats["refine"] = {}
+        result = repair(loop, provenance.log, wall, budget, stats["refine"], mixed)
         if result:
             stats["stop"] = "proved"
     if (deferred and result is None and provenance is not None and provenance.log

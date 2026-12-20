@@ -1502,6 +1502,32 @@ python -m unittest tests.test_mixed_diagnosis
 python -m evaluation.mixed_report benchmarks/chc26/mixed-profile
 ```
 
+### 按反例精化布尔上下文（context-flow 至 context-affine）
+
+以冻结 early-hull 为对照。context-flow 按进展扩充轮次和区域并合并重复条件。context-split 在局部加入控制位或现有差分界。context-axis 从冲突支持点寻找遗漏整数参数和舍入阈值。context-affine 进一步选择二至四项的稀疏线性方向。所有模式都用原 Horn 规则核验证书。
+
+[实验报告](benchmarks/chc26/context-trials/NOTES.md) · [主测](benchmarks/chc26/context-trials/RESULTS.md) · [逐题交互表](benchmarks/chc26/context-trials/comparison.html) · [复测](benchmarks/chc26/context-trials/retest.csv) · [证书删项实验](benchmarks/chc26/context-trials/directions.csv)
+
+在项目虚拟环境中核验归档。完整复核需要本地开发集和历史 Git 提交。交互表可下载后在浏览器离线打开。
+
+```bash
+python -m unittest tests.test_context_flow tests.test_context_axes tests.test_context_trials
+D=benchmarks/chc26/context-trials
+python -m evaluation.context_report "$D" --workers 12
+python -m evaluation.context_evidence "$D"
+python -m evaluation.context_view "$D"
+```
+
+从头运行五版主测和两轮补测时使用独立输出目录。同配置重复执行第一条命令可续跑已完成的整题。
+
+```bash
+D=build/chc26/context-trials
+python -m evaluation.context_trials "$D" --workers 16
+python -m evaluation.context_report "$D" --workers 12 --write
+python -m evaluation.context_evidence "$D" --write
+python -m evaluation.context_view "$D" --write
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

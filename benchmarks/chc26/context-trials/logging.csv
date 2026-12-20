@@ -1,0 +1,9 @@
+sha256,repeat,record,cpu,elapsed_ms,status,context_stop,context_ms,guard_ms,guard_proof,rounds
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,0,0,0,4927.266,PROVED,unsafe abstraction,316.778,5142,True,377
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,0,1,0,10000,TIMEOUT,unsafe abstraction,379.901,5076,False,372
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,1,1,1,10000,TIMEOUT,unsafe abstraction,355.333,5107,False,380
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,1,0,1,5153.457,PROVED,unsafe abstraction,336.998,5123,True,377
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,2,0,2,4892.916,PROVED,unsafe abstraction,325.184,5139,True,377
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,2,1,2,10000,TIMEOUT,unsafe abstraction,391.492,5061,False,374
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,3,1,3,10000,TIMEOUT,unsafe abstraction,346.498,5117,False,380
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,3,0,3,5273.11,PROVED,unsafe abstraction,345.12,5113,True,377

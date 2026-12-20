@@ -1,0 +1,11 @@
+cohort,method,n,trials,success,always,sometimes,never,total_s
+fixed,early-hull,24,72,30,7,6,11,599.986
+fixed,context-flow,24,72,38,9,7,8,561.469
+fixed,context-split,24,72,35,7,9,8,576.859
+fixed,context-axis,24,72,36,7,9,8,572.619
+fixed,context-affine,24,72,41,10,7,7,566.475
+all,early-hull,36,108,44,11,7,18,901.275
+all,context-flow,36,108,51,12,9,15,871.566
+all,context-split,36,108,47,9,12,15,890.038
+all,context-axis,36,108,48,9,12,15,879.677
+all,context-affine,36,108,73,18,11,7,815.415

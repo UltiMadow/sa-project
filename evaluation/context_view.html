@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>布尔混合精化实验 · 805 题逐题对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px 4vw;max-width:1540px;background:#f7f8f5;color:#132d3b;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{margin:4px 0;font-size:clamp(22px,3vw,34px);letter-spacing:.02em}
+h2{font-size:19px;margin:24px 0 12px}
+p{margin:5px 0 14px;color:#4e6270}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.13em;color:#126957}
+.panel{overflow:auto;border:1px solid #dbe3e1;border-radius:10px;background:white}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{text-align:right;padding:10px 13px;border-bottom:1px solid #e6eeec}
+tr:last-child td{border:0}
+th{background:#e7efed;color:#375459;font-weight:600;position:sticky;top:0;z-index:1}
+td:first-child,th:first-child{text-align:left}
+td small{display:block;color:#5a6b75;font-size:12px;max-width:340px;white-space:normal;overflow-wrap:anywhere}
+.selected{background:#eff7f2}
+.scale{height:6px;border-radius:1px;background:#e6eeec;width:132px;margin:4px auto 1px 0;display:flex}
+.proof{background:#257a67}
+.trace{background:#5d85b9}
+.up{color:#086148;font-weight:650}
+.down{color:#b33227;font-weight:650}
+.row{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:0 0 12px}
+label{display:grid;gap:3px;color:#47606b;font-size:13px}
+input,select{border:1px solid #bdcccf;color:#153849;background:#fff;font-family:inherit;font-size:14px;padding:9px;border-radius:6px;min-height:40px}
+#details{max-height:65vh}
+#summary tr:hover,#details tr:hover{background:#f1f6fa}
+.legend{font-size:13px;color:#536a73}
+#total{font-weight:600;color:#254c5a}
+@media (max-width:650px){body{padding:18px 12px} .row{gap:8px} td,th{padding:9px 10px}}
+</style>
+<header>
+<div class="kicker">CHC-COMP 2026 · LIA-LIN · DEVELOPMENT</div>
+<h1>布尔混合精化实验</h1>
+<p>805 道开发题，每题单核、10 秒、1 GiB。主测按题轮换顺序，复测单独显示。</p>
+</header>
+<div class="panel"><table id="summary">
+<thead><tr><th>方法</th><th>证明</th><th>检错</th><th>未决</th><th>解决率</th><th>累计墙钟 / 秒</th><th>共同解决耗时变化 / 秒</th><th>稳定解决 / 复测题</th></tr></thead>
+<tbody id="methods"></tbody></table></div>
+<p class="legend">绿色代表证明，蓝色代表检错，灰色代表未决。上表涵盖所有开发题，耗时变化均相对 early-hull。稳定解决表示主测及两次补测都成功，包含根据本次差异选入的程序。</p>
+<h2>逐题比较</h2>
+<div class="row">
+<label>与 early-hull 对照<select id="method"></select></label>
+<label>判定与复测<select id="filter"><option value="changed">判定有变化</option><option value="win">新增证明</option><option value="loss">丢失证明</option><option value="bug">检错有变化</option><option value="vary">任一方结果波动</option><option value="repeat">全部复测题</option><option value="common">共同解决</option><option value="all">全部程序</option></select></label>
+<label>结构<select id="shape"><option value="all">全部结构</option><option value="mixed">布尔混合</option><option value="integer">纯整数</option><option value="multi">多关系</option></select></label>
+<label>按程序名称或路径查找<input id="query" type="search" placeholder="例如 HOLA/31"></label>
+<label>排序<select id="sort"><option value="swing">耗时差绝对值</option><option value="slow">增加耗时最多</option><option value="fast">减少耗时最多</option><option value="name">程序名称</option></select></label>
+</div>
+<p id="total" aria-live="polite"></p>
+<div class="panel" id="details">
+<table><thead><tr><th>程序</th><th>early-hull</th><th id="candidate">候选</th><th>耗时变化 / 秒</th><th>三次判定 · 对照</th><th>三次判定 · 候选</th><th>证明或检错依据</th></tr></thead><tbody id="records"></tbody></table>
+</div>
+<p class="legend">三次判定依次为主测、第一轮复测、第二轮复测。证、错、超、待分别表示证明、检错、超时、未知。横线表示没有安排复测。负耗时变化表示更快。未知与超时都不能据此判定程序有错。</p>
+<script id="data" type="application/json">__EXPERIMENT_DATA__</script>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const {methods,items}=JSON.parse($("data").textContent);
+const names=["对照","M14.1","M14.2","M14.3","M14.4"];
+const marks={PROVED:"证",VIOLATED:"错",TIMEOUT:"超",UNKNOWN:"待"};
+const hit=r=>["PROVED","VIOLATED"].includes(r[0]);
+const changed=(a,b)=>a[0]!==b[0];
+const varying=r=>r[3] && new Set(r[3]).size>1;
+const signed=n=>(n>0?"+":"")+(n/1000).toFixed(3);
+const sequence=r=>r[3]?r[3].map(s=>marks[s]).join(" · "):"—";
+function cell(row,value,style=""){
+ const td=row.insertCell();td.textContent=value;td.className=style;return td;
+}
+function sub(parent,text){
+ const el=document.createElement("small");el.textContent=text;parent.append(el);
+}
+function summary(k){
+ $("methods").replaceChildren();
+ methods.forEach((m,i)=>{
+  const row=$("methods").insertRow(); row.className=i===k?"selected":"";
+  const rs=items.map(item=>item.values[i]),n=rs.length;
+  const counts=["PROVED","VIOLATED"].map(s=>rs.filter(r=>r[0]===s).length);
+  const [p,v]=counts,td=cell(row,names[i]+" · "+m);
+  const bar=document.createElement("div");bar.className="scale";td.append(bar);
+  counts.forEach((x,j)=>{const e=document.createElement("span");e.style.width=100*x/n+"%";e.className=j?"trace":"proof";bar.append(e)});
+  cell(row,p);cell(row,v);cell(row,n-p-v);cell(row,((p+v)*100/n).toFixed(2)+"%");
+  cell(row,(rs.reduce((a,b)=>a+b[1],0)/1000).toFixed(2));
+  const delta=items.reduce((s,{values:a})=>s+(hit(a[0])&&hit(a[i])?a[i][1]-a[0][1]:0),0);
+  cell(row,i?signed(delta):"—",delta<0?"up":delta>0?"down":"");
+  const repeats=rs.filter(r=>r[3]);cell(row,repeats.filter(r=>r[3].every(x=>hit([x]))).length+" / "+repeats.length);
+ });
+}
+function render(){
+ const k=Number($("method").value),shape=$("shape").value,filter=$("filter").value;
+ const q=$("query").value.toLowerCase().trim();
+ const selected=items.filter(d=>{
+  if((shape!=="all" && shape!==d.shape)||!d.path.toLowerCase().includes(q))return false;
+  const a=d.values[0],b=d.values[k];
+  return {changed:changed(a,b),win:!hit(a)&&b[0]==="PROVED",loss:a[0]==="PROVED"&&!hit(b),
+          bug:changed(a,b)&&[a[0],b[0]].includes("VIOLATED"),vary:varying(a)||varying(b),
+          repeat:!!a[3],common:hit(a)&&hit(b),all:true}[filter];
+ });
+ const diff=d=>d.values[k][1]-d.values[0][1];
+ const order=$("sort").value;
+ selected.sort((a,b)=>({swing:Math.abs(diff(b))-Math.abs(diff(a)),slow:diff(b)-diff(a),fast:diff(a)-diff(b),name:0}[order]||a.path.localeCompare(b.path)));
+ summary(k);$("candidate").textContent=methods[k];$("records").replaceChildren();
+ $("total").textContent=selected.length+" 题 · 合计耗时变化 "+signed(selected.reduce((s,r)=>s+diff(r),0))+" 秒";
+ for(const d of selected){
+  const a=d.values[0],b=d.values[k];const row=$("records").insertRow();
+  sub(cell(row,d.name),d.path);
+  for(const r of [a,b])sub(cell(row,r[0],hit(r)?"up":""),(r[1]/1000).toFixed(3)+" s");
+  cell(row,signed(diff(d)),diff(d)<0?"up":diff(d)>0?"down":"");
+  cell(row,sequence(a));cell(row,sequence(b));
+  const why=cell(row,"");sub(why,hit(b)?b[2]:hit(a)?"对照 · "+a[2]:"—");
+ }
+ $("details").scrollTop=0;
+}
+methods.slice(1).forEach((m,i)=>$("method").add(new Option(names[i+1]+" · "+m,i+1)));
+$("method").value=String(methods.length-1);
+for(const id of ["method","filter","shape","sort","query"])$(id).addEventListener("input",render);
+render();
+</script>
+</html>
