@@ -60,7 +60,9 @@ AXIS_FLOW = "context-axis"
 AFFINE_FLOW = "context-affine"
 STEADY_FLOW = steady.PROFILE
 PACED_FLOW = steady.PACED
-MIXED_PROFILES = (FLOW, LOCAL_FLOW, AXIS_FLOW, AFFINE_FLOW, STEADY_FLOW, PACED_FLOW)
+PROBE_FLOW = steady.PROBE
+HANDOFF_FLOW = steady.HANDOFF
+MIXED_PROFILES = (FLOW, LOCAL_FLOW, AXIS_FLOW, AFFINE_FLOW, *steady.PROFILES)
 SCHEDULED_HULL = (EARLY_HULL, DELTA, CONFLICT_CUTS, *MIXED_PROFILES)
 SAMPLE_PROFILES = (SAMPLED, INPUT_HULL, RANK_HULL, LEAN_HULL, *SCHEDULED_HULL)
 QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES,*BATCH_PROFILES,*PROGRESS_PROFILES,*SAMPLE_PROFILES)
@@ -188,7 +190,7 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
         policy.enable_early(timeout_ms)
         if strategy in steady.PROFILES:
             policy.early_ms = steady.early_limit(loop, timeout_ms, policy.early_ms)
-            policy.paced = strategy == PACED_FLOW and steady.wide_projection(loop)
+            policy.paced = strategy in steady.PACED_PREFIX and steady.wide_projection(loop)
         policy.deep = strategy in DEEP_PROFILES
         policy.long_probe = strategy in PROGRESS_PROFILES
         if strategy in RESERVED_PROFILES:

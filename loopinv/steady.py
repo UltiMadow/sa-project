@@ -14,7 +14,13 @@ from .relational import _syntax, nodes, symbols
 
 PROFILE = "context-steady"
 PACED = "context-paced"
-PROFILES = (PROFILE, PACED)
+PROBE = "context-probe"
+HANDOFF = "context-handoff"
+# Independent switches. All four variants inherit the same context domain,
+# replay reserve, goal zones and conflict-based affine templates.
+PROFILES = (PROFILE, PROBE, PACED, HANDOFF)
+PACED_PREFIX = (PROBE, PACED)
+EARLY_REPAIR = (HANDOFF, PACED)
 TRACE_RESERVE = 1.50
 
 

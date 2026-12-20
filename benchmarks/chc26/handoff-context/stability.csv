@@ -1,0 +1,9 @@
+cohort,method,n,trials,success,always,sometimes,never,total_s
+fixed,context-steady,40,120,105,33,4,3,702.892
+fixed,context-probe,40,120,105,34,2,4,702.565
+fixed,context-paced,40,120,104,33,3,4,638.037
+fixed,context-handoff,40,120,105,33,3,4,634.567
+all,context-steady,43,129,109,34,5,4,769.901
+all,context-probe,43,129,109,35,3,5,770.719
+all,context-paced,43,129,109,34,4,5,703.253
+all,context-handoff,43,129,112,35,4,4,694.691

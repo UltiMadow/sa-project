@@ -4,11 +4,11 @@ LoopInv 读取整数循环 JSON 或线性 Horn 子句 SMT-LIB，用 ICE 学习�
 
 [冻结版泛化评测](benchmarks/heldout/RESULTS.md) · [逐例对照](benchmarks/heldout/decisions.csv) · [旧版方法与数据集名称](benchmarks/generalization/NAMES.md) · [旧版泛化报告](benchmarks/generalization/RESULTS.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
-**当前开发版**以 `context-steady`（M14.5）为主版本，`context-paced`（M14.6）为调度优化候选。参见[8 槽完整开发集对照](benchmarks/chc26/paced-context/NOTES.md)、[复现说明](#m146--固定-8-个执行槽的开发集调度实验)与[较早的消融实验](benchmarks/chc26/hull-release/NOTES.md)。
+**当前开发版**以 `context-steady`（M14.5）为主版本。调度消融使用 `context-handoff`（M14.7）作为候选。参见[完整开发集实验](benchmarks/chc26/handoff-context/NOTES.md)、[复现说明](#m147--八槽调度消融)、[上轮比较](benchmarks/chc26/paced-context/NOTES.md)与[项目收尾建议](docs/chc26-review/closeout.md)。
 
 ```bash
 build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-safe.smt2 --method context-steady
-build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-bug.smt2 --method context-paced
+build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-bug.smt2 --method context-handoff
 ```
 
 ## 环境配置
@@ -1577,6 +1577,39 @@ python -m evaluation.paced_probe "$D" --measure
 ```
 
 执行槽固定为 8，同题四版绑定同一个逻辑 CPU，逐题轮换顺序。每题每版限时 10 秒，内存 1 GiB，仅加载 805 个开发输入。对上一轮固定的 40 题、四版判定有差异的题和相对上一批 M14.5 出现变化的题另跑两轮。主测记录保持不变。最后一条命令对预选的 28 个开发输入和 M14.5、M14.6 主测有差异的题单独记录各阶段时间、剩余预算和轮次，不计入正式成绩。
+
+### M14.7 · 八槽调度消融
+
+以 `context-steady`（M14.5，`a3b65f1`）为主版本，分别开关宽状态 BMC 的动态续跑和守卫提前切换。M14.7 只启用守卫提前切换，保持 M14.5 的 BMC 时间分配。
+
+| 方法 | 按进度给 BMC 续时 | 守卫提前切换到精化 |
+| --- | --- | --- |
+| `context-steady`（M14.5） | 否 | 否 |
+| `context-probe` | 是 | 否 |
+| `context-paced`（M14.6，`dbda500`） | 是 | 是 |
+| `context-handoff`（M14.7） | 否 | 是 |
+
+[消融报告](benchmarks/chc26/handoff-context/NOTES.md) · [完整主表](benchmarks/chc26/handoff-context/RESULTS.md) · [离线交互表](benchmarks/chc26/handoff-context/comparison.html) · [分组开销](benchmarks/chc26/handoff-context/cost.csv) · [稳定性](benchmarks/chc26/handoff-context/rounds.csv) · [阶段诊断](benchmarks/chc26/handoff-context/probe.csv)
+
+在已配置的项目虚拟环境核对归档。去掉 `--workers 8` 后只复算统计表，无需独立重放原规则上的证明和错误路径。
+
+```bash
+python -m unittest tests.test_handoff tests.test_handoff_report tests.test_paced tests.test_steady tests.test_context_flow tests.test_scheduling
+D=benchmarks/chc26/handoff-context
+python -m evaluation.handoff_report "$D" --workers 8
+python -m evaluation.handoff_probe "$D"
+```
+
+重新生成全部结果时使用 M14.7 求解器代码、原始开发集、历史 Git 对象和至少 8 个可用的逻辑 CPU。选择新目录，在无其他重负载时依次运行。
+
+```bash
+D=build/chc26/handoff-context-rerun
+python -m evaluation.handoff_trials "$D"
+python -m evaluation.handoff_report "$D" --workers 8 --write
+python -m evaluation.handoff_probe "$D" --measure
+```
+
+主测只读取 805 个开发输入。每题每个方法为单核、10 秒、1 GiB，固定 8 槽。主测与两轮复测分开保存。最后一条命令对预选的 8 个开发样本单独执行四轮平衡顺序的插桩实验，保留各阶段耗时、轮数与剩余预算。插桩结果不参与主表计分。
 
 ## 冻结版证明与证伪泛化评测
 

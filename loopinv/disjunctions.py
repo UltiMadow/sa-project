@@ -310,7 +310,7 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
                     window = steady.repair_window(loop)
                     budget.deadline = min(budget.deadline, max(monotonic()+.55,wall.deadline-window))
                     stats["repair_window_s"] = window
-                    if mixed == steady.PACED:
+                    if mixed in steady.EARLY_REPAIR:
                         stats["pace_guards"] = True
                 elif (mixed in ("context-axis","context-affine") and len(loop.bool_slots)<=MAX_BITS
                         and len(loop.state)-len(loop.bool_slots)>10):
@@ -332,7 +332,7 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             if adaptive:
                 from .progress import Refinement
                 progress = Refinement(budget, wall.deadline-1.25, stats)
-            if mixed == steady.PACED:
+            if mixed in steady.EARLY_REPAIR:
                 guard_start = monotonic()
                 stats["guard_left_ms"] = round(1000*(wall.deadline-guard_start),3)
             atoms, post = first.guard_basis
@@ -374,7 +374,7 @@ def attempt(loop, first, arithmetic, wall, *, ranked=None, stable=False, compact
             and provenance.log["collision"] and wall.deadline-monotonic() > (1.75 if protected_tail else 1.15)):
         from .context_repair import attempt as repair
         stats["refine"] = {}
-        if mixed == steady.PACED:
+        if mixed in steady.EARLY_REPAIR:
             stats["repair_left_ms"] = round(1000*(wall.deadline-monotonic()),3)
         result = repair(loop, provenance.log, wall, budget, stats["refine"], mixed)
         if result:

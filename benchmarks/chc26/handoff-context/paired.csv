@@ -1,0 +1,9 @@
+before,after,n,proof_gain,proof_loss,error_gain,error_loss,wall_delta_s,wall_pct,cpu_delta_s,common,common_delta_s,common_pct,common_median_delta_ms
+context-steady,context-handoff,805,3,0,0,0,-30.638,-1.633,-30.234,719,-22.972,-2.261,1.465
+context-steady,context-probe,805,2,2,0,0,-30.822,-1.643,-29.561,717,-34.32,-3.417,-2.561
+context-steady,context-paced,805,2,1,0,0,-59.696,-3.182,-57.814,718,-58.888,-5.843,-5.359
+context-probe,context-paced,805,2,1,0,0,-28.874,-1.565,-28.252,718,-25.386,-2.592,-1.893
+context-handoff,context-paced,805,0,2,0,0,-29.058,-1.575,-27.58,720,-38.295,-3.812,-5.38
+context-paced,context-handoff,805,2,0,0,0,29.058,1.6,27.58,720,38.295,3.963,5.38
+previous-steady,context-steady,805,2,1,0,0,-54.86,-2.841,-52.058,717,-49.923,-4.747,2.267
+previous-steady,context-handoff,805,4,0,0,0,-85.498,-4.428,-82.292,718,-69.4,-6.541,3.103

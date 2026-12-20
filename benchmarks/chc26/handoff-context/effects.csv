@@ -1,0 +1,17 @@
+group,n,effect,proved,violated,wall_s,cpu_s
+dev,805,prefix-alone,0,0,-30.8219,-29.5612
+dev,805,prefix-with-guard,-2,0,-29.0576,-27.5802
+dev,805,guard-alone,3,0,-30.638,-30.2335
+dev,805,guard-with-prefix,1,0,-28.8737,-28.2525
+guard,110,prefix-alone,1,0,-3.5915,-3.6346
+guard,110,prefix-with-guard,-2,0,7.6759,8.2065
+guard,110,guard-alone,3,0,-32.5811,-32.3196
+guard,110,guard-with-prefix,0,0,-21.3137,-20.4785
+prefix,412,prefix-alone,0,0,-33.7706,-32.9405
+prefix,412,prefix-with-guard,0,0,-37.7075,-37.3512
+prefix,412,guard-alone,0,0,1.5686,1.78
+prefix,412,guard-with-prefix,0,0,-2.3683,-2.6307
+neither,283,prefix-alone,-1,0,6.5402,7.0139
+neither,283,prefix-with-guard,0,0,0.974,1.5645
+neither,283,guard-alone,0,0,0.3745,0.3061
+neither,283,guard-with-prefix,1,0,-5.1917,-5.1433
