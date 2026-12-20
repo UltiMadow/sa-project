@@ -1,0 +1,18 @@
+{
+  "phase": "SEALED",
+  "count": 40,
+  "warnings": [
+    [
+      33,
+      "monotonic-slew",
+      294.575003
+    ],
+    [
+      37,
+      "monotonic-slew",
+      593.949563
+    ]
+  ],
+  "config": "408e018b53f96b5e943a8b99d8ac7802cb63fd7a3f3067069009367887590a5b",
+  "journal": "476ad1e3d451ca25a904e61a85c5a99a981c0039e40b91b30fb04f09df31a688"
+}

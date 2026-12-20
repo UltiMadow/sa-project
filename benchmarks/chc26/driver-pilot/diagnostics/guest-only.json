@@ -1,0 +1,56 @@
+{
+  "phase": "QUARANTINED",
+  "count": 21,
+  "fault": "realtime-step",
+  "details": {
+    "delta_ms": -1079.965393
+  },
+  "message": "realtime-step {'delta_ms': -1079.965393}",
+  "previous": [
+    215493740800508,
+    1797780175140569547,
+    215493740802326,
+    214401470980629
+  ],
+  "attempt": {
+    "op": "heartbeat",
+    "clock": [
+      215493842354959,
+      1797780174162158605,
+      215493842356508,
+      214401567823739
+    ]
+  },
+  "active": {
+    "4": [
+      "025ad5cb4c52bdf3fbd8dffca5f5e0529da0ee2dd57e1a12aa4efbbb4b1b13a3",
+      "ice-dt",
+      0
+    ],
+    "2": [
+      "01b05eb15602cbc33ba50fb7435661fa5f83f7903f042805c92a8605728669af",
+      "eldarica",
+      1
+    ],
+    "7": [
+      "05502807f8e8b88237a082f8fafe9f34d71da494ae59cca632126bea7fccc933",
+      "eldarica",
+      1
+    ],
+    "5": [
+      "0375f437aa89973c9a89db94d74ae9eeff43a3f757bc292331e0a46a15bf0f7c",
+      "eldarica",
+      3
+    ],
+    "1": [
+      "01940726b68449f4f9a69af9c5a21000b4dc787c0c9b52d997a4325edc9407dd",
+      "ice-dt",
+      3
+    ],
+    "6": [
+      "0513e3f0cf758747d07bec367d526140aeb3b71729164692fe696e3258c470b0",
+      "ice-dt",
+      3
+    ]
+  }
+}

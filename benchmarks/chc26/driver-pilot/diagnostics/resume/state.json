@@ -1,0 +1,23 @@
+{
+  "phase": "SEALED",
+  "count": 40,
+  "warnings": [
+    [
+      8,
+      "monotonic-slew",
+      383.707384
+    ],
+    [
+      37,
+      "realtime-step",
+      -1151.265429
+    ],
+    [
+      37,
+      "monotonic-slew",
+      453.710948
+    ]
+  ],
+  "config": "408e018b53f96b5e943a8b99d8ac7802cb63fd7a3f3067069009367887590a5b",
+  "journal": "dc64e2d5d55becfb46bf6ba5a99dd003cc55ca5444249f2196ca268c7f01c10c"
+}

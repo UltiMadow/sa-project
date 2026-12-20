@@ -4,7 +4,7 @@ LoopInv 读取整数循环 JSON 或线性 Horn 子句 SMT-LIB，用 ICE 学习�
 
 [冻结版泛化评测](benchmarks/heldout/RESULTS.md) · [逐例对照](benchmarks/heldout/decisions.csv) · [旧版方法与数据集名称](benchmarks/generalization/NAMES.md) · [旧版泛化报告](benchmarks/generalization/RESULTS.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
-**CHC 正式评测已冻结主版本** [LoopInv context-steady](https://github.com/UltiMadow/sa-project/tree/m14.5-frozen)（M14.5，`a3b65f1`）。[正式消融与泛化方案](docs/chc26-review/final-plan.md)和[冻结清单](docs/chc26-review/freeze.json)记录了实验分工与配置。安装依赖并取得 Git 标签后，运行 `build/venv/bin/python -m evaluation.chc_freeze --smoke` 即可用两个合成样例核对历史快照。[805 题正式开发集实验](benchmarks/chc26/formal-dev/NOTES.md)单列消融和外部对照。最终留出集尚未运行。
+**CHC 正式评测已冻结主版本** [LoopInv context-steady](https://github.com/UltiMadow/sa-project/tree/m14.5-frozen)（M14.5，`a3b65f1`）。[正式消融与泛化方案](docs/chc26-review/final-plan.md)和[冻结清单](docs/chc26-review/freeze.json)记录了实验分工与配置。安装依赖并取得 Git 标签后，运行 `build/venv/bin/python -m evaluation.chc_freeze --smoke` 即可用两个合成样例核对历史快照。[805 题正式开发集实验](benchmarks/chc26/formal-dev/NOTES.md)单列消融和外部对照。[五方法评测驱动及异常规则](docs/chc26-review/driver.md)已另行冻结。最终留出集尚未运行。
 
 工作区另保留 `context-handoff`（M14.7）用于调度消融。参见[完整开发集实验](benchmarks/chc26/handoff-context/NOTES.md)、[复现说明](#m147--八槽调度消融)、[上轮比较](benchmarks/chc26/paced-context/NOTES.md)与[项目收尾建议](docs/chc26-review/closeout.md)。
 
@@ -1612,6 +1612,30 @@ python -m evaluation.handoff_probe "$D" --measure
 ```
 
 主测只读取 805 个开发输入。每题每个方法为单核、10 秒、1 GiB，固定 8 槽。主测与两轮复测分开保存。最后一条命令对预选的 8 个开发样本单独执行四轮平衡顺序的插桩实验，保留各阶段耗时、轮数与剩余预算。插桩结果不参与主表计分。
+
+### 正式评测驱动与时钟核验
+
+[冻结规则与异常处理](docs/chc26-review/driver.md) · [开发样本验收](benchmarks/chc26/driver-pilot/RESULTS.md) · [计时核对](benchmarks/chc26/driver-pilot/clocks.csv) · [告警明细](benchmarks/chc26/driver-pilot/warnings.csv)
+
+`f2.1-driver-frozen` 固定五方法驱动、计时与评分代码。`m14.5-frozen` 继续固定求解器。下列命令仅检查驱动和开发样本。在项目根目录运行，保留两个标签、[固定环境](docs/chc26-review/freeze.json)及 CHC 开发集缓存。实时计时需要 WSL 与可调用的 Windows PowerShell。只检查归档文件摘要可单独执行第二行。
+
+```bash
+source build/venv/bin/activate
+(cd benchmarks/chc26/driver-pilot && sha256sum -c SHA256SUMS)
+taskset -c 0-7 python -m unittest tests.test_guarded_clock tests.test_guarded_batch
+taskset -c 0-7 python -m evaluation.guarded_batch check
+taskset -c 0-7 python -m evaluation.guarded_batch review-pilot benchmarks/chc26/driver-pilot
+```
+
+`check` 核对冻结文件、工具和时钟，不加载评测输入。`review-pilot` 重新审计封存日志、重放证书并逐字节比对已有报表。若要重新验收，使用尚不存在的目录。以下操作固定 8 道开发题，五种方法每题各运行一次。
+
+```bash
+D=build/chc26/driver-demo
+taskset -c 0-7 python -m evaluation.guarded_batch pilot "$D"
+taskset -c 0-7 python -m evaluation.guarded_batch review-pilot "$D"
+```
+
+收到主动停止信号后等待在途进程回收。只有状态为 `PAUSED` 才可用 `pilot "$D" --resume` 补齐剩余项。`QUARANTINED` 或非正常退出后遗留的 `RUNNING` 一律拒绝续测和计分。下节保留原开发集实验的复算方式。
 
 ### 正式开发集消融与基线比较
 
