@@ -16,6 +16,7 @@ class Partitioned(Regions):
 
     def __init__(self, loop, bits, splits):
         super().__init__(loop, (), cache_atoms=True)
+        self.loop = loop
         self.bits = bits
         self.splits = splits
 
@@ -88,6 +89,10 @@ def select(history, budget, mode, stats, cache=None):
 
 def refine_again(loop, log, budget, stats, mode):
     splits = {}
+    batched = mode=="batch"
+    if batched:
+        mode = "zone-deep"
+        stats["batch_added"] = 0
     cache = None
     if mode=="prefix":
         from .prefix_filter import PrefixFilter
@@ -99,12 +104,25 @@ def refine_again(loop, log, budget, stats, mode):
         bits = tuple(log["bits"])
         bank = Partitioned(loop,bits,splits)
         history = History(loop,log,bank=bank)
-        choice = select(history,budget,mode,stats,cache)
-        if choice is None:
-            return None
-        base,clause = choice
-        splits.setdefault(base,[]).append(clause)
-        stats["clauses"].append([base, clause.kind, clause.text()])
+        if batched:
+            from .batch_partition import proposals
+            path = history.path()
+            if not spurious(history,path,budget):
+                stats["halt"] = "feasible path"
+                return None
+            choices = proposals(history,path,budget)
+            if not choices:
+                stats["halt"] = "no separator"
+                return None
+            stats["batch_added"] += len(choices)
+        else:
+            choice = select(history,budget,mode,stats,cache)
+            if choice is None:
+                return None
+            choices = [choice]
+        for base,clause in choices:
+            splits.setdefault(base,[]).append(clause)
+            stats["clauses"].append([base, clause.kind, clause.text()])
         stats["restarts"] += 1
         # Recompute implication closure in the new domain. No old abstract
         # successor is an unconditional fact. Fresh queries check omitted edges.

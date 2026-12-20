@@ -1334,6 +1334,18 @@ python -m evaluation.chc_filter_cost build/chc26/prefix-filter quadratic-chc pre
 python -m evaluation.chc_next build/chc26/prefix-filter prefix-filter filters --workers 16 --repeat 0 --run
 ```
 
+### 路径上的批量分区（batch-context）
+
+保留原始 ICE、可行路径检查与最终规则核验。对不可行路径，按坏点到入口的顺序选择最多四个不同的布尔上下文。先尝试分离目标的单个边界或遗漏的控制位，否则从能覆盖全部支持点的两原子析取里选择能拆开样本的原子。每个原子只用于构造两侧子区，故可略去逐个挑战候选的 BMC 筛选。仍需从种子蕴涵重新传播。
+
+[对照、消融与结论](benchmarks/chc26/batch-context/NOTES.md)。诊断比较三种策略，主测配对冻结 M11.5。
+
+```bash
+python -m unittest tests.test_batch_partition tests.test_prefix_filter tests.test_context_reuse
+python -m evaluation.chc_filter_cost build/chc26/batch-context quadratic-chc prefix-filter batch-context --workers 16
+python -m evaluation.chc_next build/chc26/batch-context batch-context filters --repeat 0 --workers 16 --run
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

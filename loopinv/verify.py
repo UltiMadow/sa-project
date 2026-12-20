@@ -42,7 +42,9 @@ FINITE_MOVES = "finite-moves"
 QUADRATIC = "quadratic-chc"
 PREFIX_FILTER = "prefix-filter"
 FILTER_PROFILES = (PREFIX_FILTER,)
-QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES)
+BATCH = "batch-context"
+BATCH_PROFILES = (BATCH,)
+QUADRATIC_PROFILES = (QUADRATIC,*FILTER_PROFILES,*BATCH_PROFILES)
 MOVE_PROFILES = (FINITE_MOVES,*QUADRATIC_PROFILES)
 CONFLICT_PROFILES = (FIRST_CONFLICT,*MOVE_PROFILES)
 PAIR_CACHE_PROFILES = (REUSE_PAIRS,*CONFLICT_PROFILES)
@@ -229,7 +231,8 @@ def run_guided(loop, strategy, *, timeout_ms=10000, max_depth=None, fallback=Tru
                                                  deferred=strategy in BALANCED_PROFILES, lazy=strategy in DEEP_PROFILES,
                                                  reuse_pairs=strategy in PAIR_CACHE_PROFILES,
                                                  keep_conflict=strategy in CONFLICT_PROFILES,
-                                                 restart_mode="prefix" if strategy in FILTER_PROFILES else "zone-deep")
+                                                 restart_mode=("batch" if strategy in BATCH_PROFILES else
+                                                               "prefix" if strategy in FILTER_PROFILES else "zone-deep"))
         if new:
             snapshot = Snapshot(snapshot.program_sha256, snapshot.variables, snapshot.examples + new)
         if proof is not None:
