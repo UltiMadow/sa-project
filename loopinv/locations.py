@@ -449,7 +449,8 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
         # prior search order and the certificate/error-completion reserve.
         if sampling and 3<=len(graph.x)<=5:
             from .sample_hull import attempt as fit
-            result = fit(graph,wall,stats,independent=sampling == 'input-hull')
+            result = fit(graph,wall,stats,independent=sampling in ("input-hull","rank-hull"),
+                         ranked=sampling == "rank-hull")
         if not result:
             from .quadratic_summary import attempt as infer
             result = infer(graph,wall,stats)

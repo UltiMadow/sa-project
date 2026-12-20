@@ -1407,6 +1407,18 @@ python -m unittest tests.test_input_hull tests.test_sample_hull tests.test_polyn
 python -m evaluation.hull_trials build/chc26/input-hull poly input-hull --workers 16 --offset 0 --run
 ```
 
+### 按秩选择分区训练样本（rank-hull）
+
+在每个符号分区中对二次特征做整数消元。只有提升矩阵秩增加时才把新状态用于等式拟合。路径探索、符号界和原始规则验证仍覆盖全部相应状态或公式。
+
+[对照结果与复跑说明](benchmarks/chc26/rank-hull/NOTES.md)
+
+```bash
+python -m unittest tests.test_input_hull tests.test_sample_hull tests.test_polynomial_suite tests.test_quadratic_summary tests.test_finite_moves tests.test_rank_hull
+python -m evaluation.hull_trials build/chc26/rank-hull poly input-hull rank-hull --workers 16 --offset 0 --run
+python -m evaluation.hull_fit build/chc26/rank-hull --run
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)

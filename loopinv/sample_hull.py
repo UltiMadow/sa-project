@@ -92,10 +92,19 @@ def samples(graph,budget,*,independent=False,stats=None):
     return points,axes
 
 
-def fit(frame,rows,products,budget):
+def fit(frame,rows,products,budget,*,ranked=False,stats=None):
     """Eliminate affine-dependent coordinates before forming products."""
     n = len(frame)
-    linear = [(1,*p[:n]) for p in rows]
+    # Redundant rows can still be the sole witness of a negative coordinate.
+    # Keep them for signs and exploration, reduce only the equalities.
+    selected = rows
+    if ranked:
+        from .rank_samples import basis
+        selected = basis(rows,n,products)
+    if stats is not None:
+        stats["fit_rows"] = stats.get("fit_rows",0)+len(rows)
+        stats["fit_kept"] = stats.get("fit_kept",0)+len(selected)
+    linear = [(1,*p[:n]) for p in selected]
     relations = nullspace(linear,n+1)
     dependent = {max(i for i,c in enumerate(eq) if c)-1 for eq in relations}
     free = [i for i in range(n) if i not in dependent]
@@ -104,7 +113,7 @@ def fit(frame,rows,products,budget):
         return (1,*p[:n],*(p[i]*p[j] for i,j in pairs))
     terms = lift(frame)
     budget.remaining_ms()
-    eqs = nullspace([lift(p) for p in rows],len(terms))
+    eqs = nullspace([lift(p) for p in selected],len(terms))
     constraints = [expression(eq,terms)==0 for eq in eqs]
     for k,x in enumerate(frame):
         if all(p[k]>=0 for p in rows):
@@ -114,18 +123,18 @@ def fit(frame,rows,products,budget):
     return z3.And(*constraints) if constraints else z3.BoolVal(True)
 
 
-def candidate(graph,i,points,axes,products,budget):
+def candidate(graph,i,points,axes,products,budget,*,ranked=False,stats=None):
     cells = defaultdict(list)
     for point in sorted(points):
         cells[tuple(point[k]>=0 for k in axes)].append(point)
     terms = []
     for key,rows in cells.items():
         guard = [graph.x[k]>=0 if sign else graph.x[k]<0 for k,sign in zip(axes,key)]
-        terms.append(z3.And(*guard,fit(graph.x[:graph.live[i]],rows,products,budget)))
+        terms.append(z3.And(*guard,fit(graph.x[:graph.live[i]],rows,products,budget,ranked=ranked,stats=stats)))
     return z3.simplify(z3.Or(*terms)) if terms else z3.BoolVal(False)
 
 
-def learn(graph,budget,stats,*,products=None,partition=True,independent=False):
+def learn(graph,budget,stats,*,products=None,partition=True,independent=False,ranked=False):
     if not graph.live or len(graph.live)>5 or len(graph.x)>5:
         raise SearchStopped("sample size")
     points,axes = (samples(graph,budget,independent=True,stats=stats) if independent
@@ -142,7 +151,9 @@ def learn(graph,budget,stats,*,products=None,partition=True,independent=False):
     for _ in range(16):
         for i in graph.live:
             if i not in inv:
-                inv[i] = candidate(graph,i,points[i],axes[i],products,budget)
+                start = monotonic()
+                inv[i] = candidate(graph,i,points[i],axes[i],products,budget,ranked=ranked,stats=stats)
+                stats["fit_ms"] = stats.get("fit_ms",0)+1000*(monotonic()-start)
         # Learn only from a violated fact or implication, never assume a
         # sampled path gives complete coverage of any predicate.
         failed = violation(graph,inv,budget,goals=False)
