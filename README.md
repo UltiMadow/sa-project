@@ -4,6 +4,13 @@ LoopInv 读取整数循环 JSON 或线性 Horn 子句 SMT-LIB，用 ICE 学习�
 
 [冻结版泛化评测](benchmarks/heldout/RESULTS.md) · [逐例对照](benchmarks/heldout/decisions.csv) · [旧版方法与数据集名称](benchmarks/generalization/NAMES.md) · [旧版泛化报告](benchmarks/generalization/RESULTS.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
+**当前开发版**使用 `sampled-hull` 作为主对照，`quadratic-chc` 作为长期对照。提前调度候选为 `early-hull`，布尔切分实验为 `conflict-cuts`。[805 题完整对照和消融](benchmarks/chc26/hull-release/NOTES.md) · [稳定性](benchmarks/chc26/hull-release/stability.csv) · [合成专项](benchmarks/chc26/hull-release/poly/cost.csv)
+
+```bash
+build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-safe.smt2 --method early-hull
+build/venv/bin/python -m loopinv.verify benchmarks/synthetic-polynomial/inputs/odd-2-shear-bug.smt2 --method early-hull
+```
+
 ## 环境配置
 
 - Linux 或 WSL，使用 Bash 运行评测脚本。
@@ -1468,6 +1475,20 @@ python -m unittest tests.test_input_hull tests.test_sample_hull tests.test_polyn
 python -m evaluation.hull_trials build/chc26/conflict-cuts filters delta-context conflict-cuts --workers 16 --offset 0 --run
 python -m evaluation.chc_filter_cost build/chc26/conflict-cuts delta-context conflict-cuts --workers 16
 python -m evaluation.partition_effects build/chc26/conflict-cuts --write
+```
+
+### 冻结前开发集消融与稳定性（hull-release）
+
+保留 sampled-hull 为主版本，quadratic-chc 为长期对照，early-hull 为多关系性能候选，conflict-cuts 为布尔分区实验。hull-release 是评测目录名。主测、复测和独立合成专项分别统计。审计既有结果时需要同时去掉 --run 和 --write。
+
+[对照结果与复跑说明](benchmarks/chc26/hull-release/NOTES.md)
+
+```bash
+python -m unittest discover -s tests
+python -m evaluation.hull_trials build/chc26/hull-release dev early-hull conflict-cuts --workers 16 --offset 0 --run
+python -m evaluation.hull_release build/chc26/hull-release --workers 12 --run
+python -m evaluation.hull_trials build/chc26/hull-release/poly poly input-hull rank-hull lean-hull early-hull --workers 16 --run
+python -m evaluation.hull_ablation build/chc26/hull-release --write
 ```
 
 ## 冻结版证明与证伪泛化评测

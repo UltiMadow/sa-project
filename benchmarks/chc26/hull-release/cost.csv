@@ -1,0 +1,17 @@
+method,group,n,proved,violated,gain,loss,wall_s,common,saved_s
+sampled-hull,all,805,434,265,0,0,2179.227,699,0.0
+sampled-hull,integer,62,45,4,0,0,188.546,49,0.0
+sampled-hull,mixed,542,262,202,0,0,1472.684,464,0.0
+sampled-hull,multi,201,127,59,0,0,517.997,186,0.0
+quadratic-chc,all,805,431,265,1,4,2171.658,695,11.745
+quadratic-chc,integer,62,45,4,0,0,188.042,49,0.504
+quadratic-chc,mixed,542,261,202,0,1,1473.008,463,0.119
+quadratic-chc,multi,201,125,59,1,3,510.608,183,11.122
+early-hull,all,805,434,265,2,2,2163.076,697,14.783
+early-hull,integer,62,45,4,0,0,188.621,49,-0.075
+early-hull,mixed,542,261,202,0,1,1474.738,463,-1.61
+early-hull,multi,201,128,59,2,1,499.718,185,16.468
+conflict-cuts,all,805,432,265,2,4,2174.668,695,6.11
+conflict-cuts,integer,62,45,4,0,0,187.789,49,0.756
+conflict-cuts,mixed,542,261,202,0,1,1481.258,463,-8.131
+conflict-cuts,multi,201,126,59,2,3,505.62,183,13.485

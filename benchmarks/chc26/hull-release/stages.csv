@@ -1,0 +1,10 @@
+batch,before,after,n,old_hits,new_hits,gain,loss,old_s,new_s,shared,shared_saved_s,shared_median_saved_ms
+poly,quadratic-chc,sampled-hull,48,24,39,15,0,248.542,195.837,24,-0.43,-11.94
+poly,sampled-hull,input-hull,48,39,48,9,0,195.837,166.914,39,-0.699,15.028
+poly,input-hull,rank-hull,48,48,48,0,0,166.914,168.982,48,-2.068,6.055
+poly,rank-hull,lean-hull,48,48,48,0,0,168.982,166.517,48,2.465,11.483
+poly,lean-hull,early-hull,48,48,48,0,0,166.517,105.931,48,60.587,403.617
+poly,sampled-hull,early-hull,48,39,48,9,0,195.837,105.931,39,39.587,79.71
+early-hull,lean-hull,early-hull,201,187,188,1,0,479.038,467.164,187,7.263,1.791
+delta-context,batch-context,delta-context,53,8,7,0,1,508.298,507.078,7,2.726,642.163
+conflict-cuts,delta-context,conflict-cuts,53,5,5,2,2,516.953,515.185,3,1.181,386.403

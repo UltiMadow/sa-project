@@ -1,0 +1,13 @@
+cohort,method,cases,trials,hits,always,variable,wall_s
+fixed,sampled-hull,18,54,41,10,6,388.086
+fixed,quadratic-chc,18,54,32,8,4,405.882
+fixed,early-hull,18,54,42,11,5,351.24
+fixed,conflict-cuts,18,54,46,10,8,348.666
+polynomial,sampled-hull,4,12,11,3,1,86.703
+polynomial,quadratic-chc,4,12,0,0,0,120.0
+polynomial,early-hull,4,12,12,4,0,54.86
+polynomial,conflict-cuts,4,12,10,2,2,64.651
+all-retests,sampled-hull,20,60,47,12,6,410.38
+all-retests,quadratic-chc,20,60,37,9,5,434.468
+all-retests,early-hull,20,60,47,12,6,379.579
+all-retests,conflict-cuts,20,60,51,11,9,376.457

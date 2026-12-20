@@ -1,0 +1,10 @@
+method,proved,common,gap,mixed,multi,integer,median_gap_ms,unique_single,only_early
+spacer,418,377,41,24,8,9,743.72,3,57
+golem-spacer,402,372,30,19,3,8,866.96,0,62
+golem-imc,398,370,28,24,2,2,641.3,1,64
+golem-pdkind,391,359,32,21,3,8,987.15,0,75
+golem-split-tpa,312,301,11,7,4,0,580.72,0,133
+eldarica,249,213,36,17,10,9,917.73,7,221
+golem-portfolio,433,394,39,27,4,8,419.61,,40
+Golem-single-union,437,398,39,27,4,8,,,36
+all-single-union,473,421,52,30,12,10,,,13
