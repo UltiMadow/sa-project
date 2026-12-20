@@ -174,14 +174,14 @@ class Graph:
         return text
 
 
-def violation(graph, inv, budget, *, goals=True, teacher=None):
+def violation(graph, inv, budget, *, goals=True, teacher=None, only_goals=False):
     """Witness a positive, negative or implication for the reduced graph."""
     if teacher is not None:
         if graph is not teacher.graph:
             raise ValueError("counterexample cache belongs to a different graph")
         budget.remaining_ms()
     for (i, j), edge in graph.edges.items():
-        if j is None and not goals:
+        if (j is None and not goals) or (j is not None and only_goals):
             continue
         if (i is not None and z3.is_false(inv[i])) or (j is not None and z3.is_true(inv[j])):
             continue
@@ -449,8 +449,7 @@ def attempt(loop, masks, wall, *, stable=False, local_or=False, adaptive=False, 
         # prior search order and the certificate/error-completion reserve.
         if sampling and 3<=len(graph.x)<=5:
             from .sample_hull import attempt as fit
-            result = fit(graph,wall,stats,independent=sampling in ("input-hull","rank-hull"),
-                         ranked=sampling == "rank-hull")
+            result = fit(graph,wall,stats,profile=sampling)
         if not result:
             from .quadratic_summary import attempt as infer
             result = infer(graph,wall,stats)

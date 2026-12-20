@@ -20,7 +20,7 @@ def direct(pkg, mode):
     g = locations.Graph(program.loop)
     g.compress(ice.Budget(3000))
     stats = dict(queries=0)
-    options = dict(independent=True, ranked=mode != "input-hull")
+    options = dict(profile=mode)
     answer = sample_hull.attempt(g, ice.Budget(3000), stats, **options)
     if answer:
         program.check_invariant(answer[1])
@@ -33,7 +33,7 @@ def study(folder, run):
     info, raw, _ = inputs("poly")
     cfg = json.loads((folder/"config.json").read_text())
     modes = cfg["methods"][2:]
-    if cfg["group"] != "poly" or set(modes) != {"input-hull", "rank-hull"}:
+    if cfg["group"] != "poly" or set(modes) not in ({"input-hull", "rank-hull"}, {"rank-hull", "lean-hull"}):
         raise ValueError("wrong comparison")
     tasks = [(h, raw[h], m) for h in sorted(info) if info[h]["label"] == "sat" for m in modes]
     path = folder/"fit.jsonl"
@@ -60,6 +60,9 @@ def study(folder, run):
                          training=stats.get("fit_rows", 0), kept=stats.get("fit_kept", 0),
                          fitting_ms=round(stats.get("fit_ms", 0), 3), total_ms=stats["sample_ms"],
                          queries=stats["queries"], repairs=stats.get("sample_repairs", 0)))
+    if "lean-hull" in modes:
+        for row, (h, _, m) in zip(rows, tasks, strict=True):
+            row["omitted_signs"] = results[h,m]["stats"].get("omitted_signs",0)
     write_csv(folder, "fit.csv", rows, run)
     for m in modes:
         rs = [r for r in rows if r["method"] == m]

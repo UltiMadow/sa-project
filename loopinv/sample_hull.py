@@ -92,7 +92,7 @@ def samples(graph,budget,*,independent=False,stats=None):
     return points,axes
 
 
-def fit(frame,rows,products,budget,*,ranked=False,stats=None):
+def fit(frame,rows,products,budget,*,ranked=False,stats=None,lean=False):
     """Eliminate affine-dependent coordinates before forming products."""
     n = len(frame)
     # Redundant rows can still be the sole witness of a negative coordinate.
@@ -115,7 +115,17 @@ def fit(frame,rows,products,budget,*,ranked=False,stats=None):
     budget.remaining_ms()
     eqs = nullspace([lift(p) for p in selected],len(terms))
     constraints = [expression(eq,terms)==0 for eq in eqs]
+    # The basis fixes every constant coordinate and every identical pair.
+    # Their sign atoms follow from the equalities and the first occurrence.
+    signatures = set()
     for k,x in enumerate(frame):
+        if lean:
+            column = tuple(p[k] for p in selected)
+            if len(set(column)) == 1 or column in signatures:
+                if stats is not None:
+                    stats["omitted_signs"] = stats.get("omitted_signs",0)+1
+                continue
+            signatures.add(column)
         if all(p[k]>=0 for p in rows):
             constraints.append(x>=0)
         elif all(p[k]<=0 for p in rows):
@@ -123,18 +133,18 @@ def fit(frame,rows,products,budget,*,ranked=False,stats=None):
     return z3.And(*constraints) if constraints else z3.BoolVal(True)
 
 
-def candidate(graph,i,points,axes,products,budget,*,ranked=False,stats=None):
+def candidate(graph,i,points,axes,products,budget,*,ranked=False,stats=None,lean=False):
     cells = defaultdict(list)
     for point in sorted(points):
         cells[tuple(point[k]>=0 for k in axes)].append(point)
     terms = []
     for key,rows in cells.items():
         guard = [graph.x[k]>=0 if sign else graph.x[k]<0 for k,sign in zip(axes,key)]
-        terms.append(z3.And(*guard,fit(graph.x[:graph.live[i]],rows,products,budget,ranked=ranked,stats=stats)))
+        terms.append(z3.And(*guard,fit(graph.x[:graph.live[i]],rows,products,budget,ranked=ranked,stats=stats,lean=lean)))
     return z3.simplify(z3.Or(*terms)) if terms else z3.BoolVal(False)
 
 
-def learn(graph,budget,stats,*,products=None,partition=True,independent=False,ranked=False):
+def learn(graph,budget,stats,*,products=None,partition=True,independent=False,ranked=False,lean=False):
     if not graph.live or len(graph.live)>5 or len(graph.x)>5:
         raise SearchStopped("sample size")
     points,axes = (samples(graph,budget,independent=True,stats=stats) if independent
@@ -152,13 +162,14 @@ def learn(graph,budget,stats,*,products=None,partition=True,independent=False,ra
         for i in graph.live:
             if i not in inv:
                 start = monotonic()
-                inv[i] = candidate(graph,i,points[i],axes[i],products,budget,ranked=ranked,stats=stats)
+                inv[i] = candidate(graph,i,points[i],axes[i],products,budget,ranked=ranked,stats=stats,lean=lean)
                 stats["fit_ms"] = stats.get("fit_ms",0)+1000*(monotonic()-start)
         # Learn only from a violated fact or implication, never assume a
         # sampled path gives complete coverage of any predicate.
         failed = violation(graph,inv,budget,goals=False)
         if failed is None:
-            return inv if violation(graph,inv,budget) is None else None
+            # The exact same hypothesis has just passed all facts and steps.
+            return inv if violation(graph,inv,budget,only_goals=lean) is None else None
         _,(i,point) = failed
         if point in points[i] or max(abs(v).bit_length() for v in point)>96:
             raise SearchStopped("unusable sample")
@@ -168,7 +179,9 @@ def learn(graph,budget,stats,*,products=None,partition=True,independent=False,ra
     return None
 
 
-def attempt(graph,wall,stats,**options):
+def attempt(graph,wall,stats,*,profile=None,**options):
+    if profile in ("input-hull", "rank-hull", "lean-hull"):
+        options.update(independent=True, ranked=profile!="input-hull", lean=profile=="lean-hull")
     start = monotonic()
     budget = Budget(1500)
     budget.deadline = min(budget.deadline,wall.deadline-.85)

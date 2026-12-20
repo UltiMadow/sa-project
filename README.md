@@ -1419,6 +1419,18 @@ python -m evaluation.hull_trials build/chc26/rank-hull poly input-hull rank-hull
 python -m evaluation.hull_fit build/chc26/rank-hull --run
 ```
 
+### 精简二次候选与核验（lean-hull）
+
+当分区中某列为常量或与已有列相同时，等式基已经蕴含这些关系，省去重复列的符号界。对通过入口和转移检查且未改变的候选，仅继续检查错误出口。序列化和恢复后仍在原程序上做完整核验。
+
+[对照结果与复跑说明](benchmarks/chc26/lean-hull/NOTES.md)
+
+```bash
+python -m unittest tests.test_input_hull tests.test_sample_hull tests.test_polynomial_suite tests.test_quadratic_summary tests.test_finite_moves tests.test_rank_hull tests.test_lean_hull
+python -m evaluation.hull_trials build/chc26/lean-hull poly rank-hull lean-hull --workers 16 --offset 0 --run
+python -m evaluation.hull_fit build/chc26/lean-hull --run
+```
+
 ## 冻结版证明与证伪泛化评测
 
 [完整结果](benchmarks/heldout/RESULTS.md) · [逐例分析](benchmarks/heldout/NOTES.md) · [原始数据和证据](benchmarks/heldout/results.csv) · [预算与版本](benchmarks/heldout/config.json)
