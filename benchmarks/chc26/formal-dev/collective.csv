@@ -1,0 +1,11 @@
+input,sha256,direction,occurrences,first_removed,without
+vmt-chc-benchmarks/ctigar/nested9.c_000.smt2,0190cefedc79423cf6bf3bd9bc2637b4feeaa23c4217ece27693f8628aaaa907,{},45,-1 * x5 + x9 + -2 * x10 <= -2,valid
+vmt-chc-benchmarks/ctigar/up2.c_000.smt2,230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,{},112,x4 + -1 * x5 + -1 * x6 <= 0,invariant violates step rule 2
+vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,{},91,x5 + x6 + -1 * x10 <= 0,invariant violates step rule 2
+vmt-chc-benchmarks/ctigar/up5.c_000.smt2,35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,{},53,-1 * x4 + -1 * x5 + -1 * x6 <= -2,invariant violates step rule 2
+vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,{},35,x4 + -1 * x5 + -1 * x6 + x7 <= 0,invariant violates step rule 2
+vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,{},164,-1 * x6 + -1 * x7 + -1 * x9 <= -1,invariant violates step rule 2
+vmt-chc-benchmarks/ctigar/up3.c_000.smt2,bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,{},102,x5 + -1 * x6 + -1 * x7 <= 0,invariant violates step rule 2
+vmt-chc-benchmarks/ctigar/up.c_000.smt2,c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,{},87,x5 + x6 + -1 * x7 <= 0,invariant violates step rule 2
+vmt-chc-benchmarks/ctigar/up4.c_000.smt2,d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,{},64,x4 + -1 * x5 + -1 * x6 <= 0,invariant violates step rule 2
+vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,{},95,-1 * x5 + 2 * x6 + x7 <= 1,invariant violates step rule 2

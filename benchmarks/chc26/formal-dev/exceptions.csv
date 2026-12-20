@@ -1,0 +1,78 @@
+trial,sha256,input,shape,label,group,method,status,issue,reason,exit_code,diagnostic,output
+0,3ef7a75eced43d98c593409d50e94f6d0aed13ef04db9422e1956be3c68fcc31,hcai-bench/svcomp/O3/O3_EvenOdd01_true-unreach-call_true-no-overflow_true-termination_000.smt2,multi,sat_validated,2f76c9b206ed23f6,spacer,ERROR,ERROR,exit -11: ,-11,,
+0,01b61caa862637e601d43ad0a6ee4e4e85c8b48f970f2f2af4693f0ad1e128ab,eldarica-misc/LIA/llreve/nested-while_merged_safe.c-1_000.smt2,multi,sat_validated,dd93c91842750458,eldarica,ERROR,ERROR,"unexpected response: (error ""out of memory"")",0,Warning: ignoring exit,"(error ""out of memory"")"
+0,098ea03b4064ee080bddedde74e05b0db9887e9dac39065bdaf982e9458b03ca,vmt-chc-benchmarks/lustre/car_5_e3_11_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,0eebee061bbd71dcbb8eac8bc3f0723ac1c3a986406a845a7bab693d585a403c,vmt-chc-benchmarks/lustre/_6counters_000.smt2,mixed,unsat,b8331cd46565b386,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,18bdbcc86bf2ed04c4596d540ba1002e5fea8c26242ccb6c9bc0b99a7bcc0beb,extra-small-lia/s_multipl_07_000.smt2,multi,sat_validated,dc3c1e906d9b655a,eldarica,ERROR,ERROR,"unexpected response: (error ""out of memory"")",0,Warning: ignoring exit,"(error ""out of memory"")"
+0,299525e5d154fe10e5ae8d787141bf34c2e17b2b34e2567911bea90574ee57fe,hcai-bench/svcomp/O3/O3_sum_non_eq_false-unreach-call_000.smt2,multi,unsat,1b661e252cc4450c,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,385f57a105b55cea94f60847140d39d7050b98854da4bf14886519be109bf468,vmt-chc-benchmarks/lustre/car_all_e3_1068_e5_882_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,3befc1a34517b11c20b3b8fb25f9faaeca82b18fa00ecee7f7625f53c85ae7d9,vmt-chc-benchmarks/lustre/car_5_e2_405_e7_1028_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,4495f70b60ecab0e0d801a80f913a99e0297305872611fb1e6606a04567f8262,hcai-bench/svcomp/O3/O3_sum03_false-unreach-call_true-termination_000.smt2,multi,unsat,43d8a371080a2e47,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,4de479c7e8bf12822dd312bea4c4e185927eeed80742c5169bcab7a4786dadee,vmt-chc-benchmarks/lustre/durationThm_2_e7_145_000.smt2,mixed,unsat,bb76b6a5007c976d,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,4e651f47228d5dbff1c597b5578c2e04a31ddd6c43859e775400fac78c0717ea,vmt-chc-benchmarks/lustre/car_all_e3_1068_e2_13_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,516304ccb0ef775960a8ed07a1bdf6052eec95e4173873fe43380c4eb629a1cd,vmt-chc-benchmarks/lustre/_6countern_000.smt2,mixed,unsat,d22f322fac0219d1,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,53f2eed0d9afc6d6e9304dc6ce3bcaef027e5df4a0d63595cdb1c7ac48d12770,vmt-chc-benchmarks/lustre/durationThm_3_e7_334_e7_118_000.smt2,mixed,unsat,bb76b6a5007c976d,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,54e69f5fbcc69788b3889863f02a962be1d9c9a962c9121b0ef41e0aaf0c6ecc,hcai-bench/svcomp/O3/O3_sum_non_false-unreach-call_true-termination_000.smt2,multi,unsat,f48b3277eaa6a8b9,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,60421543a5b5b51090077a315497f4149faff7cfcf02e471171d961178cf17b8,vmt-chc-benchmarks/lustre/car_6_e2_589_e2_506_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,660a71a142ace0dfe02a1b7e15f2162d7549a798d9e807fa1d85d160b53bda0f,eldarica-misc/LIA/llreve/barthe_safe.c-1_000.smt2,multi,unsat,f31b8cdb114327ce,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,6eedbbe225483c7f90352a9d4479e95423996e196179c996dab2f2750ec6f045,vmt-chc-benchmarks/lustre/two_counters_e7_222_000.smt2,mixed,unsat,55e2a363234e3194,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,72c4cf1858975fce2318d6a3f5675dca0d9b9dfc0398ce3818d1e1eff4e317d6,vmt-chc-benchmarks/lustre/car_all_e8_856_e3_180_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,74acfa0fb886656115ee5497a25af8a78049550253caae37d0079ae3a1f0c807,vmt-chc-benchmarks/lustre/durationThm_3_e7_201_000.smt2,mixed,unsat,bb76b6a5007c976d,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,7acc9cd252d04f015a7d67b4848499fb17ffca0052ded8fa1d7d164cfd92fa02,eldarica-misc/LIA/llreve/barthe_unsafe.c-1_000.smt2,multi,unsat,f31b8cdb114327ce,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,83d843f28c6cc061eb657c9a2c18c86ec8a3641c20cf25173db5461295ddf850,vmt-chc-benchmarks/lustre/durationThm_3_e1_36_000.smt2,mixed,unsat,bb76b6a5007c976d,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,8a9326e6a1c4ccd80a02017c4b30e82133e2fbf8df35c4e72b7807c920842e29,vmt-chc-benchmarks/lustre/car_5_e2_405_e2_1083_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,8d1e1276213bea372d6e29aba24b38a6f969ed9daf70b76b7e27ad49ac0bd817,vmt-chc-benchmarks/lustre/car_5_e2_405_e3_473_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,92aa140e81ea66e67ccfde7f73e0034339de46266aa9f7addefa9b5eb493b0c4,vmt-chc-benchmarks/lustre/car_4_e3_57_e7_350_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,9c4c84e4532a2477b50441f5fa8b9c978ee35c6dc1883b703f84f6c6370e957b,vmt-chc-benchmarks/lustre/car_all_e3_1068_e3_163_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,9d4841ba2aa9966333c382abba97591c827ec32cf7c5545b683a21fb13cf37da,vmt-chc-benchmarks/lustre/car_6_e2_589_e3_349_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,9de9d844887ab3d306858e631faa9585889323ceed6158f61999cff771deffb0,vmt-chc-benchmarks/ctigar/nest-if8.c_000.smt2,mixed,sat_validated,e49e3b5cfe1b841e,eldarica,ERROR,ERROR,"unexpected response: (error ""out of memory"")",0,Warning: ignoring exit,"(error ""out of memory"")"
+0,b3630657cdae401bc2b848edd219374dd96924e6376e7c5ae5a67bb32fd38063,vmt-chc-benchmarks/lustre/durationThm_3_e1_36_e7_432_000.smt2,mixed,unsat,bb76b6a5007c976d,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,be2e9c8f9e92bedfcfb613a006ebd838da646ec7bb01c1f350270e8c2841830e,vmt-chc-benchmarks/lustre/durationThm_2_e1_301_e7_64_000.smt2,mixed,unsat,bb76b6a5007c976d,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,c080cd306cadd7b60bfa523bab05b46723caa41305f3b4d3b92fa0945851e642,llreve-bench/muz/loop__nested-while_000.smt2,multi,sat_validated,dd93c91842750458,eldarica,ERROR,ERROR,"unexpected response: (error ""out of memory"")",0,Warning: ignoring exit,"(error ""out of memory"")"
+0,c1da953278a477d858bf1be1b226289b04dbb4c13996f4083e9ac1f98891d425,vmt-chc-benchmarks/lustre/durationThm_2_e7_145_e7_154_000.smt2,mixed,unsat,bb76b6a5007c976d,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,c80baf9fa10f2476a1fdb1939dc02d917e8b75eff18a0b88c816812e353d3382,vmt-chc-benchmarks/lustre/car_4_e3_556_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,c924fdaa7515d2bb3bd4c9a359b25846290a677457dab91981cd3b50301f1a70,vmt-chc-benchmarks/lustre/car_5_e3_11_e5_24_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,cd2734533a2a41a0ff11504dcf3b2368d286224cfaa16dff5927d819cf8b9baa,hcai-bench/svcomp/O3/O3_trex03_false-unreach-call_true-termination_000.smt2,multi,unsat,83918f20534c1d10,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,d059e2209c96f31431bdbddf2bc352eeb7190791393127a9dccffb6c874771c4,vmt-chc-benchmarks/lustre/two_counters_e3_325_000.smt2,mixed,unsat,55e2a363234e3194,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,d40ec46c583c54d31379f09b0cc929aafc36454db771001d27cede2380f0e103,vmt-chc-benchmarks/lustre/car_5_e2_405_e8_1055_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,d4db4e79e1388c0bd72c5d253eaa4421f49f9503d060323b3dd3ed902f3f60f9,vmt-chc-benchmarks/lustre/two_counters_e1_268_000.smt2,mixed,unsat,55e2a363234e3194,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,d51cba478a4bbc83204db4e7cb93d96dc6f0ffd25e165c2736a40c3c560b11ff,extra-small-lia/count_by_2_m_nest_000.smt2,multi,sat_validated,449e37cd89f712c9,eldarica,ERROR,ERROR,"unexpected response: (error ""out of memory"")",0,Warning: ignoring exit,"(error ""out of memory"")"
+0,d8d7577905b7b2c1c2fbaa559d053ebecf8fc4588cd7921f0cb70ad16f7bb179,vmt-chc-benchmarks/lustre/two_counters_e2_3_000.smt2,mixed,unsat,55e2a363234e3194,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,df9967c00d25cfa4ec86712b6cab5fa51603eb350c33697a167730c549b1cc2c,vmt-chc-benchmarks/lustre/car_4_e3_57_e5_999_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,e547500bbfa0cc28fd08e5860d3a5423e72493e344b3ac4b92498e9fd858d69e,vmt-chc-benchmarks/lustre/car_5_e3_11_e1_429_000.smt2,mixed,unsat,77289851dd257aec,eldarica,ERROR,ERROR,"unexpected response: unsat (error ""out of memory"")",0,Warning: ignoring exit,"unsat
+(error ""out of memory"")"
+0,f86336c800d3f2265f869bae684c0dd5a2009e8c50a2309bbc67432a348af3d5,extra-small-lia/s_mutants_16_m_000.smt2,multi,sat_validated,452ea262503123df,eldarica,ERROR,ERROR,"unexpected response: (error ""out of memory"")",0,Warning: ignoring exit,"(error ""out of memory"")"

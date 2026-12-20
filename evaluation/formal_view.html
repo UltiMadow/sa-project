@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopInv · 开发集方法比较</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#182f40;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1440px,97%);margin:auto;padding:30px 12px}h1,h2,p{margin:.35em 0}h1{font-size:clamp(21px,3vw,33px)}h2{font-size:21px}small,p{color:#4d6374}small{display:block;font-size:12px;font-weight:400}
+section{background:white;border:1px solid #d9e2e8;border-radius:12px;padding:16px 20px;margin:17px 0}.box{overflow:auto}table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{text-align:right;white-space:nowrap;padding:8px 9px;border-bottom:1px solid #e1e9ed}th{font-weight:600;background:#eaf0f5;position:sticky;top:0}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}tr:hover td{background:#f3f8fb}tr.mark td{background:#e6f5f1}tr.ctrl td{background:#e9f2fe}
+.bar{background:#e1e8ee;display:flex;height:8px;border-radius:4px;min-width:125px;overflow:hidden}.bar i{background:#08855e}.bar i+i{background:#3069bb}
+fieldset{margin:18px 0;display:flex;gap:14px;flex-wrap:wrap;border:0;padding:0}label{font-size:13px;flex:1;color:#41576a}select,input{display:block;min-width:125px;width:100%;padding:8px 10px;font:inherit;font-size:14px;border:1px solid #b9cbd6;border-radius:6px;background:#fff;color:#18364c}
+#lookup{max-height:580px}#lookup td{text-align:left;white-space:normal;min-width:130px;overflow-wrap:anywhere}#lookup th{text-align:left}#lookup td:first-child{min-width:240px}#lookup td:last-child{min-width:230px}#lookup td:nth-child(4){min-width:98px}
+.PROVED{color:#047151}.VIOLATED{color:#205bae}.ERROR,.red{color:#ac4118}.dim{color:#617485}
+#stat{padding:10px 0;font-weight:600}a{color:#1d5489}header b{letter-spacing:1.5px;color:#047151}
+</style></head><body><main>
+<header><b>LOOPINV　/　CHC-COMP 2026　·　LIA-Lin</b><h1>805 个开发程序的求解结果</h1>
+<p>冻结主版 context-steady　·　8 个并发槽　·　每次单核 10 秒、1 GiB　·　<a href="NOTES.md">结果解读</a>　<a href="comparison.csv">逐题 CSV</a></p></header>
+<section><h2>方法总览</h2><p>绿色代表证明，蓝色代表检错，灰色代表未决。按首次运行计分。增量 BMC 仅检错，ICE-DT 仅证明。</p>
+<div class="box"><table><thead><tr><th>方法</th><th>解决分布</th><th>证明</th><th>检错</th><th>解决</th><th>解决率</th><th>组等权</th><th>超时</th><th>异常</th><th>累计秒</th><th>PAR-2 秒</th></tr></thead><tbody id="totals"></tbody></table></div>
+</section><section><h2>逐题配对</h2>
+<fieldset><label>对照<select id="before"></select></label><label>候选<select id="after"></select></label>
+<label>结果<select id="filter"><option value="diff">解决情况变化</option><option value="gain">新增证明</option><option value="loss">丢失证明</option><option value="bug">检错变化</option><option value="both">共同解决</option><option value="none">共同未决</option><option value="flip">复测波动</option><option value="fail">异常或不支持</option><option value="all">全部</option></select></label>
+<label>程序结构<select id="shape"><option value="">全部结构</option><option value="mixed">布尔混合</option><option value="multi">多关系</option><option value="integer">纯整数</option></select></label>
+<label>程序名<input id="search" placeholder="如 bk-nat.c"></label></fieldset>
+<div id="stat" aria-live="polite"></div><div id="lookup" class="box"><table><thead><tr><th>程序与来源</th><th id="a"></th><th id="b"></th><th>相差 / 秒</th><th>候选阶段与终止原因</th></tr></thead><tbody id="details"></tbody></table></div>
+<p>耗时差为候选减去对照，按差值绝对值排序。三次判定依次显示主测与两次复测。复测只覆盖八个内部配置在指定面板的结果。</p>
+</section></main><script>
+const {methods,names,scores,items}=__DATA__;
+const el=id=>document.getElementById(id);
+const statuses={PROVED:"证明",VIOLATED:"检错",TIMEOUT:"超时",UNKNOWN:"未定",ERROR:"异常",UNSUPPORTED:"不支持"};
+const hit=r=>r[0]==="PROVED"||r[0]==="VIOLATED";
+const flip=r=>r[3]&&new Set(r[3].map(s=>hit([s]))).size>1;
+function cell(row,t,cls=""){const c=row.insertCell();c.textContent=t;c.className=cls;return c}
+function sub(c,t){const s=document.createElement("small");s.textContent=t;c.append(s)}
+function show(){
+const x=+el("before").value,y=+el("after").value;
+el("totals").replaceChildren();
+scores.forEach((s,i)=>{
+const row=el("totals").insertRow();row.className=i===y?"mark":i===x?"ctrl":"";
+sub(cell(row,names[i]),methods[i]);const b=document.createElement("div");b.className="bar";cell(row,"").append(b);
+for(const k of [s.proved,s.violated]){const p=document.createElement("i");p.style.width=(k*100/s.n)+"%";b.append(p)}
+for(const t of [s.proof_pct===""?"—":s.proved,s.detection_pct===""?"—":s.violated,s.solved,s.rate.toFixed(2)+"%",s.group_pct.toFixed(2)+"%",s.timeouts,s.failures,s.wall_s.toFixed(2),s.par2_s.toFixed(3)])cell(row,t);
+});
+const q=el("search").value.trim().toLowerCase(),f=el("filter").value;
+const rows=items.filter(([path,shape,label,vs])=>{
+ if((el("shape").value&&shape!==el("shape").value)||!path.toLowerCase().includes(q))return false;
+ const a=vs[x],b=vs[y];
+ return {diff:hit(a)!==hit(b)||(hit(a)&&a[0]!==b[0]),gain:!hit(a)&&b[0]==="PROVED",loss:a[0]==="PROVED"&&!hit(b),
+ bug:(a[0]==="VIOLATED")!==(b[0]==="VIOLATED"),both:hit(a)&&hit(b),none:!hit(a)&&!hit(b),
+ flip:flip(a)||flip(b),fail:[a,b].some(r=>["ERROR","UNSUPPORTED"].includes(r[0])),all:true}[f]
+});
+const delta=t=>t[3][y][1]-t[3][x][1];
+rows.sort((a,b)=>Math.abs(delta(b))-Math.abs(delta(a))||a[0].localeCompare(b[0]));
+el("a").textContent=names[x];el("b").textContent=names[y];el("details").replaceChildren();
+el("stat").textContent=rows.length+" 题　·　筛选后累计相差 "+(rows.reduce((s,r)=>s+delta(r),0)/1000).toFixed(3)+" 秒";
+for(const item of rows){
+ const [path,shape,label,vs,issue]=item,row=el("details").insertRow();
+ sub(cell(row,path.split("/").pop().replace(/_000\.smt2$/,"")),path+" · "+label);
+ for(const r of [vs[x],vs[y]]){const c=cell(row,statuses[r[0]]+" "+(r[1]/1000).toFixed(3)+" s",r[0]);if(r[3])sub(c,r[3].map(s=>statuses[s]).join(" / "))}
+ cell(row,(delta(item)/1000).toFixed(3),delta(item)<0?"PROVED":"dim");
+ sub(cell(row,issue||vs[y][4]||"—",issue?"red":""),vs[y][2])
+}
+el("lookup").scrollTop=0
+}
+for(const id of ["before","after"])names.forEach((n,i)=>el(id).add(new Option(n,i)));
+el("before").value=methods.indexOf("early-hull");el("after").value="0";
+for(const id of ["before","after","shape","search","filter"])el(id).addEventListener("input",show);
+show();
+</script></body></html>

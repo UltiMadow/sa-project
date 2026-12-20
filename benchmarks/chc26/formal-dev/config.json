@@ -1,0 +1,85 @@
+{
+  "kind": "dev",
+  "trial": 0,
+  "count": 805,
+  "ids": "9185f87c262eaa15efcea45ef117f26832a11d74209df7d52c06afce1f5ffc68",
+  "partition": {
+    "size": 805,
+    "groups": 162,
+    "sha256": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a"
+  },
+  "methods": [
+    "quadratic-chc",
+    "sampled-hull",
+    "early-hull",
+    "context-flow",
+    "context-split",
+    "context-axis",
+    "context-affine",
+    "Incremental BMC",
+    "context-steady",
+    "spacer",
+    "golem-spacer",
+    "eldarica",
+    "ice-dt"
+  ],
+  "resource": {
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cpus_per_run": 1,
+    "limit_ms": 10000,
+    "limit_as": 1073741824,
+    "par2_ms": 20000
+  },
+  "release": {
+    "name": "LoopInv",
+    "tag": "m14.5-frozen",
+    "commit": "a3b65f176905661d0b7afd9f1a46827dd77e4e1c",
+    "method": "context-steady",
+    "source_sha256": "87a8705e91516bf9edda870262011f46625a06836848cb30366330ae26ca6f5e"
+  },
+  "tools": {
+    "spacer": {
+      "version": "Z3 version 4.15.4 - 64 bit",
+      "sha256": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5"
+    },
+    "golem": {
+      "version": "0.10.0",
+      "engine": "spacer",
+      "sha256": "594b6df14e92a47f342b6aede9d0e38bad2b32de207fb0d520f70195a7665d24"
+    },
+    "eldarica": {
+      "version": "2.3",
+      "sha256": "5e405473bef9c09b9f7253a42b2e7561148560c8ecdfbb487038d06bfa0014e3"
+    },
+    "ice_dt": {
+      "commit": "e6b5e89525004dc931137f54636d7723f55f640c",
+      "source_sha256": "a20da7de693d728dada1e4383caf1743b936dbdda87512a440ccb8547d247509",
+      "rounds": 128
+    }
+  },
+  "workers": {
+    "evaluation/pinned.py": "bc25a65fc6931fa24a99fd825790e86a92889e67b867ac6975624b60ae8f6b71",
+    "evaluation/chc_stage.py": "44daa04b0778e8a5b49c3c6c2ec69c24c809b237a1f3c1d035f669f35d4247ef",
+    "evaluation/chc_layers.py": "ea86c78adc80e35a5012b15c8f51c00577397eb79e13507eec92d55d1dd54bcc",
+    "evaluation/chc_strong.py": "709cba409f5c478b4a35b252aa6861e8007f8619420ed0122931e72591f3217b",
+    "evaluation/chc_baseline.py": "50d31356c2a1b224f0687f37f1931e01b5c168e30772c8752f56850448b3d5fa"
+  },
+  "driver": "f1354e6cda9a95e26c9bb68d01fbf324d086c46bdca3f22bdd0643ab3a5d1c8a",
+  "freeze": "aa374550e57bf42b79584bc0d018ed040e2fbcf6966bd9bd9d1332901f65db40",
+  "manifest": "824f42003416a3a5397da8abf8b6c1c215c31500c2ba8ad55bfacfda7d42b60c",
+  "prior": "394028eb535b887dc5bf40b008ec040c7d0029330d22315b31f401dbb6573353",
+  "host": {
+    "python": "3.13.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H"
+  }
+}

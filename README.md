@@ -4,7 +4,7 @@ LoopInv 读取整数循环 JSON 或线性 Horn 子句 SMT-LIB，用 ICE 学习�
 
 [冻结版泛化评测](benchmarks/heldout/RESULTS.md) · [逐例对照](benchmarks/heldout/decisions.csv) · [旧版方法与数据集名称](benchmarks/generalization/NAMES.md) · [旧版泛化报告](benchmarks/generalization/RESULTS.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
-**CHC 正式评测已冻结主版本** [LoopInv context-steady](https://github.com/UltiMadow/sa-project/tree/m14.5-frozen)（M14.5，`a3b65f1`）。[正式消融与泛化方案](docs/chc26-review/final-plan.md)和[冻结清单](docs/chc26-review/freeze.json)记录了实验分工与配置。安装依赖并取得 Git 标签后，运行 `build/venv/bin/python -m evaluation.chc_freeze --smoke` 即可用两个合成样例核对历史快照。最终留出集尚未运行。
+**CHC 正式评测已冻结主版本** [LoopInv context-steady](https://github.com/UltiMadow/sa-project/tree/m14.5-frozen)（M14.5，`a3b65f1`）。[正式消融与泛化方案](docs/chc26-review/final-plan.md)和[冻结清单](docs/chc26-review/freeze.json)记录了实验分工与配置。安装依赖并取得 Git 标签后，运行 `build/venv/bin/python -m evaluation.chc_freeze --smoke` 即可用两个合成样例核对历史快照。[805 题正式开发集实验](benchmarks/chc26/formal-dev/NOTES.md)单列消融和外部对照。最终留出集尚未运行。
 
 工作区另保留 `context-handoff`（M14.7）用于调度消融。参见[完整开发集实验](benchmarks/chc26/handoff-context/NOTES.md)、[复现说明](#m147--八槽调度消融)、[上轮比较](benchmarks/chc26/paced-context/NOTES.md)与[项目收尾建议](docs/chc26-review/closeout.md)。
 
@@ -1612,6 +1612,42 @@ python -m evaluation.handoff_probe "$D" --measure
 ```
 
 主测只读取 805 个开发输入。每题每个方法为单核、10 秒、1 GiB，固定 8 槽。主测与两轮复测分开保存。最后一条命令对预选的 8 个开发样本单独执行四轮平衡顺序的插桩实验，保留各阶段耗时、轮数与剩余预算。插桩结果不参与主表计分。
+
+### 正式开发集消融与基线比较
+
+[实验解读](benchmarks/chc26/formal-dev/NOTES.md) · [主表](benchmarks/chc26/formal-dev/RESULTS.md) · [离线对照页](benchmarks/chc26/formal-dev/comparison.html) · [逐题数据](benchmarks/chc26/formal-dev/comparison.csv) · [稳定性](benchmarks/chc26/formal-dev/stability.csv) · [程序族配对区间](benchmarks/chc26/formal-dev/intervals.csv)
+
+从项目根目录使用已配置的 Linux 虚拟环境。读取归档、复算统计和核对摘要不需要启动求解器。冻结代码与环境的检查方法见[正式实验方案](docs/chc26-review/final-plan.md)。
+
+```bash
+source build/venv/bin/activate
+D=benchmarks/chc26/formal-dev
+python -m evaluation.formal_report "$D"
+(cd "$D" && sha256sum -c SHA256SUMS)
+taskset -c 0-7 python -m unittest tests.test_chc_freeze tests.test_formal_dev tests.test_formal_report
+```
+
+独立证据检查需要本地 CHC 开发数据包、Git 历史和 8 个逻辑 CPU。第一条命令用冻结 E5 检查器重放主测与复测的全部可重放证据，第二条单独检查删除稀疏线性方向后的原始规则。不会重新搜索答案。
+
+```bash
+taskset -c 0-7 python -m evaluation.formal_report "$D" --replay
+taskset -c 0-7 python -m evaluation.formal_witness "$D"
+```
+
+重新测量时使用冻结清单所列的本机环境，保留 `m14.5-frozen` 标签，备齐 Z3、Golem、Eldarica 与项目复现的 ICE-DT。按原协议在 CPU 0 至 7 中每个槽分配一个逻辑 CPU。若换机器复现，应单独记录新的环境，不能与这批断点续跑。使用新的空目录，先干运行，再在无其他重负载时测量。
+
+```bash
+taskset -c 0-7 python -m evaluation.chc_freeze --tools --smoke
+D=build/chc26/formal-dev-rerun
+taskset -c 0-7 python -m evaluation.formal_dev "${D}-smoke" --smoke
+taskset -c 0-7 python -m evaluation.formal_dev "$D"
+taskset -c 0-7 python -m evaluation.formal_report "$D" --replay --write
+taskset -c 0-7 python -m evaluation.formal_witness "$D" --write
+```
+
+驱动只有开发集入口。干运行包含六个开发程序和两个合成小例。主测每题运行 13 种方法，主版只运行一次，固定 10 秒、1 GiB 地址空间。同一题在同一个槽按轮换顺序运行，记录匿名输入摘要、顺序、状态、进程退出码、诊断和证据。主测后对历史 43 题与本轮内部判定差异题的并集追加两轮八方法复测。复测单列，首轮分数不变。
+
+如因机器中断，保持源码和环境不变，在同一个测量命令末尾添加 `--resume`。程序核对配置和各槽日志，只继续尚未测量的记录，保留原先的超时和异常。解释结果时注意区分原生回答和独立重放的证据。增量 BMC 不证明安全，ICE-DT 不提供独立检错。
 
 ## 冻结版证明与证伪泛化评测
 
