@@ -1,0 +1,104 @@
+{
+  "kind": "post-evaluation-ablation",
+  "methods": [
+    "quadratic-chc",
+    "sampled-hull",
+    "early-hull",
+    "context-flow",
+    "context-split",
+    "context-axis",
+    "context-affine",
+    "Incremental BMC"
+  ],
+  "solver": {
+    "name": "LoopInv",
+    "tag": "m14.5-frozen",
+    "commit": "a3b65f176905661d0b7afd9f1a46827dd77e4e1c",
+    "method": "context-steady",
+    "source_sha256": "87a8705e91516bf9edda870262011f46625a06836848cb30366330ae26ca6f5e"
+  },
+  "driver": "c340c71ed5cdff7b62c3801875972b79f4c57bd7abfff9af0c9a901f2b11124a",
+  "tools": {
+    "spacer": {
+      "version": "Z3 version 4.15.4 - 64 bit",
+      "sha256": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5"
+    },
+    "golem": {
+      "version": "0.10.0",
+      "engine": "spacer",
+      "sha256": "594b6df14e92a47f342b6aede9d0e38bad2b32de207fb0d520f70195a7665d24"
+    },
+    "eldarica": {
+      "version": "2.3",
+      "sha256": "5e405473bef9c09b9f7253a42b2e7561148560c8ecdfbb487038d06bfa0014e3"
+    },
+    "ice_dt": {
+      "commit": "e6b5e89525004dc931137f54636d7723f55f640c",
+      "source_sha256": "a20da7de693d728dada1e4383caf1743b936dbdda87512a440ccb8547d247509",
+      "rounds": 128
+    }
+  },
+  "environment": {
+    "python": "3.13.12",
+    "dependencies": {
+      "z3-solver": "4.15.4.0",
+      "pycparser": "2.23"
+    },
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "budget": {
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cpus_per_run": 1,
+    "limit_ms": 10000,
+    "limit_as": 1073741824,
+    "par2_ms": 20000
+  },
+  "count": 346,
+  "partition": {
+    "size": 346,
+    "groups": 69,
+    "sha256": "9824e800b3732891c8d812fd830e2188a4459a65f201729378b2c32b7a3a7bbb"
+  },
+  "ids": "eda46441a8681af66a2c1c1775da98c35203f057f6af1f1f57f75f8a709d8b09",
+  "policy": {
+    "poll_ms": 100,
+    "heartbeat_ms": 1000,
+    "suspend_ms": 250,
+    "realtime_ms": 500,
+    "max_step_ms": 5000,
+    "raw_jump_ms": 250,
+    "overrun_ms": 250,
+    "host_poll_ms": 200,
+    "host_gap_ms": 1000,
+    "preflight_s": 3,
+    "cpu_gap_ms": 1000,
+    "cpu_excess_ms": 250
+  },
+  "timer": "CLOCK_MONOTONIC_RAW",
+  "host_clocks": [
+    "GetTickCount64_ms",
+    "QueryUnbiasedInterruptTime_ms"
+  ],
+  "clocks": [
+    "monotonic_ns",
+    "realtime_ns",
+    "boottime_ns",
+    "raw_ns"
+  ],
+  "slot": "sorted sha256 index modulo 8",
+  "rotation": "index modulo 8",
+  "cpu_backstop_s": 11,
+  "upstream": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+  "base_driver_commit": "70c3b860fc8c45f1370b5bc7337c686cf754acc7",
+  "addendum_sha256": "3794c3fb4a73c785adb17f00d7295e988fd2c8052c93c202bec7ae67571fbc54"
+}

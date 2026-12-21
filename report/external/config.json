@@ -1,0 +1,162 @@
+{
+  "kind": "external-extension",
+  "methods": [
+    "loat",
+    "golem-portfolio",
+    "mucyc"
+  ],
+  "solver": {
+    "name": "LoopInv",
+    "tag": "m14.5-frozen",
+    "commit": "a3b65f176905661d0b7afd9f1a46827dd77e4e1c",
+    "method": "context-steady",
+    "source_sha256": "87a8705e91516bf9edda870262011f46625a06836848cb30366330ae26ca6f5e"
+  },
+  "driver": "c340c71ed5cdff7b62c3801875972b79f4c57bd7abfff9af0c9a901f2b11124a",
+  "tools": {
+    "spacer": {
+      "version": "Z3 version 4.15.4 - 64 bit",
+      "sha256": "1bfaf5bbe81fd0b7800500ee08eef426aaabe18f8b9c4c4c32adffcd72f86cd5"
+    },
+    "golem": {
+      "version": "0.10.0",
+      "engine": "spacer",
+      "sha256": "594b6df14e92a47f342b6aede9d0e38bad2b32de207fb0d520f70195a7665d24"
+    },
+    "eldarica": {
+      "version": "2.3",
+      "sha256": "5e405473bef9c09b9f7253a42b2e7561148560c8ecdfbb487038d06bfa0014e3"
+    },
+    "ice_dt": {
+      "commit": "e6b5e89525004dc931137f54636d7723f55f640c",
+      "source_sha256": "a20da7de693d728dada1e4383caf1743b936dbdda87512a440ccb8547d247509",
+      "rounds": 128
+    }
+  },
+  "environment": {
+    "python": "3.13.12",
+    "dependencies": {
+      "z3-solver": "4.15.4.0",
+      "pycparser": "2.23"
+    },
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "budget": {
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cpus_per_run": 1,
+    "limit_ms": 10000,
+    "limit_as": 1073741824,
+    "par2_ms": 20000
+  },
+  "count": 1151,
+  "partition": {
+    "revision": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+    "manifest_sha256": "e3119aaa221e0898ea49c1154f8f6498f9925d58ba4322f31cecac19f15042a6",
+    "dev": {
+      "size": 805,
+      "groups": 162,
+      "sha256": "14fab1c0d5a96446ca82b1f92a042faad11acffe19cc4c806d3a0333934bd76a"
+    },
+    "prior": {
+      "size": 117,
+      "sha256": "7122c75cb95f26c0f7768a7324610054dd30b6739d6dae9d6e2d156be956cd86",
+      "groups": 60
+    },
+    "holdout": {
+      "size": 346,
+      "groups": 69,
+      "sha256": "9824e800b3732891c8d812fd830e2188a4459a65f201729378b2c32b7a3a7bbb"
+    }
+  },
+  "ids": "8cfd3b3f45048c247259c922c8ee98b3aed2688e9684c235ee34e1a87a456a04",
+  "policy": {
+    "poll_ms": 100,
+    "heartbeat_ms": 1000,
+    "suspend_ms": 250,
+    "realtime_ms": 500,
+    "max_step_ms": 5000,
+    "raw_jump_ms": 250,
+    "overrun_ms": 250,
+    "host_poll_ms": 200,
+    "host_gap_ms": 1000,
+    "preflight_s": 3,
+    "cpu_gap_ms": 10250,
+    "cpu_excess_ms": 250
+  },
+  "timer": "CLOCK_MONOTONIC_RAW",
+  "host_clocks": [
+    "GetTickCount64_ms",
+    "QueryUnbiasedInterruptTime_ms"
+  ],
+  "clocks": [
+    "monotonic_ns",
+    "realtime_ns",
+    "boottime_ns",
+    "raw_ns"
+  ],
+  "slot": "archived CPU",
+  "rotation": "sorted sha256 index modulo 3",
+  "cpu_backstop_s": 11,
+  "upstream": "b4fa7a708e5863bbcdb5de50d692ead3a67cbedc",
+  "base_driver_commit": "70c3b860fc8c45f1370b5bc7337c686cf754acc7",
+  "extension_sha256": "9f100faa5c1dd04cf446c83a26baa029f9248db55831f3ec0bafb8eea60d5273",
+  "archives": {
+    "loat-release.zip": "dfa691e615e5c33a95878bc3e395e21ffc351a2c7f28657f5d312b9639d70b24",
+    "mucyc.zip": "f222eda1a788a8c4554c50bdd386f29d01fe0522e97c07e5278fed4972483577"
+  },
+  "cgroup": {
+    "memory_max": 1073741824,
+    "swap_max": 0,
+    "oom_group": 1
+  },
+  "commands": {
+    "loat": [
+      "prlimit",
+      "--core=0",
+      "--as=1073741824",
+      "--",
+      "/home/umqwq/sa-project/build/extension/tools/LoAT/loat.sh",
+      "lia_lin",
+      "input.smt2"
+    ],
+    "golem-portfolio": [
+      "prlimit",
+      "--core=0",
+      "--as=1073741824",
+      "--",
+      "/home/umqwq/sa-project/build/b22/tools/golem",
+      "-l",
+      "QF_LIA",
+      "--engine",
+      "imc,pdkind,spacer,split-tpa",
+      "--validate",
+      "input.smt2"
+    ],
+    "mucyc": [
+      "prlimit",
+      "--core=0",
+      "--as=1073741824",
+      "--",
+      "/home/umqwq/sa-project/build/extension/tools/coar/coar.sh",
+      "-c",
+      "/home/umqwq/sa-project/build/extension/tools/coar/config/solver/mucyc_chc_comp_returnF_mbp0_indNF.json",
+      "-p",
+      "pcsp",
+      "input.smt2"
+    ]
+  },
+  "report_idle_gap_ms": 1000,
+  "polling_exception": [
+    "loat"
+  ]
+}

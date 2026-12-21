@@ -1,0 +1,148 @@
+
+\section{实验评估}
+\label{sec:eval}
+\subsection{评测对象与协议}
+\lead{评测范围。}以 CHC-COMP 2026 的 LIA-Lin 公开清单\cite{comp}为起点，1\,406 项输入经规范化去重后保留 1\,268 项。其中 117 项因与既往实验有重叠风险而隔离。其余 1\,151 个程序构成本文的评测全集。我们按来源与模板将其划为 231 个程序组。
+
+主实验比较八种配置。LoopInv 采用冻结的最终版。Z3 4.15.4 使用 Spacer\cite{spacer}。Golem 0.10.0\cite{golem} 运行两次，分别使用 Spacer 单引擎（Golem-S）和由 IMC、PDKind、Spacer、Split-TPA 组成的 Portfolio（Golem-P）。两者与 Eldarica 2.3\cite{eld} 均开启内部验证。ICE-DT 是决策树学习的复现，仅证明安全，最多迭代 128 轮。
+
+LoAT\cite{loat} 和 MuCyc\cite{mucyc} 使用 CHC-COMP 2026 的\href{https://github.com/chc-comp/chc-comp-2026/tree/main/benchmark-defs}{发布配置}。LoAT 以 \ttt{lia\_lin} 模式组合加速搜索与归纳推理。MuCyc 以循环证明搜索和精化处理约束。附录 B 给出版本与复现入口。
+
+\lead{资源与计时。}实验使用 Intel Core Ultra 9 285H、WSL2 和 Python 3.13.12。驱动固定 8 槽并发，每槽绑定一个逻辑核。同题各方法使用同一核，按批次轮换顺序。每次匿名输入，时限 10 秒，进程地址空间上限 1\,GiB。启动、解析、搜索、脚本等待和工具自带验证都计入墙钟时间。独立重放在计时后进行。
+
+\begin{table*}[!t]
+\caption{八种配置在 1\,151 个程序上的总体结果。括号内为百分比，粗体为该列最优值。}
+\label{tab:total}
+\centering
+\fontsize{8.8}{11.4}\selectfont\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+方法 & 安全证明 / 743 & 错误检出 / 396 & 总解决 / 1\,151 & 独有解 & 1 秒内解决 & 累计墙钟（s） & PAR-2（s）\\
+\midrule
+\TotalRows
+\bottomrule
+\end{tabular*}
+\tabnote{独有解指仅该方法解决的程序。12 个弱参考题计入总分母。ICE-DT 不搜索错误路径。累计墙钟与 PAR-2 越低越好。}
+\end{table*}
+
+新增三种配置的进程树再共享 1\,GiB 的 cgroup 内存上限，禁用交换。组合工具的子进程共享本槽的核心与时限。原有批次仅限制各进程的地址空间。两批执行时间和内存约束的差异应纳入结果解释。
+
+\lead{计分方式。}证明率以 743 个安全题为分母，检出率以 396 个错误题为分母。只计与明确参考方向相符的判定。另有 12 个弱参考题，均计入总解决率的分母。复用 14\,963 条记录，补入 3\,453 条，合计 16 种配置各运行 1\,151 题。主表仅使用其中 9\,208 条，其余为消融与独立 BMC。每个组合只计一次。
+
+累计墙钟对全部输入的计分时间求和。为避免快速放弃带来优势，另将每个未解决程序按 20 秒计入惩罚均时。令 $S$ 为解决集合，$t_i$ 为第 $i$ 题的计分秒数，$n=1\,151$，则
+\[
+\mathrm{PAR}\text{-}2=\frac{\sum_{i\in S}t_i+20(n-|S|)}{n}.
+\]
+
+\subsection{总体结果与方法互补性}
+表~\ref{tab:total} 中，LoopInv 的安全证明数最多，Golem-P 的总解决数最多。两者在证明上的差距只有 3 题，在检错上的差距为 17 题，方向相反。两项合并后，LoopInv 以 988 题列第二，落后 14 题，领先 LoAT 13 题。
+
+\begin{coltable}{安全参考来源及各配置的独有解}{tab:labels}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{获证题数}&\multicolumn{3}{c}{独有解}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+方法 & 已验证 & 仅投票 & 证明 & 检错 & 合计\\\midrule
+\LabelRows
+\bottomrule
+\end{tabular*}
+\tabnote{“已验证”和“仅投票”指基准所附安全标签的来源，分母分别为 685 和 58。}
+\end{coltable}
+表~\ref{tab:labels} 将证明数按参考来源拆开。在有验证记录的 685 题上，Golem-P 比 LoopInv 多证明 31 题。在仅有投票记录的 58 题上，LoopInv 证明 34 题，Golem-P 未获证。两组相加才产生 3 题的领先。基准标签的来源与本次证书的核验相互独立。
+
+\begin{coltable}{LoopInv 与各原生配置的逐题比较}{tab:paired}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule 对照 & 共同解 & 仅本文 & 仅对照 & 均未解 & 耗时比\\\midrule
+\PairRows
+\bottomrule
+\end{tabular*}
+\tabnote{耗时比为双方共同解决题上 LoopInv 的累计墙钟时间除以对照方法的累计墙钟时间。}
+\end{coltable}
+
+从表~\ref{tab:paired} 看，LoopInv 和 Golem-P 共同解决 915 题。前者单独解决 71 个安全题和 2 个错误题，后者单独解决 68 个安全题和 19 个错误题。净差 14 题掩盖了 160 个判定差异。
+
+\subsection{结构差异与新增覆盖}
+\begin{coltable}{按关系个数与状态类型统计的解决数}{tab:structure}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule 方法 & 纯整数 / 104 & 布尔混合 / 776 & 多关系 / 271\\\midrule
+\ShapeRows
+\bottomrule
+\end{tabular*}
+\tabnote{前两类均为单关系程序，多关系程序不再按布尔状态细分。}
+\end{coltable}
+表~\ref{tab:structure} 显示，LoopInv 相比 Golem-P 在多关系程序上多解 27 题，其中 26 题的净增来自安全证明。在布尔混合程序上少解 38 题，其中证明少 20 题、检错少 18 题。纯整数程序上再少解 3 题。LoAT 在纯整数和多关系两类中均居首位，布尔混合程序则比 LoopInv 少解 29 题。
+
+\begin{figure*}[!t]
+\centering
+\solvefig
+\caption{每种配置随时间累计解决的程序数。两图中的 LoopInv 来自同一批记录。横轴表示本次运行已用的墙钟时间。}
+\label{fig:time}
+\end{figure*}
+
+\begin{coltable}{三种新增配置对原五种配置的补充}{tab:more}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule 方法 & 重合 & 新证明 & 新检错 & 新覆盖\\\midrule
+\CoverageRows
+\bottomrule
+\end{tabular*}
+\tabnote{重合指原先仅 LoopInv 解决的 31 题中，该配置也能解决的数量。新覆盖仅计原五种配置均未解决的题。末行按程序去重。}
+\end{coltable}
+原五种配置共解决 1\,081 题。新增三种配置后，并集扩大到 1\,110 题，覆盖全部 396 个错误题和 714 个安全题。其余 41 题包括 29 个安全题和全部 12 个弱参考题。表~\ref{tab:more} 中，LoAT 能解出全部 29 个新增题。其中 15 个错误也被 Golem-P 检出，14 个证明为 LoAT 独有。MuCyc 相对 LoopInv 单独证明了 49 题，这些题已有其他配置解决。
+
+LoopInv 原有的 31 个独有解中，26 个也被新增配置解决。余下 5 个包括 3 个证明和 2 个错误。LoAT 和 Golem-P 共同漏检的两题恰为 \ttt{025-horn} 与 \ttt{Gas}。LoopInv 在深度 40 和 601 找到错误轨迹。三个独有证明中，两个有验证标签，一个仅有投票标签。
+
+\Needspace{5\baselineskip}
+\subsection{求解时间与资源开销}
+\begin{coltable}{不同时间截点的累计解决数与已解题耗时}{tab:time}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule 方法 & 1 秒 & 2 秒 & 5 秒 & 10 秒 & 中位数（ms）\\\midrule
+\TimingRows
+\bottomrule
+\end{tabular*}
+\tabnote{中位数只统计各配置自身解决的题目。各时间截点均来自 10 秒预算下的运行。}
+\end{coltable}
+图~\ref{fig:time} 和表~\ref{tab:time} 显示，首秒内 Z3 Spacer 解决 903 题，LoopInv 解决 633 题。两者在首秒完成的证明分别为 542 和 285 个，检错分别为 361 和 348 个。首秒差距主要来自证明。第 5 至 10 秒间，LoopInv 再完成 30 个证明和 9 次检错，Golem-P 仅增加 13 个证明。
+
+LoAT 的首秒结果受启动脚本影响。脚本每次轮询后休眠 1 秒，可能延迟报告引擎的答案。首秒未收到有效回答，到第 2 秒已完成 866 题。
+
+\lead{共同解上的耗时。}在共同解决的 915 题上，LoopInv 和 Golem-P 分别用时 1\,153.87 和 311.48 秒。LoopInv 只在 28 题上更快。按方向拆分，前者在共同证明上耗时为后者的 3.57 倍，在共同检错上为 4.29 倍。与 LoAT 的共同解上，LoopInv 在 902 题中有 670 题更快，累计却仅节省 17.27 秒，部分慢题抵消了大量小幅节省。
+
+\lead{组合调度的代价。}从 Golem-S 切换到 Golem-P，新增 29 个证明，失去 8 个证明，检错新增 22 个且没有丢失。在共同解决的 951 题上，组合调度多用 96.14 秒。考虑全部输入时，超时从 192 次降至 147 次，累计墙钟减少 276.92 秒。固定预算下，多解难题的收益超过了在共同解上增加的开销。
+
+\subsection{程序组差异与敏感性}
+表~\ref{tab:groups} 比较按题等权与按组等权的解决率。
+\begin{coltable}{总体结果对分组权重和计时异常的敏感性}{tab:groups}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule 方法 & 按题（\%） & 按组（\%） & 排除后 & 比例（\%）\\\midrule
+\GroupRows
+\bottomrule
+\end{tabular*}
+\tabnote{后两列按相同规则排除 两批审计合计标记的 101 个程序，统计剩余 1\,050 题的解决数与解决率。}
+\end{coltable}
+
+按组等权时 LoAT 居首。\par
+以种子 145 对程序组有放回配对抽样 10\,000 次，取按题解决率差的第 2.5 和 97.5 百分位。LoopInv 相对 Golem-P 和 LoAT 的区间分别为 $\PortCI$ 和 $\LoatCI$ 个百分点，均跨零。
+
+\begin{coltable}{题数最多的五个程序族的证明与检错}{tab:family}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule 程序族 & 参考 & LoopInv & LoAT & Golem-P & MuCyc\\\midrule
+\FamilyRows
+\bottomrule
+\end{tabular*}
+\tabnote{参考列为安全/错误/弱参考题数，方法列为证明/检错数。}
+\end{coltable}
+表~\ref{tab:family} 中，LoopInv 在 \ttt{dragon} 与 \ttt{firefly} 两族共证明 120 题，比 LoAT 多 50 题。LoopInv 漏检的 19 个错误全部来自 \ttt{metros}。LoAT 与 Golem-P 均检出该族全部 32 个错误。
+
+\input{ablation.tex}
+\lead{独立证伪对照。}关闭 ICE 和路径补全，仅运行深度上限为 100 的增量 BMC，检出 \BmcCount{}/396 个错误（98.99\%）。在与 LoopInv 共同检出的 \BmcCommon{} 题上，两者分别用时 185.20 和 244.72 秒。LoopInv 独自检出的 \BmcMainOnly{} 题来自长路径探测（深度 40 和 601）和路径补全（深度 200 和 1\,000）。仅 BMC 检出的 \BmcOtherOnly{} 题均来自 \ttt{metros}，深度为 31 至 42，LoopInv 均耗尽内部预算。
+
+\section{讨论与结论}
+\subsection{证据与有效性威胁}
+\lead{核验范围。}八种内部配置、增量 BMC 和 ICE-DT 的 \ReplayCount{} 份证据均通过独立重放，包含 LoopInv 的 611 份解释与 377 条错误轨迹。Golem 和 Eldarica 使用内部验证。Z3 Spacer、LoAT 和 MuCyc 采用工具回答。未发现与明确参考方向相反的计分结果。Golem-P 有 2 次安全回答未通过内部验证，均未计分。MuCyc 的 60 次运行错误中有 59 次报告内存不足或分配失败。
+
+\lead{计时偏差。}原始记录中系统时钟与单调时钟的增量一度相差约 1\,551 秒。旧审计标记 61 题，补测的 13 次时钟告警另涉及 45 题，重叠 5 题。共同排除后，Golem-P 仍比 LoopInv 多解 14 题。补测驱动检查宿主机暂停和时钟一致性。进程树在轮询时可能处于休眠，仅对 LoAT 允许墙钟比 CPU 时间多 1 秒以上，仍按完整墙钟计分。
+
+\lead{适用范围。}部分程序曾用于设计和调参。本文衡量固定版本在这组公开输入上的覆盖，不能据此推算竞赛名次或未见程序上的成功率。每个组合只计一次，组间重抽样无法估计重复运行的波动。
+
+\subsection{结论}
+LoopInv 以 611 个证明和 377 个检错解决 988 题。稀疏仿射精化净增 9 个证明。对照实验同时揭示两个改进方向，一是减少证明搜索前期的开销，二是为中等深度路径保留连续展开的预算。

@@ -1,0 +1,5 @@
+method,old_solo_covered,old_solo_proofs,old_solo_bugs,new,new_proofs,new_bugs,exclusive
+loat,25,24,1,29,14,15,14
+golem-portfolio,2,1,1,15,0,15,0
+mucyc,0,0,0,0,0,0,0
+combined,26,25,1,29,14,15,29

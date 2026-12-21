@@ -1,0 +1,385 @@
+sha256,input,method,status,elapsed_ms,phase,reason,clock_mask
+0190cefedc79423cf6bf3bd9bc2637b4feeaa23c4217ece27693f8628aaaa907,vmt-chc-benchmarks/ctigar/nested9.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+0190cefedc79423cf6bf3bd9bc2637b4feeaa23c4217ece27693f8628aaaa907,vmt-chc-benchmarks/ctigar/nested9.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+0190cefedc79423cf6bf3bd9bc2637b4feeaa23c4217ece27693f8628aaaa907,vmt-chc-benchmarks/ctigar/nested9.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+0190cefedc79423cf6bf3bd9bc2637b4feeaa23c4217ece27693f8628aaaa907,vmt-chc-benchmarks/ctigar/nested9.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+0190cefedc79423cf6bf3bd9bc2637b4feeaa23c4217ece27693f8628aaaa907,vmt-chc-benchmarks/ctigar/nested9.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+0190cefedc79423cf6bf3bd9bc2637b4feeaa23c4217ece27693f8628aaaa907,vmt-chc-benchmarks/ctigar/nested9.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+0190cefedc79423cf6bf3bd9bc2637b4feeaa23c4217ece27693f8628aaaa907,vmt-chc-benchmarks/ctigar/nested9.c_000.smt2,context-affine,PROVED,9039.649,pairs,context-affine verified all three conditions,0
+0190cefedc79423cf6bf3bd9bc2637b4feeaa23c4217ece27693f8628aaaa907,vmt-chc-benchmarks/ctigar/nested9.c_000.smt2,context-steady,PROVED,8718.598,pairs,context-steady verified all three conditions,0
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,quadratic-chc,PROVED,5523.605,pairs,continued guard search verified all three conditions,0
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,sampled-hull,PROVED,5417.07,pairs,continued guard search verified all three conditions,0
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,early-hull,PROVED,5411.959,pairs,continued guard search verified all three conditions,0
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,context-flow,PROVED,5394.049,pairs,continued guard search verified all three conditions,0
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+06379fa776dc73782bb34f9e0ed978fc4a581400f1ad996efbecac0726004723,vmt-chc-benchmarks/lustre/cd_000.smt2,context-steady,PROVED,5616.446,pairs,continued guard search verified all three conditions,0
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,sampled-hull,PROVED,6489.116,location,sampled polynomial summaries verified on original edges,0
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,early-hull,PROVED,4447.953,location,sampled polynomial summaries verified on original edges,0
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,context-flow,PROVED,4358.83,location,sampled polynomial summaries verified on original edges,0
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,context-split,PROVED,4348.483,location,sampled polynomial summaries verified on original edges,0
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,context-axis,PROVED,4299.23,location,sampled polynomial summaries verified on original edges,0
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,context-affine,PROVED,4354.922,location,sampled polynomial summaries verified on original edges,0
+0f9ed30f5462a553fb9e3fe0a3621a3185b93f7280b3465f40124752cb5eac26,hcai-bench/svcomp/O3/O3_MultCommutative_true-unreach-call_true-no-overflow_true-termination_000.smt2,context-steady,PROVED,4469.952,location,sampled polynomial summaries verified on original edges,0
+11637aaf570fe4692c09b2c80c51237607e35da18bc5b8945d927e007aa3d0e4,vmt-chc-benchmarks/lustre/metros_2_e2_704_000.smt2,quadratic-chc,VIOLATED,9857.501,completion,verified error trace,0
+11637aaf570fe4692c09b2c80c51237607e35da18bc5b8945d927e007aa3d0e4,vmt-chc-benchmarks/lustre/metros_2_e2_704_000.smt2,sampled-hull,VIOLATED,9866.777,completion,verified error trace,0
+11637aaf570fe4692c09b2c80c51237607e35da18bc5b8945d927e007aa3d0e4,vmt-chc-benchmarks/lustre/metros_2_e2_704_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+11637aaf570fe4692c09b2c80c51237607e35da18bc5b8945d927e007aa3d0e4,vmt-chc-benchmarks/lustre/metros_2_e2_704_000.smt2,context-flow,VIOLATED,9767.277,completion,verified error trace,0
+11637aaf570fe4692c09b2c80c51237607e35da18bc5b8945d927e007aa3d0e4,vmt-chc-benchmarks/lustre/metros_2_e2_704_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+11637aaf570fe4692c09b2c80c51237607e35da18bc5b8945d927e007aa3d0e4,vmt-chc-benchmarks/lustre/metros_2_e2_704_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+11637aaf570fe4692c09b2c80c51237607e35da18bc5b8945d927e007aa3d0e4,vmt-chc-benchmarks/lustre/metros_2_e2_704_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+11637aaf570fe4692c09b2c80c51237607e35da18bc5b8945d927e007aa3d0e4,vmt-chc-benchmarks/lustre/metros_2_e2_704_000.smt2,context-steady,VIOLATED,9072.566,completion,verified error trace,0
+122dd7a2b18dc7a91c60453a4f2ca552c29c65b76a139fc03866aaf0fde8122c,vmt-chc-benchmarks/ctigar/dillig37.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+122dd7a2b18dc7a91c60453a4f2ca552c29c65b76a139fc03866aaf0fde8122c,vmt-chc-benchmarks/ctigar/dillig37.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+122dd7a2b18dc7a91c60453a4f2ca552c29c65b76a139fc03866aaf0fde8122c,vmt-chc-benchmarks/ctigar/dillig37.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+122dd7a2b18dc7a91c60453a4f2ca552c29c65b76a139fc03866aaf0fde8122c,vmt-chc-benchmarks/ctigar/dillig37.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+122dd7a2b18dc7a91c60453a4f2ca552c29c65b76a139fc03866aaf0fde8122c,vmt-chc-benchmarks/ctigar/dillig37.c_000.smt2,context-split,PROVED,6769.387,pairs,context-split verified all three conditions,0
+122dd7a2b18dc7a91c60453a4f2ca552c29c65b76a139fc03866aaf0fde8122c,vmt-chc-benchmarks/ctigar/dillig37.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+122dd7a2b18dc7a91c60453a4f2ca552c29c65b76a139fc03866aaf0fde8122c,vmt-chc-benchmarks/ctigar/dillig37.c_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+122dd7a2b18dc7a91c60453a4f2ca552c29c65b76a139fc03866aaf0fde8122c,vmt-chc-benchmarks/ctigar/dillig37.c_000.smt2,context-steady,PROVED,7319.552,pairs,context-steady verified all three conditions,0
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,context-affine,PROVED,8312.237,pairs,context-affine verified all three conditions,0
+1ad8873d88be4f4ab7c722ac8b559aebc96e955a7e6facd04a370999e4281e9d,vmt-chc-benchmarks/ctigar/xyz.c_000.smt2,context-steady,TIMEOUT,10000.0,,wall time limit,0
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,context-affine,PROVED,7241.467,pairs,context-affine verified all three conditions,0
+230be0ae722963cc9f7fa8821d518e33fa36a6f72eaa1efd392d8d58b0f0bc50,vmt-chc-benchmarks/ctigar/up2.c_000.smt2,context-steady,PROVED,6804.444,pairs,context-steady verified all three conditions,0
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,context-flow,PROVED,8724.738,pairs,local partitions verified all three conditions,0
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,context-split,PROVED,7099.065,pairs,context-split verified all three conditions,0
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,context-axis,PROVED,8546.423,pairs,context-axis verified all three conditions,0
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+265f45385634ef0d882f827ba7b626b181ec890b85bc09fc05848875c213a8b2,vmt-chc-benchmarks/ctigar/gulwani_cegar2.c_000.smt2,context-steady,PROVED,6699.345,pairs,context-steady verified all three conditions,0
+2b9dc577e1ba4d81532bccd098e601aa9eaa580f80ef6a49a5f1210051fcae2d,vmt-chc-benchmarks/ctigar/svd2.c_000.smt2,quadratic-chc,PROVED,5922.618,pairs,Boolean contexts verified all three conditions,0
+2b9dc577e1ba4d81532bccd098e601aa9eaa580f80ef6a49a5f1210051fcae2d,vmt-chc-benchmarks/ctigar/svd2.c_000.smt2,sampled-hull,PROVED,3554.933,pairs,Boolean contexts verified all three conditions,0
+2b9dc577e1ba4d81532bccd098e601aa9eaa580f80ef6a49a5f1210051fcae2d,vmt-chc-benchmarks/ctigar/svd2.c_000.smt2,early-hull,PROVED,3491.087,pairs,Boolean contexts verified all three conditions,0
+2b9dc577e1ba4d81532bccd098e601aa9eaa580f80ef6a49a5f1210051fcae2d,vmt-chc-benchmarks/ctigar/svd2.c_000.smt2,context-flow,PROVED,4108.142,pairs,Boolean contexts verified all three conditions,0
+2b9dc577e1ba4d81532bccd098e601aa9eaa580f80ef6a49a5f1210051fcae2d,vmt-chc-benchmarks/ctigar/svd2.c_000.smt2,context-split,PROVED,4148.828,pairs,Boolean contexts verified all three conditions,0
+2b9dc577e1ba4d81532bccd098e601aa9eaa580f80ef6a49a5f1210051fcae2d,vmt-chc-benchmarks/ctigar/svd2.c_000.smt2,context-axis,PROVED,4123.974,pairs,Boolean contexts verified all three conditions,0
+2b9dc577e1ba4d81532bccd098e601aa9eaa580f80ef6a49a5f1210051fcae2d,vmt-chc-benchmarks/ctigar/svd2.c_000.smt2,context-affine,PROVED,4276.305,pairs,Boolean contexts verified all three conditions,0
+2b9dc577e1ba4d81532bccd098e601aa9eaa580f80ef6a49a5f1210051fcae2d,vmt-chc-benchmarks/ctigar/svd2.c_000.smt2,context-steady,TIMEOUT,10000.0,,wall time limit,0
+306ae0003ac52128f777b6c5f77d789f2bced7c382b813be2da24708ee60f95c,vmt-chc-benchmarks/ctigar/apache-get-tag.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+306ae0003ac52128f777b6c5f77d789f2bced7c382b813be2da24708ee60f95c,vmt-chc-benchmarks/ctigar/apache-get-tag.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+306ae0003ac52128f777b6c5f77d789f2bced7c382b813be2da24708ee60f95c,vmt-chc-benchmarks/ctigar/apache-get-tag.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+306ae0003ac52128f777b6c5f77d789f2bced7c382b813be2da24708ee60f95c,vmt-chc-benchmarks/ctigar/apache-get-tag.c_000.smt2,context-flow,PROVED,6527.638,pairs,Boolean contexts verified all three conditions,0
+306ae0003ac52128f777b6c5f77d789f2bced7c382b813be2da24708ee60f95c,vmt-chc-benchmarks/ctigar/apache-get-tag.c_000.smt2,context-split,PROVED,6265.371,pairs,Boolean contexts verified all three conditions,0
+306ae0003ac52128f777b6c5f77d789f2bced7c382b813be2da24708ee60f95c,vmt-chc-benchmarks/ctigar/apache-get-tag.c_000.smt2,context-axis,PROVED,6174.609,pairs,Boolean contexts verified all three conditions,0
+306ae0003ac52128f777b6c5f77d789f2bced7c382b813be2da24708ee60f95c,vmt-chc-benchmarks/ctigar/apache-get-tag.c_000.smt2,context-affine,PROVED,6117.883,pairs,Boolean contexts verified all three conditions,0
+306ae0003ac52128f777b6c5f77d789f2bced7c382b813be2da24708ee60f95c,vmt-chc-benchmarks/ctigar/apache-get-tag.c_000.smt2,context-steady,PROVED,5709.626,pairs,Boolean contexts verified all three conditions,0
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,context-affine,PROVED,8262.443,pairs,context-affine verified all three conditions,0
+32aa70843c135411300b91bd365584dad6114ccda3dfbfb3aa07ff1e6f246a1a,vmt-chc-benchmarks/ctigar/fragtest_simple.c_000.smt2,context-steady,PROVED,7904.602,pairs,context-steady verified all three conditions,0
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+35a6abec27b44a0811f58827fcde5fa1c703fd7466157960c4442a6960dae678,vmt-chc-benchmarks/ctigar/up5.c_000.smt2,context-steady,PROVED,7822.379,pairs,context-steady verified all three conditions,0
+36f60b062a3d38ded4bde7ad210dee5d644fec9ac415c92e1c8429519bfdbb54,vmt-chc-benchmarks/conc/szymanski_safe_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+36f60b062a3d38ded4bde7ad210dee5d644fec9ac415c92e1c8429519bfdbb54,vmt-chc-benchmarks/conc/szymanski_safe_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+36f60b062a3d38ded4bde7ad210dee5d644fec9ac415c92e1c8429519bfdbb54,vmt-chc-benchmarks/conc/szymanski_safe_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+36f60b062a3d38ded4bde7ad210dee5d644fec9ac415c92e1c8429519bfdbb54,vmt-chc-benchmarks/conc/szymanski_safe_000.smt2,context-flow,PROVED,4841.798,pairs,Boolean contexts verified all three conditions,0
+36f60b062a3d38ded4bde7ad210dee5d644fec9ac415c92e1c8429519bfdbb54,vmt-chc-benchmarks/conc/szymanski_safe_000.smt2,context-split,PROVED,4862.847,pairs,Boolean contexts verified all three conditions,0
+36f60b062a3d38ded4bde7ad210dee5d644fec9ac415c92e1c8429519bfdbb54,vmt-chc-benchmarks/conc/szymanski_safe_000.smt2,context-axis,PROVED,4674.549,pairs,Boolean contexts verified all three conditions,0
+36f60b062a3d38ded4bde7ad210dee5d644fec9ac415c92e1c8429519bfdbb54,vmt-chc-benchmarks/conc/szymanski_safe_000.smt2,context-affine,PROVED,4572.988,pairs,Boolean contexts verified all three conditions,0
+36f60b062a3d38ded4bde7ad210dee5d644fec9ac415c92e1c8429519bfdbb54,vmt-chc-benchmarks/conc/szymanski_safe_000.smt2,context-steady,PROVED,4714.353,pairs,Boolean contexts verified all three conditions,0
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,context-affine,PROVED,9391.733,pairs,context-affine verified all three conditions,0
+39d59c8446e67add869fc2ca0d553c43a4ed6ffef4702aadd8c9220422e0ad3b,vmt-chc-benchmarks/ctigar/bkley.c_000.smt2,context-steady,PROVED,9289.328,pairs,context-steady verified all three conditions,0
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,context-affine,PROVED,9177.272,pairs,context-affine verified all three conditions,0
+520ffa36742d3585b853832190d061a2dd3b4d28e7290d6bed14aacd2d9c8438,vmt-chc-benchmarks/ctigar/pldi082_unbounded.c_000.smt2,context-steady,TIMEOUT,10000.0,,wall time limit,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+5ee172bc69dec280245fe29d20ba6abc0a069c3e47264420fbe2e707bbfb45e5,vmt-chc-benchmarks/ctigar/ken-imp.c_000.smt2,context-steady,PROVED,5863.707,pairs,context-steady verified all three conditions,0
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,context-affine,PROVED,8091.228,pairs,context-affine verified all three conditions,0
+65b73a6740c245e0a4701868f286588cd45191a883caf43def88ffe21da76521,vmt-chc-benchmarks/ctigar/NetBSD_g_Ctoc.c_000.smt2,context-steady,PROVED,7665.983,pairs,context-steady verified all three conditions,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,context-axis,PROVED,8795.219,pairs,context-axis verified all three conditions,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,context-affine,PROVED,8670.391,pairs,context-affine verified all three conditions,0
+724e504b1ee8fd4b819b9455daf65e6aba0aeb5051b657d28e47674c1939468e,vmt-chc-benchmarks/ctigar/string_concat-noarr.c_000.smt2,context-steady,PROVED,7804.639,pairs,context-steady verified all three conditions,0
+74b1ac39e3c4ad471b65b910c5264e518fb43ce6febebfcf63026a17665cbc67,vmt-chc-benchmarks/lustre/metros_2_e3_112_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+74b1ac39e3c4ad471b65b910c5264e518fb43ce6febebfcf63026a17665cbc67,vmt-chc-benchmarks/lustre/metros_2_e3_112_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+74b1ac39e3c4ad471b65b910c5264e518fb43ce6febebfcf63026a17665cbc67,vmt-chc-benchmarks/lustre/metros_2_e3_112_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+74b1ac39e3c4ad471b65b910c5264e518fb43ce6febebfcf63026a17665cbc67,vmt-chc-benchmarks/lustre/metros_2_e3_112_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+74b1ac39e3c4ad471b65b910c5264e518fb43ce6febebfcf63026a17665cbc67,vmt-chc-benchmarks/lustre/metros_2_e3_112_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+74b1ac39e3c4ad471b65b910c5264e518fb43ce6febebfcf63026a17665cbc67,vmt-chc-benchmarks/lustre/metros_2_e3_112_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+74b1ac39e3c4ad471b65b910c5264e518fb43ce6febebfcf63026a17665cbc67,vmt-chc-benchmarks/lustre/metros_2_e3_112_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+74b1ac39e3c4ad471b65b910c5264e518fb43ce6febebfcf63026a17665cbc67,vmt-chc-benchmarks/lustre/metros_2_e3_112_000.smt2,context-steady,VIOLATED,9194.903,completion,verified error trace,0
+785b5d960f8af95e9207d6d6da30567b0f7444ff866135fd620ce3d916802bd3,vmt-chc-benchmarks/lustre/metros_3_e3_1275_e1_1350_000.smt2,quadratic-chc,VIOLATED,8980.817,completion,verified error trace,0
+785b5d960f8af95e9207d6d6da30567b0f7444ff866135fd620ce3d916802bd3,vmt-chc-benchmarks/lustre/metros_3_e3_1275_e1_1350_000.smt2,sampled-hull,VIOLATED,8985.031,completion,verified error trace,0
+785b5d960f8af95e9207d6d6da30567b0f7444ff866135fd620ce3d916802bd3,vmt-chc-benchmarks/lustre/metros_3_e3_1275_e1_1350_000.smt2,early-hull,VIOLATED,8969.055,completion,verified error trace,0
+785b5d960f8af95e9207d6d6da30567b0f7444ff866135fd620ce3d916802bd3,vmt-chc-benchmarks/lustre/metros_3_e3_1275_e1_1350_000.smt2,context-flow,VIOLATED,8990.032,completion,verified error trace,0
+785b5d960f8af95e9207d6d6da30567b0f7444ff866135fd620ce3d916802bd3,vmt-chc-benchmarks/lustre/metros_3_e3_1275_e1_1350_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+785b5d960f8af95e9207d6d6da30567b0f7444ff866135fd620ce3d916802bd3,vmt-chc-benchmarks/lustre/metros_3_e3_1275_e1_1350_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+785b5d960f8af95e9207d6d6da30567b0f7444ff866135fd620ce3d916802bd3,vmt-chc-benchmarks/lustre/metros_3_e3_1275_e1_1350_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+785b5d960f8af95e9207d6d6da30567b0f7444ff866135fd620ce3d916802bd3,vmt-chc-benchmarks/lustre/metros_3_e3_1275_e1_1350_000.smt2,context-steady,VIOLATED,8742.003,completion,verified error trace,0
+81b109f35244b4870fddfcb10b709edfcf85f846eea2d1257424cbf999bb0cb2,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e6_2281_000.smt2,quadratic-chc,PROVED,4757.311,pairs,Boolean contexts verified all three conditions,0
+81b109f35244b4870fddfcb10b709edfcf85f846eea2d1257424cbf999bb0cb2,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e6_2281_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+81b109f35244b4870fddfcb10b709edfcf85f846eea2d1257424cbf999bb0cb2,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e6_2281_000.smt2,early-hull,PROVED,4742.635,pairs,Boolean contexts verified all three conditions,0
+81b109f35244b4870fddfcb10b709edfcf85f846eea2d1257424cbf999bb0cb2,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e6_2281_000.smt2,context-flow,PROVED,4750.178,pairs,Boolean contexts verified all three conditions,0
+81b109f35244b4870fddfcb10b709edfcf85f846eea2d1257424cbf999bb0cb2,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e6_2281_000.smt2,context-split,PROVED,4832.275,pairs,Boolean contexts verified all three conditions,0
+81b109f35244b4870fddfcb10b709edfcf85f846eea2d1257424cbf999bb0cb2,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e6_2281_000.smt2,context-axis,PROVED,4897.44,pairs,Boolean contexts verified all three conditions,0
+81b109f35244b4870fddfcb10b709edfcf85f846eea2d1257424cbf999bb0cb2,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e6_2281_000.smt2,context-affine,PROVED,4899.715,pairs,Boolean contexts verified all three conditions,0
+81b109f35244b4870fddfcb10b709edfcf85f846eea2d1257424cbf999bb0cb2,vmt-chc-benchmarks/lustre/MESI_i3_e1_447_e6_2281_000.smt2,context-steady,PROVED,5349.553,pairs,Boolean contexts verified all three conditions,0
+874baa95ed7bf3d973f283f318eff8d0d1df3b4959873e5c9311e6406b9ebe99,vmt-chc-benchmarks/ctigar/bound.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+874baa95ed7bf3d973f283f318eff8d0d1df3b4959873e5c9311e6406b9ebe99,vmt-chc-benchmarks/ctigar/bound.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+874baa95ed7bf3d973f283f318eff8d0d1df3b4959873e5c9311e6406b9ebe99,vmt-chc-benchmarks/ctigar/bound.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+874baa95ed7bf3d973f283f318eff8d0d1df3b4959873e5c9311e6406b9ebe99,vmt-chc-benchmarks/ctigar/bound.c_000.smt2,context-flow,PROVED,3784.395,pairs,Boolean contexts verified all three conditions,0
+874baa95ed7bf3d973f283f318eff8d0d1df3b4959873e5c9311e6406b9ebe99,vmt-chc-benchmarks/ctigar/bound.c_000.smt2,context-split,PROVED,3795.203,pairs,Boolean contexts verified all three conditions,0
+874baa95ed7bf3d973f283f318eff8d0d1df3b4959873e5c9311e6406b9ebe99,vmt-chc-benchmarks/ctigar/bound.c_000.smt2,context-axis,PROVED,3771.521,pairs,Boolean contexts verified all three conditions,0
+874baa95ed7bf3d973f283f318eff8d0d1df3b4959873e5c9311e6406b9ebe99,vmt-chc-benchmarks/ctigar/bound.c_000.smt2,context-affine,PROVED,3779.111,pairs,Boolean contexts verified all three conditions,0
+874baa95ed7bf3d973f283f318eff8d0d1df3b4959873e5c9311e6406b9ebe99,vmt-chc-benchmarks/ctigar/bound.c_000.smt2,context-steady,PROVED,3852.275,pairs,Boolean contexts verified all three conditions,0
+8d319ab8d3658876d2763b011b8f3683606e2c85dd4543b72cdcd271bb86744d,eldarica-misc/LIA/HOLA/44.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+8d319ab8d3658876d2763b011b8f3683606e2c85dd4543b72cdcd271bb86744d,eldarica-misc/LIA/HOLA/44.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+8d319ab8d3658876d2763b011b8f3683606e2c85dd4543b72cdcd271bb86744d,eldarica-misc/LIA/HOLA/44.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+8d319ab8d3658876d2763b011b8f3683606e2c85dd4543b72cdcd271bb86744d,eldarica-misc/LIA/HOLA/44.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+8d319ab8d3658876d2763b011b8f3683606e2c85dd4543b72cdcd271bb86744d,eldarica-misc/LIA/HOLA/44.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+8d319ab8d3658876d2763b011b8f3683606e2c85dd4543b72cdcd271bb86744d,eldarica-misc/LIA/HOLA/44.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+8d319ab8d3658876d2763b011b8f3683606e2c85dd4543b72cdcd271bb86744d,eldarica-misc/LIA/HOLA/44.c_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+8d319ab8d3658876d2763b011b8f3683606e2c85dd4543b72cdcd271bb86744d,eldarica-misc/LIA/HOLA/44.c_000.smt2,context-steady,PROVED,7032.072,location,local disjunction search verified all three conditions,0
+90a38347f9c35de11de786e9faa3f70c97063c893e71d6bf6f268a014b3db3c2,vmt-chc-benchmarks/ctigar/up-nd.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+90a38347f9c35de11de786e9faa3f70c97063c893e71d6bf6f268a014b3db3c2,vmt-chc-benchmarks/ctigar/up-nd.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+90a38347f9c35de11de786e9faa3f70c97063c893e71d6bf6f268a014b3db3c2,vmt-chc-benchmarks/ctigar/up-nd.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+90a38347f9c35de11de786e9faa3f70c97063c893e71d6bf6f268a014b3db3c2,vmt-chc-benchmarks/ctigar/up-nd.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+90a38347f9c35de11de786e9faa3f70c97063c893e71d6bf6f268a014b3db3c2,vmt-chc-benchmarks/ctigar/up-nd.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+90a38347f9c35de11de786e9faa3f70c97063c893e71d6bf6f268a014b3db3c2,vmt-chc-benchmarks/ctigar/up-nd.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+90a38347f9c35de11de786e9faa3f70c97063c893e71d6bf6f268a014b3db3c2,vmt-chc-benchmarks/ctigar/up-nd.c_000.smt2,context-affine,PROVED,7661.849,pairs,context-affine verified all three conditions,0
+90a38347f9c35de11de786e9faa3f70c97063c893e71d6bf6f268a014b3db3c2,vmt-chc-benchmarks/ctigar/up-nd.c_000.smt2,context-steady,PROVED,7034.903,pairs,context-steady verified all three conditions,0
+9564415126dbcb70c8a5d02d5321a5ff08683e6c1c32f788c3810c60bc6ef07c,eldarica-misc/LIA/HOLA/27.c_000.smt2,quadratic-chc,PROVED,4198.853,location,location masks verified all three conditions,0
+9564415126dbcb70c8a5d02d5321a5ff08683e6c1c32f788c3810c60bc6ef07c,eldarica-misc/LIA/HOLA/27.c_000.smt2,sampled-hull,PROVED,4406.906,location,location masks verified all three conditions,0
+9564415126dbcb70c8a5d02d5321a5ff08683e6c1c32f788c3810c60bc6ef07c,eldarica-misc/LIA/HOLA/27.c_000.smt2,early-hull,PROVED,4275.473,location,location masks verified all three conditions,0
+9564415126dbcb70c8a5d02d5321a5ff08683e6c1c32f788c3810c60bc6ef07c,eldarica-misc/LIA/HOLA/27.c_000.smt2,context-flow,PROVED,4071.847,location,location masks verified all three conditions,0
+9564415126dbcb70c8a5d02d5321a5ff08683e6c1c32f788c3810c60bc6ef07c,eldarica-misc/LIA/HOLA/27.c_000.smt2,context-split,PROVED,4410.628,location,location masks verified all three conditions,0
+9564415126dbcb70c8a5d02d5321a5ff08683e6c1c32f788c3810c60bc6ef07c,eldarica-misc/LIA/HOLA/27.c_000.smt2,context-axis,PROVED,4246.353,location,location masks verified all three conditions,0
+9564415126dbcb70c8a5d02d5321a5ff08683e6c1c32f788c3810c60bc6ef07c,eldarica-misc/LIA/HOLA/27.c_000.smt2,context-affine,PROVED,4505.304,location,location masks verified all three conditions,0
+9564415126dbcb70c8a5d02d5321a5ff08683e6c1c32f788c3810c60bc6ef07c,eldarica-misc/LIA/HOLA/27.c_000.smt2,context-steady,UNKNOWN,9601.553,,time budget exhausted,0
+98108929227962d5ccf63f00e4d610d25c0a3000e08180e42dca5dcc2fdb3e1b,vmt-chc-benchmarks/ctigar/apache-escape-absolute.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+98108929227962d5ccf63f00e4d610d25c0a3000e08180e42dca5dcc2fdb3e1b,vmt-chc-benchmarks/ctigar/apache-escape-absolute.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+98108929227962d5ccf63f00e4d610d25c0a3000e08180e42dca5dcc2fdb3e1b,vmt-chc-benchmarks/ctigar/apache-escape-absolute.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+98108929227962d5ccf63f00e4d610d25c0a3000e08180e42dca5dcc2fdb3e1b,vmt-chc-benchmarks/ctigar/apache-escape-absolute.c_000.smt2,context-flow,PROVED,8018.076,pairs,Boolean contexts verified all three conditions,0
+98108929227962d5ccf63f00e4d610d25c0a3000e08180e42dca5dcc2fdb3e1b,vmt-chc-benchmarks/ctigar/apache-escape-absolute.c_000.smt2,context-split,PROVED,7978.068,pairs,Boolean contexts verified all three conditions,0
+98108929227962d5ccf63f00e4d610d25c0a3000e08180e42dca5dcc2fdb3e1b,vmt-chc-benchmarks/ctigar/apache-escape-absolute.c_000.smt2,context-axis,PROVED,8000.929,pairs,Boolean contexts verified all three conditions,0
+98108929227962d5ccf63f00e4d610d25c0a3000e08180e42dca5dcc2fdb3e1b,vmt-chc-benchmarks/ctigar/apache-escape-absolute.c_000.smt2,context-affine,PROVED,7990.02,pairs,Boolean contexts verified all three conditions,0
+98108929227962d5ccf63f00e4d610d25c0a3000e08180e42dca5dcc2fdb3e1b,vmt-chc-benchmarks/ctigar/apache-escape-absolute.c_000.smt2,context-steady,PROVED,7775.899,pairs,Boolean contexts verified all three conditions,0
+9de9d844887ab3d306858e631faa9585889323ceed6158f61999cff771deffb0,vmt-chc-benchmarks/ctigar/nest-if8.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+9de9d844887ab3d306858e631faa9585889323ceed6158f61999cff771deffb0,vmt-chc-benchmarks/ctigar/nest-if8.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+9de9d844887ab3d306858e631faa9585889323ceed6158f61999cff771deffb0,vmt-chc-benchmarks/ctigar/nest-if8.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+9de9d844887ab3d306858e631faa9585889323ceed6158f61999cff771deffb0,vmt-chc-benchmarks/ctigar/nest-if8.c_000.smt2,context-flow,PROVED,4690.406,pairs,Boolean contexts verified all three conditions,0
+9de9d844887ab3d306858e631faa9585889323ceed6158f61999cff771deffb0,vmt-chc-benchmarks/ctigar/nest-if8.c_000.smt2,context-split,PROVED,4906.227,pairs,Boolean contexts verified all three conditions,0
+9de9d844887ab3d306858e631faa9585889323ceed6158f61999cff771deffb0,vmt-chc-benchmarks/ctigar/nest-if8.c_000.smt2,context-axis,PROVED,4676.614,pairs,Boolean contexts verified all three conditions,0
+9de9d844887ab3d306858e631faa9585889323ceed6158f61999cff771deffb0,vmt-chc-benchmarks/ctigar/nest-if8.c_000.smt2,context-affine,PROVED,4471.02,pairs,Boolean contexts verified all three conditions,0
+9de9d844887ab3d306858e631faa9585889323ceed6158f61999cff771deffb0,vmt-chc-benchmarks/ctigar/nest-if8.c_000.smt2,context-steady,PROVED,4483.714,pairs,Boolean contexts verified all three conditions,0
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,sampled-hull,PROVED,5555.391,location,sampled polynomial summaries verified on original edges,1
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,early-hull,PROVED,3952.472,location,sampled polynomial summaries verified on original edges,1
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,context-flow,PROVED,3925.772,location,sampled polynomial summaries verified on original edges,1
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,context-split,PROVED,3909.815,location,sampled polynomial summaries verified on original edges,1
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,context-axis,PROVED,3886.561,location,sampled polynomial summaries verified on original edges,1
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,context-affine,PROVED,3931.132,location,sampled polynomial summaries verified on original edges,1
+a439c4b40b2b80bc0cc9b6ebdf89be64354ce32aad839b352dfcd7a0541d23ea,eldarica-misc/LIA/reve/024-horn_000.smt2,context-steady,PROVED,3898.299,location,sampled polynomial summaries verified on original edges,1
+acf0daa15ee07b03cdd89876800b2f4590a65746cdb2ef9f472873edd61f515f,eldarica-misc/LIA/HOLA/39.c_000.smt2,quadratic-chc,PROVED,2747.381,location,location masks verified all three conditions,1
+acf0daa15ee07b03cdd89876800b2f4590a65746cdb2ef9f472873edd61f515f,eldarica-misc/LIA/HOLA/39.c_000.smt2,sampled-hull,PROVED,2702.35,location,location masks verified all three conditions,1
+acf0daa15ee07b03cdd89876800b2f4590a65746cdb2ef9f472873edd61f515f,eldarica-misc/LIA/HOLA/39.c_000.smt2,early-hull,PROVED,2751.907,location,location masks verified all three conditions,1
+acf0daa15ee07b03cdd89876800b2f4590a65746cdb2ef9f472873edd61f515f,eldarica-misc/LIA/HOLA/39.c_000.smt2,context-flow,PROVED,2800.075,location,location masks verified all three conditions,1
+acf0daa15ee07b03cdd89876800b2f4590a65746cdb2ef9f472873edd61f515f,eldarica-misc/LIA/HOLA/39.c_000.smt2,context-split,PROVED,2714.394,location,location masks verified all three conditions,1
+acf0daa15ee07b03cdd89876800b2f4590a65746cdb2ef9f472873edd61f515f,eldarica-misc/LIA/HOLA/39.c_000.smt2,context-axis,PROVED,2719.427,location,location masks verified all three conditions,1
+acf0daa15ee07b03cdd89876800b2f4590a65746cdb2ef9f472873edd61f515f,eldarica-misc/LIA/HOLA/39.c_000.smt2,context-affine,PROVED,2720.639,location,location masks verified all three conditions,1
+acf0daa15ee07b03cdd89876800b2f4590a65746cdb2ef9f472873edd61f515f,eldarica-misc/LIA/HOLA/39.c_000.smt2,context-steady,TIMEOUT,10000.0,,wall time limit,1
+af206789e78c94c9b490e65657d9b47def9452b29a33d4d43f24e9507878af14,vmt-chc-benchmarks/lustre/FIREFLY_2_e1_3099_e3_2660_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+af206789e78c94c9b490e65657d9b47def9452b29a33d4d43f24e9507878af14,vmt-chc-benchmarks/lustre/FIREFLY_2_e1_3099_e3_2660_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+af206789e78c94c9b490e65657d9b47def9452b29a33d4d43f24e9507878af14,vmt-chc-benchmarks/lustre/FIREFLY_2_e1_3099_e3_2660_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,1
+af206789e78c94c9b490e65657d9b47def9452b29a33d4d43f24e9507878af14,vmt-chc-benchmarks/lustre/FIREFLY_2_e1_3099_e3_2660_000.smt2,context-flow,VIOLATED,643.808,early-bmc,verified early error trace,1
+af206789e78c94c9b490e65657d9b47def9452b29a33d4d43f24e9507878af14,vmt-chc-benchmarks/lustre/FIREFLY_2_e1_3099_e3_2660_000.smt2,context-split,VIOLATED,596.92,early-bmc,verified early error trace,1
+af206789e78c94c9b490e65657d9b47def9452b29a33d4d43f24e9507878af14,vmt-chc-benchmarks/lustre/FIREFLY_2_e1_3099_e3_2660_000.smt2,context-axis,VIOLATED,626.248,early-bmc,verified early error trace,1
+af206789e78c94c9b490e65657d9b47def9452b29a33d4d43f24e9507878af14,vmt-chc-benchmarks/lustre/FIREFLY_2_e1_3099_e3_2660_000.smt2,context-affine,VIOLATED,592.75,early-bmc,verified early error trace,1
+af206789e78c94c9b490e65657d9b47def9452b29a33d4d43f24e9507878af14,vmt-chc-benchmarks/lustre/FIREFLY_2_e1_3099_e3_2660_000.smt2,context-steady,VIOLATED,599.719,early-bmc,verified early error trace,1
+af3bd2a2e3b74ca9219bd0990a2a88acff2fe64c4ce62799f72f05f27558d687,vmt-chc-benchmarks/lustre/DRAGON_2_e2_3183_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+af3bd2a2e3b74ca9219bd0990a2a88acff2fe64c4ce62799f72f05f27558d687,vmt-chc-benchmarks/lustre/DRAGON_2_e2_3183_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+af3bd2a2e3b74ca9219bd0990a2a88acff2fe64c4ce62799f72f05f27558d687,vmt-chc-benchmarks/lustre/DRAGON_2_e2_3183_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,1
+af3bd2a2e3b74ca9219bd0990a2a88acff2fe64c4ce62799f72f05f27558d687,vmt-chc-benchmarks/lustre/DRAGON_2_e2_3183_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,1
+af3bd2a2e3b74ca9219bd0990a2a88acff2fe64c4ce62799f72f05f27558d687,vmt-chc-benchmarks/lustre/DRAGON_2_e2_3183_000.smt2,context-split,PROVED,735.772,ice,all three verification conditions are unsatisfiable,1
+af3bd2a2e3b74ca9219bd0990a2a88acff2fe64c4ce62799f72f05f27558d687,vmt-chc-benchmarks/lustre/DRAGON_2_e2_3183_000.smt2,context-axis,PROVED,729.553,ice,all three verification conditions are unsatisfiable,1
+af3bd2a2e3b74ca9219bd0990a2a88acff2fe64c4ce62799f72f05f27558d687,vmt-chc-benchmarks/lustre/DRAGON_2_e2_3183_000.smt2,context-affine,PROVED,747.537,ice,all three verification conditions are unsatisfiable,1
+af3bd2a2e3b74ca9219bd0990a2a88acff2fe64c4ce62799f72f05f27558d687,vmt-chc-benchmarks/lustre/DRAGON_2_e2_3183_000.smt2,context-steady,PROVED,783.097,ice,all three verification conditions are unsatisfiable,1
+af79cf2e5440d85ff6d23400dff95d94f09ad1cb846873b825c3a2dc2990a030,vmt-chc-benchmarks/lustre/ILLINOIS_2_e1_834_e3_2931_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+af79cf2e5440d85ff6d23400dff95d94f09ad1cb846873b825c3a2dc2990a030,vmt-chc-benchmarks/lustre/ILLINOIS_2_e1_834_e3_2931_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+af79cf2e5440d85ff6d23400dff95d94f09ad1cb846873b825c3a2dc2990a030,vmt-chc-benchmarks/lustre/ILLINOIS_2_e1_834_e3_2931_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,1
+af79cf2e5440d85ff6d23400dff95d94f09ad1cb846873b825c3a2dc2990a030,vmt-chc-benchmarks/lustre/ILLINOIS_2_e1_834_e3_2931_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,1
+af79cf2e5440d85ff6d23400dff95d94f09ad1cb846873b825c3a2dc2990a030,vmt-chc-benchmarks/lustre/ILLINOIS_2_e1_834_e3_2931_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,1
+af79cf2e5440d85ff6d23400dff95d94f09ad1cb846873b825c3a2dc2990a030,vmt-chc-benchmarks/lustre/ILLINOIS_2_e1_834_e3_2931_000.smt2,context-axis,VIOLATED,603.623,early-bmc,verified early error trace,1
+af79cf2e5440d85ff6d23400dff95d94f09ad1cb846873b825c3a2dc2990a030,vmt-chc-benchmarks/lustre/ILLINOIS_2_e1_834_e3_2931_000.smt2,context-affine,VIOLATED,633.91,early-bmc,verified early error trace,1
+af79cf2e5440d85ff6d23400dff95d94f09ad1cb846873b825c3a2dc2990a030,vmt-chc-benchmarks/lustre/ILLINOIS_2_e1_834_e3_2931_000.smt2,context-steady,VIOLATED,588.215,early-bmc,verified early error trace,1
+b0068cafb4c1fb951f02057d86fa3550f48dbf846b869ed014309174f056f3e2,vmt-chc-benchmarks/lustre/DRAGON_all2_e3_4612_e1_6463_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+b0068cafb4c1fb951f02057d86fa3550f48dbf846b869ed014309174f056f3e2,vmt-chc-benchmarks/lustre/DRAGON_all2_e3_4612_e1_6463_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+b0068cafb4c1fb951f02057d86fa3550f48dbf846b869ed014309174f056f3e2,vmt-chc-benchmarks/lustre/DRAGON_all2_e3_4612_e1_6463_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,1
+b0068cafb4c1fb951f02057d86fa3550f48dbf846b869ed014309174f056f3e2,vmt-chc-benchmarks/lustre/DRAGON_all2_e3_4612_e1_6463_000.smt2,context-flow,PROVED,8355.822,pairs,guarded bounds verified all three conditions,1
+b0068cafb4c1fb951f02057d86fa3550f48dbf846b869ed014309174f056f3e2,vmt-chc-benchmarks/lustre/DRAGON_all2_e3_4612_e1_6463_000.smt2,context-split,PROVED,4317.586,pairs,guarded bounds verified all three conditions,1
+b0068cafb4c1fb951f02057d86fa3550f48dbf846b869ed014309174f056f3e2,vmt-chc-benchmarks/lustre/DRAGON_all2_e3_4612_e1_6463_000.smt2,context-axis,PROVED,4156.911,pairs,guarded bounds verified all three conditions,1
+b0068cafb4c1fb951f02057d86fa3550f48dbf846b869ed014309174f056f3e2,vmt-chc-benchmarks/lustre/DRAGON_all2_e3_4612_e1_6463_000.smt2,context-affine,PROVED,8176.55,pairs,guarded bounds verified all three conditions,1
+b0068cafb4c1fb951f02057d86fa3550f48dbf846b869ed014309174f056f3e2,vmt-chc-benchmarks/lustre/DRAGON_all2_e3_4612_e1_6463_000.smt2,context-steady,TIMEOUT,10000.0,,wall time limit,1
+b022e09e8bf038bb87c6d85754dcc3ecd2449315f33ca55d839b7dd940e91c58,vmt-chc-benchmarks/lustre/DRAGON_10_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+b022e09e8bf038bb87c6d85754dcc3ecd2449315f33ca55d839b7dd940e91c58,vmt-chc-benchmarks/lustre/DRAGON_10_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+b022e09e8bf038bb87c6d85754dcc3ecd2449315f33ca55d839b7dd940e91c58,vmt-chc-benchmarks/lustre/DRAGON_10_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,1
+b022e09e8bf038bb87c6d85754dcc3ecd2449315f33ca55d839b7dd940e91c58,vmt-chc-benchmarks/lustre/DRAGON_10_000.smt2,context-flow,PROVED,3810.125,ice,all three verification conditions are unsatisfiable,1
+b022e09e8bf038bb87c6d85754dcc3ecd2449315f33ca55d839b7dd940e91c58,vmt-chc-benchmarks/lustre/DRAGON_10_000.smt2,context-split,PROVED,1381.303,ice,all three verification conditions are unsatisfiable,1
+b022e09e8bf038bb87c6d85754dcc3ecd2449315f33ca55d839b7dd940e91c58,vmt-chc-benchmarks/lustre/DRAGON_10_000.smt2,context-axis,PROVED,1467.343,ice,all three verification conditions are unsatisfiable,1
+b022e09e8bf038bb87c6d85754dcc3ecd2449315f33ca55d839b7dd940e91c58,vmt-chc-benchmarks/lustre/DRAGON_10_000.smt2,context-affine,PROVED,1736.572,ice,all three verification conditions are unsatisfiable,1
+b022e09e8bf038bb87c6d85754dcc3ecd2449315f33ca55d839b7dd940e91c58,vmt-chc-benchmarks/lustre/DRAGON_10_000.smt2,context-steady,TIMEOUT,10000.0,,wall time limit,1
+b08f3d3e6340273db372025193c086aebd842a19732e66e8511fa52ba9027c92,vmt-chc-benchmarks/lustre/DRAGON_7_e2_2872_e3_2640_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+b08f3d3e6340273db372025193c086aebd842a19732e66e8511fa52ba9027c92,vmt-chc-benchmarks/lustre/DRAGON_7_e2_2872_e3_2640_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+b08f3d3e6340273db372025193c086aebd842a19732e66e8511fa52ba9027c92,vmt-chc-benchmarks/lustre/DRAGON_7_e2_2872_e3_2640_000.smt2,early-hull,PROVED,5654.501,ice,all three verification conditions are unsatisfiable,1
+b08f3d3e6340273db372025193c086aebd842a19732e66e8511fa52ba9027c92,vmt-chc-benchmarks/lustre/DRAGON_7_e2_2872_e3_2640_000.smt2,context-flow,PROVED,1817.084,ice,all three verification conditions are unsatisfiable,1
+b08f3d3e6340273db372025193c086aebd842a19732e66e8511fa52ba9027c92,vmt-chc-benchmarks/lustre/DRAGON_7_e2_2872_e3_2640_000.smt2,context-split,PROVED,1403.466,ice,all three verification conditions are unsatisfiable,1
+b08f3d3e6340273db372025193c086aebd842a19732e66e8511fa52ba9027c92,vmt-chc-benchmarks/lustre/DRAGON_7_e2_2872_e3_2640_000.smt2,context-axis,PROVED,863.836,ice,all three verification conditions are unsatisfiable,1
+b08f3d3e6340273db372025193c086aebd842a19732e66e8511fa52ba9027c92,vmt-chc-benchmarks/lustre/DRAGON_7_e2_2872_e3_2640_000.smt2,context-affine,PROVED,1049.725,ice,all three verification conditions are unsatisfiable,1
+b08f3d3e6340273db372025193c086aebd842a19732e66e8511fa52ba9027c92,vmt-chc-benchmarks/lustre/DRAGON_7_e2_2872_e3_2640_000.smt2,context-steady,TIMEOUT,10000.0,,wall time limit,1
+b0f4dd77972caedbb0cf178d4fafca7399cde876c1ba8a7f0ca87456f37808a4,vmt-chc-benchmarks/lustre/FIREFLY_luke_1b_e7_3191_e7_2146_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+b0f4dd77972caedbb0cf178d4fafca7399cde876c1ba8a7f0ca87456f37808a4,vmt-chc-benchmarks/lustre/FIREFLY_luke_1b_e7_3191_e7_2146_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+b0f4dd77972caedbb0cf178d4fafca7399cde876c1ba8a7f0ca87456f37808a4,vmt-chc-benchmarks/lustre/FIREFLY_luke_1b_e7_3191_e7_2146_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,1
+b0f4dd77972caedbb0cf178d4fafca7399cde876c1ba8a7f0ca87456f37808a4,vmt-chc-benchmarks/lustre/FIREFLY_luke_1b_e7_3191_e7_2146_000.smt2,context-flow,VIOLATED,4424.055,early-bmc,verified early error trace,1
+b0f4dd77972caedbb0cf178d4fafca7399cde876c1ba8a7f0ca87456f37808a4,vmt-chc-benchmarks/lustre/FIREFLY_luke_1b_e7_3191_e7_2146_000.smt2,context-split,VIOLATED,1407.3,early-bmc,verified early error trace,1
+b0f4dd77972caedbb0cf178d4fafca7399cde876c1ba8a7f0ca87456f37808a4,vmt-chc-benchmarks/lustre/FIREFLY_luke_1b_e7_3191_e7_2146_000.smt2,context-axis,VIOLATED,1320.903,early-bmc,verified early error trace,1
+b0f4dd77972caedbb0cf178d4fafca7399cde876c1ba8a7f0ca87456f37808a4,vmt-chc-benchmarks/lustre/FIREFLY_luke_1b_e7_3191_e7_2146_000.smt2,context-affine,VIOLATED,1077.653,early-bmc,verified early error trace,1
+b0f4dd77972caedbb0cf178d4fafca7399cde876c1ba8a7f0ca87456f37808a4,vmt-chc-benchmarks/lustre/FIREFLY_luke_1b_e7_3191_e7_2146_000.smt2,context-steady,VIOLATED,862.718,early-bmc,verified early error trace,1
+b144de8345f25bc4e5141067ce336e28d61197f50365cfa898dfe9d369c8eddc,vmt-chc-benchmarks/lustre/ticket3i_2_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+b144de8345f25bc4e5141067ce336e28d61197f50365cfa898dfe9d369c8eddc,vmt-chc-benchmarks/lustre/ticket3i_2_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+b144de8345f25bc4e5141067ce336e28d61197f50365cfa898dfe9d369c8eddc,vmt-chc-benchmarks/lustre/ticket3i_2_000.smt2,early-hull,PROVED,4048.631,ice,all three verification conditions are unsatisfiable,1
+b144de8345f25bc4e5141067ce336e28d61197f50365cfa898dfe9d369c8eddc,vmt-chc-benchmarks/lustre/ticket3i_2_000.smt2,context-flow,PROVED,1636.01,ice,all three verification conditions are unsatisfiable,1
+b144de8345f25bc4e5141067ce336e28d61197f50365cfa898dfe9d369c8eddc,vmt-chc-benchmarks/lustre/ticket3i_2_000.smt2,context-split,PROVED,959.549,ice,all three verification conditions are unsatisfiable,1
+b144de8345f25bc4e5141067ce336e28d61197f50365cfa898dfe9d369c8eddc,vmt-chc-benchmarks/lustre/ticket3i_2_000.smt2,context-axis,PROVED,1085.427,ice,all three verification conditions are unsatisfiable,1
+b144de8345f25bc4e5141067ce336e28d61197f50365cfa898dfe9d369c8eddc,vmt-chc-benchmarks/lustre/ticket3i_2_000.smt2,context-affine,PROVED,1249.613,ice,all three verification conditions are unsatisfiable,1
+b144de8345f25bc4e5141067ce336e28d61197f50365cfa898dfe9d369c8eddc,vmt-chc-benchmarks/lustre/ticket3i_2_000.smt2,context-steady,PROVED,574.653,ice,all three verification conditions are unsatisfiable,1
+b1b40b90ced4c6147bfc221f004f3bca978f03bc20f7464be18454baa4eebe4e,vmt-chc-benchmarks/lustre/car_all_e3_1068_e1_178_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+b1b40b90ced4c6147bfc221f004f3bca978f03bc20f7464be18454baa4eebe4e,vmt-chc-benchmarks/lustre/car_all_e3_1068_e1_178_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+b1b40b90ced4c6147bfc221f004f3bca978f03bc20f7464be18454baa4eebe4e,vmt-chc-benchmarks/lustre/car_all_e3_1068_e1_178_000.smt2,early-hull,VIOLATED,4077.412,early-bmc,verified early error trace,1
+b1b40b90ced4c6147bfc221f004f3bca978f03bc20f7464be18454baa4eebe4e,vmt-chc-benchmarks/lustre/car_all_e3_1068_e1_178_000.smt2,context-flow,VIOLATED,971.302,early-bmc,verified early error trace,1
+b1b40b90ced4c6147bfc221f004f3bca978f03bc20f7464be18454baa4eebe4e,vmt-chc-benchmarks/lustre/car_all_e3_1068_e1_178_000.smt2,context-split,VIOLATED,963.43,early-bmc,verified early error trace,1
+b1b40b90ced4c6147bfc221f004f3bca978f03bc20f7464be18454baa4eebe4e,vmt-chc-benchmarks/lustre/car_all_e3_1068_e1_178_000.smt2,context-axis,VIOLATED,924.199,early-bmc,verified early error trace,1
+b1b40b90ced4c6147bfc221f004f3bca978f03bc20f7464be18454baa4eebe4e,vmt-chc-benchmarks/lustre/car_all_e3_1068_e1_178_000.smt2,context-affine,VIOLATED,833.708,early-bmc,verified early error trace,1
+b1b40b90ced4c6147bfc221f004f3bca978f03bc20f7464be18454baa4eebe4e,vmt-chc-benchmarks/lustre/car_all_e3_1068_e1_178_000.smt2,context-steady,VIOLATED,424.271,early-bmc,verified early error trace,1
+b259807bb8e03a92bedaa7c6f34f16e0b7cfda4d61c1db545d102004b67172e4,vmt-chc-benchmarks/lustre/car_6_e3_294_e3_47_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+b259807bb8e03a92bedaa7c6f34f16e0b7cfda4d61c1db545d102004b67172e4,vmt-chc-benchmarks/lustre/car_6_e3_294_e3_47_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,1
+b259807bb8e03a92bedaa7c6f34f16e0b7cfda4d61c1db545d102004b67172e4,vmt-chc-benchmarks/lustre/car_6_e3_294_e3_47_000.smt2,early-hull,VIOLATED,3567.673,early-bmc,verified early error trace,1
+b259807bb8e03a92bedaa7c6f34f16e0b7cfda4d61c1db545d102004b67172e4,vmt-chc-benchmarks/lustre/car_6_e3_294_e3_47_000.smt2,context-flow,VIOLATED,1177.63,early-bmc,verified early error trace,1
+b259807bb8e03a92bedaa7c6f34f16e0b7cfda4d61c1db545d102004b67172e4,vmt-chc-benchmarks/lustre/car_6_e3_294_e3_47_000.smt2,context-split,VIOLATED,1198.122,early-bmc,verified early error trace,1
+b259807bb8e03a92bedaa7c6f34f16e0b7cfda4d61c1db545d102004b67172e4,vmt-chc-benchmarks/lustre/car_6_e3_294_e3_47_000.smt2,context-axis,VIOLATED,1134.649,early-bmc,verified early error trace,1
+b259807bb8e03a92bedaa7c6f34f16e0b7cfda4d61c1db545d102004b67172e4,vmt-chc-benchmarks/lustre/car_6_e3_294_e3_47_000.smt2,context-affine,VIOLATED,649.483,early-bmc,verified early error trace,1
+b259807bb8e03a92bedaa7c6f34f16e0b7cfda4d61c1db545d102004b67172e4,vmt-chc-benchmarks/lustre/car_6_e3_294_e3_47_000.smt2,context-steady,VIOLATED,733.72,early-bmc,verified early error trace,1
+b27552357473d39dd51b0bccee52f87e7a577c425a65ccb0a802cbca657df96d,eldarica-misc/LIA/llreve/loop_unswitching_safe.c-1_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,1
+b27552357473d39dd51b0bccee52f87e7a577c425a65ccb0a802cbca657df96d,eldarica-misc/LIA/llreve/loop_unswitching_safe.c-1_000.smt2,sampled-hull,VIOLATED,1825.754,early-bmc,verified early error trace,1
+b27552357473d39dd51b0bccee52f87e7a577c425a65ccb0a802cbca657df96d,eldarica-misc/LIA/llreve/loop_unswitching_safe.c-1_000.smt2,early-hull,VIOLATED,735.833,early-bmc,verified early error trace,1
+b27552357473d39dd51b0bccee52f87e7a577c425a65ccb0a802cbca657df96d,eldarica-misc/LIA/llreve/loop_unswitching_safe.c-1_000.smt2,context-flow,VIOLATED,859.201,early-bmc,verified early error trace,1
+b27552357473d39dd51b0bccee52f87e7a577c425a65ccb0a802cbca657df96d,eldarica-misc/LIA/llreve/loop_unswitching_safe.c-1_000.smt2,context-split,VIOLATED,872.881,early-bmc,verified early error trace,1
+b27552357473d39dd51b0bccee52f87e7a577c425a65ccb0a802cbca657df96d,eldarica-misc/LIA/llreve/loop_unswitching_safe.c-1_000.smt2,context-axis,VIOLATED,904.231,early-bmc,verified early error trace,1
+b27552357473d39dd51b0bccee52f87e7a577c425a65ccb0a802cbca657df96d,eldarica-misc/LIA/llreve/loop_unswitching_safe.c-1_000.smt2,context-affine,VIOLATED,589.854,early-bmc,verified early error trace,1
+b27552357473d39dd51b0bccee52f87e7a577c425a65ccb0a802cbca657df96d,eldarica-misc/LIA/llreve/loop_unswitching_safe.c-1_000.smt2,context-steady,VIOLATED,434.181,early-bmc,verified early error trace,1
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+bf6283bec9db11398408129f2352b10378e8f65245e2a30d47f9ccc5910d67e1,vmt-chc-benchmarks/ctigar/up3.c_000.smt2,context-steady,PROVED,6519.257,pairs,context-steady verified all three conditions,0
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,context-affine,PROVED,6933.862,pairs,context-affine verified all three conditions,0
+c250808cacf7e2a4c826e0907725ef3fccaae5519b8afc5b935d5ebddad2e1c9,vmt-chc-benchmarks/ctigar/up.c_000.smt2,context-steady,PROVED,6380.694,pairs,context-steady verified all three conditions,0
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,sampled-hull,PROVED,4790.11,location,sampled polynomial summaries verified on original edges,0
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,early-hull,PROVED,4336.923,location,sampled polynomial summaries verified on original edges,0
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,context-flow,PROVED,4309.057,location,sampled polynomial summaries verified on original edges,0
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,context-split,PROVED,4264.645,location,sampled polynomial summaries verified on original edges,0
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,context-axis,PROVED,4270.753,location,sampled polynomial summaries verified on original edges,0
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,context-affine,PROVED,4313.387,location,sampled polynomial summaries verified on original edges,0
+ca77132015d4dcbd922b7ac9b60d2188f43592ecc4d6bf80dda33aa369d527d6,eldarica-misc/LIA/reve/012-horn_000.smt2,context-steady,PROVED,4284.523,location,sampled polynomial summaries verified on original edges,0
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,context-affine,PROVED,6919.961,pairs,context-affine verified all three conditions,0
+d99426eef21985903b03a988253e31b23d12d5122d908d305cf95ebb991170c7,vmt-chc-benchmarks/ctigar/up4.c_000.smt2,context-steady,PROVED,6397.487,pairs,context-steady verified all three conditions,0
+e0f3a007913fc408d2e1623c60a0ac04856c9501dce436386d9a3c3d21ae9c65,vmt-chc-benchmarks/lustre/metros_4_e2_532_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+e0f3a007913fc408d2e1623c60a0ac04856c9501dce436386d9a3c3d21ae9c65,vmt-chc-benchmarks/lustre/metros_4_e2_532_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+e0f3a007913fc408d2e1623c60a0ac04856c9501dce436386d9a3c3d21ae9c65,vmt-chc-benchmarks/lustre/metros_4_e2_532_000.smt2,early-hull,VIOLATED,9788.337,completion,verified error trace,0
+e0f3a007913fc408d2e1623c60a0ac04856c9501dce436386d9a3c3d21ae9c65,vmt-chc-benchmarks/lustre/metros_4_e2_532_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+e0f3a007913fc408d2e1623c60a0ac04856c9501dce436386d9a3c3d21ae9c65,vmt-chc-benchmarks/lustre/metros_4_e2_532_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+e0f3a007913fc408d2e1623c60a0ac04856c9501dce436386d9a3c3d21ae9c65,vmt-chc-benchmarks/lustre/metros_4_e2_532_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+e0f3a007913fc408d2e1623c60a0ac04856c9501dce436386d9a3c3d21ae9c65,vmt-chc-benchmarks/lustre/metros_4_e2_532_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+e0f3a007913fc408d2e1623c60a0ac04856c9501dce436386d9a3c3d21ae9c65,vmt-chc-benchmarks/lustre/metros_4_e2_532_000.smt2,context-steady,VIOLATED,9261.881,completion,verified error trace,0
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,quadratic-chc,PROVED,7850.916,location,local disjunction search verified all three conditions,0
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,sampled-hull,PROVED,7763.988,location,local disjunction search verified all three conditions,0
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,early-hull,PROVED,8122.492,location,local disjunction search verified all three conditions,0
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,context-flow,PROVED,6878.367,location,local disjunction search verified all three conditions,0
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,context-axis,PROVED,7387.401,location,local disjunction search verified all three conditions,0
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,context-affine,TIMEOUT,10000.0,,wall time limit,0
+e875b69fba3a84eab15d35979ba608b39ba17dbd4db63149cc7b4c5a9110b2ae,eldarica-misc/LIA/HOLA/34.c_000.smt2,context-steady,PROVED,6208.447,location,local disjunction search verified all three conditions,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,sampled-hull,TIMEOUT,10000.0,,wall time limit,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,early-hull,TIMEOUT,10000.0,,wall time limit,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,context-flow,TIMEOUT,10000.0,,wall time limit,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,context-split,TIMEOUT,10000.0,,wall time limit,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,context-axis,TIMEOUT,10000.0,,wall time limit,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,context-affine,PROVED,2697.013,pairs,context-affine verified all three conditions,0
+e8a75a3fbd47f06a353ac0c96f5fc1d83bc8540a079c66a33bf73a30a43edccc,vmt-chc-benchmarks/ctigar/xyz2.c_000.smt2,context-steady,PROVED,2699.8,pairs,context-steady verified all three conditions,0
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,quadratic-chc,TIMEOUT,10000.0,,wall time limit,0
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,sampled-hull,PROVED,9100.324,location,sampled polynomial summaries verified on original edges,0
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,early-hull,PROVED,4545.398,location,sampled polynomial summaries verified on original edges,0
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,context-flow,PROVED,4568.86,location,sampled polynomial summaries verified on original edges,0
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,context-split,PROVED,4500.407,location,sampled polynomial summaries verified on original edges,0
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,context-axis,PROVED,4550.599,location,sampled polynomial summaries verified on original edges,0
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,context-affine,PROVED,4538.476,location,sampled polynomial summaries verified on original edges,0
+f62d0fb72140e6bd7e953dcebd131a4e9498cc9c0c150588ca79944962e9e748,eldarica-misc/LIA/llreve/square_twice_safe.c-1_000.smt2,context-steady,PROVED,4575.121,location,sampled polynomial summaries verified on original edges,0

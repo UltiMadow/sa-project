@@ -1,0 +1,8 @@
+﻿solver,task,reference,answer,included
+loat,aeval-unsafe/s_split_17_000_001.yml,false,true,0
+loat,aeval-unsafe/s_split_18_000_001.yml,false,true,0
+loat,aeval-unsafe/s_split_26_000_001.yml,false,true,0
+loat,aeval-unsafe/s_split_28_000_001.yml,false,true,0
+loat,aeval-unsafe/s_split_44_000_001.yml,false,true,0
+z4,llreve-bench/smt2/clausified/faulty__barthe!_000_001.yml,false,true,1
+z4,llreve-bench/smt2/faulty__barthe!_000_002.yml,false,true,0

@@ -1,0 +1,4 @@
+method,n,total_wall_s,cpu_s,peak_mib,oom_kills,idle_gaps,raw_overrun_ms,errors,allocation,validation_failed,out_of_memory,other_errors
+loat,1151,3104.28,2829.64,295.87,0,42,57.033,0,0,0,0,0
+golem-portfolio,1151,1899.73,1864.4,267.34,0,0,55.432,2,0,2,0,0
+mucyc,1151,4158.88,4129.45,681.56,0,0,52.931,60,58,0,1,1

@@ -1,0 +1,73 @@
+{
+  "phase": "SEALED",
+  "count": 3453,
+  "warnings": [
+    [
+      344,
+      "realtime-step",
+      -520.064123
+    ],
+    [
+      372,
+      "realtime-step",
+      -545.602681
+    ],
+    [
+      722,
+      "monotonic-slew",
+      269.768604
+    ],
+    [
+      724,
+      "monotonic-slew",
+      332.899009
+    ],
+    [
+      728,
+      "monotonic-slew",
+      374.921528
+    ],
+    [
+      732,
+      "monotonic-slew",
+      347.449428
+    ],
+    [
+      735,
+      "monotonic-slew",
+      307.190254
+    ],
+    [
+      736,
+      "monotonic-slew",
+      305.005079
+    ],
+    [
+      2117,
+      "realtime-step",
+      -532.701116
+    ],
+    [
+      2204,
+      "realtime-step",
+      -523.087829
+    ],
+    [
+      2259,
+      "realtime-step",
+      -602.740048
+    ],
+    [
+      3420,
+      "realtime-step",
+      -554.181984
+    ],
+    [
+      3429,
+      "realtime-step",
+      -709.885423
+    ]
+  ],
+  "config": "726a7142df4eaa2ec3f294373e9223d64b5b91f75472dc3902ebcac3b926f9f6",
+  "journal": "877202a4d010efb14457d9924627ef2e1b5941ae549f9c62e4b4e7d37face0b3"
+}

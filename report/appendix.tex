@@ -1,0 +1,72 @@
+\clearpage
+\section*{附录 A\quad 消融策略的触发条件}
+\addcontentsline{toc}{section}{附录 A　消融策略的触发条件}
+以下参数取自冻结版本。阶段上限受同一个 10 秒时限约束，进入某分支时若余时不足，求解器可直接跳过该分支。
+
+\lead{采样与拟合。}\frozen{sample_hull.py}{采样器}沿路径最多展开 20 步，某位置已有 96 个样本时，停止对它发起新一批采样。它选取至多两个在自环样本上具有固定非零增量的坐标，以零为界最多分为四组。若核验发现遗漏，最多进行 16 轮拟合与检查。提前调度仅考虑压缩后含 3 至 5 个状态槽、至多 5 个位置且平移摘要未能识别固定更新的图。扣除 1 秒预留后，至多分给采样阶段剩余时间的三分之一，上限 1.5 秒。若不足 0.5 秒则跳过提前尝试。
+
+\lead{上下文与冲突。}\frozen{contexts.py}{上下文搜索}至多选 8 个布尔位，初始容量为 48 个区域。自适应版根据近期候选的变化和每轮耗时中位数估算继续搜索的代价，满足条件时每次增加 32 个区域。局部切分只在发生冲突的控制取值下生效，最多重启 24 次。重新学习时，来自转移的样本仍以蕴含形式保留。
+
+\lead{数值精化。}\frozen{context_axes.py}{坐标选择器}检查至多 32 组冲突。若遗漏了能区分支持点和目标的坐标，先恢复至多两个坐标。否则按出现次数选取至多八个阈值，并补充程序常量附近的整数。稀疏仿射版在适用时进一步选择多变量方向，筛选规则见第~\ref{sec:affine-repair} 节。
+
+\lead{最终版调度。}当整数变量不超过三个、无需恢复坐标，且待补阈值和程序常量的绝对值均不超过 8 时，\frozen{steady.py}{调度器}可优先尝试切分。对状态槽至少 32 个、布尔位超过 8 个的单关系程序，冲突精化要为路径搜索留出 1.5 秒。对无布尔位、关系数至少为 16 且最大元数大于 8 的程序，初轮 ICE 上限从 1.45 秒降至 0.85 秒，压缩后还会尝试由错误条件导出的差分界。
+
+\section*{附录 B\quad 补充基线与异常处理}
+\addcontentsline{toc}{section}{附录 B　补充基线与异常处理}
+\lead{发布配置。}\href{https://github.com/LoAT-developers/LoAT/releases/tag/chc-comp-2026-v1}{LoAT} 对应提交 \ttt{b4dbdec7}，MuCyc 对应提交 \ttt{9fdd35812}。Golem 单引擎与组合版使用相同的二进制文件。完整命令与文件摘要见 \ttt{external/config.json}。
+
+\lead{计时复核。}首批补测因超时后进程回收失败而隔离。第二批发现预检子进程占用同一核心，整批停用。清理后重新预检并从头测量。最终批次各槽进程树累计 CPU 时间占墙钟时间的比例为 95.33\% 至 97.31\%。42 次墙钟与 CPU 时间差达到 1 秒的运行均来自 LoAT。驱动记录 7 次实时时钟跳变和 6 次单调时钟偏移，原始单调时钟与宿主机计时通过一致性检查。
+
+\lead{未计分的回答。}Golem-P 在 \ttt{s\_multipl\_24} 和 \ttt{018-horn} 上返回安全，但随后报告存在未通过验证的边。这两题记为运行错误。MuCyc 有 58 次对象分配失败、1 次显式内存不足及 1 次因信号 11 终止。运行错误和超时均纳入总分母，分别列在 \ttt{scores.csv} 中。
+
+\Needspace{.84\textheight}
+\section*{附录 C\quad 实验配置与复现}
+\addcontentsline{toc}{section}{附录 C　实验配置与复现}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+仓库 & \href{https://github.com/UltiMadow/sa-project}{\ttt{github.com/UltiMadow/sa-project}}\\
+求解器 & \href{https://github.com/UltiMadow/sa-project/tree/m14.5-frozen}{\ttt{m14.5-frozen}（\ttt{a3b65f1}）}\\
+计时驱动 & \href{https://github.com/UltiMadow/sa-project/tree/f2.1-driver-frozen}{\ttt{f2.1-driver-frozen}（\ttt{70c3b86}）}\\
+主方法 & \ttt{context-steady}（LoopInv）\\
+\end{tabular*}
+
+\par\vspace{7pt}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{hypcap=false}
+\captionof{table}{全部 1\,151 题上各配置的结果与开销}\label{tab:archive}
+\tabfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule 配置 & 证明 & 检错 & 解决 & 1 秒 & 墙钟（s）\\\midrule
+\ArchiveRows
+\bottomrule
+\end{tabular*}
+\tabnote{前八行与表~\ref{tab:abl} 顺序一致。1 秒列为首秒内的解决数，墙钟为累计计分时间。横线表示未执行该方向的搜索。}
+\end{minipage}\par\vspace{6pt}
+\lead{样例验证。}在 Linux 或 WSL 的仓库根目录执行下列 Bash 命令。首次安装需要网络。两个输入均为仓库中的教学样例。
+\begingroup
+\xeCJKsetup{Verb=false}
+\fontsize{8.65}{11.6}\selectfont
+\begin{verbatim}
+python3 -m venv build/venv
+source build/venv/bin/activate
+python -m pip install -r requirements.txt
+p=examples/linear_counter.json
+python -m loopinv "$p" --mode adaptive
+python -m loopinv "$p" --mode adaptive-linear
+q=examples/mixed_flag_unsafe.smt2
+python -m loopinv.verify "$q" \
+  --method context-steady \
+  --trace-out build/witness.json
+python -m loopinv.verify "$q" \
+  --check-trace build/witness.json
+\end{verbatim}
+\endgroup
+前两次求解依次返回 UNKNOWN 与 PROVED。后两次分别生成与重放深度为 3 的错误轨迹，均返回 VIOLATED。\par\vspace{4pt}
+\lead{离线复算。}将论文源文件置于仓库的 \ttt{report/} 下，使用 Python 3.11 或更高版本执行
+\begingroup
+\xeCJKsetup{Verb=false}
+\fontsize{8.65}{11.6}\selectfont
+\begin{verbatim}
+python3 report/make_data.py
+\end{verbatim}
+\endgroup
+脚本校验\repo{benchmarks/chc26/formal-dev/comparison.csv}{原始记录}、\repo{benchmarks/chc26/formal-holdout/observations.csv}{逐题判定}及两份补测日志，重建主表、曲线、消融和配对区间。\ttt{coverage.csv} 列出每题独有解与计时，\ttt{ablation\_cases.csv} 列出消融中判定有变化的 48 个程序。

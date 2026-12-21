@@ -1,0 +1,83 @@
+% Monochrome vector figures, sized for a single column.
+\tikzset{
+ paper/.style={x=1mm,y=1mm,>=Stealth,font=\fontsize{8.2}{10.2}\selectfont},
+ stage/.style={draw,thin,align=center,minimum height=7mm,minimum width=33mm,inner sep=1mm},
+ mainline/.style={black,line width=.95pt},
+ spacerline/.style={black,thin,dash pattern=on 4pt off 1.8pt},
+ golemline/.style={black!65,line width=.7pt,dash pattern=on 1pt off 1.35pt},
+ eldline/.style={black!70,thin,dash dot},
+ dtline/.style={black!55,line width=.6pt}}
+\newcommand{\pipeline}{%
+\begin{tikzpicture}[paper]
+\node[stage,minimum width=61mm] (src) at (0,39) {循环或线性 CHC $\longrightarrow$ 关系式转移系统};
+\node[stage,minimum width=49mm] (sched) at (0,28) {调度器分配剩余预算};
+\node[stage] (p) at (-24,15) {ICE 学习与精化};
+\node[stage] (b) at (24,15) {BMC 与路径补全};
+\node[stage] (ok) at (-24,1) {原始规则核验\\\textsc{Proved}};
+\node[stage] (bad) at (24,1) {具体路径重放\\\textsc{Violated}};
+\draw[->] (src)--(sched);
+\draw (sched.south)--(0,22);
+\draw[->] (0,22)-|(p);
+\draw[->] (0,22)-|(b);
+\draw[dashed,->] (p)--node[above]{样本}(b);
+\draw[->] (p)--(ok);\draw[->] (b)--(bad);
+\node at (0,-7.7) {预算耗尽且无有效证据时返回 \textsc{Unknown}};
+\end{tikzpicture}}
+\newcommand{\hullfigure}{%
+\begin{tikzpicture}[paper]
+\foreach \shiftx/\title in {0/{(a) 坐标区间},42/{(b) 增加方向 $u-v$}}{
+ \begin{scope}[shift={(\shiftx,0)}]
+ \draw[->] (1,0)--(36,0) node[below] {$u$};
+ \draw[->] (4,-1)--(4,25) node[left] {$v$};
+ \ifnum\shiftx=0
+   \fill[black!9] (4,0) rectangle (30,20);
+   \draw[dashed] (4,20)-|(30,0);
+ \else
+   \draw[thick] (4,0)--(30,20);
+   \node[rotate=37.57,above] at (17,10) {$u-v=0$};
+ \fi
+ \fill (4,0) circle (.62mm) node[below] {$p_1$};
+ \fill (30,20) circle (.62mm) node[above] {$p_2$};
+ \draw[thick] (29,1)--(31,-1) (29,-1)--(31,1);
+ \node[above left] at (30,0) {$q$};
+ \node at (19,-6.8) {\title};
+ \end{scope}}
+\end{tikzpicture}}
+\newcommand{\solvepanel}[3]{%
+\begin{tikzpicture}[paper,font=\fontsize{7.7}{9.6}\selectfont]
+\foreach \y in {0,200,400,600,800,1000}{
+ \draw[black!25,line width=.25pt] (0,{.042*\y}) -- (70,{.042*\y});
+ \node[left] at (0,{.042*\y}) {\y};}
+\foreach \x/\lab in {0/1,17.5/10,35/100,52.5/1000,70/10000}{
+ \draw[black!25,line width=.25pt] (\x,0) -- (\x,45);
+ \node[below] at (\x,0) {\lab};}
+\draw[thin] (0,45) |- (70,0);
+#1
+\node at (35,-7.4) {#3\quad 墙钟时间（ms，对数刻度）};
+\node[anchor=west] at (-8.5,53) {累计解决数};
+\foreach \x/\y/\style/\name in {13/53/mainline/LoopInv,#2}{
+ \draw[\style] (\x,\y) -- ++(6,0) node[right]{\name};}
+\end{tikzpicture}}
+\newcommand{\solvefig}{%
+\solvepanel{\EngineCurves}{34/53/spacerline/Z3 Spacer,13/48/golemline/Golem-S,34/48/eldline/Golem-P}{(a)}%
+\hfill
+\solvepanel{\SolverCurves}{34/53/spacerline/LoAT,53/53/eldline/MuCyc,13/48/golemline/Eldarica,34/48/dtline/ICE-DT}{(b)}}
+\newcommand{\bridgefigure}{%
+\begin{tikzpicture}[paper,font=\fontsize{8.4}{10.3}\selectfont]
+\tikzset{pt/.style={inner sep=1pt},gap/.style={dashed,->,thin}}
+\node[pt] (zero) at (0,9) {$(0,0)$};
+\node[pt] (one) at (14,9) {$(1,1)$};
+\node[pt] (two) at (29,17) {$(2,2)$};
+\node[pt] (reset) at (26,1) {$(2,0)$};
+\node[pt] (three) at (39,1) {$(3,1)$};
+\node[pt] (end) at (62,17) {$(999,999)$};
+\node[pt] (bad) at (62,1) {$(1000,1000)$};
+\draw[->] (zero)--(one);
+\draw[->] (one)--(two);
+\draw[->] (one)--(reset);
+\draw[->] (reset)--(three);
+\draw[->] (end)--(bad);
+\draw[gap] (two)--node[above]{997 步}(end);
+\draw[gap] (three)--node[sloped,above]{996 步}(end);
+\draw[thick] (48.6,6.9)--(50.6,8.9) (48.6,8.9)--(50.6,6.9);
+\end{tikzpicture}}

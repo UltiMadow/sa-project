@@ -1,0 +1,79 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,10pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=17mm,right=17mm,top=18mm,bottom=20mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{enumitem,cite,caption,needspace}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.91]
+\newcommand{\StudentInfo}{} % 可填作者、学号与单位
+\newcommand{\papertitle}{LoopInv：基于反例学习与有界模型检测的线性 Horn 子句验证}
+\hypersetup{pdftitle={\papertitle},pdfsubject={软件分析课程论文},pdfauthor={\StudentInfo},
+  pdfkeywords={CHC,ICE,loop invariant,bounded model checking}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{DOI}}
+\newcommand{\repo}[2]{\href{https://github.com/UltiMadow/sa-project/blob/03d364331f7a33105598ac9c3749d022dfb337eb/#1}{#2}}
+\newcommand{\frozen}[2]{\href{https://github.com/UltiMadow/sa-project/blob/a3b65f176905661d0b7afd9f1a46827dd77e4e1c/loopinv/#1}{#2}}
+\newcommand{\ttt}[1]{\texttt{#1}}
+\newcommand{\lead}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\tabfont}{\fontsize{8.4}{10.8}\selectfont\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{2pt}}
+\newcommand{\tabnote}[1]{\par\vspace{2pt}\noindent{\fontsize{8.2}{11}\selectfont #1\par}}
+\newenvironment{coltable}[2]{\begin{table}[!htb]\caption{#1}\label{#2}\tabfont}{\end{table}}
+\newenvironment{fig}[2]{\def\fcaption{#1}\def\flabel{#2}\begin{figure}[!htb]\centering}{\caption{\fcaption}\label{\flabel}\end{figure}}
+\setlength{\columnsep}{7mm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\clubpenalty=6000\widowpenalty=6000
+\setlength{\emergencystretch}{1.5em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlist[enumerate]{leftmargin=1.8em,nosep,label=(\arabic*)}
+\ctexset{section={format=\bfseries\fontsize{12}{15}\selectfont,beforeskip=8pt plus 2pt minus 1pt,afterskip=4pt,aftername=\hspace{.65em}},
+subsection={format=\bfseries\fontsize{10.3}{14}\selectfont,beforeskip=6pt plus 1pt minus 1pt,afterskip=2.5pt,aftername=\hspace{.55em}}}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\DeclareCaptionFont{paper}{\fontsize{8.7}{11.4}\selectfont}
+\captionsetup{font=paper,labelfont=bf,labelsep=quad,skip=4pt}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.06}
+\raggedbottom
+\pagestyle{plain}
+\input{data.tex}
+\input{figures.tex}
+\newcommand{\paperhead}{%
+\begin{center}
+{\bfseries\fontsize{17.5}{24}\selectfont\papertitle\par}
+\ifx\StudentInfo\empty\else\vspace{5pt}{\large\StudentInfo\par}\fi
+\end{center}
+\vspace{1pt}
+\noindent\hfill\begin{minipage}{.94\textwidth}
+\fontsize{9.4}{13.5}\selectfont
+\textbf{摘\quad 要}\quad
+归纳验证失败时，求解器给出的状态可能不可达。如何从这些状态中学习不变量，同时辨别真实错误，是循环安全验证的关键问题。本文提出面向线性约束 Horn 子句的验证器 LoopInv。它利用反例约束合成线性谓词，依据分区冲突选择稀疏仿射方向，并在共享时限内结合有界模型检测。安全证书和错误路径均回到原始规则核验。在 CHC-COMP 2026 LIA-Lin 的 1\,151 个正式评测程序上，LoopInv 获得 611 个安全证明，检出 377 个错误，解决率为 85.84\%。在八种配置中，LoopInv 的证明数最多，总解决数次于 Golem Portfolio。后者少证明 3 题，却多检出 17 个错误。LoopInv 有 5 个独有解，在两者共同解决的程序上耗时为对方的 3.70 倍。全样本消融显示，稀疏仿射精化净增 9 个证明。联合搜索检出独立增量 BMC 未找到的 4 个错误，同时漏掉后者找到的 19 个错误。
+\par\vspace{3pt}\noindent\textbf{关键词}\quad 约束 Horn 子句\quad 循环不变量\quad 反例学习\quad 抽象精化\quad 有界模型检测
+\end{minipage}\hfill\mbox{}\par\vspace{8pt}}
+\begin{document}
+\fontsize{9.6}{14.1}\selectfont
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\twocolumn[\paperhead]
+\input{method.tex}
+\input{results.tex}
+\par\Needspace{.22\textheight}\begingroup
+\fontsize{9.25}{11.7}\selectfont\raggedright
+\let\savedbib\thebibliography
+\renewcommand{\thebibliography}[1]{\savedbib{#1}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}}
+\phantomsection\addcontentsline{toc}{section}{参考文献}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\input{appendix.tex}
+\end{document}

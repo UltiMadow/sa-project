@@ -1,0 +1,37 @@
+{
+  "replayed": 2002,
+  "count": 2768,
+  "warnings": 0,
+  "methods": [
+    "quadratic-chc",
+    "sampled-hull",
+    "early-hull",
+    "context-flow",
+    "context-split",
+    "context-axis",
+    "context-affine",
+    "Incremental BMC"
+  ],
+  "files": {
+    "config.json": "7950d0bef5ab146b77d81172d7ab390c59bd9a220cc3427883636d535f413702",
+    "state.json": "4f7ed54b4bea93d4dcd321ce7acab4ebd3ddff0caeec6170fcb21b615806a112",
+    "journal.jsonl": "72bd5ce78bb42913b28883db23c5e07b5d61411a3bed7258a4f2dfa3613f32b3",
+    "addendum.csv": "baa48ef6dfe4e9e012e8c9a0339f82e018fe84604ee5f058818fb33351094930"
+  },
+  "script": "3794c3fb4a73c785adb17f00d7295e988fd2c8052c93c202bec7ae67571fbc54",
+  "solver": "a3b65f176905661d0b7afd9f1a46827dd77e4e1c",
+  "base_driver": "70c3b860fc8c45f1370b5bc7337c686cf754acc7",
+  "clocks": [
+    {
+      "end": "seal",
+      "host_samples": 6422,
+      "host_ms": 1401844,
+      "awake_ms": 1401848,
+      "raw_ms": 1401852.902,
+      "mono_ms": 1402207.754,
+      "real_ms": 1401851.408,
+      "max_host_raw_delta_ms": 21.159,
+      "max_event_gap_ms": 126.785
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿solver,eligible,full_tasks,full_sat,full_unsat,full_correct,full_wrong,subset_tasks,subset_sat,subset_unsat,subset_correct,subset_wrong,competition_only_vs_loopinv,loopinv_only_vs_competition,covers_local_unique,covers_local_five_miss
+golem,1,1406,789,470,1259,0,1151,658,396,1054,0,108,42,9,27
+loat,1,1406,759,462,1221,5,1151,625,395,1020,0,99,67,27,39
+spacer,0,1406,740,441,1181,0,1151,626,391,1017,0,110,81,2,25
+mucyc,1,1406,722,438,1160,0,1151,616,391,1007,0,99,80,5,18
+eldarica,1,1406,588,384,972,0,1151,507,344,851,0,80,217,4,14
+pcsat,1,1406,653,153,806,0,1151,540,134,674,0,36,350,9,2
+theta,1,984,603,22,625,0,761,499,6,505,0,42,525,2,0
+z4,1,1406,103,24,127,2,1151,86,14,100,1,4,892,4,0
