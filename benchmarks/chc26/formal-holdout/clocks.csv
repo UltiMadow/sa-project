@@ -1,0 +1,2 @@
+end,host_samples,host_ms,awake_ms,raw_ms,mono_ms,real_ms,max_host_raw_delta_ms,max_event_gap_ms
+seal,3607,924750,924743,924742.716,981537.406,924218.962,12.919,131.827

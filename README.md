@@ -4,7 +4,7 @@ LoopInv 读取整数循环 JSON 或线性 Horn 子句 SMT-LIB，用 ICE 学习�
 
 [冻结版泛化评测](benchmarks/heldout/RESULTS.md) · [逐例对照](benchmarks/heldout/decisions.csv) · [旧版方法与数据集名称](benchmarks/generalization/NAMES.md) · [旧版泛化报告](benchmarks/generalization/RESULTS.md) · [开发集消融](benchmarks/generalization/ABLATION.md)
 
-**CHC 正式评测已冻结主版本** [LoopInv context-steady](https://github.com/UltiMadow/sa-project/tree/m14.5-frozen)（M14.5，`a3b65f1`）。[正式消融与泛化方案](docs/chc26-review/final-plan.md)和[冻结清单](docs/chc26-review/freeze.json)记录了实验分工与配置。安装依赖并取得 Git 标签后，运行 `build/venv/bin/python -m evaluation.chc_freeze --smoke` 即可用两个合成样例核对历史快照。[805 题正式开发集实验](benchmarks/chc26/formal-dev/NOTES.md)单列消融和外部对照。[五方法评测驱动及异常规则](docs/chc26-review/driver.md)已另行冻结。最终留出集尚未运行。
+**CHC 正式评测已冻结主版本** [LoopInv context-steady](https://github.com/UltiMadow/sa-project/tree/m14.5-frozen)（M14.5，`a3b65f1`）。[正式消融与泛化方案](docs/chc26-review/final-plan.md)和[冻结清单](docs/chc26-review/freeze.json)记录了实验分工与配置。安装依赖并取得 Git 标签后，运行 `build/venv/bin/python -m evaluation.chc_freeze --smoke` 即可用两个合成样例核对历史快照。[805 题正式开发集实验](benchmarks/chc26/formal-dev/NOTES.md)单列消融和外部对照。[五方法评测驱动及异常规则](docs/chc26-review/driver.md)已另行冻结。[346 题最终留出评测](benchmarks/chc26/formal-holdout/NOTES.md)已完成，原始结果与证据均已封存。
 
 工作区另保留 `context-handoff`（M14.7）用于调度消融。参见[完整开发集实验](benchmarks/chc26/handoff-context/NOTES.md)、[复现说明](#m147--八槽调度消融)、[上轮比较](benchmarks/chc26/paced-context/NOTES.md)与[项目收尾建议](docs/chc26-review/closeout.md)。
 
@@ -1612,6 +1612,19 @@ python -m evaluation.handoff_probe "$D" --measure
 ```
 
 主测只读取 805 个开发输入。每题每个方法为单核、10 秒、1 GiB，固定 8 槽。主测与两轮复测分开保存。最后一条命令对预选的 8 个开发样本单独执行四轮平衡顺序的插桩实验，保留各阶段耗时、轮数与剩余预算。插桩结果不参与主表计分。
+
+### 最终留出集泛化与效率对照
+
+[详细报告](benchmarks/chc26/formal-holdout/NOTES.md) · [交互筛选页](benchmarks/chc26/formal-holdout/analysis/explore.html) · [五方法主表](benchmarks/chc26/formal-holdout/RESULTS.md) · [逐题明细](benchmarks/chc26/formal-holdout/analysis/cases.csv) · [程序族区间](benchmarks/chc26/formal-holdout/intervals.csv) · [时钟核验](benchmarks/chc26/formal-holdout/clocks.csv)
+
+346 题、69 个留出程序组，每题五种方法各执行一次。LoopInv 证明 161/215 个安全程序，检出 112/131 个错误，解决率 78.90%。Golem Spacer 和 Z3 Spacer 分别解决 292 和 287 题。独立重放 344 份可复核证据，未发现相反判定。程序族重抽样下主版与这两种原生方法的解决率差区间均跨零。耗时需结合报告中的 WSL 时钟告警解释。
+
+使用仓库内的封存归档即可离线校验并复算补充分析，需 Python 3.11+，不重新启动求解器。交互页请下载后在浏览器中打开。正式批次已完成，不能把这 346 题继续用作未见测试集。
+
+```bash
+(cd benchmarks/chc26/formal-holdout && sha256sum -c SHA256SUMS)
+python3 docs/chc26-review/generalization.py
+```
 
 ### 正式评测驱动与时钟核验
 

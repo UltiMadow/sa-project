@@ -1,0 +1,5 @@
+method,scope,n,groups,seed,draws,main_delta_pp,low_pp,high_pp
+spacer,all,346,69,145,10000,-4.04624,-12.08229,8.27365
+golem-spacer,all,346,69,145,10000,-5.49133,-10.57144,2.55498
+eldarica,all,346,69,145,10000,29.47977,12.37074,40.09465
+ice-dt,safe,215,66,145,10000,41.86047,31.14706,54.16667

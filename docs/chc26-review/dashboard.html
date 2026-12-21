@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopInv · 最终留出集对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:30px 4%;max-width:1400px;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#152e3a;background:#f5f7f9}
+header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}h1{margin:0;font-size:28px;letter-spacing:.02em}
+h2{font-size:18px;margin:0 0 12px}p{margin:6px 0;color:#476174}small{font-size:13px}a{color:#006f73}nav{margin-top:8px}
+section{margin-top:20px;border:1px solid #dce4e9;background:white;border-radius:12px;padding:20px;min-width:0}
+.fields{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+label{display:flex;flex-direction:column;font-size:13px;color:#355267;gap:5px}
+select,button,input{font:inherit;background:white;border:1px solid #bdcbd5;border-radius:6px;padding:8px 12px;color:#142e43;min-height:39px}
+button{cursor:pointer;background:#153c4e;color:white}button:hover{background:#286170}.plot{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:16px;align-items:start}
+svg{width:100%;display:block;overflow:visible}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid #e5edf0}th{font-size:13px;background:#f0f5f7;color:#415869}
+td:first-child,th:first-child{text-align:left}.top{font-weight:700;color:#006f66}
+tbody tr:hover{background:#f4fafb}.muted{color:#637587;font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#details{max-height:520px}#details th{position:sticky;top:0}
+#details td:first-child{white-space:normal;word-break:break-all;min-width:230px}
+#details td{font-size:13px}#details td.good{color:#05664e}#details td.bug{color:#834e00}
+#details td.undecided{color:#72808b}#details span{display:block;font-size:12px;color:#5c7282}
+#subset{font-weight:650;margin-left:auto}#empty{min-height:1.5em}
+@media(max-width:1060px){.plot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+<div><small>CHC-COMP 2026 · LIA-Lin　/　346 题 · 69 个程序族</small>
+<h1>LoopInv 最终留出集对照</h1>
+<p>同一程序固定单核，每种方法最多 10 秒、1 GiB。共 8 槽。</p></div>
+<nav><a href="../scores.csv">正式统计</a>　<a href="../intervals.csv">配对区间</a>　<a href="cases.csv">逐题 CSV</a></nav>
+</header>
+<section class="fields">
+<label>参考类型<select id="direction"><option value="">全部参考类型</option><option value="safe">安全参考</option><option value="bug">错误参考</option><option value="weak">弱参考</option></select></label>
+<label>结构<select id="shape"><option value="">全部结构</option><option value="mixed">单关系布尔混合</option><option value="integer">单关系纯整数</option><option value="other">其他关系数</option></select></label>
+<label>来源<select id="source"><option value="">全部来源</option></select></label>
+<label>程序或族名<input id="query" type="search" placeholder="输入路径片段或族名"></label>
+<button id="reset" type="button">恢复全体</button>
+<div id="subset" aria-live="polite"></div>
+</section>
+<div class="plot">
+<section><h2>随时间累计的有效答案</h2>
+<svg id="curve" viewBox="0 0 590 320" role="img" aria-label="到各耗时为止的累计解决题数"></svg>
+<p class="muted">横轴为单题外部耗时，曲线来自相同的一次测量。不同截止时间点不代表重新设定预算后的得分。</p></section>
+<section><h2>当前筛选下的效果</h2>
+<div class="scroll"><table><thead><tr><th>方法</th><th>解决</th><th>1 秒内</th><th>超时</th><th>PAR-2 秒</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="muted">争议题保留分母，未计有效答案。PAR-2 将未解决项按 20 秒计入均值。ICE-DT 只适合在安全参考上比较。弱参考的解决仅表示有明确判定。</p></section>
+</div>
+<section><h2>逐题判定与耗时</h2>
+<div class="fields"><label>对照方法<select id="baseline"></select></label>
+<label>仅筛选此表<select id="difference">
+<option value="">全部记录</option><option value="win">仅 LoopInv 解决</option><option value="loss">仅对照解决</option>
+<option value="common">共同解决</option><option value="neither">共同未决</option><option value="dispute">争议</option>
+</select></label><p id="count" aria-live="polite"></p></div>
+<p class="muted">选择 ICE-DT 后配对明细限于安全参考。每项显示原始判定和计分耗时，单位为秒。</p>
+<div id="details" class="scroll"><table><thead><tr><th>输入 / 参考类型</th><th>LoopInv</th><th>Spacer</th><th>Golem</th><th>Eldarica</th><th>ICE-DT</th></tr></thead><tbody id="records"></tbody></table></div>
+</section>
+<script type="application/json" id="cases">__CASES__</script>
+<script>
+const data=JSON.parse(document.getElementById("cases").textContent);
+const methods=["context-steady","spacer","golem-spacer","eldarica","ice-dt"];
+const names=["LoopInv","Spacer","Golem","Eldarica","ICE-DT"];
+const colors=["#00776f","#3952ab","#b45510","#963f78","#526572"];
+const $=id=>document.getElementById(id);
+const kind=r=>["sat_validated","sat"].includes(r.label)?"safe":r.label==="unsat"?"bug":"weak";
+const ok=(r,m)=>!r.dispute&&["PROVED","VIOLATED"].includes(r[m]);
+function cell(row,s,cls=""){const td=row.insertCell();td.className=cls;td.textContent=s;return td}
+function add(el,s){const x=document.createElement("span");x.textContent=s;el.append(x)}
+function match(r){
+  const q=$("query").value.trim().toLowerCase();
+  return (!$("direction").value||kind(r)===$("direction").value)&&(!$("shape").value||r.shape===$("shape").value)&&
+    (!$("source").value||r.source===$("source").value)&&[r.input,r.family,r.group].some(v=>v.toLowerCase().includes(q));
+}
+function category(r,m){
+  if(r.dispute)return "dispute";
+  return ok(r,methods[0])?(ok(r,m)?"common":"win"):(ok(r,m)?"loss":"neither");
+}
+function renderRows(){
+  const m=$("baseline").value, filter=$("difference").value;
+  const sub=data.filter(r=>match(r)&&(m!=="ice-dt"||kind(r)==="safe")&&(!filter||category(r,m)===filter));
+  $("count").textContent=sub.length+" 道题";
+  const body=$("records");body.replaceChildren();
+  for(const r of sub){
+    const tr=body.insertRow(); const td=cell(tr,r.input);
+    add(td,r.label+" · "+r.family+(r.dispute?" · "+r.dispute:""));
+    for(const key of methods){
+      const v=cell(tr,r[key],!ok(r,key)?"undecided":r[key]==="PROVED"?"good":"bug");
+      add(v,(r[key+"_ms"]/1000).toFixed(3));
+    }
+  }
+}
+function render(){
+  const sub=data.filter(match), n=sub.length;
+  $("subset").textContent=n+" 题 · "+new Set(sub.map(r=>r.group)).size+" 组";
+  const x=v=>46+v*0.052,y=v=>277-248*v/Math.max(n,1);
+  let grid='<g font-size="13" fill="#435e70">';
+  const ticks=new Set([0,1,2,3,4].map(i=>Math.round(i*n/4)));
+  for(const v of ticks)grid+='<path stroke="#dae4ea" d="M46 '+y(v)+'h520"/><text x="37" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  for(const t of [0,1,2,3,4,5,6,7,8,9,10])grid+='<text x="'+x(t*1000)+'" y="300" text-anchor="middle">'+t+'</text>';
+  grid+='<text x="3" y="13">题</text><text x="575" y="300">秒</text></g>';
+  $("totals").replaceChildren();
+  methods.forEach((m,i)=>{
+    const ms=sub.filter(r=>ok(r,m)).map(r=>r[m+"_ms"]).sort((a,b)=>a-b);
+    const tr=$("totals").insertRow();const name=cell(tr,names[i],i===0?"top":"");
+    const dot=document.createElement("b");dot.className="dot";dot.style.background=colors[i];name.prepend(dot);
+    cell(tr,ms.length);cell(tr,ms.filter(t=>t<=1000).length);cell(tr,sub.filter(r=>r[m]==="TIMEOUT").length);
+    cell(tr,n?((ms.reduce((a,b)=>a+b,0)/1000+(n-ms.length)*20)/n).toFixed(3):"—");
+    let line="M46 277";
+    ms.forEach((t,j)=>{line+="H"+x(t).toFixed(2)+"V"+y(j+1).toFixed(2)});
+    if(n)grid+='<path fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===0?3:2)+'" d="'+line+'H566"><title>'+names[i]+' '+ms.length+'</title></path>';
+  });
+  $("curve").innerHTML=grid;renderRows();
+}
+for(const src of [...new Set(data.map(r=>r.source))].sort())$("source").add(new Option(src,src));
+methods.slice(1).forEach((m,i)=>$("baseline").add(new Option(names[i+1],m)));
+for(const key of ["shape","source","direction","query"])$(key).oninput=render;
+for(const key of ["baseline","difference"])$(key).onchange=renderRows;
+$("reset").onclick=()=>{for(const key of ["shape","source","direction","query","difference"])$(key).value="";$("baseline").value="spacer";render()};
+render();
+</script></html>

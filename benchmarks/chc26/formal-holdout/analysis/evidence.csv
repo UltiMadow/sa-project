@@ -1,0 +1,17 @@
+method,status,evidence,independent_replay,n
+context-steady,PROVED,rule-model,1,161
+context-steady,TIMEOUT,,0,1
+context-steady,UNKNOWN,,0,72
+context-steady,VIOLATED,trace,1,112
+eldarica,ERROR,,0,30
+eldarica,PROVED,eldarica-verifySolutions,0,117
+eldarica,TIMEOUT,,0,145
+eldarica,VIOLATED,eldarica-verifySolutions,0,54
+golem-spacer,PROVED,golem-validated,0,183
+golem-spacer,TIMEOUT,,0,54
+golem-spacer,VIOLATED,golem-validated,0,109
+ice-dt,PROVED,rule-model,1,71
+ice-dt,UNKNOWN,,0,275
+spacer,PROVED,native-answer,0,175
+spacer,TIMEOUT,,0,59
+spacer,VIOLATED,native-answer,0,112
