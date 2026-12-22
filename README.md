@@ -2,6 +2,8 @@
 
 **[打开课程报告（PDF，11 页）](LoopInv.pdf)** · [下载 LaTeX 源码包](output/pdf/LoopInv-LaTeX.zip) · [查看实验总表](report/overall.csv) · [复现实验与编译论文](report/README.md)
 
+**[打开答辩幻灯片（PDF，28 页）](LoopInv-Defense.pdf)** · [逐页讲稿](output/pdf/LoopInv-Script.pdf) · [下载答辩 LaTeX 源码包](output/pdf/LoopInv-Defense-TeX.zip)
+
 LoopInv 接受整数循环 JSON 和线性 Horn 子句 SMT-LIB 文件，输出安全证明、错误路径或未决结果。只想试用时，按下面的步骤运行两个小样例即可，无需下载竞赛数据或安装外部求解器。
 
 ## 快速运行

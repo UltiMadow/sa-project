@@ -1,0 +1,769 @@
+% !TeX program = xelatex
+% 用 XeLaTeX 编译两次。可将姓名和学号填在下方空参数中。
+\documentclass[UTF8,aspectratio=169,10pt,fontset=fandol,scheme=plain]{ctexbeamer}
+\newcommand{\Presenter}{}
+\usepackage{amsmath,amssymb,tikz,pgfpages}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{lmodern}
+\usefonttheme{professionalfonts}
+\usefonttheme[onlymath]{serif}
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\definecolor{navy}{HTML}{193750}
+\definecolor{txt}{HTML}{242C32}
+\definecolor{quiet}{HTML}{505C66}
+\definecolor{linec}{HTML}{C9D1D7}
+\definecolor{sky}{HTML}{EDF2F6}
+\definecolor{blue}{HTML}{205581}
+\definecolor{grayfill}{HTML}{F3F5F6}
+\setbeamercolor{normal text}{fg=txt,bg=white}
+\setbeamercolor{math text}{fg=}
+\title{LoopInv：基于反例学习与有界模型检测的线性 Horn 子句验证}
+\author{\Presenter}
+\hypersetup{pdfsubject={软件分析课程答辩},pdfstartview=Fit,pdfpagemode=UseNone}
+\newcommand{\repo}{https://github.com/UltiMadow/sa-project}
+\newcommand{\sz}[1]{\fontsize{#1}{\fpeval{#1*1.41}}\selectfont}
+\newcommand{\lab}[6]{\node[anchor=#1,inner sep=0pt,outer sep=0pt,text=#5,font=\sffamily\sz{#4}] at (#2,#3) {#6};}
+\newcommand{\Lx}[5]{\lab{west}{#1}{#2}{#3}{#4}{#5}}
+\newcommand{\Rx}[5]{\lab{east}{#1}{#2}{#3}{#4}{#5}}
+\newcommand{\Cx}[5]{\lab{center}{#1}{#2}{#3}{#4}{#5}}
+\newcommand{\hair}[3]{\draw[linec,line width=.42pt] (#1,#3)--(#2,#3);}
+\newcommand{\lead}[1]{\Lx{.8}{1.56}{9.5}{quiet}{#1}}
+\newcommand{\lh}[3]{\Lx{#1}{#2}{11}{navy}{\bfseries #3}}
+\newcommand{\bodyt}[3]{\Lx{#1}{#2}{10}{txt}{#3}}
+\newcommand{\subt}[3]{\Lx{#1}{#2}{8.5}{quiet}{#3}}
+\newcommand{\closing}[1]{\Lx{.8}{7.65}{10.5}{navy}{#1}}
+\newcommand{\src}[1]{\Rx{13.91}{8.49}{6.5}{quiet}{#1}}
+\newcommand{\num}[1]{\textcolor{blue}{\bfseries #1}}
+\newcommand{\ttx}[1]{{\ttfamily #1}}
+\tikzset{go/.style={-{Stealth[length=4.3pt,width=4pt]},line width=.8pt,draw=quiet},gridl/.style={line width=.35pt,draw=linec},pathl/.style={-{Stealth[length=5pt]},line width=1pt,draw=blue}}
+% 虚线是 x、y 和 x-y 取界后的覆盖范围。第二幅图仅演示增加单侧上界 2x-y<=0 的效果。
+\newcommand{\mergeplot}[1]{%
+\begin{scope}[shift={(1.67,6.45)},x=1.81cm,y=1.81cm]
+\ifnum#1=1\relax
+\fill[blue!18!white] (0,0)--(1,2)--(0,1)--cycle;
+\else
+\fill[blue!13!white] (0,0)--(1,1)--(1,2)--(0,1)--cycle;
+\fi
+\draw[quiet,dashed,line width=.6pt] (0,0)--(1,1)--(1,2)--(0,1)--cycle;
+\draw[go] (-.12,0)--(1.95,0) node[below=2pt] {$x$};
+\draw[go] (0,-.13)--(0,2.39) node[left=1pt,yshift=-3pt] {$y$};
+\foreach \p in {1,2}{\draw[quiet] (-.04,\p)--(.04,\p);\node[left=3pt,quiet,font=\sz{8}] at (0,\p){$\p$};}
+\draw[quiet] (1,-.04)--(1,.04);
+\node[below=2pt,quiet,font=\sz{8}] at (1,0){$1$};
+\ifnum#1=1\relax
+\draw[blue,line width=1.2pt] (-.045,-.09)--(1.14,2.28);
+\fi
+\fill[blue] (0,0) circle(2.2pt) (1,2) circle(2.2pt);
+\node[below left=1pt,blue] at (0,0) {$A$};
+\node[right=4pt,blue] at (1,2) {$B$};
+\draw[txt,line width=1.5pt] (.94,1.06)--(1.06,.94) (.94,.94)--(1.06,1.06);
+\node[txt,right=4pt] at (1,1) {$q$};
+\ifnum#1=1\relax
+\node[blue,font=\sz{10},anchor=west] at (1.16,2.22) {$2x-y=0$};
+\fi
+\end{scope}}
+% 两张图共用同一组坐标。五条实线均来自 relation_reset.ice。
+% 参数 0 只画配套样本，参数 1 叠加两个待检查的端点配对。
+\newcommand{\resetgraph}[1]{%
+\Cx{4.42}{2.29}{10.5}{navy}{\bfseries 从正例向前搜索，得到两条前缀}
+\Cx{12.69}{2.29}{10.5}{navy}{\bfseries 从负例反向搜索，得到后缀}
+\Cx{1.42}{3.80}{11.5}{navy}{$(0,0)$}
+\Cx{3.55}{3.80}{11.5}{navy}{$(1,1)$}
+\Cx{5.67}{3.02}{11.5}{navy}{$(2,0)$}
+\Cx{7.69}{3.02}{11.5}{navy}{$(3,1)$}
+\ifnum#1=0\relax
+\Cx{7.69}{4.58}{11.5}{navy}{$(2,2)$}
+\else
+\Cx{7.69}{4.58}{11.5}{blue}{$\boldsymbol{(2,2)}$}
+\fi
+\Cx{11.32}{3.80}{11.5}{blue}{$\boldsymbol{(999,999)}$}
+\Cx{14.10}{3.80}{11.5}{navy}{$(1000,1000)$}
+\Cx{1.42}{3.15}{9}{quiet}{正例}
+\Cx{14.10}{3.15}{9}{quiet}{负例}
+\draw[go] (2.02,3.80)--(2.92,3.80);
+\draw[go] (4.13,3.60)--(5.02,3.18);
+\draw[go] (6.28,3.02)--(7.05,3.02);
+\draw[go] (4.13,4.00)--(5.36,4.58)--(7.02,4.58);
+\draw[go] (12.31,3.80)--(12.94,3.80);
+\ifnum#1=0\relax
+\draw[gridl,densely dashed] (9.35,2.40)--(9.35,3.38) (9.35,4.22)--(9.35,5.02);
+\Cx{9.35}{3.80}{9}{quiet}{缺口}
+\else
+\draw[go,dashed] (8.33,3.02)--(10.30,3.61);
+\Cx{9.43}{2.90}{9.5}{quiet}{$g=996$}
+\draw[pathl,dashed] (8.33,4.58)--(10.30,3.99);
+\Cx{9.43}{4.74}{9.5}{blue}{$g=997$}
+\fi}
+\newcommand{\sheet}[3]{%
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1cm,y=-1cm]
+\ifnum\value{framenumber}>1
+\Lx{.78}{.81}{16}{navy}{\bfseries #2}
+\Lx{.80}{8.49}{7}{quiet}{\textbf{LoopInv}\hspace{.44cm}#1}
+\Rx{15.2}{8.49}{7.5}{navy}{\bfseries\insertframenumber\,/\,\inserttotalframenumber}
+\fi
+#3
+\end{scope}
+\end{tikzpicture}
+\note{\raggedright\fontsize{8.5}{12.5}\selectfont\csname talk\insertframenumber\endcsname}
+\end{frame}}
+% 在第二屏显示备注时可启用下一行，然后重新编译两次。
+% \setbeameroption{show notes on second screen=right}
+\begin{document}
+
+% 1
+\expandafter\def\csname talk1\endcsname{\textbf{0:00 至 0:10\quad 说完问题就翻页。}\par\medskip 各位老师好，今天介绍 LoopInv。违反断言的状态，一定代表程序有错吗？}
+\sheet{}{}{
+\Lx{1.05}{1.24}{11}{quiet}{软件分析课程答辩}
+\Lx{.96}{3.10}{38}{navy}{\bfseries LoopInv}
+\Lx{1.02}{4.65}{16.5}{navy}{\bfseries 基于反例学习与有界模型检测的线性 Horn 子句验证}
+\Lx{1.06}{6.48}{11}{txt}{\Presenter}
+\Lx{1.06}{7.87}{9.5}{blue}{\href{\repo}{github.com/UltiMadow/sa-project}}
+}
+
+% 2
+\expandafter\def\csname talk2\endcsname{\textbf{0:10 至 0:25\quad 先指左下角的断言，再看右侧的不变量。}\par\medskip 每轮 i 加一，y 加二或三。退出时，y 至少是 n 的两倍吗？先试一个不变量。y 从零开始，一直非负。}
+\sheet{问题引入}{循环退出时，能保证 $y$ 至少是 $n$ 的两倍吗？}{
+\lead{对任意非负整数 $n$，每轮 $i$ 加 1，$y$ 可以加 2 或 3。断言必须对所有分支选择成立。}
+\lh{.8}{2.46}{非确定循环}
+\hair{.8}{7.33}{2.86}
+\Lx{.84}{3.38}{10.5}{txt}{\ttx{assume(n >= 0);}}
+\Lx{.84}{3.96}{10.5}{txt}{\ttx{i = 0; y = 0;}}
+\Lx{.84}{4.54}{10.5}{txt}{\ttx{while (i < n) \{}}
+\Lx{1.35}{5.12}{10.5}{txt}{\ttx{i = i + 1;}}
+\Lx{1.35}{5.70}{10.5}{txt}{\ttx{y = y + choice(2, 3);}}
+\Lx{.84}{6.28}{10.5}{txt}{\ttx{\}}}
+\Lx{.84}{6.86}{10.5}{blue}{\ttx{assert(y >= 2*n);}}
+\lh{8.02}{2.46}{先试一个简单的不变量}
+\hair{8.02}{15.2}{2.86}
+\Cx{11.59}{3.70}{17}{blue}{$\boldsymbol{I:\ y\geq 0}$}
+\Lx{8.02}{4.62}{10.5}{navy}{\bfseries 初始时}
+\bodyt{9.92}{4.62}{$y=0$，满足 $I$。}
+\Lx{8.02}{5.46}{10.5}{navy}{\bfseries 每轮后}
+\bodyt{9.92}{5.46}{$y$ 只会增加，仍满足 $I$。}
+\Lx{8.02}{6.46}{10.5}{navy}{因此每次到达循环头时，$y\ge0$ 都成立。}
+\closing{循环退出时还知道 $i\ge n$。结合 $y\ge0$，能推出断言 $y\ge 2n$ 吗？}
+\src{课程报告第 4 节\quad linear\_counter}
+}
+
+% 3
+\expandafter\def\csname talk3\endcsname{\textbf{0:25 至 0:40\quad 逐项代入三个数，停在第三个不等式。}\par\medskip 把待证公式取反，交给 Z3。三个变量都取一，y 非负，循环退出，却没达到二。这种状态真的能走到吗？}
+\sheet{问题引入}{$y\ge 0$ 一直成立，为什么仍然证明不了断言？}{
+\lead{要用 $y\ge0$ 证明安全，就要验证下面这个蕴含式。}
+\Cx{3.91}{2.41}{9.5}{quiet}{不变量}
+\Cx{7.94}{2.41}{9.5}{quiet}{退出条件}
+\Cx{12.05}{2.41}{9.5}{quiet}{目标断言}
+\Cx{3.91}{3.05}{15}{blue}{$y\ge0$}
+\Cx{5.91}{3.05}{13}{quiet}{$\land$}
+\Cx{7.94}{3.05}{15}{navy}{$i\ge n$}
+\Cx{9.96}{3.05}{15}{quiet}{$\Longrightarrow$}
+\Cx{12.05}{3.05}{15}{navy}{$y\ge 2n$}
+\hair{.8}{15.2}{3.67}
+\lh{.80}{4.27}{将上面的蕴含式取反，交给 Z3}
+\bodyt{.8}{4.93}{寻找满足退出条件且违反断言的状态。}
+\Cx{4.20}{5.87}{12}{navy}{$y\ge0\quad\land\quad i\ge n\quad\land\quad\textcolor{blue}{y<2n}$}
+\lh{8.18}{4.27}{三个变量都取 1 就满足条件}
+\Cx{11.61}{5.13}{15}{blue}{$\boldsymbol{(i,n,y)=(1,1,1)}$}
+\Cx{11.61}{5.99}{11.5}{txt}{$1\ge0\quad\land\quad1\ge1\quad\land\quad\textcolor{blue}{1<2}$}
+\hair{.8}{15.2}{6.74}
+\Lx{.8}{7.47}{11}{navy}{Z3 只检查了这三个条件。\quad\bfseries 程序真的能从初始状态走到 $(1,1,1)$ 吗？}
+\src{课程报告第 4.1 节\quad 状态顺序为 $(i,n,y)$}
+}
+
+% 4
+\expandafter\def\csname talk4\endcsname{\textbf{0:40 至 0:55\quad 沿两个箭头各走一次。这里仅检查 n 等于一的情况。}\par\medskip n 不变，输入就只能是一。走一步就退出，y 只能是二或三。这个坏点不可达，说明不变量太弱。}
+\sheet{问题引入}{为什么程序到不了 $(i,n,y)=(1,1,1)$？}{
+\lead{循环从不修改 $n$。要到达这个状态，输入就必须是 $n=1$，此时循环恰好执行一次。}
+\lh{.8}{2.48}{实际执行的两个分支}
+\hair{.8}{7.58}{2.86}
+\Cx{1.88}{4.51}{12.5}{navy}{$(0,1,0)$}
+\draw[go] (2.82,4.51)--(3.20,4.51)--(3.20,3.65)--(5.24,3.65);
+\draw[go] (3.20,4.51)--(3.20,5.37)--(5.24,5.37);
+\Cx{4.23}{3.31}{9}{quiet}{$y$ 加 2}
+\Cx{4.23}{5.04}{9}{quiet}{$y$ 加 3}
+\Cx{6.34}{3.65}{13}{navy}{$\boldsymbol{(1,1,2)}$}
+\Cx{6.34}{5.37}{13}{navy}{$\boldsymbol{(1,1,3)}$}
+\Cx{4.18}{6.13}{10}{navy}{两条路径都满足 $y\ge2$。}
+\lh{8.16}{2.48}{退出时，哪些 $y$ 值有可能出现？}
+\hair{8.16}{15.2}{2.86}
+\bodyt{8.16}{3.59}{不变量允许}
+\Rx{15.05}{3.59}{12}{navy}{$\{0,\textcolor{blue}{\boldsymbol{1}},2,3,4,\ldots\}$}
+\bodyt{8.16}{4.47}{实际可达}
+\Rx{15.05}{4.47}{12}{navy}{$\boldsymbol{\{2,3\}}$}
+\bodyt{8.16}{5.35}{可达且违反断言}
+\Rx{15.05}{5.35}{12}{navy}{$\varnothing$}
+\Lx{8.16}{6.13}{10}{navy}{这个反例只能说明不变量 $y\ge0$ 太弱。}
+\hair{.8}{15.2}{6.78}
+\Lx{.8}{7.51}{10.5}{navy}{\num{证明}\quad 如何学到更精确的不变量？}
+\Lx{8.16}{7.51}{10.5}{navy}{\num{证伪}\quad 如何找到通往坏点的真实路径？}
+\src{课程报告第 4、5 节\quad 这里只分析 $n=1$ 的情形}
+}
+
+% 5
+\expandafter\def\csname talk5\endcsname{\textbf{0:55 至 1:10\quad 沿虚线说明样本从哪里来。}\par\medskip 用 Horn 子句描述入口、转移和错误条件。证明要找不变量，检错要找真实路径。两边可以共享样本。}
+\sheet{求解框架}{同一组 Horn 规则支持证明和证伪}{
+\lead{线性约束 Horn 子句（CHC）用关系 $R$ 表示程序位置上的状态集合。}
+\Cx{2.59}{2.36}{9}{quiet}{初始事实}
+\Cx{2.59}{2.97}{12}{navy}{$P(x)\Rightarrow R(x)$}
+\Cx{7.87}{2.36}{9}{quiet}{状态转移}
+\Cx{7.87}{2.97}{12}{navy}{$R(x)\land T(x,x')\Rightarrow R(x')$}
+\Cx{13.22}{2.36}{9}{quiet}{错误查询}
+\Cx{13.22}{2.97}{12}{navy}{$R(x)\land B(x)\Rightarrow\bot$}
+\draw[quiet,line width=.6pt] (2.59,3.43)--(2.59,3.72)--(13.22,3.72)--(13.22,3.43) (7.87,3.43)--(7.87,3.72);
+\foreach \xx in {3.46,12.54}{\draw[go] (\xx,3.72)--(\xx,4.2);}
+\Cx{3.46}{4.61}{12}{navy}{\bfseries 学习归纳不变量}
+\Cx{3.46}{5.25}{9.5}{txt}{ICE 谓词搜索或分区抽象学习}
+\Cx{12.54}{4.61}{12}{navy}{\bfseries BMC 搜索错误路径}
+\Cx{12.54}{5.25}{9.5}{txt}{从初始状态出发寻找坏状态}
+\draw[pathl,densely dashed] (5.98,4.97)--(10.02,4.97);
+\Cx{8}{4.60}{8.5}{blue}{复用反例样本}
+\draw[go] (3.46,5.73)--(3.46,6.24);
+\draw[go] (12.54,5.73)--(12.54,6.24);
+\Cx{3.46}{6.66}{10}{navy}{解释满足原始规则\quad\textbf{PROVED}}
+\Cx{12.54}{6.66}{10}{navy}{路径重放通过\quad\textbf{VIOLATED}}
+\Cx{8}{7.67}{10.5}{navy}{两类搜索共享时限。截止前没有证据通过核验，返回 \textbf{UNKNOWN}。}
+\src{课程报告第 2、3 节}
+}
+
+% 6
+\expandafter\def\csname talk6\endcsname{\textbf{1:10 至 1:25\quad 按初始、转移和退出顺序指三行。}\par\medskip 入口成立，每步保持，就能覆盖任意轮次。退出时还要推出断言。三项分别取反，请 Z3 找反例。}
+\sheet{证据核验}{为什么学到的公式能覆盖任意多轮循环？}{
+\lead{开头的循环在 $i\ge n$ 时退出（$E$），要求 $y\ge2n$（$Q$）。候选不变量 $I$ 必须满足下列条件。}
+\foreach \yy/\namex/\eqx/\t in {
+2.63/初始性/{P(x)\Rightarrow I(x)}/{每个入口都满足不变量。},
+3.70/归纳性/{I(x)\land T(x,x')\Rightarrow I(x')}/{每步合法执行保持不变量。},
+4.77/安全性/{I(x)\land E(x)\Rightarrow Q(x)}/{退出时断言成立。}}{
+\Lx{.8}{\yy}{11}{blue}{\bfseries\namex}
+\Lx{3.31}{\yy}{12}{navy}{$\eqx$}
+\Lx{10.02}{\yy}{10}{txt}{\t}
+\hair{.8}{15.2}{\yy+.5}}
+\lh{.8}{5.93}{局部查询和整组 CHC 的 SAT 含义不同}
+\bodyt{.8}{6.66}{每条规则的反例查询均为 UNSAT，说明存在满足全部规则的解释，整组 CHC 为 SAT。}
+\bodyt{.8}{7.40}{若能从事实推出错误，任何解释都会产生矛盾，整组 CHC 为 UNSAT。}
+\src{课程报告第 2、3 节\quad 坏状态 $B=E\land\neg Q$}
+}
+
+% 7
+\expandafter\def\csname talk7\endcsname{\textbf{1:25 至 1:40\quad 先讲首尾两行，最后停在中间一行。}\par\medskip 正例要接纳，负例要排除。蕴含例给出一步转移，起点未必可达，只有接纳起点才必须接纳后继。}
+\sheet{安全证明}{验证失败会给出哪三类样本？}{
+\lead{Z3 给出状态 $s$ 或一步转移 $s\to t$。每个样本都对正确的不变量 $H$ 提出一条必要条件。}
+\lh{.8}{2.46}{归纳条件}
+\lh{4.00}{2.46}{交给 Z3 的反例查询}
+\lh{10.21}{2.46}{对下一轮候选的要求}
+\hair{.8}{15.2}{2.85}
+\foreach \yy/\ch/\f/\g/\h in {
+3.43/初始性/{P(x)\land\neg I(x)}/正例/{H(s)},
+4.58/归纳性/{I(x)\land T(x,x')\land\neg I(x')}/蕴含例/{H(s)\Rightarrow H(t)},
+5.73/安全性/{I(x)\land B(x)}/负例/{\neg H(s)}}{
+\bodyt{.81}{\yy}{\ch}
+\Lx{4}{\yy}{11.5}{txt}{$\f$}
+\Lx{10.21}{\yy}{10}{blue}{\bfseries\g}
+\Lx{11.84}{\yy}{11.5}{navy}{$\h$}
+\hair{.8}{15.2}{\yy+.55}}
+\Lx{.8}{6.92}{11}{navy}{\bfseries 为什么保留蕴含关系？}
+\bodyt{.8}{7.62}{合法的一步 $s\to t$ 可能从不可达状态出发。只有当 $H$ 包含 $s$ 时，才要求它也包含 $t$。}
+\src{课程报告第 4.1 节\quad $B(x)=E(x)\land\neg Q(x)$}
+}
+
+% 8
+\expandafter\def\csname talk8\endcsname{\textbf{1:40 至 1:50\quad 左右是两种构造候选的方式。调度取决于程序结构和预算，无需依次跑完。}\par\medskip ICE 搜索公式，抽象学习构造区域。两者共用样本和验证器。}
+\sheet{安全证明}{两种方法怎样从样本中学出不变量？}{
+\lead{LoopInv 根据程序结构和剩余时间选择学习方法。两种方法都能复用已有样本。}
+\Cx{8}{2.32}{11.5}{navy}{\bfseries 正例、负例与蕴含例}
+\draw[go] (5.98,2.32)--(4.13,2.32)--(4.13,2.86);
+\draw[go] (10.02,2.32)--(11.87,2.32)--(11.87,2.86);
+\Cx{4.13}{3.32}{13}{blue}{\bfseries ICE 谓词搜索}
+\Cx{11.87}{3.32}{13}{blue}{\bfseries 分区抽象学习}
+\Cx{4.13}{4.10}{11}{navy}{\bfseries 哪个公式符合全部样本？}
+\Cx{11.87}{4.10}{11}{navy}{\bfseries 哪些区域能覆盖所有可达状态？}
+\Cx{4.13}{4.91}{10}{txt}{选择原子谓词，尝试合取或受限析取。}
+\Cx{4.13}{5.55}{10}{txt}{表达能力不足时，求解新谓词的系数。}
+\Cx{11.87}{4.91}{10}{txt}{按控制状态分区，从入口传播并合并。}
+\Cx{11.87}{5.55}{10}{txt}{区域误纳坏点时，追溯来源并精化。}
+\draw[go] (4.13,5.99)--(4.13,6.51)--(5.50,6.51);
+\draw[go] (11.87,5.99)--(11.87,6.51)--(10.50,6.51);
+\Cx{8}{6.51}{11.5}{navy}{\bfseries 候选不变量 $I$}
+\hair{.8}{15.2}{7.04}
+\Cx{8}{7.65}{10.5}{navy}{Z3 按原始规则核验 $I$。发现反例就继续学习，三项检查全部通过才返回 \textbf{PROVED}。}
+\src{课程报告第 4 节}
+}
+
+% 9
+\expandafter\def\csname talk9\endcsname{\textbf{1:50 至 2:10\quad 沿上方箭头送出候选，再沿回程箭头带回反例。对照下方两种无解。}\par\medskip 先看 ICE。学习器提出符合样本的公式，验证器找到反例就送回去重学。\par 拟合无解，就扩大候选范围。三类反例查询都无解，才能证明安全。}
+\sheet{证明一\quad ICE 谓词搜索}{ICE 如何从反例中学到不变量？}{
+\lead{从空样本集 $D$ 和一组初始谓词开始。每一轮，学习器都要满足此前积累的全部样本。}
+\Cx{3.66}{2.60}{12}{navy}{\bfseries 学习器选择候选公式}
+\Cx{3.66}{3.25}{10}{txt}{寻找符合样本集 $D$ 的 $H$}
+\Cx{12.34}{2.60}{12}{navy}{\bfseries 验证器检查程序规则}
+\Cx{12.34}{3.25}{10}{txt}{用 Z3 检查三个验证条件}
+\draw[go] (6.16,2.92)--(9.84,2.92);
+\Cx{8}{2.57}{10}{quiet}{提交候选}
+\Cx{8}{3.30}{10.5}{navy}{$I\gets H$}
+\draw[pathl] (12.34,3.69)--(12.34,4.48)--(3.66,4.48)--(3.66,3.69);
+\Cx{8}{4.08}{10.5}{blue}{\bfseries 找到反例，加入样本集 $D$}
+\Cx{8}{4.98}{9.5}{txt}{例如，$y\ge 0$ 允许坏点 $(1,1,1)$，下一轮必须满足 $\neg H(1,1,1)$。}
+\hair{.80}{15.2}{5.45}
+\lh{.80}{5.92}{样本拟合查询为 UNSAT}
+\lh{8.29}{5.92}{三个反例查询均为 UNSAT}
+\bodyt{.8}{6.51}{现有候选都无法满足样本。}
+\bodyt{.8}{7.06}{尝试析取或合成新谓词，再次拟合。}
+\bodyt{8.29}{6.51}{候选满足全部验证条件。}
+\bodyt{8.29}{7.06}{核验原始规则后，返回 \num{PROVED}。}
+\Lx{.8}{7.84}{9}{quiet}{若无法继续扩展或本阶段预算耗尽，ICE 保留样本供后续搜索使用，程序安全性仍未确定。}
+\src{课程报告第 4.1 节\quad 算法 1}
+}
+
+% 10
+\expandafter\def\csname talk10\endcsname{\textbf{2:10 至 2:25\quad 先指相同的两行真值，再指最右列互相矛盾的开关。}\par\medskip 给谓词配开关，选中的用“且”连接。阴影里两行真值相同，接纳后继要求关掉第一个开关，排除负例却要打开它。}
+\sheet{证明一\quad ICE 谓词搜索}{如何从已有谓词中构造候选不变量？}{
+\lead{LoopInv 从初始条件、守卫和断言中提取比较式，也从转移关系推导数值界。这里只看两个谓词。}
+\Cx{4.15}{2.53}{13.5}{navy}{$\displaystyle H_z(x)=\bigwedge_j\left(z_j\Rightarrow p_j(x)\right)$}
+\bodyt{7.81}{2.25}{每个谓词 $p_j$ 有一个开关 $z_j$，由 Z3 求解。}
+\bodyt{7.81}{2.87}{用“且”连接所有选中的谓词。}
+\Lx{.85}{3.65}{10}{navy}{\bfseries 状态 $(i,n,y)$}
+\Cx{5.63}{3.65}{10.5}{navy}{$p_1:\ y=0$}
+\Cx{8.10}{3.65}{10.5}{navy}{$p_2:\ y\ge0$}
+\Cx{10.83}{3.65}{10}{navy}{\bfseries 样本要求}
+\Cx{13.88}{3.65}{10}{navy}{\bfseries 开关 $z_1$}
+\hair{.8}{15.2}{4.02}
+\fill[sky] (4.40,4.85) rectangle(9.31,6.47);
+\foreach \yy/\nm/\pt/\a/\b/\vote/\z in {
+4.44/正例/{(0,1,0)}/真/真/接纳/{均可},
+5.26/后继/{(1,1,2)}/假/真/接纳/{$\mathsf{false}$},
+6.07/负例/{(1,1,1)}/假/真/排除/{$\mathsf{true}$}}{
+\bodyt{.85}{\yy}{\nm}
+\Lx{1.99}{\yy}{11}{txt}{$\pt$}
+\Cx{5.63}{\yy}{10}{txt}{\a}
+\Cx{8.10}{\yy}{10}{txt}{\b}
+\Cx{10.83}{\yy}{10}{txt}{\vote}
+\Cx{13.88}{\yy}{10.5}{blue}{\z}}
+\hair{.8}{15.2}{6.48}
+\Lx{.80}{7.02}{10.5}{navy}{\bfseries 后继和负例在两个谓词上的真值完全相同。}
+\bodyt{.8}{7.66}{接纳后继要求关闭 $z_1$，排除负例却要求打开它。下一步再考虑断言里的 $y\ge2n$。}
+\src{课程报告第 4.2 节\quad linear\_counter}
+}
+
+% 11
+\expandafter\def\csname talk11\endcsname{\textbf{2:25 至 2:40\quad 指左表的后两行，再看右侧转移。子句在第六轮出现，右侧转移来自第八轮。}\par\medskip 用“或”连接断言和 y 等于零，能满足左边三个样本。可当 n 为二，它却排除了合法的中间状态。}
+\sheet{证明一\quad ICE 谓词搜索}{受限析取能分开这两个状态吗？}{
+\lead{从断言中取出 $y\ge 2n$，与 $y=0$ 用“或”连成一个子句。ICE 可以把整个子句作为一个候选项。}
+\Cx{8}{2.49}{15}{blue}{$\boldsymbol{C(i,n,y)=(y=0)\ \lor\ (y\ge 2n)}$}
+\lh{.8}{3.39}{$n=1$ 时，子句符合这三个样本}
+\hair{.80}{7.60}{3.78}
+\Lx{.81}{4.22}{9.5}{quiet}{状态 $(i,n,y)$}
+\Cx{4.15}{4.22}{10}{quiet}{$y=0$}
+\Cx{5.53}{4.22}{10}{quiet}{$y\ge2n$}
+\Cx{7.02}{4.22}{10}{quiet}{$C$}
+\foreach \yy/\nm/\pt/\uval/\vval/\res in {
+4.99/正例/{(0,1,0)}/真/假/接纳,
+5.74/后继/{(1,1,2)}/假/真/接纳,
+6.49/负例/{(1,1,1)}/假/假/排除}{
+\bodyt{.81}{\yy}{\nm}
+\Lx{1.78}{\yy}{10.5}{txt}{$\pt$}
+\Cx{4.15}{\yy}{10}{txt}{\uval}
+\Cx{5.53}{\yy}{10}{txt}{\vval}
+\Cx{7.02}{\yy}{10}{blue}{\bfseries\res}}
+\lh{8.13}{3.39}{$n=2$ 时，第一步就破坏了子句}
+\hair{8.13}{15.2}{3.78}
+\Cx{11.67}{4.69}{13}{navy}{$(0,2,0)\quad\xrightarrow{\ y\gets y+2\ }\quad(1,2,2)$}
+\Cx{9.62}{5.44}{10}{txt}{$y=0$，接纳}
+\Cx{13.74}{5.44}{10}{blue}{$0<y<4$，排除}
+\bodyt{8.14}{6.14}{这条转移合法，后继却不满足 $C$。}
+\bodyt{8.14}{6.72}{此时循环还没结束，$y$ 无须达到 $2n$。}
+\hair{.8}{15.2}{7.11}
+\closing{入口必须接纳，所以这个后继也必须接纳。怎样用当前进度 $i$ 给 $y$ 设下界？}
+\src{课程报告第 4.2、4.3 节\quad linear\_counter 第 6 轮的子句与第 8 轮的转移}
+}
+
+% 12
+\expandafter\def\csname talk12\endcsname{\textbf{2:40 至 3:10\quad 左侧只演算三个样本，完整求解还保留其他样本。右侧指出新谓词也接纳上页的中间状态。}\par\medskip 保留样本，用 Z3 求不等式的系数。代入正例和后继得到两个上界。负例必须排除，左侧至少比 d 大一。\par 令 b 和 d 为零，c 为负一，a 只能是二。两倍 i 减 y 从零开始，每步不变或减一，所以退出时断言成立。}
+\sheet{证明一\quad ICE 谓词搜索}{如何从反例中合成新的线性谓词？}{
+\lead{保留 ICE 样本，让 Z3 为 $H(i,n,y)\equiv ai+bn+cy\le d$ 求小整数系数。下面用其中三个样本演算。}
+\lh{.80}{2.35}{把样本代入模板}
+\hair{.80}{7.60}{2.71}
+\bodyt{.80}{3.19}{接纳正例 $(0,1,0)$}
+\Rx{7.49}{3.19}{11}{navy}{$b\le d$}
+\bodyt{.80}{3.98}{保持转移 $(0,1,0)\to(1,1,2)$}
+\Cx{4.12}{4.64}{11.5}{navy}{$b\le d\ \Rightarrow\ a+b+2c\le d$}
+\bodyt{.80}{5.43}{排除负例 $(1,1,1)$}
+\Rx{7.49}{5.43}{11}{navy}{$a+b+c\ge d+1$}
+\subt{.8}{6.04}{整数取值下，违反上界 $d$ 就意味着至少为 $d+1$。}
+\lh{8.10}{2.35}{手算一个可行解}
+\hair{8.10}{15.20}{2.71}
+\bodyt{8.10}{3.19}{先看 $b=d=0$ 的情形。}
+\Cx{11.65}{3.88}{12}{navy}{$a+2c\le0,\qquad a+c\ge1$}
+\bodyt{8.10}{4.56}{取 $c=-1$，则 $a\le2$ 且 $a\ge2$。}
+\Cx{11.65}{5.29}{15}{blue}{$\boldsymbol{2i-y\le0}$}
+\Cx{11.65}{6.02}{9.5}{navy}{接纳中间状态 $(1,2,2)$，排除负例 $(1,1,1)$。}
+\hair{.8}{15.2}{6.42}
+\Lx{.8}{6.98}{10.5}{navy}{\bfseries 归纳核验\qquad\mdseries 初始时 $2i-y=0$，此后每轮 $2i-y$ 保持不变或减 1。}
+\Lx{.8}{7.65}{10.5}{navy}{退出时 $i\ge n$，所以 $y\ge2i\ge2n$。\quad\textbf{PROVED}}
+\src{课程报告第 4.3 节\quad adaptive-linear 第 9 轮}
+}
+
+% 13
+\expandafter\def\csname talk13\endcsname{\textbf{3:10 至 3:35\quad 先沿左侧向下，再指右侧三种结果。优先选能区分正负例或在转移中经常变化的控制位。}\par\medskip 抽象学习先按控制位分区，纳入正例。沿已知转移传播覆盖要求。只要起点被覆盖，后继就得并入所属分区。\par Z3 再查完整规则。遗漏就补入，误纳坏点就追查原因，精化后重建。}
+\sheet{证明二\quad 分区抽象学习}{抽象学习怎样从入口逐步构造不变量？}{
+\lead{先选择控制位划分状态。每个分区从空集开始，用数值范围表示其中的状态。}
+\lh{.82}{2.37}{1\quad 将正例放入各自的分区}
+\bodyt{.82}{2.96}{先记录单个变量与变量差值的范围。}
+\draw[go] (1.00,3.30)--(1.00,3.73);
+\lh{.82}{4.10}{2\quad 沿已知的转移反复传播}
+\bodyt{.82}{4.67}{若区域覆盖 $s$ 且有 $s\to t$，就将 $t$}
+\bodyt{.82}{5.23}{合并到它所属的分区，直到区域不再扩大。}
+\draw[go] (1.00,5.53)--(1.00,5.92);
+\lh{.82}{6.29}{3\quad 用 Z3 检查候选不变量}
+\bodyt{.82}{6.88}{将各分区的公式用“或”连接，提交核验。}
+\draw[pathl] (7.46,6.29)--(7.99,6.29)--(7.99,2.38)--(8.49,2.38);
+\draw[pathl] (7.99,4.10)--(8.49,4.10);
+\draw[pathl] (7.99,6.29)--(8.49,6.29);
+\lh{8.78}{2.38}{遗漏入口或后继}
+\bodyt{8.78}{2.96}{补入遗漏的点，回到第 2 步继续传播。}
+\lh{8.78}{4.10}{误纳坏点}
+\bodyt{8.78}{4.67}{追溯合并来源，细分控制状态、补阈值}
+\bodyt{8.78}{5.23}{或增加数值方向，回到第 1 步重建。}
+\lh{8.78}{6.29}{三类反例都不存在}
+\bodyt{8.78}{6.88}{原始规则核验通过，返回 \num{PROVED}。}
+\hair{.80}{15.20}{7.24}
+\Lx{.80}{7.78}{9.5}{navy}{已知样本不再扩大区域，只代表传播暂时结束。还要检查程序中未见过的入口和转移。}
+\src{课程报告第 4.4、4.5 节}
+}
+
+% 14
+\expandafter\def\csname talk14\endcsname{\textbf{3:35 至 3:55\quad 这里的“或”连接带控制条件的区域。第 11 页的“或”连接两个原子谓词。}\par\medskip 看另一个循环。标志 f 决定 y 加二还是减二。如果把一步后的两个点合进同一个凸区域，就会包住中间的坏点。所以按 f 分组，分别学习。}
+\sheet{证明二\quad 分区抽象学习}{为什么要按控制状态分区学习不变量？}{
+\lead{循环开始前选定布尔标志 $f$，之后可在任意轮退出。退出时要保证 $y=2x$ 或 $y=-2x$。}
+\lh{.80}{2.29}{标志 $f$ 决定每轮的更新}
+\hair{.80}{7.06}{2.64}
+\Lx{.84}{3.06}{10.5}{txt}{\ttx{f = choice(0, 1);}}
+\Lx{.84}{3.58}{10.5}{txt}{\ttx{x = 0; y = 0;}}
+\Lx{.84}{4.10}{10.5}{txt}{\ttx{while (*) \{}}
+\Lx{1.30}{4.62}{10.5}{txt}{\ttx{x = x + 1;}}
+\Lx{1.30}{5.14}{10.5}{txt}{\ttx{y += (f == 0 ? 2 : -2);}}
+\Lx{.84}{5.66}{10.5}{txt}{\ttx{\}}}
+\lh{7.65}{2.29}{同一个 $x$，两种不同的关系}
+\hair{7.65}{15.20}{2.64}
+\Lx{7.67}{3.07}{9.5}{quiet}{控制分区}
+\Cx{11.36}{3.07}{9.5}{quiet}{一步后 $(x,y)$}
+\Rx{15.12}{3.07}{9.5}{quiet}{目标关系}
+\Lx{7.71}{3.65}{11}{navy}{$f=0$}
+\Cx{11.36}{3.65}{11}{txt}{$(1,2)$}
+\Rx{15.10}{3.65}{11.5}{blue}{$\boldsymbol{y=2x}$}
+\Lx{7.71}{4.23}{11}{navy}{$f=1$}
+\Cx{11.36}{4.23}{11}{txt}{$(1,-2)$}
+\Rx{15.10}{4.23}{11.5}{blue}{$\boldsymbol{y=-2x}$}
+\hair{7.65}{15.20}{4.67}
+\bodyt{7.65}{5.15}{若忽略 $f$，用一个凸区域包住这两个点，}
+\bodyt{7.65}{5.73}{就会连同中间的坏点 $(1,1)$ 一起纳入。}
+\hair{.80}{15.20}{6.21}
+\lh{.8}{6.76}{分别学习数值区域 $R_0$ 和 $R_1$，再用“或”连接两个分区}
+\Cx{8}{7.57}{13.5}{navy}{$I(f,x,y)=(f=0\land R_0(x,y))\quad\lor\quad(f=1\land R_1(x,y))$}
+\src{控制分区教学示例\quad 方法见课程报告第 4.4 节}
+}
+
+% 15
+\expandafter\def\csname talk15\endcsname{\textbf{3:55 至 4:15\quad 指图中两个圆点和叉号。这里端点恰好可用。一般的支持点可能来自抽象后继，未必可达。}\par\medskip 入口正例 A 走一步到 B。接纳 A 就得接纳 B，两点都支撑这个区域。合并时分别取坐标和差值的范围，就会误纳负例 (1, 1)。}
+\sheet{证明二\quad 分区抽象学习}{同一分区内，支持点和坏点从哪里来？}{
+\lead{看 $f=0$ 的分区。合并时，各方向的最小值和最大值向外取整到可用阈值。本例无须取整。}
+\mergeplot{0}
+\lh{6.50}{2.29}{初始性和归纳性检查给出两个支持点}
+\bodyt{6.50}{2.91}{正例 $A=(0,0)$ 是候选遗漏的初始状态。}
+\bodyt{6.50}{3.51}{蕴含例 $A\to B$ 来自一步更新，$B=(1,2)$。}
+\bodyt{6.50}{4.11}{既然已接纳 $A$，就必须把 $B$ 也纳入区域。}
+\hair{6.50}{15.2}{4.54}
+\lh{6.50}{5.03}{合并后的区域 $R_0$ 覆盖了坏点}
+\Cx{10.85}{5.68}{11}{navy}{$0\le x\le1,\quad 0\le y\le2,\quad -1\le x-y\le0$}
+\bodyt{6.50}{6.29}{Z3 可给出负例 $q=(1,1)$。它满足这三组界，}
+\Lx{6.50}{6.85}{10}{blue}{但 $1\ne 2$ 且 $1\ne -2$，退出时违反断言。}
+\hair{.80}{15.20}{7.19}
+\Lx{.80}{7.68}{10}{navy}{回溯合并记录，$q$ 在阴影内，却不属于支持点集合 $\{A,B\}$。怎样保留两点，同时排除 $q$？}
+\src{教学示例\quad 对应第 7 页的正例、蕴含例与负例}
+}
+
+% 16
+\expandafter\def\csname talk16\endcsname{\textbf{4:15 至 4:35\quad 对照第 12 页。ICE 用 Z3 解系数，这里枚举方向，按分离效果筛选。左图只画了一个上界。}\par\medskip 枚举小整数方向，看最后一行。两倍 x 减 y 在两个圆点处都是零，在叉号处是一。取零作上界就能排除叉号，再加反向界就得到等式。}
+\sheet{证明二\quad 分区抽象学习}{稀疏仿射精化如何排除误纳的坏点？}{
+\lead{枚举含 2 至 4 个变量的小整数方向，检查坏点的投影是否落在支持点的投影范围之外。}
+\mergeplot{1}
+\Lx{6.60}{2.43}{10}{navy}{\bfseries 投影方向}
+\Cx{9.69}{2.43}{10.5}{navy}{$A$}
+\Cx{11.02}{2.43}{10.5}{navy}{$B$}
+\Cx{12.35}{2.43}{10.5}{navy}{$q$}
+\Cx{14.21}{2.43}{10}{navy}{\bfseries 能排除 $q$ 吗？}
+\hair{6.55}{15.20}{2.79}
+\foreach \yy/\wdir/\av/\bv/\qv in {3.17/x/0/1/1,3.81/y/0/2/1,4.45/{x-y}/0/{-1}/0}{
+\Lx{6.62}{\yy}{11}{txt}{$\wdir$}
+\Cx{9.69}{\yy}{11}{txt}{$\av$}
+\Cx{11.02}{\yy}{11}{txt}{$\bv$}
+\Cx{12.35}{\yy}{11}{txt}{$\qv$}
+\Cx{14.21}{\yy}{9.5}{txt}{不能}}
+\fill[sky] (6.53,4.80) rectangle(15.20,5.51);
+\Lx{6.62}{5.15}{11.5}{blue}{$\boldsymbol{2x-y}$}
+\Cx{9.69}{5.15}{11.5}{blue}{$\boldsymbol{0}$}
+\Cx{11.02}{5.15}{11.5}{blue}{$\boldsymbol{0}$}
+\Cx{12.35}{5.15}{11.5}{blue}{$\boldsymbol{1}$}
+\Cx{14.21}{5.15}{10}{blue}{\bfseries 能}
+\Lx{6.60}{6.05}{10}{navy}{取两个支持点的投影上界，$\boldsymbol{2x-y\le0}$ 排除 $q$。}
+\bodyt{6.60}{6.72}{反向界 $y-2x\le0$ 与它合起来给出 $y=2x$。}
+\hair{.8}{15.20}{7.14}
+\Lx{.8}{7.67}{9.5}{navy}{ICE 用 Z3 求解谓词系数。这里按分离效果选方向，再从入口重新计算各分区的界。}
+\src{课程报告第 4.5 节\quad 虚线围出原区域，阴影表示加入这条上界后保留的部分}
+}
+
+% 17
+\expandafter\def\csname talk17\endcsname{\textbf{4:35 至 4:55\quad 两个方向都取界能得到等式。指最后一行，强调仍需核验完整规则。}\par\medskip 从入口重算。坐标继续增长，但第一组两倍 x 减 y 始终为零，第二组两倍 x 加 y 也一样。标志不变，两组用“或”连接，三项核验全部通过。}
+\sheet{证明二\quad 分区抽象学习}{精化后，怎样证明任意多轮都安全？}{
+\lead{从入口重新传播。$f=0$ 时，新点 $(2,4)$ 扩大了坐标范围，$2x-y$ 却仍为零。}
+\lh{.8}{2.36}{分区}
+\lh{3.32}{2.36}{入口处的值}
+\lh{7.22}{2.36}{一步更新后的值}
+\lh{13.03}{2.36}{稳定关系}
+\hair{.80}{15.2}{2.74}
+\Lx{.83}{3.26}{11.5}{navy}{$f=0$}
+\Lx{3.32}{3.26}{11.5}{txt}{$2x-y=0$}
+\Lx{7.22}{3.26}{11.5}{txt}{$2(x+1)-(y+2)=2x-y$}
+\Lx{13.03}{3.26}{11.5}{blue}{$\boldsymbol{y=2x}$}
+\Lx{.83}{4.23}{11.5}{navy}{$f=1$}
+\Lx{3.32}{4.23}{11.5}{txt}{$2x+y=0$}
+\Lx{7.22}{4.23}{11.5}{txt}{$2(x+1)+(y-2)=2x+y$}
+\Lx{13.03}{4.23}{11.5}{blue}{$\boldsymbol{y=-2x}$}
+\hair{.8}{15.2}{4.79}
+\Cx{8}{5.57}{13.5}{navy}{$I=(f=0\land y=2x)\quad\lor\quad(f=1\land y=-2x)$}
+\Cx{8}{6.44}{10.5}{txt}{入口满足 $I$，每轮保持 $f$ 和对应的等式，任意时刻退出都满足断言。}
+\hair{.8}{15.2}{7.02}
+\Cx{8}{7.64}{10.5}{navy}{$P\land\neg I$、$I\land T\land\neg I'$、$I\land B$ 均为 \textbf{UNSAT}，核验通过。\qquad\textbf{PROVED}}
+\src{教学示例\quad 坐标值超出最大阈值时，舍去该上界，保留稳定关系}
+}
+
+% 18
+\expandafter\def\csname talk18\endcsname{\textbf{4:55 至 5:15\quad 按顺序指四行。新投影方向只用于重算区域。任何阶段的证明通过核验，就可以提前结束。}\par\medskip ICE 留下的样本能直接用于分区学习。若区域误纳坏点，先保留冲突，再用原有谓词尝试析取。还有时间，就根据冲突精化区域。}
+\sheet{证明调度}{ICE 和分区抽象学习怎样配合？}{
+\lead{以含至少两个布尔状态位的单关系程序为例。前一阶段未得出结论且时间充足时，才继续下一步。}
+\lh{.80}{2.36}{证明阶段}
+\lh{6.07}{2.36}{这一阶段使用和保留什么？}
+\hair{.8}{15.2}{2.74}
+\foreach \yy/\k/\titlex in {
+3.25/1/{ICE 谓词搜索},
+4.36/2/{分区抽象学习},
+5.47/3/{守卫与析取搜索},
+6.58/4/{按冲突精化分区}}{
+\Cx{1.10}{\yy}{11}{blue}{\bfseries \k}
+\Lx{1.74}{\yy}{11}{navy}{\bfseries \titlex}}
+\foreach \yy in {3.25,4.36,5.47}{\draw[go] (1.10,\yy+.31)--(1.10,\yy+.80);}
+\bodyt{6.07}{3.25}{积累正例、负例和蕴含例，保留初始谓词。}
+\bodyt{6.07}{4.36}{用正例和蕴含例扩大区域，追溯误纳的坏点。}
+\bodyt{6.07}{5.47}{用初始谓词和已有样本继续搜索，保留新反例。}
+\bodyt{6.07}{6.58}{根据冲突来源细分区域、补阈值或增加投影方向。}
+\hair{.80}{15.2}{7.12}
+\Lx{.8}{7.69}{10}{navy}{新方向用于重建抽象区域。任一阶段的候选通过原始规则核验，即可返回 \textbf{PROVED}。}
+\src{冻结版 \ttx{context-steady}\quad 省略快速试探与穿插的路径搜索}
+}
+
+% 19
+\expandafter\def\csname talk19\endcsname{\textbf{5:15 至 5:25\quad 指第二行和最后一行。其余方法留在表中备查，随后转入证伪。}\par\medskip 同余式可以刻画奇偶性，二次等式还可以描述累加关系。}
+\sheet{其他证明方法}{LoopInv 还会利用哪些程序性质？}{
+\lead{LoopInv 根据程序结构和剩余时间选择方法。下表用六个例子说明可以从程序中学到哪些关系。}
+\lh{.80}{2.29}{方法}
+\lh{4.26}{2.29}{已知条件和程序更新}
+\lh{11.43}{2.29}{可推导的关系}
+\hair{.8}{15.2}{2.68}
+\foreach \yy/\tech/\inputx/\outputx in {
+3.10/{分支界推导}/{$i<n$ 时，$i$ 增加 $\min(2,n-i)$}/{$i'\le n$},
+3.91/{同余谓词合成}/{$x$ 从 0 开始，每次加 4 或 6}/{$x\equiv0\pmod{2}$},
+4.72/{按位置学习}/{$i$ 在入口 $A$ 为 0，递增后到达 $B$}/{$I_A:\ i=0,\ \ I_B:\ i\ge1$},
+5.53/{安全条件反推}/{$x'=x+1$，要求后继满足 $x'\le n$}/{$x\le n-1$},
+6.34/{常量平移闭包}/{自环每次使 $x$ 加 3，连续执行 $k$ 次}/{$x_k=x_0+3k$},
+7.15/{二次等式拟合}/{$i,s$ 从 0 开始，$i'=i+1,\ s'=s+i$}/{$2s=i(i-1)$}}{
+\Lx{.8}{\yy}{10}{navy}{\bfseries \tech}
+\Lx{4.26}{\yy}{9.8}{txt}{\inputx}
+\Lx{11.43}{\yy}{10.5}{blue}{\outputx}}
+\hair{.80}{15.20}{7.56}
+\src{课程报告第 4 节与附录 A\quad 示例均需结合原始规则核验}
+}
+
+% 20
+\expandafter\def\csname talk20\endcsname{\textbf{5:25 至 5:40\quad 沿四个状态指到最右侧的错误终点。}\par\medskip 怎样确认错误？从深度零开始，每次展开一步，临时检查新终点。这里第三步就出错了。如果要走一千步呢？}
+\sheet{错误检出}{怎样证明程序能走到坏状态？}{
+\lead{增量有界模型检测（BMC）每次增加一步转移，只在当前终点临时检查错误条件。}
+\Cx{8}{2.59}{14}{navy}{$\displaystyle P(x_0)\ \land\ \bigwedge_{j=0}^{k-1}T(x_j,x_{j+1})\ \land\ B(x_k)$}
+\Cx{8}{3.74}{10.5}{txt}{标志位每步翻转，计数器每步加一。\quad$(f',n')=(1-f,n+1)$\qquad 坏状态为 $(1,3)$。}
+\foreach \xx/\k/\pt/\res/\col in {2.08/0/{(0,0)}/UNSAT/quiet,6.02/1/{(1,1)}/UNSAT/quiet,9.96/2/{(0,2)}/UNSAT/quiet,13.90/3/{(1,3)}/SAT/blue}{
+\Cx{\xx}{4.81}{9}{quiet}{深度 \k}
+\Cx{\xx}{5.61}{16}{\col}{$\boldsymbol{\pt}$}
+\Cx{\xx}{6.45}{9}{\col}{\bfseries \res}}
+\foreach \xx in {2.08,6.02,9.96}{\draw[go] (\xx+1.04,5.61)--(\xx+2.90,5.61);}
+\Cx{8}{7.59}{11}{navy}{从入口逐步重放，三次转移均合法，终点触发错误。\quad\num{VIOLATED}}
+\src{课程报告第 5.1 节\quad mixed\_flag\_unsafe}
+}
+
+% 21
+\expandafter\def\csname talk21\endcsname{\textbf{5:40 至 6:05\quad 图中五条实线来自配套样本。左边两条路径都能从入口出发，右边只能说明一步能到坏点。}\par\medskip 这个循环里，x 每步加一，y 加一或归零。把 ICE 样本画成图，完整状态是节点，蕴含例是箭头。从正例往前搜得到两条前缀，从负例往回搜得到一条后缀。}
+\sheet{错误检出\quad 反例图}{ICE 的三类样本怎样拼成反例图？}{
+\lead{每个节点记录完整状态 $(x,y)$。正例标出入口，负例标出坏点，每个蕴含例给出一条有向边。}
+\resetgraph{0}
+\hair{.8}{15.2}{5.17}
+\lh{.8}{5.68}{\ttx{relation\_reset} 的 7 条样本给出了 5 条已知转移}
+\bodyt{.8}{6.32}{从 $(0,0)$ 出发，$x$ 每步加 1，$y$ 加 1 或归零。当 $x=1000$ 时退出，要求 $y<1000$。}
+\bodyt{.8}{6.95}{若图中能从正例走到负例，就可以直接提取路径并重放。这里两端还没有连通。}
+\closing{两个前缀终点 $(3,1)$ 和 $(2,2)$，哪一个能接到后缀起点 $(999,999)$？}
+\src{课程报告第 5.2 节\quad 取自配套样本 \ttx{relation\_reset.ice}}
+}
+
+% 22
+\expandafter\def\csname talk22\endcsname{\textbf{6:05 至 6:30\quad 指上方的 (3, 1) 和下方的 (2, 2)，比较各自的步数和纵坐标上界。端点通过筛选后还要核验。}\par\medskip 要接上后缀，两个坐标都得达到九百九十九。x 每步加一，横坐标之差就是缺口长度。\par 上面这条路重置过 y，最多只能到九百九十七。下面这条路每步都加一，就能接上。}
+\sheet{错误检出\quad 端点筛选}{哪条前缀能接上后缀？}{
+\lead{设前缀终点为 $(x_s,y_s)$。因为 $x$ 每步恰好加 1，到达 $(999,999)$ 的缺口长度只能是 $g=999-x_s$。}
+\resetgraph{1}
+\hair{.8}{15.2}{5.17}
+\lh{.8}{5.67}{从 $(3,1)$ 出发}
+\bodyt{.8}{6.32}{剩余 $999-3=996$ 步。}
+\Lx{.8}{6.94}{10}{txt}{$y$ 最大为 $1+996=997<999$，排除。}
+\lh{8.17}{5.67}{从 $(2,2)$ 出发}
+\bodyt{8.17}{6.32}{剩余 $999-2=997$ 步。}
+\Lx{8.17}{6.94}{10}{blue}{$y$ 最大为 $2+997=999$，保留。}
+\closing{要达到上界，$y$ 必须每步都加 1。只要中途归零一次，就无法到达目标。}
+\src{课程报告第 5.3 节\quad 虚线表示待检查的连接}
+}
+
+% 23
+\expandafter\def\csname talk23\endcsname{\textbf{6:30 至 6:50\quad 指明只统计中段查询，整条路径还需重放。若补全失败，仍可继续普通 BMC，安全性尚未确定。}\par\medskip 代入每步的坐标，Z3 用一次查询检查九百九十七步。接回两端，重放一千步，确认断言失败。可如果路径长达十万步呢？}
+\sheet{错误检出\quad 路径补全}{BMC 如何补全缺失的 997 步？}{
+\lead{固定中段的起点、终点和步数。用 $s_j=(x_j,y_j)$ 表示中段的第 $j$ 个状态，从 $j=0$ 开始计数。}
+\Cx{4.01}{2.40}{10}{quiet}{已知前缀，2 步}
+\Cx{8.49}{2.40}{10}{blue}{\bfseries BMC 补全，997 步}
+\Cx{13.09}{2.40}{10}{quiet}{已知后缀，1 步}
+\foreach \xx/\yy in {1.42/{(0,0)},3.55/{(1,1)},5.77/{(2,2)},11.32/{(999,999)},14.10/{(1000,1000)}}{
+\Cx{\xx}{3.14}{11.5}{navy}{$\yy$}}
+\draw[go] (2.02,3.14)--(2.92,3.14);
+\draw[go] (4.16,3.14)--(5.14,3.14);
+\draw[pathl] (6.40,3.14)--(10.30,3.14);
+\draw[go] (12.31,3.14)--(12.94,3.14);
+\Cx{8}{4.39}{13}{navy}{$\displaystyle s_0=(2,2)\ \land\ \bigwedge_{j=0}^{996}T(s_j,s_{j+1})\ \land\ s_{997}=(999,999)$}
+\hair{.80}{15.20}{5.21}
+\lh{.80}{5.72}{一次中段查询检查全部 997 步}
+\bodyt{.80}{6.34}{两个坐标每步都加 1，代入 $s_j=(2+j,2+j)$。Z3 检查每步的守卫和更新，返回 \num{SAT}。}
+\bodyt{.80}{6.95}{接回已有的前缀与后缀，按原始规则重放整条路径。终点 $(1000,1000)$ 违反 $y<1000$。}
+\Lx{.8}{7.68}{11}{navy}{\bfseries 完整路径共 $2+997+1=1\,000$ 步，核验通过。\quad \num{VIOLATED}}
+\src{课程报告第 5.2、5.3 节\quad 配套样本的中段查询次数不含最终重放}
+}
+
+% 24
+\expandafter\def\csname talk24\endcsname{\textbf{6:50 至 7:15\quad 指两段箭头，再指公式中的 j。图中合并了相邻同分支段，实际证书记录 1、49,999 和 50,000 步。}\par\medskip 上一例仍要逐步展开。遇到固定更新，Z3 可以直接求重复次数。这里 y 先加五万次，再减五万次。\par 逐段查有没有违规的一步。查询都无解，各段也首尾相接，终点 y 为零，违反断言。}
+\sheet{错误检出\quad 循环加速}{循环加速怎样核验十万步的错误路径？}{
+\lead{从状态 $u$ 出发，每步位移固定为 $\Delta$，重复 $r$ 次就到达 $u+r\Delta$。Z3 求出各段的分支和重复次数。}
+\Cx{4.04}{2.30}{10.5}{navy}{$x<50\,000$}
+\Cx{11.22}{2.30}{10.5}{navy}{$50\,000\le x<100\,000$}
+\Cx{1.53}{2.99}{13.2}{navy}{$(0,0)$}
+\Cx{7.76}{2.99}{13.2}{navy}{$(50\,000,50\,000)$}
+\Cx{13.85}{2.99}{13.2}{navy}{$(100\,000,0)$}
+\draw[pathl] (2.27,2.99)--(5.93,2.99);
+\draw[pathl] (9.61,2.99)--(12.44,2.99);
+\Cx{4.04}{3.67}{10.6}{blue}{$\Delta=(1,1),\quad r=50\,000$}
+\Cx{11.22}{3.67}{10.6}{blue}{$\Delta=(1,-1),\quad r=50\,000$}
+\hair{.8}{15.2}{4.15}
+\lh{.8}{4.69}{逐段核验时，能否找到违反守卫或更新规则的第 $j$ 步？}
+\Cx{8}{5.51}{13}{navy}{$0\le j<r\quad\land\quad\neg T_{\mathrm{branch}}\big(u+j\Delta,\ u+(j+1)\Delta\big)$}
+\bodyt{.8}{6.30}{若为 \num{SAT}，用违规位置 $j$ 补充约束，重新搜索。若为 \num{UNSAT}，该段全部 $r$ 步都合法。}
+\hair{.8}{15.2}{6.91}
+\Lx{.8}{7.54}{10.5}{navy}{各段均合法且首尾相接，终点 $(100\,000,0)$ 违反断言 $y\ne0$。\quad \num{VIOLATED}}
+\src{\ttx{accelerated\_phases}\quad 图中合并了前两段，证书记录 1、49,999 和 50,000 步}
+}
+
+% 25
+\expandafter\def\csname talk25\endcsname{\textbf{7:15 至 7:35\quad 只讲第一、第三和最后一行。受限查询无解不能跳过普通 BMC 尚未检查的深度。}\par\medskip 还可以从程序常量推测深度，直接试探。若每步只加偶数，就能排除奇偶性不同的端点。时间允许时，普通 BMC 可接着之前的进度继续查。}
+\sheet{错误检出\quad 其他方法}{BMC 还能怎样缩小搜索范围？}{
+\lead{LoopInv 根据程序结构选择探测方式。若受限搜索没有找到错误，仍可用剩余时间继续普通 BMC。}
+\lh{.80}{2.29}{方法}
+\lh{4.04}{2.29}{适用情形}
+\lh{9.19}{2.29}{处理方式}
+\hair{.8}{15.2}{2.68}
+\foreach \yy/\tech/\condx/\actionx in {
+3.10/{指定深度探测}/{守卫中出现较大的常量}/{直接检查推测的深度，如第 601 步},
+3.91/{周期输入探测}/{布尔输入可能周期性变化}/{尝试 $1,1,1,0$ 等重复输入序列},
+4.72/{同余筛选}/{某个量每步加 2 或 4}/{若两端相差奇数，排除该配对},
+5.53/{端点回退}/{候选端点配对全部被排除}/{缩短已知前缀或后缀，重新配对},
+6.34/{二次递推加速}/{$i'=i+1,\ s'=s+i$，初值为 0}/{用 $s_r=r(r-1)/2$ 表示 $r$ 步累加},
+7.15/{增量续跑}/{普通 BMC 已排除深度 0 至 $k$}/{保留原约束，从第 $k+1$ 步接着查}}{
+\Lx{.80}{\yy}{10}{navy}{\bfseries \tech}
+\Lx{4.04}{\yy}{9.4}{txt}{\condx}
+\Lx{9.19}{\yy}{9.4}{txt}{\actionx}}
+\hair{.80}{15.20}{7.56}
+\src{课程报告第 5 节\quad 受限查询无解只能排除本次尝试}
+}
+
+% 26
+\expandafter\def\csname talk26\endcsname{\textbf{7:35 至 8:15\quad 先指 LoopInv，再对照第一行。证明率和检出率分别按安全题和错误题计算，ICE-DT 只评测证明。}\par\medskip 我们在 CHC 竞赛的 LIA-Lin 赛道筛出一千一百五十一题，部分用于开发。每题单核十秒，八槽并发。\par 看第二行。LoopInv 证明了六百一十一题，检出三百七十七个错误。证明数第一，总解决数第二。和第一行的 Golem 组合版相比，多三个证明，少检出十七个错误，合计少解十四题。}
+\newcommand{\score}[8]{%
+\Lx{.90}{#1}{9.5}{#2}{#3}
+\Rx{6.21}{#1}{9.5}{#2}{#4}
+\Rx{9.31}{#1}{9.5}{#2}{#5}
+\Rx{11.40}{#1}{9.5}{#2}{#6}
+\Rx{13.45}{#1}{9.5}{#2}{#7}
+\Rx{15.10}{#1}{9.5}{#2}{#8}}
+\sheet{总体对照}{LoopInv 证明数最多，总解决数排第二}{
+\lead{CHC-COMP 2026 的 LIA-Lin 赛道筛选后共 1,151 题。每题单核 10 秒，8 槽并发。}
+\score{2.35}{navy}{\bfseries 方法}{证明数（证明率）}{检错数（检出率）}{解决数}{解决率}{独有解}
+\hair{.8}{15.2}{2.71}
+\score{3.02}{txt}{Golem Portfolio}{608 (81.83\%)}{\textbf{394 (99.49\%)}}{\textbf{1,002}}{\textbf{87.05\%}}{0}
+\fill[sky] (.8,3.30) rectangle (15.2,3.87);
+\score{3.59}{blue}{\textbf{LoopInv}}{\textbf{611 (82.23\%)}}{377 (95.20\%)}{988}{85.84\%}{5}
+\score{4.16}{txt}{LoAT}{581 (78.20\%)}{\textbf{394 (99.49\%)}}{975}{84.71\%}{\textbf{14}}
+\score{4.73}{txt}{Z3 Spacer}{595 (80.08\%)}{374 (94.44\%)}{969}{84.19\%}{4}
+\score{5.30}{txt}{Golem Spacer}{587 (79.00\%)}{372 (93.94\%)}{959}{83.32\%}{0}
+\score{5.87}{txt}{MuCyc}{515 (69.31\%)}{276 (69.70\%)}{791}{68.72\%}{0}
+\score{6.44}{txt}{Eldarica}{378 (50.87\%)}{130 (32.83\%)}{508}{44.14\%}{7}
+\score{7.01}{txt}{ICE-DT}{232 (31.22\%)}{未执行}{232}{20.16\%}{0}
+\hair{.8}{15.2}{7.36}
+\subt{.8}{7.83}{证明率按 743 道安全题计算，检出率按 396 道错误题计算。另 12 题只计入总分母。}
+\src{课程报告第 6.1、6.2 节\quad 部分题目用于开发与调参。粗体数字为列最优值}
+}
+
+% 27
+\expandafter\def\csname talk27\endcsname{\textbf{8:15 至 8:50\quad 最后两列均与上一行比较。强调同样的证明数可能覆盖不同的题目。}\par\medskip 从第一行到最后一行，证明增加二十四个，检错增加八个，一共多解三十二题。\par 看倒数第二行。稀疏仿射精化新增十一个证明，丢失两个，净增九个。最后一行的证明总数没变，但新增和丢失各八个，还多检出四个错误。}
+\newcommand{\ablrow}[9]{%
+\Lx{.90}{#1}{9.5}{#2}{#3}
+\Rx{5.47}{#1}{9.5}{#2}{#4}
+\Rx{6.98}{#1}{9.5}{#2}{#5}
+\Rx{8.62}{#1}{9.5}{#2}{#6}
+\Rx{10.58}{#1}{9.5}{#2}{#7}
+\Rx{12.87}{#1}{9.5}{#2}{#8}
+\Rx{15.10}{#1}{9.5}{#2}{#9}}
+\sheet{累积消融}{从二次摘要到最终版，LoopInv 多解了 32 题}{
+\lead{八版均保留 ICE、增量 BMC 和原始规则核验。最后两列按“新增 / 丢失”比较相邻两版。}
+\ablrow{2.35}{navy}{\bfseries 累积配置}{证明}{检错}{解决数}{解决率}{证明增 / 失}{检错增 / 失}
+\hair{.8}{15.2}{2.71}
+\ablrow{3.02}{txt}{二次摘要}{587}{369}{956}{83.06\%}{---}{---}
+\ablrow{3.59}{txt}{采样分区摘要}{590}{370}{960}{83.41\%}{4 / 1}{1 / 0}
+\ablrow{4.16}{txt}{提前调度摘要}{593}{372}{965}{83.84\%}{3 / 0}{3 / 1}
+\ablrow{4.73}{txt}{自适应上下文}{601}{374}{975}{84.71\%}{8 / 0}{3 / 1}
+\ablrow{5.30}{txt}{局部切分}{601}{372}{973}{84.54\%}{2 / 2}{0 / 2}
+\ablrow{5.87}{txt}{坐标与阈值精化}{602}{373}{975}{84.71\%}{2 / 1}{1 / 0}
+\fill[sky] (.8,6.155) rectangle (15.2,6.725);
+\ablrow{6.44}{blue}{\textbf{稀疏仿射精化}}{\textbf{611}}{373}{\textbf{984}}{85.49\%}{\textbf{11 / 2}}{0 / 0}
+\ablrow{7.01}{navy}{\textbf{LoopInv 最终版}}{611}{\textbf{377}}{\textbf{988}}{\textbf{85.84\%}}{8 / 8}{\textbf{4 / 0}}
+\hair{.8}{15.2}{7.36}
+\subt{.8}{7.83}{稀疏仿射精化净增 9 个证明。最终版新增和丢失的证明各 8 个，同时多检出 4 个错误。}
+\src{课程报告第 6.6 节\quad 同一批 1,151 题，比较相邻配置的整体变化}
+}
+
+% 28
+\expandafter\def\csname talk28\endcsname{\textbf{8:50 至 9:10\quad 最后指向已通过独立重放的 988 份证据，致谢后停在结论页。}\par\medskip 反例既能修正不变量，也能引导路径搜索。九百八十八份证据全部通过独立重放。下一步重点减少中等深度错误的漏检。谢谢各位老师。}
+\sheet{结论}{反例既能修正不变量，也能引导错误路径搜索}{
+\Lx{.8}{2.09}{18}{blue}{\bfseries 1,151 题中解决 988 题，解决率 85.84\%}
+\Lx{.8}{3.01}{11}{navy}{611 份安全证明和 377 条错误路径全部通过独立重放。}
+\hair{.8}{15.2}{3.75}
+\lh{.8}{4.48}{证明收益}
+\bodyt{3.10}{4.48}{利用冲突样本选择稀疏仿射方向，较上一版净增 9 个证明。}
+\lh{.8}{5.44}{检错差距}
+\bodyt{3.10}{5.44}{与 Golem Portfolio 相比，LoopInv 多证明 3 题，少检出 17 个错误。}
+\lh{.8}{6.40}{下一步}
+\bodyt{3.10}{6.40}{为中等深度路径预留连续展开时间，检验能否减少漏检。}
+\Lx{.8}{7.68}{10.5}{blue}{\href{\repo}{github.com/UltiMadow/sa-project}}
+\Rx{15.18}{7.68}{11.5}{navy}{\bfseries 谢谢各位老师}
+}
+
+\end{document}
